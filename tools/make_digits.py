@@ -15,17 +15,22 @@ Connect IQのフォントは縁の濃淡が4段しかなく、ぎざぎざに見
 標準の数字は横線2本の切れ込みで形を作る。傾けるときは12度で、右の桁が上にずれるが、
 形は同じなので、画像は1種類で足りる。ずれは DayView.mc が足す。
 
+筆の字のナガレは、輪郭の計算ではなく tools/nagare/ の画像から作る。傾きありだけで、隣の字の枠と
+重なるので、板にすると隣の字を消してしまう。白い字(Ink)のまま使い、時の色は DayView.mc が
+細い帯ごとに付ける。画像を置く場所は Digits.mc の BRUSH に書き出す。
+
 外周の目盛りは、時計の drawLine だと端の座標が整数に丸められ、1本ごとに角度が
 ばらつく。そこで、小数の座標のまま描いた画像にする。昼用と夜用の2種類を1周分ずつ
 作り、中が空いているので、左右それぞれ RING_BANDS 段の長方形に切り分ける。
 """
 import itertools
+import json
 import math
 import os
 import re
 from concurrent.futures import ProcessPoolExecutor
 
-from PIL import Image, ImageChops, ImageColor, ImageDraw
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter
 
 import digit_shapes
 from palettes import PALETTES
@@ -33,6 +38,7 @@ from palettes import PALETTES
 HERE = os.path.dirname(os.path.abspath(__file__))
 FACE = os.path.join(HERE, "..", "day")
 IMAGES = os.path.join(FACE, "resources", "digits")
+BRUSH = os.path.join(HERE, "nagare")  # 採用した筆の字の画像
 SS = 16  # 縁をなめらかにするため、16倍で描いて縮める
 SKEW = math.tan(math.radians(12))
 PAD = 1
@@ -94,7 +100,7 @@ module Digits {
         BOLD
     }
 
-    // PLATEは数字の形に穴の開いた黒い板、LINEは常時表示の輪郭
+    // PLATEは数字の形に穴の開いた黒い板(ナガレでは白い字)、LINEは常時表示の輪郭
     enum Kind {
         PLATE,
         LINE
@@ -178,7 +184,11 @@ def digit(n, W, H, weight):
 def smooth(image, size, crisp=False):
     """縮めて縁をなめらかにする。2画素にまたがる重みで平均し、濃さを補正する。"""
     small = image.resize(size, Image.BOX if crisp else Image.BILINEAR)
-    return small.point([round(255 * (i / 255) ** (1 / EDGE_GAMMA)) for i in range(256)])
+    return correct_edges(small)
+
+
+def correct_edges(image):
+    return image.point([round(255 * (i / 255) ** (1 / EDGE_GAMMA)) for i in range(256)])
 
 
 def outline(mask):
@@ -217,21 +227,58 @@ def draw_digit(n, W, H, weight, line, shape="Standard", skew=SKEW):
     return image.crop((cut, cut, size[0] - cut, size[1] - cut))
 
 
+def brush_layout(size):
+    """ナガレの1文字の枠と、時と分の4文字を置く左上。太さごとの枠を、全部が入る1つの枠にそろえる。"""
+    with open(os.path.join(BRUSH, "layout.json")) as f:
+        layout = json.load(f)
+    sets = {weight: layout[f"{size[0]}_{weight[0].replace('R', 'M')}_slant"] for weight in WEIGHTS}
+    left, top = (min(s["positions"][0][i] for s in sets.values()) for i in (0, 1))
+    shifts = {weight: (s["positions"][0][0] - left, s["positions"][0][1] - top) for weight, s in sets.items()}
+    places = {tuple((x - shifts[weight][0], y - shifts[weight][1]) for x, y in s["positions"])
+              for weight, s in sets.items()}
+    assert len(places) == 1, "太さによって字の間隔が違う"
+    box = tuple(max(s["canvas"][i] + shifts[weight][i] for weight, s in sets.items()) for i in (0, 1))
+    return box, places.pop(), shifts
+
+
+def draw_brush(n, size, weight, line):
+    box, _, shifts = brush_layout(size)
+    margin = 4
+    ink = Image.open(os.path.join(BRUSH, f"{size[0]}_{weight[0].replace('R', 'M')}_slant_{n}.png")).getchannel("A")
+    image = Image.new("L", (box[0] + 2 * margin, box[1] + 2 * margin))
+    image.paste(ink, (shifts[weight][0] + margin, shifts[weight][1] + margin))
+    if line:
+        # かすれの細いすき間を埋めてから縁を取る。埋めないと、細かい線が重なって読みにくい
+        shape = image.resize((image.width * 4, image.height * 4), Image.BICUBIC)
+        shape = shape.point(lambda v: 255 if v > 110 else 0)
+        shape = shape.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9))
+        shape = shape.resize((image.width * SS, image.height * SS), Image.BICUBIC)
+        image = smooth(outline(shape.point(lambda v: 255 if v > 127 else 0)), image.size)
+    else:
+        image = correct_edges(image)
+    return image.crop((margin, margin, margin + box[0], margin + box[1]))
+
+
 def draw_set(job):
     """1組の画像を書き出し、名前を返す。"""
     shape, slant, size, weight, kind = job
     W, H = SIZES[size]
     count = PER_IMAGE[kind]
+    if shape == "Nagare" and kind == "Plate":
+        job = (shape, slant, size, weight, "Ink")
     names = []
     for first in range(0, 10, count):
-        digits = [draw_digit(n, W, H, weight, kind == "Line", shape, SLANTS[slant])
+        digits = [draw_brush(n, size, weight, kind == "Line") if shape == "Nagare" else
+                  draw_digit(n, W, H, weight, kind == "Line", shape, SLANTS[slant])
                   for n in range(first, first + count)]
         width, height = digits[0].size
         image = Image.new("L", (count * width, height))
         for i, one in enumerate(digits):
             image.paste(one, (i * width, 0))
         names.append("".join(job) + str(first))
-        if kind == "Plate":
+        if job[-1] == "Ink":
+            save_image(names[-1], image)
+        elif kind == "Plate":
             save_image(names[-1], ImageChops.invert(image), 0)
         else:
             save_image(names[-1], image, 0x9A)
@@ -347,6 +394,7 @@ def main():
     for old in os.listdir(IMAGES):
         os.remove(os.path.join(IMAGES, old))
     jobs = list(itertools.product(SHAPES, SLANTS, SIZES, WEIGHTS, PER_IMAGE))
+    jobs += itertools.product(("Nagare",), ("Slanted",), SIZES, WEIGHTS, PER_IMAGE)
     with ProcessPoolExecutor() as pool:
         lists = list(zip(jobs, pool.map(draw_set, jobs)))
     names = [name for _, digits in lists for name in digits]
@@ -393,6 +441,16 @@ def main():
         f.write("    ] as Array<Array<ResourceId>>;\n\n    // 配色ごとの、アイコンの色\n    const PALETTE_COLORS = ["
                 + ", ".join("0x" + icon[1:].upper() for _, icon in PALETTES.values())
                 + "] as Array<Number>;\n\n"
+                "    // グラデーションの上、中、下の色。SKIES の中の順\n    const SKY_STOPS = [\n")
+        for stops in (*SKIES.values(), *(stops for stops, _ in PALETTES.values())):
+            f.write("        [" + ", ".join("0x" + c[1:].upper() for c in stops) + "],\n")
+        f.write("    ] as Array<Array<Number>>;\n\n"
+                "    // ナガレの1文字の幅と高さ、続けて、時の十の位、一の位、分の十の位、一の位の左上。大きさごと\n"
+                "    const BRUSH = [\n")
+        for size in SIZES:
+            box, places, _ = brush_layout(size)
+            f.write("        [" + ", ".join(map(str, itertools.chain(box, *places))) + "],\n")
+        f.write("    ] as Array<Array<Number>>;\n\n"
                 "    // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる\n    const RINGS = [\n")
         for side in ("Left", "Right"):
             for kind in TICK_LENGTHS:

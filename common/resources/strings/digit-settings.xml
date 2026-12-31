@@ -6,9 +6,11 @@
     <string id="ShapeInline">Inline</string>
     <string id="ShapeShadow">Shadow</string>
     <string id="ShapeHalftone">Halftone</string>
+    <string id="ShapeNagare">Nagare</string>
     <string id="SlantTitle">Digit slant</string>
     <string id="SlantSlanted">Slanted</string>
     <string id="SlantUpright">Upright</string>
+    <string id="SlantFixed">Nagare is always slanted</string>
     <string id="PaletteTitle">Digit color</string>
     <string id="PaletteOriginal">Standard</string>
     <string id="PaletteOcean">Ocean</string>

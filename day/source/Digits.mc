@@ -8,7 +8,7 @@ module Digits {
         BOLD
     }
 
-    // PLATEは数字の形に穴の開いた黒い板、LINEは常時表示の輪郭
+    // PLATEは数字の形に穴の開いた黒い板(ナガレでは白い字)、LINEは常時表示の輪郭
     enum Kind {
         PLATE,
         LINE
@@ -1101,6 +1101,96 @@ module Digits {
                 return [
                     Rez.Drawables.HalftoneUprightLargeBoldLine0, Rez.Drawables.HalftoneUprightLargeBoldLine5
                 ];
+            case 216: // Nagare Slanted Small Light Plate
+                return [
+                    Rez.Drawables.NagareSlantedSmallLightInk0, Rez.Drawables.NagareSlantedSmallLightInk2,
+                    Rez.Drawables.NagareSlantedSmallLightInk4, Rez.Drawables.NagareSlantedSmallLightInk6,
+                    Rez.Drawables.NagareSlantedSmallLightInk8
+                ];
+            case 217: // Nagare Slanted Small Light Line
+                return [
+                    Rez.Drawables.NagareSlantedSmallLightLine0, Rez.Drawables.NagareSlantedSmallLightLine5
+                ];
+            case 218: // Nagare Slanted Small Regular Plate
+                return [
+                    Rez.Drawables.NagareSlantedSmallRegularInk0, Rez.Drawables.NagareSlantedSmallRegularInk2,
+                    Rez.Drawables.NagareSlantedSmallRegularInk4, Rez.Drawables.NagareSlantedSmallRegularInk6,
+                    Rez.Drawables.NagareSlantedSmallRegularInk8
+                ];
+            case 219: // Nagare Slanted Small Regular Line
+                return [
+                    Rez.Drawables.NagareSlantedSmallRegularLine0, Rez.Drawables.NagareSlantedSmallRegularLine5
+                ];
+            case 220: // Nagare Slanted Small Bold Plate
+                return [
+                    Rez.Drawables.NagareSlantedSmallBoldInk0, Rez.Drawables.NagareSlantedSmallBoldInk2,
+                    Rez.Drawables.NagareSlantedSmallBoldInk4, Rez.Drawables.NagareSlantedSmallBoldInk6,
+                    Rez.Drawables.NagareSlantedSmallBoldInk8
+                ];
+            case 221: // Nagare Slanted Small Bold Line
+                return [
+                    Rez.Drawables.NagareSlantedSmallBoldLine0, Rez.Drawables.NagareSlantedSmallBoldLine5
+                ];
+            case 222: // Nagare Slanted Medium Light Plate
+                return [
+                    Rez.Drawables.NagareSlantedMediumLightInk0, Rez.Drawables.NagareSlantedMediumLightInk2,
+                    Rez.Drawables.NagareSlantedMediumLightInk4, Rez.Drawables.NagareSlantedMediumLightInk6,
+                    Rez.Drawables.NagareSlantedMediumLightInk8
+                ];
+            case 223: // Nagare Slanted Medium Light Line
+                return [
+                    Rez.Drawables.NagareSlantedMediumLightLine0, Rez.Drawables.NagareSlantedMediumLightLine5
+                ];
+            case 224: // Nagare Slanted Medium Regular Plate
+                return [
+                    Rez.Drawables.NagareSlantedMediumRegularInk0, Rez.Drawables.NagareSlantedMediumRegularInk2,
+                    Rez.Drawables.NagareSlantedMediumRegularInk4, Rez.Drawables.NagareSlantedMediumRegularInk6,
+                    Rez.Drawables.NagareSlantedMediumRegularInk8
+                ];
+            case 225: // Nagare Slanted Medium Regular Line
+                return [
+                    Rez.Drawables.NagareSlantedMediumRegularLine0, Rez.Drawables.NagareSlantedMediumRegularLine5
+                ];
+            case 226: // Nagare Slanted Medium Bold Plate
+                return [
+                    Rez.Drawables.NagareSlantedMediumBoldInk0, Rez.Drawables.NagareSlantedMediumBoldInk2,
+                    Rez.Drawables.NagareSlantedMediumBoldInk4, Rez.Drawables.NagareSlantedMediumBoldInk6,
+                    Rez.Drawables.NagareSlantedMediumBoldInk8
+                ];
+            case 227: // Nagare Slanted Medium Bold Line
+                return [
+                    Rez.Drawables.NagareSlantedMediumBoldLine0, Rez.Drawables.NagareSlantedMediumBoldLine5
+                ];
+            case 228: // Nagare Slanted Large Light Plate
+                return [
+                    Rez.Drawables.NagareSlantedLargeLightInk0, Rez.Drawables.NagareSlantedLargeLightInk2,
+                    Rez.Drawables.NagareSlantedLargeLightInk4, Rez.Drawables.NagareSlantedLargeLightInk6,
+                    Rez.Drawables.NagareSlantedLargeLightInk8
+                ];
+            case 229: // Nagare Slanted Large Light Line
+                return [
+                    Rez.Drawables.NagareSlantedLargeLightLine0, Rez.Drawables.NagareSlantedLargeLightLine5
+                ];
+            case 230: // Nagare Slanted Large Regular Plate
+                return [
+                    Rez.Drawables.NagareSlantedLargeRegularInk0, Rez.Drawables.NagareSlantedLargeRegularInk2,
+                    Rez.Drawables.NagareSlantedLargeRegularInk4, Rez.Drawables.NagareSlantedLargeRegularInk6,
+                    Rez.Drawables.NagareSlantedLargeRegularInk8
+                ];
+            case 231: // Nagare Slanted Large Regular Line
+                return [
+                    Rez.Drawables.NagareSlantedLargeRegularLine0, Rez.Drawables.NagareSlantedLargeRegularLine5
+                ];
+            case 232: // Nagare Slanted Large Bold Plate
+                return [
+                    Rez.Drawables.NagareSlantedLargeBoldInk0, Rez.Drawables.NagareSlantedLargeBoldInk2,
+                    Rez.Drawables.NagareSlantedLargeBoldInk4, Rez.Drawables.NagareSlantedLargeBoldInk6,
+                    Rez.Drawables.NagareSlantedLargeBoldInk8
+                ];
+            case 233: // Nagare Slanted Large Bold Line
+                return [
+                    Rez.Drawables.NagareSlantedLargeBoldLine0, Rez.Drawables.NagareSlantedLargeBoldLine5
+                ];
         }
         return [];
     }
@@ -1114,6 +1204,27 @@ module Digits {
 
     // 配色ごとの、アイコンの色
     const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
+
+    // グラデーションの上、中、下の色。SKIES の中の順
+    const SKY_STOPS = [
+        [0x5B4BE0, 0xFF6F7D, 0xFFC65C],
+        [0x2F7DF6, 0x6FC4FF, 0xFFF1C9],
+        [0x7A3FD0, 0xFF4F6A, 0xFFB03A],
+        [0x3A4FD8, 0x7F8CF5, 0xDFE3FF],
+        [0x2F5BEA, 0x18B6E8, 0xA8F5E6],
+        [0x7A4BE8, 0x22B8C8, 0x8DFF9A],
+        [0x0F9D6B, 0x5FD35A, 0xF0F27A],
+        [0xE02F2F, 0xFF7A1F, 0xFFE04A],
+        [0xC04BD8, 0xFF7FB2, 0xFFE0E6],
+        [0x7D8694, 0xC3C9D2, 0xFFFFFF],
+    ] as Array<Array<Number>>;
+
+    // ナガレの1文字の幅と高さ、続けて、時の十の位、一の位、分の十の位、一の位の左上。大きさごと
+    const BRUSH = [
+        [99, 108, 126, 92, 182, 88, 112, 193, 168, 189],
+        [114, 125, 115, 77, 179, 71, 100, 193, 164, 187],
+        [130, 143, 104, 60, 177, 54, 86, 192, 159, 186],
+    ] as Array<Array<Number>>;
 
     // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる
     const RINGS = [
