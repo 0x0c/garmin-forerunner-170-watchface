@@ -141,6 +141,8 @@ Keep the key secret. Git ignores both files, and the commit checks reject privat
 
 Each command copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you copy the next one.
 
+If the connection fails or drops, the command waits 10 seconds and tries again, up to 5 times in all. It ends with an error that names the face if no try succeeds.
+
 To test the build and the connection without writing to the watch, add `DRY_RUN=1`.
 
 ## Development

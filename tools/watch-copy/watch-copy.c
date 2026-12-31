@@ -3,7 +3,10 @@
  *
  * Opens the watch folder by folder; mtp-folders and mtp-sendfile ask for
  * everything at once, which the Forerunner 170 refuses. Replaces a file of the
- * same name only if it contains the same app id. Touches no other file. */
+ * same name only if it contains the same app id. Touches no other file.
+ *
+ * The USB connection can drop in the middle. Then it connects again and copies
+ * the apps that are not on the watch yet, TRIES times in all. */
 #include <ctype.h>
 #include <fcntl.h>
 #include <libmtp.h>
@@ -13,6 +16,13 @@
 #include <strings.h>
 #include <sys/stat.h>
 #include <unistd.h>
+
+#define TRIES 5
+#ifndef WAIT
+#define WAIT 10 /* seconds before the next try; the watch needs a while to reconnect */
+#endif
+
+enum state { PENDING, WRITING, DONE, REFUSED }; /* WRITING: a try got as far as changing the watch */
 
 /* The id of a folder or file called `name` in `parent`, 0 if there is none. */
 static uint32_t find(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t parent,
@@ -54,11 +64,11 @@ static int has_id(FILE *f, const unsigned char *id) {
     return found;
 }
 
-/* Is the file on the watch an earlier build of the same app? */
+/* Is the file on the watch an earlier build of the same app? -1 if it cannot be read. */
 static int same_app(LIBMTP_mtpdevice_t *d, uint32_t file, const unsigned char *id) {
     FILE *f = tmpfile();
-    if (!f) return 0;
-    if (LIBMTP_Get_File_To_File_Descriptor(d, file, fileno(f), NULL, NULL)) { fclose(f); return 0; }
+    if (!f) return -1;
+    if (LIBMTP_Get_File_To_File_Descriptor(d, file, fileno(f), NULL, NULL)) { fclose(f); return -1; }
     return has_id(f, id);
 }
 
@@ -83,7 +93,6 @@ static LIBMTP_mtpdevice_t *open_watch(int *seen) {
     LIBMTP_raw_device_t *raw = NULL;
     LIBMTP_mtpdevice_t *d = NULL;
     int count = 0, at = -1;
-    LIBMTP_Init();
     if (LIBMTP_Detect_Raw_Devices(&raw, &count) == LIBMTP_ERROR_NONE)
         for (int i = 0; i < count; i++)
             if (raw[i].device_entry.vendor_id == 0x091e) at = i;
@@ -114,44 +123,95 @@ static int send(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps,
     return !find(d, storage, apps, name, 0, &size) || size != bytes;
 }
 
-/* One app: file, app id, name, hint. Says in one line what became of it. */
-static int copy(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps, char **app, int dry) {
+/* One app: file, app id, name, hint. Returns its new state; PENDING and WRITING mean try again. */
+static enum state copy(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps, char **app,
+                       enum state state, int dry) {
     struct stat st;
     unsigned char id[16];
     const char *slash = strrchr(app[0], '/');
     const char *name = slash ? slash + 1 : app[0];
     if (stat(app[0], &st) || !parse_id(app[1], id) || !has_id(fopen(app[0], "rb"), id)) {
         printf("%s: 失敗。ビルドしたファイルを確かめられません。\n", app[2]);
-        return 1;
+        return REFUSED;
     }
+    LIBMTP_Clear_Errorstack(d);
     uint32_t old = find(d, storage, apps, name, 0, NULL);
-    if (old && !same_app(d, old, id)) {
+    if (!old && LIBMTP_Get_Errorstack(d)) {
+        printf("%s: 時計のフォルダーを読めませんでした。\n", app[2]);
+        return state;
+    }
+    /* After an interrupted try, the file there is our own unfinished one, which may lack the id. */
+    int same = old && state != WRITING ? same_app(d, old, id) : 1;
+    if (same < 0) {
+        printf("%s: 時計にある前の版を読めませんでした。\n", app[2]);
+        return state;
+    }
+    if (!same) {
         printf("%s: 失敗。時計に別のアプリの%sがあるので、書き込みませんでした。\n", app[2], name);
-        return 1;
+        return REFUSED;
     }
     if (dry) {
         printf("%s: 省略（試しの実行）。%lld バイトを%s。\n", app[2], (long long)st.st_size,
                old ? "前の版と置き換えられます" : "転送できます");
-        return 0;
+        return DONE;
     }
     printf("%sを転送しています。ケーブルを抜かないでください。\n", app[2]);
     fflush(stdout);
     if (old && LIBMTP_Delete_Object(d, old)) {
-        printf("%s: 失敗。時計にある前の版を置き換えられません。\n", app[2]);
-        return 1;
+        printf("%s: 時計にある前の版を置き換えられませんでした。\n", app[2]);
+        return WRITING;
     }
     if (send(d, storage, apps, app[0], name, st.st_size)) {
-        printf("%s: 失敗。最後まで書き込めませんでした。もう一度実行してください。\n", app[2]);
-        return 1;
+        printf("%s: 最後まで書き込めませんでした。\n", app[2]);
+        return WRITING;
     }
     printf("%s: 転送しました（%lld バイト）。%s\n", app[2], (long long)st.st_size, app[3]);
-    return 0;
+    return DONE;
 }
 
-/* None of the apps got to the watch. */
-static void none_copied(int argc, char **argv) {
-    for (int i = 1; i < argc; i += 4)
-        printf("%s: 失敗。時計に接続できなかったので、転送していません。\n", argv[i + 2]);
+/* The folder GARMIN/Apps, 0 if it cannot be read. */
+static uint32_t find_apps(LIBMTP_mtpdevice_t *d, uint32_t *storage) {
+    LIBMTP_Get_Storage(d, LIBMTP_STORAGE_SORTBY_NOTSORTED);
+    *storage = d->storage ? d->storage->id : 0;
+    uint32_t garmin = find(d, *storage, LIBMTP_FILES_AND_FOLDERS_ROOT, "GARMIN", 0, NULL);
+    return garmin ? find(d, *storage, garmin, "Apps", 0, NULL) : 0;
+}
+
+/* Connect once and copy what is not on the watch yet. Returns how many apps are left to copy. */
+static int try_copy(int count, char **apps, enum state *states, int dry) {
+    int seen = 0, left = 0;
+    uint32_t storage = 0, folder = 0;
+    LIBMTP_mtpdevice_t *d = open_watch(&seen);
+    if (!seen)
+        puts("時計が見つかりません。USBケーブルでつなぎ、時計の画面が切り替わるまで待ってください。");
+    else if (!d)
+        puts("時計に接続できません。");
+    else if (!(folder = find_apps(d, &storage)))
+        puts("時計のGARMIN/Appsフォルダーを読めません。");
+    int lost = !folder; /* after one app fails, the others would fail on the same connection */
+    for (int i = 0; i < count; i++) {
+        if (states[i] == DONE || states[i] == REFUSED) continue;
+        if (!lost) states[i] = copy(d, storage, folder, apps + i * 4, states[i], dry);
+        if (states[i] == PENDING || states[i] == WRITING) { lost = 1; left++; }
+    }
+    if (d) LIBMTP_Release_Device(d);
+    return left;
+}
+
+static int list_apps(void) {
+    int seen = 0;
+    uint32_t storage = 0;
+    LIBMTP_mtpdevice_t *d = open_watch(&seen);
+    uint32_t folder = d ? find_apps(d, &storage) : 0;
+    if (folder) {
+        puts("GARMIN/Apps:");
+        find(d, storage, folder, NULL, 1, NULL);
+    } else {
+        puts(seen ? "時計のGARMIN/Appsフォルダーを読めません。" : "時計が見つかりません。");
+        if (seen) blame_other_apps();
+    }
+    if (d) LIBMTP_Release_Device(d);
+    return !folder;
 }
 
 int main(int argc, char **argv) {
@@ -159,37 +219,32 @@ int main(int argc, char **argv) {
     argc -= dry;
     argv += dry;
     if (argc % 4 != 1) { puts("使い方: watch-copy [--dry-run] {file.prg app-id name hint}..."); return 1; }
-    int seen = 0;
-    LIBMTP_mtpdevice_t *d = open_watch(&seen);
-    if (!seen) {
-        puts("時計が見つかりません。USBケーブルでつなぎ、時計の画面が切り替わるまで待ってから、もう一度実行してください。");
-        none_copied(argc, argv);
-        return 1;
-    }
-    if (!d) {
-        puts("時計に接続できません。");
-        blame_other_apps();
-        none_copied(argc, argv);
-        return 1;
-    }
+    LIBMTP_Init();
+    if (argc == 1) return list_apps();
 
-    int failed = 0;
-    LIBMTP_Get_Storage(d, LIBMTP_STORAGE_SORTBY_NOTSORTED);
-    uint32_t storage = d->storage ? d->storage->id : 0;
-    uint32_t garmin = find(d, storage, LIBMTP_FILES_AND_FOLDERS_ROOT, "GARMIN", 0, NULL);
-    uint32_t apps = garmin ? find(d, storage, garmin, "Apps", 0, NULL) : 0;
-    if (!apps) {
-        puts("時計のGARMIN/Appsフォルダーを読めません。");
-        blame_other_apps();
-        none_copied(argc, argv);
-        failed = 1;
-    } else if (argc == 1) {
-        puts("GARMIN/Apps:");
-        find(d, storage, apps, NULL, 1, NULL);
-    } else {
-        for (int i = 1; i < argc; i += 4) failed |= copy(d, storage, apps, argv + i, dry);
-        puts(dry ? "時計には何も書いていません。" : "時計をケーブルから外すと、転送したアプリが入ります。");
+    int count = argc / 4, left = count, done = 0;
+    enum state *states = calloc(count, sizeof *states);
+    if (!states) return 1;
+    for (int try = 1; left && try <= TRIES; try++) {
+        if (try > 1) {
+            printf("%d秒待ってから、やり直します（%d/%d回目）。\n", WAIT, try, TRIES);
+            fflush(stdout);
+            sleep(WAIT);
+        }
+        left = try_copy(count, argv + 1, states, dry);
+        fflush(stdout);
     }
-    LIBMTP_Release_Device(d);
-    return failed;
+    for (int i = 0; i < count; i++) done += states[i] == DONE;
+    if (left) {
+        printf("エラー: %d回試しましたが、次の文字盤を転送できませんでした。\n", TRIES);
+        for (int i = 0; i < count; i++)
+            if (states[i] == PENDING || states[i] == WRITING)
+                printf("  %s%s\n", argv[1 + i * 4 + 2],
+                       states[i] == WRITING ? "（時計に書きかけのファイルが残っているかもしれません）" : "");
+        blame_other_apps();
+    }
+    if (dry) puts("時計には何も書いていません。");
+    else if (done) puts("時計をケーブルから外すと、転送したアプリが入ります。");
+    free(states);
+    return done != count;
 }
