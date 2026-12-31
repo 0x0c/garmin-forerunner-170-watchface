@@ -25,6 +25,7 @@ class DayView extends WatchUi.WatchFace {
     private const STEPS_X = [328, 328, 336];
     private const DATA_DISTANCES = [130, 140, 148]; // 画面の中央から、日付と電池の中心まで
     private const BRUSH_DATA_DISTANCES = [130, 140, 152];
+    private const UPPER_LIMITS = [390, 390, 164]; // 上の行が外周の目盛りに届かない幅
     private const BRUSH_STRIP = 4; // ナガレの時の数字に色を付ける帯の高さ
 
     private const TICKS_PER_HOUR = 4;
@@ -119,6 +120,7 @@ class DayView extends WatchUi.WatchFace {
         if (minute == _minute) {
             return;
         }
+        _data.onMinute();
         var newHour = _minute < 0 || minute / 60 != _minute / 60;
         _minute = minute;
         if (clock.hour != _sunHour) {
@@ -176,8 +178,10 @@ class DayView extends WatchUi.WatchFace {
         _data.draw(dc, DataSettings.HEART, HEART_X[_size], CENTER, color, white);
         _data.draw(dc, DataSettings.STEPS, STEPS_X[_size], CENTER, color, white);
         var distance = (isBrush() ? BRUSH_DATA_DISTANCES : DATA_DISTANCES)[_size];
-        _data.drawInline(dc, DataSettings.DATE, CENTER, CENTER - distance, color, white);
-        _data.drawInline(dc, DataSettings.BATTERY, CENTER, CENTER + distance, color, white);
+        _data.drawUpper(dc, CENTER, CENTER - distance, color, white, UPPER_LIMITS[_size]);
+        // 傾いた数字では、天気のアイコンが左下の数字に触れるので、右へ寄せる
+        var shift = _skew > 0 && _data.isShown(DataSettings.WEATHER) && _data.lowerWidth(dc) <= 172 ? 8 : 0;
+        _data.drawLower(dc, CENTER + shift, CENTER + distance, color, white);
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く

@@ -5,10 +5,10 @@ import Toybox.WatchUi;
 
 // ソルスティス。日の出と日の入りを結ぶ線より上が昼。線をまたぐ数字と値は、色が入れ替わる
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
-    const DATA = [true, true, false, false] as Array<Boolean>;
+    const DATA = [true, true, false, false, false] as Array<Boolean>;
 
     class View extends FaceView {
         private const DAY_COLOR = 0xFFB000;
@@ -16,6 +16,10 @@ module Face {
         private const STEPS_X = 342;
         private const DATA_Y = 238;
         private const UPPER_Y = 179; // 日付と電池の高さ
+        private const WEATHER_Y = 120;
+        private const TEMPERATURE_X = 50;
+        private const RAIN_X = 340;
+        private const RAIN = 100; // 降水確率。天気は2つに分けて置くので、項目の番号とは別にする
         private const DATA_HALF = 32; // 値の幅の半分
         private const STRIP = 8; // 線をまたぐ値を塗り分ける、縦の帯の幅
 
@@ -98,16 +102,18 @@ module Face {
             dc.setAntiAlias(true);
             dc.setColor(_isDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(_dotX, _dotY, 8);
-            // 数字が画面の上下まで届くので、4つとも左右に置く
+            // 数字が画面の上下まで届くので、全部を左右に置く
             drawSplit(dc, DataSettings.HEART, HEART_X, DATA_Y);
             drawSplit(dc, DataSettings.STEPS, STEPS_X, DATA_Y);
             drawSplit(dc, DataSettings.DATE, HEART_X, UPPER_Y);
             drawSplit(dc, DataSettings.BATTERY, STEPS_X, UPPER_Y);
+            drawSplit(dc, DataSettings.WEATHER, TEMPERATURE_X, WEATHER_Y);
+            drawSplit(dc, RAIN, RAIN_X, WEATHER_Y);
         }
 
         // 値も、線より上は黒、下は昼の色と白にする。線をまたぐときは、細い帯に分けて両方で描く
         private function drawSplit(dc as Dc, item as Number, x as Number, middle as Number) as Void {
-            if (!_data.isShown(item)) {
+            if (!_data.isShown(item == RAIN ? DataSettings.WEATHER : item)) {
                 return;
             }
             var top = middle - 26;
@@ -138,8 +144,15 @@ module Face {
 
         private function drawSide(dc as Dc, item as Number, x as Number, y as Number,
                                   inDay as Boolean) as Void {
-            _data.draw(dc, item, x, y, inDay ? Graphics.COLOR_BLACK : accent(DAY_COLOR),
-                       inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE);
+            var color = inDay ? Graphics.COLOR_BLACK : accent(DAY_COLOR);
+            var textColor = inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
+            if (item == DataSettings.WEATHER) {
+                _data.drawTemperatures(dc, x, y, color, textColor, inDay ? textColor : 0xB4B8BF);
+            } else if (item == RAIN) {
+                _data.drawRain(dc, x, y, color, textColor);
+            } else {
+                _data.draw(dc, item, x, y, color, textColor);
+            }
         }
     }
 }

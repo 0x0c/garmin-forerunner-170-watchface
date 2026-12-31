@@ -3,6 +3,7 @@
     <string id="DataStepsTitle">Steps</string>
     <string id="DataDateTitle">Date and weekday</string>
     <string id="DataBatteryTitle">Battery</string>
+    <string id="DataWeatherTitle">Weather forecast</string>
     <string id="DataShown">Shown</string>
     <string id="DataHidden">Hidden</string>
 </strings>

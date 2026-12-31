@@ -5,10 +5,10 @@ import Toybox.WatchUi;
 
 // ルミナス。分の位置から光が広がり、数字を照らす
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
-    const DATA = [false, false, false, false] as Array<Boolean>;
+    const DATA = [false, false, false, false, false] as Array<Boolean>;
 
     class View extends FaceView {
         private const BEAM_COLOR = 0xEAFFF2;

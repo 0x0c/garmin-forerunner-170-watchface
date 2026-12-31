@@ -123,6 +123,7 @@ class FaceView extends WatchUi.WatchFace {
         if (minute == _minute) {
             return;
         }
+        _data.onMinute();
         var newHour = _minute < 0 || minute / 60 != _minute / 60;
         _minute = minute;
         if (newHour) {
@@ -271,7 +272,17 @@ class FaceView extends WatchUi.WatchFace {
         return 0;
     }
 
-    // ---- 心拍数、歩数、日付、電池 ----
+    // ---- 心拍数、歩数、日付、電池、天気 ----
+
+    // 数字の上と下の行を、左右へずらす量
+    protected function upperShift(dc as Dc) as Number {
+        return 0;
+    }
+
+    // 傾いた数字では、天気のアイコンが左下の数字に触れるので、右へ寄せる
+    protected function lowerShift(dc as Dc) as Number {
+        return skew() > 0 && _data.isShown(DataSettings.WEATHER) && _data.lowerWidth(dc) <= 172 ? 8 : 0;
+    }
 
     // 心拍数は左、歩数は右、日付は数字の上、電池は数字の下に置く。出さない設定のものは描かれない
     protected function drawData(dc as Dc, sideY as Number, color as Number) as Void {
@@ -282,9 +293,9 @@ class FaceView extends WatchUi.WatchFace {
 
     protected function drawDateAndBattery(dc as Dc, color as Number) as Void {
         var space = Digits.DATA_DISTANCES[_layout];
-        _data.drawInline(dc, DataSettings.DATE, CENTER + _dx, CENTER + _dy - space, color,
-                         Graphics.COLOR_WHITE);
-        _data.drawInline(dc, DataSettings.BATTERY, CENTER + _dx, CENTER + _dy + space, color,
-                         Graphics.COLOR_WHITE);
+        _data.drawUpper(dc, CENTER + _dx + upperShift(dc), CENTER + _dy - space, color,
+                        Graphics.COLOR_WHITE, 2 * CENTER);
+        _data.drawLower(dc, CENTER + _dx + lowerShift(dc), CENTER + _dy + space, color,
+                        Graphics.COLOR_WHITE);
     }
 }

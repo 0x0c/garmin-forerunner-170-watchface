@@ -4,10 +4,10 @@ import Toybox.WatchUi;
 
 // リッジライン。数字の輪郭が、外へ向かって薄れながら広がる
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.MEDIUM;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
-    const DATA = [false, false, false, false] as Array<Boolean>;
+    const DATA = [false, false, false, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
         private const LINE_COLOR = 0x4CC9FF;

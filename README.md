@@ -1,8 +1,8 @@
 # Forerunner 170 Watch Faces
 
-Ten Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
+Thirteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Fourteen screens: all ten faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
+![Fourteen screens: ten of the faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
 
 ## Watch faces
 
@@ -20,6 +20,9 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/horizon.png" width="150" alt="Horizon"> | **Horizon**<br>ホライズン | `horizon` | A horizon crosses the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/summit.png" width="150" alt="Summit"> | **Summit**<br>サミット | `summit` | Mountains inside the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/solstice.png" width="150" alt="Solstice"> | **Solstice**<br>ソルスティス | `solstice` | A line from sunrise to sunset splits day from night, and colors swap where they cross it |
+| | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
+| | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
+| | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
 
 All names except Daybreak are provisional.
 
@@ -27,7 +30,7 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other nine faces have been checked only in the Connect IQ simulator. The digit shapes and slants of the other nine faces, and the four colors that match the watch, have only been built and checked as drawings.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. The digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch, have only been built and checked as drawings.
 
 ### About the pictures
 
@@ -41,7 +44,7 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Setting | Options | Faces |
 |---|---|---|
 | Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | All, with the limits below |
-| Digit slant | Slanted, Upright | All except `ridgeline` and `solstice` |
+| Digit slant | Slanted, Upright | All except `ridgeline`, `solstice`, `pulse` and `stride` |
 | Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
@@ -49,16 +52,23 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Steps | Shown, Hidden | All |
 | Date and weekday | Shown, Hidden | All |
 | Battery | Shown, Hidden | All |
+| Weather forecast | Shown, Hidden | All |
 
 ### Digit shape
 
-Nagare is a brush script, so it is always slanted. Three faces cannot take every option:
+Nagare is a brush script, so it is always slanted. Five faces cannot take every option:
 
 | Folder | Shapes | Slant | Reason |
 |---|---|---|---|
 | `tracklane` | Standard and Chamfer | Both | The lanes follow the edge of each digit. The other shapes are too thin for lanes or have lines of their own inside. |
 | `ridgeline` | All except Nagare | Slanted only | The surrounding lines are drawn in advance to fit these shapes. |
 | `solstice` | All | Upright, and slanted for Nagare | Its digits are so tall that slanting them pushes them off the round screen. |
+| `pulse` | All | Upright, and slanted for Nagare | The digits move away from the wave. Slanted, they would reach the ticks on the other side. |
+| `stride` | All | Leaning only | Every shape leans to the right at the angle of this face. |
+
+### Weather forecast
+
+The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
 ![Every digit shape on the nine faces other than Daybreak](docs/images/face-shapes.png)
 
@@ -76,7 +86,7 @@ On `day`, `horizon` and `summit`, only Standard changes with the time of day. Th
 
 ### Defaults
 
-Digit shape and color start as Standard, and the date and battery start hidden. The rest depends on the face.
+Digit shape and color start as Standard, and the battery and weather forecast start hidden. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
 
 | Folder | Digit size | Digit weight | Heart rate and steps |
 |---|---|---|---|
@@ -90,6 +100,9 @@ Digit shape and color start as Standard, and the date and battery start hidden. 
 | `horizon` | Large | Bold hour with light minute | Shown |
 | `summit` | Large | Bold | Hidden |
 | `solstice` | Large | Bold | Shown |
+| `pulse` | Large | Bold hour with light minute | Hidden |
+| `isoline` | Large | Bold | Hidden |
+| `stride` | Large | Bold | Hidden |
 
 ## Daybreak in detail
 
@@ -193,7 +206,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 |---|---|
 | `make_digits.py` | Daybreak's images |
 | `make_faces.py` | Images for the other nine faces |
-| `make_data_icons.py` | Icons for heart rate, steps, weekday and battery |
+| `make_data_icons.py` | Icons for heart rate, steps, weekday, battery and weather |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 

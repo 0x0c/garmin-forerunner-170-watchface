@@ -8,22 +8,24 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
-// 心拍数、歩数、日付、電池の、アイコンと値。出す設定の項目だけを用意する。
+// 心拍数、歩数、日付、電池、天気の、アイコンと値。出す設定の項目だけを用意する。
 // 日付では、曜日がアイコンの代わりになる。
 //
-// ViewのonShowで reload() を呼び、onUpdateで draw() か drawInline() を呼ぶ。
+// ViewのonShowで reload()、分が変わったときに onMinute() を呼び、onUpdateで描く。
 // 出さない項目を描こうとしても何もしない
 class FaceData {
     private const INTERVAL = 900; // 値を調べ直す間隔(ミリ秒)
     private const GAP = 5; // 横に並べるときの、アイコンと値の間
+    private const ITEM_GAP = 12; // 横に並べるときの、項目の間
 
     // 真にすると、下にある絵を黒く隠してから描く
     var isBacked as Boolean = false;
 
-    private var _shown as Array<Boolean> = [false, false, false, false];
-    private var _icons as Array<BitmapType?> = [null, null, null, null];
-    private var _texts as Array<String> = ["", "", "", ""];
+    private var _shown as Array<Boolean> = [false, false, false, false, false];
+    private var _icons as Array<BitmapType?> = [null, null, null, null, null];
+    private var _texts as Array<String> = ["", "", "", "", ""];
     private var _font as FontType = Graphics.FONT_XTINY;
+    private var _forecast as Forecast = new Forecast();
     private var _time as Number? = null; // 最後に値を調べた時刻
     private var _weekday as Number = 0; // 読んである曜日の画像。1が日曜
 
@@ -44,12 +46,21 @@ class FaceData {
                 if (i == DataSettings.DATE) {
                     _weekday = 0;
                 }
-                if (shown && i != DataSettings.DATE) {
+                if (i == DataSettings.WEATHER) {
+                    _forecast.clear();
+                } else if (shown && i != DataSettings.DATE) {
                     _icons[i] = WatchUi.loadResource(iconOf(i)) as BitmapType;
                 }
             }
         }
         _time = null;
+    }
+
+    // 予報は読むのに時間がかかるので、眠っている間も分ごとに用意しておく
+    function onMinute() as Void {
+        if (_shown[DataSettings.WEATHER]) {
+            _forecast.refresh();
+        }
     }
 
     function isShown(item as Number) as Boolean {
@@ -82,24 +93,113 @@ class FaceData {
         drawText(dc, x, y + 12, _texts[item], textColor, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // アイコンと値を横に並べる。日付は「1/1 金」のように、値が先
-    function drawInline(dc as Dc, item as Number, x as Number, y as Number, color as Number,
-                        textColor as Number) as Void {
-        var image = icon(item);
-        if (image == null) {
+    // 数字の上の行。日付を出す。天気が下の行を使うときは、電池もその隣に置く。
+    // 幅がlimitを超えるときは、電池のアイコンを省く
+    function drawUpper(dc as Dc, x as Number, y as Number, color as Number, textColor as Number,
+                       limit as Number) as Void {
+        var width = upperWidth(dc);
+        if (width == 0) {
             return;
         }
-        var textWidth = dc.getTextWidthInPixels(_texts[item], _font);
-        var width = image.getWidth() + GAP + textWidth;
+        var hasIcon = width <= limit;
+        if (!hasIcon) {
+            width -= batteryIconWidth();
+        }
         var left = x - width / 2;
+        hideRow(dc, left, y, width);
+        if (icon(DataSettings.DATE) != null) {
+            left += drawItem(dc, DataSettings.DATE, left, y, color, textColor, true) + ITEM_GAP;
+        }
+        if (_shown[DataSettings.WEATHER] && icon(DataSettings.BATTERY) != null) {
+            drawItem(dc, DataSettings.BATTERY, left, y, color, textColor, hasIcon);
+        }
+    }
+
+    // 上の行の幅。何も出さないなら0
+    function upperWidth(dc as Dc) as Number {
+        var date = itemWidth(dc, DataSettings.DATE);
+        var battery = _shown[DataSettings.WEATHER] ? itemWidth(dc, DataSettings.BATTERY) : 0;
+        return date + battery + (date > 0 && battery > 0 ? ITEM_GAP : 0);
+    }
+
+    // 数字の下の行。天気を出す。出さない設定なら電池を置く
+    function drawLower(dc as Dc, x as Number, y as Number, color as Number, textColor as Number) as Void {
+        var width = lowerWidth(dc);
+        if (width == 0) {
+            return;
+        }
+        var left = x - width / 2;
+        hideRow(dc, left, y, width);
+        if (_shown[DataSettings.WEATHER]) {
+            _forecast.draw(dc, _font, left, y, color, textColor, true);
+        } else {
+            drawItem(dc, DataSettings.BATTERY, left, y, color, textColor, true);
+        }
+    }
+
+    function lowerWidth(dc as Dc) as Number {
+        return _shown[DataSettings.WEATHER] ? _forecast.width(dc, _font, true)
+                                            : itemWidth(dc, DataSettings.BATTERY);
+    }
+
+    // 天気を、アイコンの下に値を置く形で2つに分けて描く。x, yはそれぞれの中心
+    function drawTemperatures(dc as Dc, x as Number, y as Number, color as Number, textColor as Number,
+                              lowColor as Number) as Void {
+        _forecast.drawTemperatures(dc, _font, x, y, color, textColor, lowColor);
+    }
+
+    // 降水確率を除いた天気を、横に並べる。x, yは全体の中心
+    function drawShortForecast(dc as Dc, x as Number, y as Number, color as Number,
+                               textColor as Number) as Void {
+        var width = _forecast.width(dc, _font, false);
+        hideRow(dc, x - width / 2, y, width);
+        _forecast.draw(dc, _font, x - width / 2, y, color, textColor, false);
+    }
+
+    function drawRain(dc as Dc, x as Number, y as Number, color as Number, textColor as Number) as Void {
+        _forecast.drawRain(dc, _font, x, y, color, textColor);
+    }
+
+    // アイコンと値を横に並べる。x, yは全体の中心
+    function drawInline(dc as Dc, item as Number, x as Number, y as Number, color as Number,
+                        textColor as Number) as Void {
+        var width = itemWidth(dc, item);
+        if (width > 0) {
+            hideRow(dc, x - width / 2, y, width);
+            drawItem(dc, item, x - width / 2, y, color, textColor, true);
+        }
+    }
+
+    private function itemWidth(dc as Dc, item as Number) as Number {
+        var image = icon(item);
+        return image == null ? 0 : image.getWidth() + GAP + dc.getTextWidthInPixels(_texts[item], _font);
+    }
+
+    private function batteryIconWidth() as Number {
+        var image = icon(DataSettings.BATTERY);
+        return image == null || !_shown[DataSettings.WEATHER] ? 0 : image.getWidth() + GAP;
+    }
+
+    // 1つの項目を左の端から描いて、使った幅を返す。日付は「1/1 金」のように、値が先
+    private function drawItem(dc as Dc, item as Number, left as Number, y as Number, color as Number,
+                              textColor as Number, hasIcon as Boolean) as Number {
+        var image = icon(item) as BitmapType;
+        var textWidth = dc.getTextWidthInPixels(_texts[item], _font);
+        var isDate = item == DataSettings.DATE;
+        var iconWidth = hasIcon ? image.getWidth() + GAP : 0;
+        if (hasIcon) {
+            dc.drawBitmap2(isDate ? left + textWidth + GAP : left, y - image.getHeight() / 2, image,
+                           {:tintColor => color});
+        }
+        drawText(dc, isDate ? left : left + iconWidth, y, _texts[item], textColor,
+                 Graphics.TEXT_JUSTIFY_LEFT);
+        return iconWidth + textWidth;
+    }
+
+    private function hideRow(dc as Dc, left as Number, y as Number, width as Number) as Void {
         if (isBacked) {
             hide(dc, left - 6, y - 14, width + 12, 28);
         }
-        var isDate = item == DataSettings.DATE;
-        dc.drawBitmap2(isDate ? left + textWidth + GAP : left, y - image.getHeight() / 2, image,
-                       {:tintColor => color});
-        drawText(dc, isDate ? left : left + image.getWidth() + GAP, y, _texts[item], textColor,
-                 Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawText(dc as Dc, x as Number, y as Number, value as String, color as Number,

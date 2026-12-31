@@ -4,10 +4,10 @@ import Toybox.WatchUi;
 
 // サミット。時の数字の中に空と山並みが見える。空の色は日の出と日の入りに合わせて変わる
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
-    const DATA = [false, false, false, false] as Array<Boolean>;
+    const DATA = [false, false, false, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
         private var _sun as [Float, Float] = [Sun.DEFAULT_RISE, Sun.DEFAULT_SET];
