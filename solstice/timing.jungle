@@ -1,6 +1,6 @@
 project.manifest = manifest.xml
 project.typecheck = 2
 base.excludeAnnotations = noTiming
-base.sourcePath = source;../common/source;../common/face;../common/sun
+base.sourcePath = source;../common/source;../common/face;../common/data;../common/sun
 base.resourcePath = resources;../common/resources
 base.lang.jpn = resources-jpn;../common/resources-jpn

@@ -10,6 +10,7 @@ class FaceApp extends Application.AppBase {
         AppBase.initialize();
         DigitSettings.sizePreset = Face.SIZE;
         DigitSettings.weightPreset = Face.WEIGHT;
+        DataSettings.preset = Face.DATA;
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {

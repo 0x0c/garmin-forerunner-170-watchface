@@ -1,5 +1,3 @@
-import Toybox.Activity;
-import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -14,7 +12,7 @@ class FaceView extends WatchUi.WatchFace {
 
     protected const CENTER = 195;
     private const PAD = 1; // 画像の1文字の周りの余白
-    private const DATA_INTERVAL = 900; // 心拍数と歩数を調べ直す間隔(ミリ秒)
+    private const DATA_SPACE = 20; // 数字の端から、上下に置く値の中心まで
 
     protected const HOUR = 0;
     protected const MINUTE = 1;
@@ -33,12 +31,7 @@ class FaceView extends WatchUi.WatchFace {
     private var _hourPair as Array<BitmapType> = [];
     private var _minutePair as Array<BitmapType> = [];
 
-    private var _heart as BitmapType?;
-    private var _steps as BitmapType?;
-    private var _dataFont as FontType = Graphics.FONT_XTINY;
-    private var _heartText as String = "";
-    private var _stepsText as String = "";
-    private var _dataTime as Number? = null; // 最後に調べた時刻
+    protected var _data as FaceData = new FaceData(); // 心拍数、歩数、日付、電池
 
     function initialize() {
         WatchFace.initialize();
@@ -62,15 +55,6 @@ class FaceView extends WatchUi.WatchFace {
 
     // ---- 画面の流れ ----
 
-    protected function loadDataParts(heart as ResourceId, steps as ResourceId) as Void {
-        _heart = WatchUi.loadResource(heart) as BitmapType;
-        _steps = WatchUi.loadResource(steps) as BitmapType;
-        var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 23});
-        if (font != null) {
-            _dataFont = font;
-        }
-    }
-
     // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
     function onShow() as Void {
         var size = DigitSettings.size();
@@ -80,6 +64,7 @@ class FaceView extends WatchUi.WatchFace {
             _weight = weight;
             _minute = -1;
         }
+        _data.reload();
     }
 
     function onEnterSleep() as Void {
@@ -220,62 +205,22 @@ class FaceView extends WatchUi.WatchFace {
             + 2 * PAD;
     }
 
-    // ---- 心拍数と歩数 ----
+    // ---- 心拍数、歩数、日付、電池 ----
 
-    protected function drawHeart(dc as Dc, x as Number, y as Number, color as Number) as Void {
-        drawHeartIn(dc, x, y, color, Graphics.COLOR_WHITE);
+    // 心拍数は左、歩数は右、日付は数字の上、電池は数字の下に置く。出さない設定のものは描かれない
+    protected function drawData(dc as Dc, sideY as Number, color as Number) as Void {
+        _data.draw(dc, DataSettings.HEART, 46, sideY, color, Graphics.COLOR_WHITE);
+        _data.draw(dc, DataSettings.STEPS, 344, sideY, color, Graphics.COLOR_WHITE);
+        drawDateAndBattery(dc, color);
     }
 
-    protected function drawHeartIn(dc as Dc, x as Number, y as Number, color as Number,
-                                   textColor as Number) as Void {
-        updateData();
-        drawData(dc, x, y, _heart as BitmapType, _heartText, color, textColor);
-    }
-
-    protected function drawSteps(dc as Dc, x as Number, y as Number, color as Number) as Void {
-        drawStepsIn(dc, x, y, color, Graphics.COLOR_WHITE);
-    }
-
-    protected function drawStepsIn(dc as Dc, x as Number, y as Number, color as Number,
-                                   textColor as Number) as Void {
-        updateData();
-        drawData(dc, x, y, _steps as BitmapType, _stepsText, color, textColor);
-    }
-
-    // アイコンの下に値を置く。x, yは全体の中心
-    private function drawData(dc as Dc, x as Number, y as Number, icon as BitmapType, text as String,
-                                color as Number, textColor as Number) as Void {
-        dc.drawBitmap2(x - 12, y - 25, icon, {:tintColor => color});
-        dc.setColor(textColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y + 12, _dataFont, text,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-
-    // 画面の切り替え中は続けて描かれることがあるので、毎回は調べない
-    private function updateData() as Void {
-        var now = System.getTimer();
-        var last = _dataTime;
-        if (last == null || now - last >= DATA_INTERVAL || now < last) {
-            _dataTime = now;
-            _heartText = heartRate();
-            _stepsText = steps();
-        }
-    }
-
-    private function heartRate() as String {
-        var info = Activity.getActivityInfo();
-        var rate = info == null ? null : info.currentHeartRate;
-        return rate == null ? "--" : (rate as Number).toString();
-    }
-
-    private function steps() as String {
-        var steps = ActivityMonitor.getInfo().steps;
-        if (steps == null) {
-            return "--";
-        }
-        if (steps < 1000) {
-            return steps.toString();
-        }
-        return Lang.format("$1$,$2$", [steps / 1000, (steps % 1000).format("%03d")]);
+    protected function drawDateAndBattery(dc as Dc, color as Number) as Void {
+        // 傾いた文字盤では、値の幅の中でも数字の端の高さが変わる分だけ離す
+        var space = Digits.ROW_GAPS[_size] / 2 + Digits.HEIGHTS[_size] + DATA_SPACE
+            + Math.round(40 * Digits.SKEW).toNumber();
+        _data.drawInline(dc, DataSettings.DATE, CENTER + _dx, CENTER + _dy - space, color,
+                         Graphics.COLOR_WHITE);
+        _data.drawInline(dc, DataSettings.BATTERY, CENTER + _dx, CENTER + _dy + space, color,
+                         Graphics.COLOR_WHITE);
     }
 }

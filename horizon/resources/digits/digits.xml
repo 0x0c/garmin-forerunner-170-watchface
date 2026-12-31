@@ -300,6 +300,4 @@
     <bitmap id="EdgeRightMedium" filename="EdgeRightMedium.png" packingFormat="png"/>
     <bitmap id="EdgeLeftLarge" filename="EdgeLeftLarge.png" packingFormat="png"/>
     <bitmap id="EdgeRightLarge" filename="EdgeRightLarge.png" packingFormat="png"/>
-    <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
-    <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
 </drawables>

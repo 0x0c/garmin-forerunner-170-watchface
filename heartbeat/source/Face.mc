@@ -5,9 +5,10 @@ import Toybox.WatchUi;
 
 // ハートビート。分の位置を頂点に、外周の目盛りが波打つ
 module Face {
-    // 選ぶ前の大きさと太さ
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
     const SIZE = DigitSettings.MEDIUM;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
+    const DATA = [true, true, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
         private const ICON_COLOR = 0xFF6A45;
@@ -22,7 +23,6 @@ module Face {
         }
 
         function onLayout(dc as Dc) as Void {
-            loadDataParts(Rez.Drawables.Heart, Rez.Drawables.Steps);
             _ring = new Ring();
         }
 
@@ -44,8 +44,13 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawHeart(dc, _dataX, CENTER + _dy - 28, ICON_COLOR);
-            drawSteps(dc, _dataX, CENTER + _dy + 30, ICON_COLOR);
+            // 片方だけのときは、縦の中央に置く
+            var both = _data.isShown(DataSettings.HEART) && _data.isShown(DataSettings.STEPS);
+            _data.draw(dc, DataSettings.HEART, _dataX, CENTER + _dy - (both ? 28 : 0), ICON_COLOR,
+                       Graphics.COLOR_WHITE);
+            _data.draw(dc, DataSettings.STEPS, _dataX, CENTER + _dy + (both ? 30 : 0), ICON_COLOR,
+                       Graphics.COLOR_WHITE);
+            drawDateAndBattery(dc, ICON_COLOR);
         }
     }
 }

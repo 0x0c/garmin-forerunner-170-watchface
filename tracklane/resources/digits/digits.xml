@@ -183,6 +183,4 @@
     <bitmap id="ColorSmall0" filename="ColorSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
-    <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
-    <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
 </drawables>

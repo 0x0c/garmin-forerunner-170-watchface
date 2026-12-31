@@ -180,6 +180,4 @@
     <bitmap id="LineBoldLarge7" filename="LineBoldLarge7.png" packingFormat="png"/>
     <bitmap id="LineBoldLarge8" filename="LineBoldLarge8.png" packingFormat="png"/>
     <bitmap id="LineBoldLarge9" filename="LineBoldLarge9.png" packingFormat="png"/>
-    <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
-    <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
 </drawables>

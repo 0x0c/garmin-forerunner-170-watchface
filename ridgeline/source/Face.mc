@@ -4,17 +4,21 @@ import Toybox.WatchUi;
 
 // リッジライン。数字の輪郭が、外へ向かって薄れながら広がる
 module Face {
-    // 選ぶ前の大きさと太さ
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
     const SIZE = DigitSettings.MEDIUM;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
+    const DATA = [false, false, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
+        private const ICON_COLOR = 0x7FC8FF;
+
         // 上は時の2桁、下は分の2桁、左は十の位、右は一の位で決まる輪郭線
         private var _echoes as Array<BitmapType> = [];
         private var _places as Array<[Number, Number]> = [];
 
         function initialize() {
             ColorFaceView.initialize();
+            _data.isBacked = true; // 輪郭線と重なるので、線を隠して置く
         }
 
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
@@ -39,6 +43,7 @@ module Face {
             for (var i = 0; i < _echoes.size(); i++) {
                 dc.drawBitmap(_places[i][0], _places[i][1], _echoes[i]);
             }
+            drawData(dc, CENTER, ICON_COLOR);
         }
     }
 }

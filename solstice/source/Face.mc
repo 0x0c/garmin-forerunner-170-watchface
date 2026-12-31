@@ -5,15 +5,17 @@ import Toybox.WatchUi;
 
 // ソルスティス。日の出と日の入りを結ぶ線より上が昼。線をまたぐ数字と値は、色が入れ替わる
 module Face {
-    // 選ぶ前の大きさと太さ
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
+    const DATA = [true, true, false, false] as Array<Boolean>;
 
     class View extends FaceView {
         private const DAY_COLOR = 0xFFB000;
         private const HEART_X = 47;
         private const STEPS_X = 342;
-        private const DATA_Y = 226;
+        private const DATA_Y = 238;
+        private const UPPER_Y = 179; // 日付と電池の高さ
         private const DATA_HALF = 32; // 値の幅の半分
         private const STRIP = 8; // 線をまたぐ値を塗り分ける、縦の帯の幅
 
@@ -29,10 +31,6 @@ module Face {
 
         function initialize() {
             FaceView.initialize();
-        }
-
-        function onLayout(dc as Dc) as Void {
-            loadDataParts(Rez.Drawables.Heart, Rez.Drawables.Steps);
         }
 
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
@@ -124,23 +122,27 @@ module Face {
             dc.setAntiAlias(true);
             dc.setColor(_isDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(_dotX, _dotY, 8);
-            for (var side = 0; side < 2; side++) {
-                drawSplit(dc, side);
-            }
+            // 数字が画面の上下まで届くので、4つとも左右に置く
+            drawSplit(dc, DataSettings.HEART, HEART_X, DATA_Y);
+            drawSplit(dc, DataSettings.STEPS, STEPS_X, DATA_Y);
+            drawSplit(dc, DataSettings.DATE, HEART_X, UPPER_Y);
+            drawSplit(dc, DataSettings.BATTERY, STEPS_X, UPPER_Y);
         }
 
         // 値も、線より上は黒、下は昼の色と白にする。線をまたぐときは、細い帯に分けて両方で描く
-        private function drawSplit(dc as Dc, side as Number) as Void {
-            var x = side == 0 ? HEART_X : STEPS_X;
-            var top = DATA_Y - 26;
-            var bottom = DATA_Y + 28;
+        private function drawSplit(dc as Dc, item as Number, x as Number, middle as Number) as Void {
+            if (!_data.isShown(item)) {
+                return;
+            }
+            var top = middle - 26;
+            var bottom = middle + 28;
             var y = lineY(x);
             if (y <= top - 4) {
-                drawSide(dc, side, false);
+                drawSide(dc, item, x, middle, false);
                 return;
             }
             if (y >= bottom + 4) {
-                drawSide(dc, side, true);
+                drawSide(dc, item, x, middle, true);
                 return;
             }
             for (var left = x - DATA_HALF; left < x + DATA_HALF; left += STRIP) {
@@ -148,24 +150,20 @@ module Face {
                 border = border < top ? top : border > bottom ? bottom : border;
                 if (border > top) {
                     dc.setClip(left, top, STRIP, border - top);
-                    drawSide(dc, side, true);
+                    drawSide(dc, item, x, middle, true);
                 }
                 if (border < bottom) {
                     dc.setClip(left, border, STRIP, bottom - border);
-                    drawSide(dc, side, false);
+                    drawSide(dc, item, x, middle, false);
                 }
             }
             dc.clearClip();
         }
 
-        private function drawSide(dc as Dc, side as Number, inDay as Boolean) as Void {
-            var icon = inDay ? Graphics.COLOR_BLACK : DAY_COLOR;
-            var text = inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
-            if (side == 0) {
-                drawHeartIn(dc, HEART_X, DATA_Y, icon, text);
-            } else {
-                drawStepsIn(dc, STEPS_X, DATA_Y, icon, text);
-            }
+        private function drawSide(dc as Dc, item as Number, x as Number, y as Number,
+                                  inDay as Boolean) as Void {
+            _data.draw(dc, item, x, y, inDay ? Graphics.COLOR_BLACK : DAY_COLOR,
+                       inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE);
         }
     }
 }

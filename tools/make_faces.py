@@ -237,7 +237,7 @@ def block_digit(face, lanes=False):
         W, H = face.sizes[i]
         if lanes and not line:
             return lane_digit(n, W, H, weight, face.scale(i))
-        return base.draw_digit(n, W, H, weight, line)
+        return base.draw_digit(n, W, H, weight, line, skew=face.skew)
     return draw
 
 
@@ -264,11 +264,6 @@ def write_colors(out, face, rows, variants, paint, corner=None):
     out.picker("color", names, "大きさ * COLORS + 種類")
 
 
-def write_icons(out):
-    out.white("Heart", base.icon(base.HEART))
-    out.white("Steps", base.icon(base.STEPS))
-
-
 def write_ring(out, image):
     """1周分の動かない絵。左右対称の範囲に分け、中の空いた所は持たない。"""
     names, places = [], []
@@ -288,7 +283,7 @@ def write_launcher(folder, face, colors, accent):
     pen.arc((14, 14, s * 4 - 15, s * 4 - 15), 0, 360, fill=accent, width=8)
     big = big.resize((s, s), Image.LANCZOS)
     base.SKEW, base.WEIGHTS = face.skew, face.weights
-    six = base.draw_digit(6, 24, 28, "Bold", False)
+    six = base.draw_digit(6, 24, 28, "Bold", False, skew=face.skew)
     ys = (np.arange(six.height) + 0.5) / six.height
     fill = Image.fromarray(np.repeat(gradient(colors, ys)[:, None], six.width, 1).astype(np.uint8))
     big.paste(fill, ((s - six.width) // 2, (s - six.height) // 2), six)
@@ -306,7 +301,6 @@ def heartbeat(folder):
     out = Output(folder)
     write_digits(out, face, block_digit(face))
     write_colors(out, face, 1, 1, lambda x, y, v: gradient(colors, (y - 95) / 96))
-    write_icons(out)
 
     def ticks(minute, near, box):
         image = Image.new("RGB", (box[2] - box[0], box[3] - box[1]))
@@ -353,7 +347,6 @@ def afterglow(folder):
     out = Output(folder)
     write_digits(out, face, block_digit(face))
     write_colors(out, face, 2, 1, paint)
-    write_icons(out)
     names, places = [], []
     for sector in range(12):
         points = [polar(sector * 30 + a, r) for a in range(-1, 32) for r in (185, 193)]
@@ -523,7 +516,6 @@ def tracklane(folder):
     out = Output(folder)
     write_digits(out, face, block_digit(face, lanes=True))
     write_colors(out, face, 2, 1, lambda x, y, v: gradient(colors, (y - 80) / 230))
-    write_icons(out)
     out.close()
     write_launcher(folder, face, colors, colors[1])
 
@@ -704,7 +696,6 @@ def horizon(folder):
     out.picker("edge", names, "数字の外に出る地平線")
     out.table("LEVELS", [[round(C + (h - C) * face.scale(i)) for h in HORIZONS] for i in range(3)],
               "地平線の高さ。大きさごとに、時が太字のとき、それ以外のとき")
-    write_icons(out)
     out.close()
     write_launcher(folder, face, SKIES[0], SKIES[0][2])
 
@@ -824,7 +815,6 @@ def solstice(folder):
 
     out = Output(folder)
     write_digits(out, face, draw)
-    write_icons(out)
     out.close()
     write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#ffb000", "#ffb000"), "#ffb000")
 

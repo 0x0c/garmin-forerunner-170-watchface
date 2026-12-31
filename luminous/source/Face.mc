@@ -5,11 +5,13 @@ import Toybox.WatchUi;
 
 // ルミナス。分の位置から光が広がり、数字を照らす
 module Face {
-    // 選ぶ前の大きさと太さ
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
+    const DATA = [false, false, false, false] as Array<Boolean>;
 
     class View extends FaceView {
+        private const ICON_COLOR = 0x7FE3C4;
         private const LIGHT_RADIUS = 176; // 光の中心が回る円の半径
 
         private var _ring as Ring?;
@@ -81,6 +83,10 @@ module Face {
         protected function drawBack(dc as Dc) as Void {
             (_ring as Ring).draw(dc);
             dc.drawBitmap(_beamAt[0], _beamAt[1], _beam as BitmapType);
+        }
+
+        protected function drawFront(dc as Dc) as Void {
+            drawData(dc, CENTER, ICON_COLOR);
         }
     }
 }

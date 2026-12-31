@@ -107,6 +107,7 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
             DigitSettings.sizeLabels()[DigitSettings.size()], DigitSettings.SIZE_KEY, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.WeightTitle,
             DigitSettings.weightLabels()[DigitSettings.weight()], DigitSettings.WEIGHT_KEY, null));
+        DataSettings.addItems(self);
     }
 }
 
@@ -117,6 +118,7 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as MenuItem) as Void {
+        if (DataSettings.onSelect(item)) { return; }
         var key = item.getId() as String;
         var title = Rez.Strings.WeightTitle;
         var labels = DigitSettings.weightLabels();

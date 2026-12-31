@@ -67,6 +67,7 @@ sim: sdk ## 文字盤をシミュレーターで動かす
 digits: ## 数字の画像を作り直す (PillowとNumPyが必要)
 	@python3 "$(HERE)/tools/make_digits.py"
 	@python3 "$(HERE)/tools/make_faces.py"
+	@python3 "$(HERE)/tools/make_data_icons.py"
 
 sdk:
 	@test -x "$(SDK)/bin/monkeyc" || { echo "Connect IQ SDKが見つかりません。SDK ManagerでSDKを選ぶか、SDK=... で場所を指定してください。"; exit 1; }

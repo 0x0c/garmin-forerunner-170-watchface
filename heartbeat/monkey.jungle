@@ -1,6 +1,6 @@
 project.manifest = manifest.xml
 project.typecheck = 2
 base.excludeAnnotations = timing
-base.sourcePath = source;../common/source;../common/face;../common/color;../common/ring
+base.sourcePath = source;../common/source;../common/face;../common/data;../common/color;../common/ring
 base.resourcePath = resources;../common/resources
 base.lang.jpn = resources-jpn;../common/resources-jpn

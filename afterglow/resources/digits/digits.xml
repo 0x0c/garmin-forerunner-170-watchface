@@ -183,8 +183,6 @@
     <bitmap id="ColorSmall0" filename="ColorSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
-    <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
-    <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
     <bitmap id="Sector0x0" filename="Sector0x0.png" packingFormat="png"/>
     <bitmap id="Sector0x1" filename="Sector0x1.png" packingFormat="png"/>
     <bitmap id="Sector0x2" filename="Sector0x2.png" packingFormat="png"/>
