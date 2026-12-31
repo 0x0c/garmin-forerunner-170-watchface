@@ -1,0 +1,31 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+// サミット。時の数字の中に空と山並みが見える。空の色は日の出と日の入りに合わせて変わる
+module Face {
+    // 選ぶ前の大きさと太さ
+    const SIZE = DigitSettings.LARGE;
+    const WEIGHT = DigitSettings.BOLD;
+
+    class View extends ColorFaceView {
+        private var _sun as [Float, Float] = [Sun.DEFAULT_RISE, Sun.DEFAULT_SET];
+        private var _sky as Number = 0;
+
+        function initialize() {
+            ColorFaceView.initialize();
+        }
+
+        protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
+            if (newHour) {
+                _sun = Sun.times();
+            }
+            _sky = Sun.sky((hour + minute / 60.0).toFloat(), _sun[0], _sun[1]);
+            ColorFaceView.onMinute(hour, minute, newHour);
+        }
+
+        protected function colorVariant() as Number {
+            return _sky;
+        }
+    }
+}
