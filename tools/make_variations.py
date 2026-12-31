@@ -31,7 +31,8 @@ ALL = ("heart", "steps", "date", "battery")
 SIDES = ("heart", "steps")
 
 # 見せる文字盤。段ごとに、(フォルダー, 時刻, 配色, 大きさ, 太さ, 出す値, 形, 傾き)。
-# 配色の None は、その文字盤の元の色。形と傾きを選べるのは day だけ
+# 配色の None は、その文字盤の元の色。
+# 形と傾きは省ける。省くと、標準の形と、その文字盤の元の傾きになる
 ROWS = [
     [
         ("afterglow", "18:42", None, "Large", "Regular", SIDES),
@@ -141,10 +142,17 @@ class Digits:
             value = re.sub(r"Rez\.Drawables\.(\w+)", r"'\1'", value)
         return ast.literal_eval({"true": "True", "false": "False"}.get(value, value))
 
+    def body(self, function):
+        return re.search(rf"function {function}\(.*?\n    }}\n", self.text, re.S).group(0)
+
     @lru_cache(maxsize=None)
     def names(self, function):
-        body = re.search(rf"function {function}\(.*?\n    }}\n", self.text, re.S).group(0)
-        return re.findall(r"Rez\.Drawables\.(\w+)", body)
+        return re.findall(r"Rez\.Drawables\.(\w+)", self.body(function))
+
+    @lru_cache(maxsize=None)
+    def rows(self, function):
+        """番号から1行を選ぶ関数の、全部の行。"""
+        return [ast.literal_eval(row) for row in re.findall(r"return (\[.*\]) as", self.body(function))]
 
     def image(self, function, i):
         return self.load(self.names(function)[i])
@@ -208,7 +216,7 @@ def data_inline(canvas, item, x, y, color):
 class Face:
     """FaceView と ColorFaceView。違うところは、下の各文字盤が上書きする。"""
 
-    def __init__(self, folder, time, palette, size, weight, shown):
+    def __init__(self, folder, time, palette, size, weight, shown, shape="Standard", slant=None):
         self.digits = Digits(folder)
         self.source = ROOT / folder / "source/Face.mc"
         self.hour, self.minute = (int(part) for part in time.split(":"))
@@ -219,6 +227,19 @@ class Face:
         self.shown = shown
         self.dx = self.dy = 0
         self.canvas = Canvas()
+        d = self.digits
+        self.shape = SHAPES.index(shape)
+        assert self.shape <= d.LAST_SHAPE, f"{folder} に {shape} は無い"
+        own = "Slanted" if "SLANT = DigitSettings.SLANTED" in d.text else "Upright"
+        assert slant in (None, own) or d.HAS_SLANTS, f"{folder} の傾きは選べない"
+        self.slants = 2 if d.HAS_SLANTS else 1
+        self.slant = int((slant or own) == "Upright") if d.HAS_SLANTS else 0
+        if shape == "Nagare":
+            self.slant = 0
+        mode = self.slants if shape == "Nagare" else self.slant
+        self.layout = mode * 3 + self.size
+        self.cells = d.rows("cells")[self.layout]
+        self.block = d.rows("block")[self.layout]
 
     def draw(self):
         self.back()
@@ -244,50 +265,34 @@ class Face:
 
     # 数字
 
-    def left(self, column):
-        half = self.digits.GAPS[self.size] // 2
-        return CENTER + half if column else CENTER - half - self.digits.WIDTHS[self.size]
-
-    def top(self, row, column):
-        half = self.digits.ROW_GAPS[self.size] // 2
-        top = CENTER + half if row else CENTER - half - self.digits.HEIGHTS[self.size]
-        right = self.left(column) + self.digits.WIDTHS[self.size]
-        return round(top - (right - CENTER) * self.digits.SKEW) - PAD
-
-    def cell_height(self):
-        d = self.digits
-        return d.HEIGHTS[self.size] + math.ceil(d.WIDTHS[self.size] * d.SKEW) + 2 * PAD
-
-    def digit(self, row, column):
-        d = self.digits
-        kind = d.MINUTE_KIND if row else d.HOUR_KIND
-        value = (self.minute if row else self.hour) // (1 if column else 10) % 10
-        return d.image("digit", ((self.size * 3 + self.weight[row]) * d.KINDS + kind) * 10 + value)
-
     def draw_digits(self):
-        canvas, colored = self.canvas, self.digits.MINUTE_COLORED
-        width = self.digits.WIDTHS[self.size] + 2 * PAD
-        for column in range(2):
-            x = self.left(column) - PAD + self.dx
-            top = self.top(0, column) + self.dy
-            lower = self.top(int(colored), column) + self.dy
-            canvas.clip = (x, top, width, lower + self.cell_height() - top)
-            self.color()
-            canvas.put(self.digit(0, column), x, top)
-            if colored:
-                canvas.put(self.digit(1, column), x, lower)
-                bottom = top + self.cell_height()
-                if bottom < lower:
-                    canvas.put(Image.new("RGBA", (width, lower - bottom), "black"), x, bottom)
-        canvas.clip = None
-        if not colored:
-            self.plain(canvas, [1])
+        """数字の範囲を1枚の絵に作り、数字のある所だけを写す。"""
+        d = self.digits
+        x0, y0, width, height = self.block
+        digits = Canvas(size=(width, height))
+        self.color(digits, -x0, -y0)
+        areas = [(area, BLACK) for area in d.rows("outside")[self.layout]]
+        if not d.MINUTE_COLORED:
+            areas.insert(0, (d.rows("minuteArea")[self.layout], WHITE))
+        pen = ImageDraw.Draw(digits.image)
+        for area, color in areas:
+            pen.polygon(list(zip(area[::2], area[1::2])), fill=rgb(color) + (255,))
+        self.plain(digits, -x0, -y0)
+        for x, y, w, h in d.rows("blits")[self.layout]:
+            self.canvas.clip = (x + self.dx, y + self.dy, w, h)
+            self.canvas.put(digits.image, x0 + self.dx, y0 + self.dy)
+        self.canvas.clip = None
 
-    def plain(self, canvas, rows, tint=None):
-        for row in rows:
-            for column in range(2):
-                canvas.put(self.digit(row, column), self.left(column) - PAD + self.dx,
-                           self.top(row, column) + self.dy, tint)
+    def plain(self, canvas, dx=0, dy=0, tint=None):
+        d = self.digits
+        width, height = self.cells[:2]
+        for row, value in enumerate((self.hour, self.minute)):
+            for column, n in enumerate((value // 10, value % 10)):
+                x, y = self.cells[2 + (row * 2 + column) * 2:][:2]
+                i = (((self.shape * self.slants + self.slant) * 3 + self.size) * 3 + self.weight[row]) * 7
+                left = n % d.PLATES * width
+                canvas.put(d.image("digit", i + n // d.PLATES).crop((left, 0, left + width, height)),
+                           x + dx, y + dy, tint)
 
     # 色の画像
 
@@ -297,12 +302,19 @@ class Face:
     def palette_variant(self):
         return 0
 
-    def color(self):
+    def color(self, canvas, dx, dy):
         d = self.digits
         variant = (d.OWN_COLORS + (self.palette - 1) * d.PALETTE_VARIANTS + self.palette_variant()
                    if self.palette else self.color_variant())
-        x, y = d.COLOR_AT[self.size]
-        self.canvas.put(d.image("color", self.size * d.COLORS + variant), x + self.dx, y + self.dy)
+        x, y, count = d.COLOR_AT[self.size]
+        for i in range(count):
+            canvas.put(d.image("color", self.size * d.COLORS + variant),
+                       x + dx + i * d.STRIP, y + dy - i * d.STRIP_LEAN)
+
+    def over(self, canvas, dx, dy, function, places, variant=0, variants=1, tint=None):
+        """色に重ねる絵。"""
+        x, y = places[self.size]
+        canvas.put(self.digits.image(function, self.size * variants + variant), x + dx, y + dy, tint)
 
     def ring(self):
         for i, (x, y) in enumerate(self.digits.RING_AT):
@@ -317,8 +329,7 @@ class Face:
         self.date_and_battery(color)
 
     def date_and_battery(self, color):
-        d = self.digits
-        space = d.ROW_GAPS[self.size] // 2 + d.HEIGHTS[self.size] + 20 + round(40 * d.SKEW)
+        space = self.digits.DATA_DISTANCES[self.layout]
         for item, side in (("date", -1), ("battery", 1)):
             if item in self.shown:
                 data_inline(self.canvas, item, CENTER + self.dx, CENTER + self.dy + side * space,
@@ -333,8 +344,11 @@ class Heartbeat(Face):
         self.dy = round(12 * math.cos(angle))
         self.data_x = CENTER + self.dx + side * 127
         self.ring()
-        self.canvas.put(self.digits.image("wave", self.palette * 60 + self.minute),
-                        *self.digits.WAVE_AT[self.minute])
+        d = self.digits
+        for i, color in enumerate(d.WAVE_COLORS[self.palette]):
+            k = self.minute * 3 + i
+            at = d.WAVE_AT[k * 6:k * 6 + 6]
+            self.canvas.put(d.image("wave", k), int(at[:3]), int(at[3:]), color)
 
     def front(self):
         both = "heart" in self.shown and "steps" in self.shown
@@ -349,7 +363,13 @@ class Afterglow(Face):
     def back(self):
         for i, (x, y) in enumerate(self.digits.SECTOR_AT):
             filled = min(max(self.minute - i * 5, 0), 5)
-            self.canvas.put(self.digits.image("sector", (self.palette * 12 + i) * 6 + filled), x, y)
+            self.canvas.put(self.digits.image("sector", self.palette * 12 + i), x, y)
+            if filled < 5:
+                self.canvas.put(self.digits.image("track", i * 5 + filled), x, y)
+
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        self.over(canvas, dx, dy, "cuts", self.digits.CUTS_AT)
 
 
 class Luminous(Face):
@@ -358,7 +378,7 @@ class Luminous(Face):
         self.canvas.put(self.digits.image("beam", self.minute), *self.digits.BEAM_AT[self.minute],
                         self.pick(self.digits.PALETTE_LIGHTS, self.original("BEAM_COLOR")))
 
-    def color(self):
+    def color(self, canvas, dx, dy):
         d = self.digits
         angle = math.radians(self.minute * 6)
         radius = self.original("LIGHT_RADIUS")
@@ -367,14 +387,15 @@ class Luminous(Face):
         for row in range(d.GLOW_ROWS):
             for column in range(d.GLOW_COLUMNS):
                 i = (self.palette * d.GLOW_ROWS + row) * d.GLOW_COLUMNS + column
-                self.canvas.put(d.image("glow", i), x + column * d.GLOW_TILE[0],
-                                y + row * d.GLOW_TILE[1])
+                canvas.put(d.image("glow", i), x + dx + column * d.GLOW_TILE[0],
+                           y + dy + row * d.GLOW_TILE[1])
 
 
 class Contour(Face):
-    def color(self):
-        super().color()
-        self.canvas.put(self.digits.image("terrain", self.hour), *self.digits.TERRAIN_AT)
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        x, y = self.digits.TERRAIN_AT
+        canvas.put(self.digits.image("terrain", self.hour), x + dx, y + dy)
 
 
 class Ridgeline(Face):
@@ -400,6 +421,10 @@ class Horizon(Face):
     def palette_variant(self):
         return self.thin()
 
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        self.over(canvas, dx, dy, "ground", self.digits.GROUND_AT, self.thin(), 2)
+
     def front(self):
         d, sky = self.digits, sky_at(self.now)
         level = d.LEVELS[self.size][self.thin()]
@@ -413,6 +438,13 @@ class Summit(Face):
     def color_variant(self):
         return sky_at(self.now)
 
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        d = self.digits
+        i = len(SKY_COLORS) + self.palette - 1 if self.palette else sky_at(self.now)
+        self.over(canvas, dx, dy, "hills", d.HILLS_AT, 0, 2, d.HILL_COLORS[i])
+        self.over(canvas, dx, dy, "hills", d.HILLS_AT, 1, 2)
+
     def front(self):
         self.data(CENTER, self.pick(self.digits.PALETTE_COLORS, SKY_COLORS[sky_at(self.now)]))
 
@@ -422,8 +454,8 @@ class Solstice(Face):
         """昼と夜を、それぞれ全体に描いてから、線で切り替える。"""
         color = self.accent("DAY_COLOR")
         night, day = Canvas(), Canvas(color)
-        self.plain(night, [0, 1])
-        self.plain(day, [0, 1], BLACK)
+        self.plain(night)
+        self.plain(day, tint=BLACK)
         for canvas, icon, text in ((night, color, WHITE), (day, BLACK, BLACK)):
             for item, x, y in (("heart", 47, 238), ("steps", 342, 238), ("date", 47, 179),
                                ("battery", 342, 179)):

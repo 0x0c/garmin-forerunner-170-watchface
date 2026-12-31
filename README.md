@@ -27,7 +27,7 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other nine faces have been checked only in the Connect IQ simulator.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other nine faces have been checked only in the Connect IQ simulator. The digit shapes and slants of the other nine faces, and the four colors that match the watch, have only been built and checked as drawings.
 
 ### About the pictures
 
@@ -59,6 +59,8 @@ Nagare is a brush script, so it is always slanted. Three faces cannot take every
 | `tracklane` | Standard and Chamfer | Both | The lanes follow the edge of each digit. The other shapes are too thin for lanes or have lines of their own inside. |
 | `ridgeline` | All except Nagare | Slanted only | The surrounding lines are drawn in advance to fit these shapes. |
 | `solstice` | All | Upright, and slanted for Nagare | Its digits are so tall that slanting them pushes them off the round screen. |
+
+![Every digit shape on the nine faces other than Daybreak](docs/images/face-shapes.png)
 
 ### Color
 
