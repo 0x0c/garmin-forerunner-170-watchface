@@ -1,0 +1,25 @@
+import Toybox.Application;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+// デイブレイク以外の文字盤の入口。文字盤ごとの中身は、それぞれの source/Face.mc にある
+class FaceApp extends Application.AppBase {
+
+    function initialize() {
+        Timing.start();
+        AppBase.initialize();
+        DigitSettings.sizePreset = Face.SIZE;
+        DigitSettings.weightPreset = Face.WEIGHT;
+        DigitSettings.hasPalettes = true;
+        DataSettings.preset = Face.DATA;
+    }
+
+    function getInitialView() as [Views] or [Views, InputDelegates] {
+        return [new Face.View()];
+    }
+
+    // 時計で文字盤を選び、「カスタマイズ」を押すと開く
+    function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
+        return [new DigitSettingsMenu(), new DigitSettingsDelegate()];
+    }
+}

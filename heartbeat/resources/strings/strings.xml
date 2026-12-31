@@ -1,0 +1,4 @@
+<strings>
+    <!-- 時計の言語に関わらず、この名前で出す。変えるときは resources-jpn も直す -->
+    <string id="AppName">ハートビート</string>
+</strings>

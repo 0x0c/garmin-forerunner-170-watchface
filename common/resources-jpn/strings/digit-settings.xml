@@ -1,0 +1,31 @@
+<strings>
+    <string id="ShapeTitle">数字の形</string>
+    <string id="ShapeStandard">標準</string>
+    <string id="ShapeChamfer">チャンファー</string>
+    <string id="ShapePixel">ピクセル</string>
+    <string id="ShapeInline">インライン</string>
+    <string id="ShapeShadow">シャドウ</string>
+    <string id="ShapeHalftone">ハーフトーン</string>
+    <string id="SlantTitle">数字の傾き</string>
+    <string id="SlantSlanted">傾きあり</string>
+    <string id="SlantUpright">傾きなし</string>
+    <string id="PaletteTitle">数字の色</string>
+    <string id="PaletteOriginal">標準</string>
+    <string id="PaletteOcean">オーシャン</string>
+    <string id="PaletteAurora">オーロラ</string>
+    <string id="PaletteForest">フォレスト</string>
+    <string id="PaletteFlame">フレイム</string>
+    <string id="PaletteSakura">サクラ</string>
+    <string id="PaletteMono">モノクロ</string>
+    <string id="SizeTitle">数字の大きさ</string>
+    <string id="SizeSmall">小</string>
+    <string id="SizeMedium">中</string>
+    <string id="SizeLarge">大</string>
+    <string id="WeightTitle">数字の太さ</string>
+    <string id="WeightLight">細字</string>
+    <string id="WeightRegular">中字</string>
+    <string id="WeightBold">太字</string>
+    <string id="WeightBoldLight">時は太字・分は細字</string>
+    <string id="SettingsTitle">設定</string>
+    <string id="Selected">選択中</string>
+</strings>

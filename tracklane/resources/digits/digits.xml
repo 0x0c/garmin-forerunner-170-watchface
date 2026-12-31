@@ -1,0 +1,204 @@
+<!-- tools/make_faces.py が書き出す。直接は編集しない -->
+<drawables>
+    <bitmap id="PlateLightSmall0" filename="PlateLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall1" filename="PlateLightSmall1.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall2" filename="PlateLightSmall2.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall3" filename="PlateLightSmall3.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall4" filename="PlateLightSmall4.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall5" filename="PlateLightSmall5.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall6" filename="PlateLightSmall6.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall7" filename="PlateLightSmall7.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall8" filename="PlateLightSmall8.png" packingFormat="png"/>
+    <bitmap id="PlateLightSmall9" filename="PlateLightSmall9.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall0" filename="LineLightSmall0.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall1" filename="LineLightSmall1.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall2" filename="LineLightSmall2.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall3" filename="LineLightSmall3.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall4" filename="LineLightSmall4.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall5" filename="LineLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall6" filename="LineLightSmall6.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall7" filename="LineLightSmall7.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall8" filename="LineLightSmall8.png" packingFormat="png"/>
+    <bitmap id="LineLightSmall9" filename="LineLightSmall9.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall0" filename="PlateRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall1" filename="PlateRegularSmall1.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall2" filename="PlateRegularSmall2.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall3" filename="PlateRegularSmall3.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall4" filename="PlateRegularSmall4.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall5" filename="PlateRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall6" filename="PlateRegularSmall6.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall7" filename="PlateRegularSmall7.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall8" filename="PlateRegularSmall8.png" packingFormat="png"/>
+    <bitmap id="PlateRegularSmall9" filename="PlateRegularSmall9.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall0" filename="LineRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall1" filename="LineRegularSmall1.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall2" filename="LineRegularSmall2.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall3" filename="LineRegularSmall3.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall4" filename="LineRegularSmall4.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall5" filename="LineRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall6" filename="LineRegularSmall6.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall7" filename="LineRegularSmall7.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall8" filename="LineRegularSmall8.png" packingFormat="png"/>
+    <bitmap id="LineRegularSmall9" filename="LineRegularSmall9.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall0" filename="PlateBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall1" filename="PlateBoldSmall1.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall2" filename="PlateBoldSmall2.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall3" filename="PlateBoldSmall3.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall4" filename="PlateBoldSmall4.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall5" filename="PlateBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall6" filename="PlateBoldSmall6.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall7" filename="PlateBoldSmall7.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall8" filename="PlateBoldSmall8.png" packingFormat="png"/>
+    <bitmap id="PlateBoldSmall9" filename="PlateBoldSmall9.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall0" filename="LineBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall1" filename="LineBoldSmall1.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall2" filename="LineBoldSmall2.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall3" filename="LineBoldSmall3.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall4" filename="LineBoldSmall4.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall5" filename="LineBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall6" filename="LineBoldSmall6.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall7" filename="LineBoldSmall7.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall8" filename="LineBoldSmall8.png" packingFormat="png"/>
+    <bitmap id="LineBoldSmall9" filename="LineBoldSmall9.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium0" filename="PlateLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium1" filename="PlateLightMedium1.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium2" filename="PlateLightMedium2.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium3" filename="PlateLightMedium3.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium4" filename="PlateLightMedium4.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium5" filename="PlateLightMedium5.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium6" filename="PlateLightMedium6.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium7" filename="PlateLightMedium7.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium8" filename="PlateLightMedium8.png" packingFormat="png"/>
+    <bitmap id="PlateLightMedium9" filename="PlateLightMedium9.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium0" filename="LineLightMedium0.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium1" filename="LineLightMedium1.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium2" filename="LineLightMedium2.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium3" filename="LineLightMedium3.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium4" filename="LineLightMedium4.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium5" filename="LineLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium6" filename="LineLightMedium6.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium7" filename="LineLightMedium7.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium8" filename="LineLightMedium8.png" packingFormat="png"/>
+    <bitmap id="LineLightMedium9" filename="LineLightMedium9.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium0" filename="PlateRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium1" filename="PlateRegularMedium1.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium2" filename="PlateRegularMedium2.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium3" filename="PlateRegularMedium3.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium4" filename="PlateRegularMedium4.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium5" filename="PlateRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium6" filename="PlateRegularMedium6.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium7" filename="PlateRegularMedium7.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium8" filename="PlateRegularMedium8.png" packingFormat="png"/>
+    <bitmap id="PlateRegularMedium9" filename="PlateRegularMedium9.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium0" filename="LineRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium1" filename="LineRegularMedium1.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium2" filename="LineRegularMedium2.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium3" filename="LineRegularMedium3.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium4" filename="LineRegularMedium4.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium5" filename="LineRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium6" filename="LineRegularMedium6.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium7" filename="LineRegularMedium7.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium8" filename="LineRegularMedium8.png" packingFormat="png"/>
+    <bitmap id="LineRegularMedium9" filename="LineRegularMedium9.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium0" filename="PlateBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium1" filename="PlateBoldMedium1.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium2" filename="PlateBoldMedium2.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium3" filename="PlateBoldMedium3.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium4" filename="PlateBoldMedium4.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium5" filename="PlateBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium6" filename="PlateBoldMedium6.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium7" filename="PlateBoldMedium7.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium8" filename="PlateBoldMedium8.png" packingFormat="png"/>
+    <bitmap id="PlateBoldMedium9" filename="PlateBoldMedium9.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium0" filename="LineBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium1" filename="LineBoldMedium1.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium2" filename="LineBoldMedium2.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium3" filename="LineBoldMedium3.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium4" filename="LineBoldMedium4.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium5" filename="LineBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium6" filename="LineBoldMedium6.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium7" filename="LineBoldMedium7.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium8" filename="LineBoldMedium8.png" packingFormat="png"/>
+    <bitmap id="LineBoldMedium9" filename="LineBoldMedium9.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge0" filename="PlateLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge1" filename="PlateLightLarge1.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge2" filename="PlateLightLarge2.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge3" filename="PlateLightLarge3.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge4" filename="PlateLightLarge4.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge5" filename="PlateLightLarge5.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge6" filename="PlateLightLarge6.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge7" filename="PlateLightLarge7.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge8" filename="PlateLightLarge8.png" packingFormat="png"/>
+    <bitmap id="PlateLightLarge9" filename="PlateLightLarge9.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge0" filename="LineLightLarge0.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge1" filename="LineLightLarge1.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge2" filename="LineLightLarge2.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge3" filename="LineLightLarge3.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge4" filename="LineLightLarge4.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge5" filename="LineLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge6" filename="LineLightLarge6.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge7" filename="LineLightLarge7.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge8" filename="LineLightLarge8.png" packingFormat="png"/>
+    <bitmap id="LineLightLarge9" filename="LineLightLarge9.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge0" filename="PlateRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge1" filename="PlateRegularLarge1.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge2" filename="PlateRegularLarge2.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge3" filename="PlateRegularLarge3.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge4" filename="PlateRegularLarge4.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge5" filename="PlateRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge6" filename="PlateRegularLarge6.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge7" filename="PlateRegularLarge7.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge8" filename="PlateRegularLarge8.png" packingFormat="png"/>
+    <bitmap id="PlateRegularLarge9" filename="PlateRegularLarge9.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge0" filename="LineRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge1" filename="LineRegularLarge1.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge2" filename="LineRegularLarge2.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge3" filename="LineRegularLarge3.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge4" filename="LineRegularLarge4.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge5" filename="LineRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge6" filename="LineRegularLarge6.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge7" filename="LineRegularLarge7.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge8" filename="LineRegularLarge8.png" packingFormat="png"/>
+    <bitmap id="LineRegularLarge9" filename="LineRegularLarge9.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge0" filename="PlateBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge1" filename="PlateBoldLarge1.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge2" filename="PlateBoldLarge2.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge3" filename="PlateBoldLarge3.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge4" filename="PlateBoldLarge4.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge5" filename="PlateBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge6" filename="PlateBoldLarge6.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge7" filename="PlateBoldLarge7.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge8" filename="PlateBoldLarge8.png" packingFormat="png"/>
+    <bitmap id="PlateBoldLarge9" filename="PlateBoldLarge9.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge0" filename="LineBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge1" filename="LineBoldLarge1.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge2" filename="LineBoldLarge2.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge3" filename="LineBoldLarge3.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge4" filename="LineBoldLarge4.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge5" filename="LineBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge6" filename="LineBoldLarge6.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge7" filename="LineBoldLarge7.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge8" filename="LineBoldLarge8.png" packingFormat="png"/>
+    <bitmap id="LineBoldLarge9" filename="LineBoldLarge9.png" packingFormat="png"/>
+    <bitmap id="ColorSmall0" filename="ColorSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanSmall0" filename="ColorOceanSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraSmall0" filename="ColorAuroraSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestSmall0" filename="ColorForestSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameSmall0" filename="ColorFlameSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraSmall0" filename="ColorSakuraSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoSmall0" filename="ColorMonoSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanMedium0" filename="ColorOceanMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraMedium0" filename="ColorAuroraMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestMedium0" filename="ColorForestMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameMedium0" filename="ColorFlameMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraMedium0" filename="ColorSakuraMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoMedium0" filename="ColorMonoMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanLarge0" filename="ColorOceanLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraLarge0" filename="ColorAuroraLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestLarge0" filename="ColorForestLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameLarge0" filename="ColorFlameLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraLarge0" filename="ColorSakuraLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoLarge0" filename="ColorMonoLarge0.png" packingFormat="default" dithering="none"/>
+</drawables>

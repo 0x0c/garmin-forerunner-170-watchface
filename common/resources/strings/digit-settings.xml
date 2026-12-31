@@ -1,0 +1,31 @@
+<strings>
+    <string id="ShapeTitle">Digit shape</string>
+    <string id="ShapeStandard">Standard</string>
+    <string id="ShapeChamfer">Chamfer</string>
+    <string id="ShapePixel">Pixel</string>
+    <string id="ShapeInline">Inline</string>
+    <string id="ShapeShadow">Shadow</string>
+    <string id="ShapeHalftone">Halftone</string>
+    <string id="SlantTitle">Digit slant</string>
+    <string id="SlantSlanted">Slanted</string>
+    <string id="SlantUpright">Upright</string>
+    <string id="PaletteTitle">Digit color</string>
+    <string id="PaletteOriginal">Standard</string>
+    <string id="PaletteOcean">Ocean</string>
+    <string id="PaletteAurora">Aurora</string>
+    <string id="PaletteForest">Forest</string>
+    <string id="PaletteFlame">Flame</string>
+    <string id="PaletteSakura">Sakura</string>
+    <string id="PaletteMono">Mono</string>
+    <string id="SizeTitle">Digit size</string>
+    <string id="SizeSmall">Small</string>
+    <string id="SizeMedium">Medium</string>
+    <string id="SizeLarge">Large</string>
+    <string id="WeightTitle">Digit weight</string>
+    <string id="WeightLight">Light</string>
+    <string id="WeightRegular">Regular</string>
+    <string id="WeightBold">Bold</string>
+    <string id="WeightBoldLight">Bold hour, light min</string>
+    <string id="SettingsTitle">Settings</string>
+    <string id="Selected">Selected</string>
+</strings>
