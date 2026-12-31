@@ -14,7 +14,7 @@ module Face {
         private const SECTORS = 12;
 
         private var _sectors as Array<BitmapType> = [];
-        private var _filled as Array<Number> = []; // 読んである画像の、塗った分の数
+        private var _loaded as Array<Number> = []; // 読んである画像の番号
 
         function initialize() {
             ColorFaceView.initialize();
@@ -24,19 +24,20 @@ module Face {
             for (var i = 0; i < SECTORS; i++) {
                 var filled = minute - i * 5;
                 filled = filled < 0 ? 0 : filled > 5 ? 5 : filled;
-                if (_filled.size() == i) {
-                    _filled.add(filled);
-                    _sectors.add(load(i, filled));
-                } else if (_filled[i] != filled) {
-                    _filled[i] = filled;
-                    _sectors[i] = load(i, filled);
+                var index = (_palette * SECTORS + i) * 6 + filled;
+                if (_loaded.size() == i) {
+                    _loaded.add(index);
+                    _sectors.add(load(index));
+                } else if (_loaded[i] != index) {
+                    _loaded[i] = index;
+                    _sectors[i] = load(index);
                 }
             }
             ColorFaceView.onMinute(hour, minute, newHour);
         }
 
-        private function load(sector as Number, filled as Number) as BitmapType {
-            return WatchUi.loadResource(Digits.sector(sector * 6 + filled)) as BitmapType;
+        private function load(index as Number) as BitmapType {
+            return WatchUi.loadResource(Digits.sector(index)) as BitmapType;
         }
 
         protected function drawBack(dc as Dc) as Void {
@@ -47,7 +48,7 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, ICON_COLOR);
+            drawData(dc, CENTER, accent(ICON_COLOR));
         }
     }
 }

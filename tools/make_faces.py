@@ -3,7 +3,7 @@
 
 使い方: python3 tools/make_faces.py [文字盤のフォルダー名 ...]   (PillowとNumPyが必要)
 
-数字の形、縁の処理、アイコンは make_digits.py のものを使う。
+数字の形と縁の処理は make_digits.py、選べる配色は palettes.py のものを使う。
 数字は、形に穴を開けた黒い板(Plate)を色の画像(Color)に重ねて色をつける。
 白い数字は Fill、常時表示の輪郭は Line。どれも大きさ3つ、太さ3つの分を作る。
 """
@@ -18,6 +18,7 @@ from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter
 
 import make_digits as base
 from make_digits import PAD, SCREEN, SS
+from palettes import PALETTES
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 C = SCREEN / 2
@@ -180,6 +181,7 @@ class Output:
         self.code.append("".join(out))
 
     def close(self):
+        write_accents(self)
         with open(os.path.join(self.images, "digits.xml"), "w") as f:
             f.write("<!-- tools/make_faces.py が書き出す。直接は編集しない -->\n<drawables>\n")
             for name, how in self.names:
@@ -241,27 +243,44 @@ def block_digit(face, lanes=False):
     return draw
 
 
-def write_colors(out, face, rows, variants, paint, corner=None):
-    """数字の下に敷く色の画像。paint(x, y, variant) は元の絵の大きさの座標で色を返す。"""
+def write_colors(out, face, rows, variants, colors, paint, palette_variants=1):
+    """数字の下に敷く色の画像。
+
+    paint(x, y, variant, colors) は元の絵の大きさの座標で色を返す。variants は元の色での種類の数、
+    colors はその色(種類の番号を渡すと返す関数でもよい)。そのあとに、選べる配色の分を
+    palette_variants 種類ずつ足す。
+    """
     names, corners = [], []
     for i, size in enumerate(SIZES):
         box = face.block(i, rows)
         f = face.scale(i)
         corners.append(box[:2])
-        for v in range(variants):
-            half = (face.sizes[i][1] + face.row_gap[i] / 2 + 1) if rows == 2 else 0
+        half = (face.sizes[i][1] + face.row_gap[i] / 2 + 1) if rows == 2 else 0
 
+        def save(name, v, stops):
             def inside(x, y):
-                pixels = paint((x - C) / f + C, (y - C) / f + C, v)
+                pixels = paint((x - C) / f + C, (y - C) / f + C, v, stops)
                 if face.skew and half:
                     # 板で覆われない、数字全体の上下の三角は黒くしておく
                     pixels[np.abs(y - C + (x - C) * face.skew) > half] = 0
                 return pixels
-            image = render(box, inside)
-            names.append(out.save(f"Color{size}{v}", image))
-    out.const("COLORS", variants, "", "色の画像の種類の数")
+            names.append(out.save(name, render(box, inside)))
+        for v in range(variants):
+            save(f"Color{size}{v}", v, colors(v) if callable(colors) else colors)
+        for palette, (stops, _) in PALETTES.items():
+            for v in range(palette_variants):
+                save(f"Color{palette}{size}{v}", v, stops)
+    out.const("COLORS", len(names) // 3, "", "1つの大きさの、色の画像の数")
+    out.const("OWN_COLORS", variants, "", "そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚")
+    out.const("PALETTE_VARIANTS", palette_variants, "", "選べる配色1つの、色の画像の数")
     out.table("COLOR_AT", corners, "色の画像の左上。大きさの順")
     out.picker("color", names, "大きさ * COLORS + 種類")
+
+
+def write_accents(out):
+    """選べる配色ごとの、アイコンなどの色。"""
+    colors = ", ".join("0x" + icon[1:].upper() for _, icon in PALETTES.values())
+    out.const("PALETTE_COLORS", f"[{colors}]", " as Array<Number>", "選べる配色ごとの、アイコンの色")
 
 
 def write_ring(out, image):
@@ -300,9 +319,9 @@ def heartbeat(folder):
     colors = ("#ff4b3a", "#ff8a4c", "#ffe3b8")
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 1, 1, lambda x, y, v: gradient(colors, (y - 95) / 96))
+    write_colors(out, face, 1, 1, colors, lambda x, y, v, c: gradient(c, (y - 95) / 96))
 
-    def ticks(minute, near, box):
+    def ticks(minute, near, box, colors=colors):
         image = Image.new("RGB", (box[2] - box[0], box[3] - box[1]))
         for i in range(60):
             distance = abs((i - minute + 30) % 60 - 30) if near else 99
@@ -320,14 +339,16 @@ def heartbeat(folder):
 
     write_ring(out, ticks(0, False, (0, 0, SCREEN, SCREEN)))
     names, places = [], []
-    for minute in range(60):
+    for palette, minute in [(p, m) for p in ("", *PALETTES) for m in range(60)]:
         points = [polar((minute + k) * 6, r) for k in range(-9, 10) for r in (194, 184 - 34 * math.exp(-(k / 4.2) ** 2) - 4)]
         box = [max(0, math.floor(min(p[k] for p in points))) for k in (0, 1)]
         box += [min(SCREEN, math.ceil(max(p[k] for p in points))) for k in (0, 1)]
-        names.append(out.save(f"Wave{minute}", ticks(minute, True, box), True))
-        places.append(box[:2])
+        stops = PALETTES[palette][0] if palette else colors
+        names.append(out.save(f"Wave{palette}{minute}", ticks(minute, True, box, stops), True))
+        if not palette:
+            places.append(box[:2])
     out.table("WAVE_AT", places, "波の絵の左上。分の順")
-    out.picker("wave", names, "波の絵。その範囲の外周の目盛りも含む")
+    out.picker("wave", names, "波の絵。その範囲の外周の目盛りも含む。配色 * 60 + 分")
     out.close()
     write_launcher(folder, face, colors, colors[0])
 
@@ -337,7 +358,7 @@ def afterglow(folder):
     face = Face((*BIG, (94, 112)), (94, 112), (15 / 112, 33 / 94), SLANT, kinds=("Plate", "Line"))
     colors = ("#ffd34d", "#ff7a3c", "#f0386b", "#8b2fc9")
 
-    def paint(x, y, v):
+    def paint(x, y, v, colors):
         pixels = gradient(colors, (y - 75) / 240)
         flat = y + (x - C) * SLANT
         for i in range(11):
@@ -346,13 +367,15 @@ def afterglow(folder):
 
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 2, 1, paint)
+    write_colors(out, face, 2, 1, colors, paint)
     names, places = [], []
-    for sector in range(12):
+    for palette, sector in [(p, k) for p in ("", *PALETTES) for k in range(12)]:
+        stops = PALETTES[palette][0] if palette else colors
         points = [polar(sector * 30 + a, r) for a in range(-1, 32) for r in (185, 193)]
         box = [math.floor(min(p[k] for p in points)) for k in (0, 1)]
         box += [math.ceil(max(p[k] for p in points)) for k in (0, 1)]
-        places.append(box[:2])
+        if not palette:
+            places.append(box[:2])
         for filled in range(6):  # 塗った分の数
             def arc(x, y, a0, a1, width):
                 angle, radius = turn(x, y)
@@ -362,15 +385,15 @@ def afterglow(folder):
             lit = shape(box, lambda x, y: arc(x, y, -0.3, filled * 6 + (0.3 if filled == 5 else 0), 7) & (filled > 0))
             track = shape(box, lambda x, y: arc(x, y, filled * 6 - (0.3 if filled == 0 else 0), 30.3, 3) & (filled < 5))
             ys = np.arange(box[1], box[3]) + 0.5
-            row = gradient(colors, (ys - 75) / 240)[:, None]
+            row = gradient(stops, (ys - 75) / 240)[:, None]
             pixels = np.repeat(row, box[2] - box[0], 1)
             a = np.asarray(lit)[..., None] > np.asarray(track)[..., None]
             pixels = np.where(a, pixels, rgb("#3a3a3d"))
             image = Image.fromarray(np.round(pixels).astype(np.uint8)).convert("RGBA")
             image.putalpha(ImageChops.lighter(lit, track))
-            names.append(out.save(f"Sector{sector}x{filled}", image))
+            names.append(out.save(f"Sector{palette}{sector}x{filled}", image))
     out.table("SECTOR_AT", places, "外周を12に分けた絵の左上")
-    out.picker("sector", names, "何番目か * 6 + 塗った分の数")
+    out.picker("sector", names, "(配色 * 12 + 何番目か) * 6 + 塗った分の数")
     out.close()
     write_launcher(folder, face, colors, colors[2])
 
@@ -388,24 +411,34 @@ def luminous(folder):
     # 光の中心は半径176の円を回る。中心から見た数字の範囲を全部覆う1枚を作り、分けて持つ
     half = (177 + (x1 - x0) // 2, 177 + (y1 - y0) // 2)
     nx, ny = (math.ceil(2 * h / t) for h, t in zip(half, TILE))
-    whole = render((0, 0, nx * TILE[0], ny * TILE[1]), lambda x, y: gradient(
-        colors, np.hypot(x - half[0], y - half[1]) / 330, (0, 0.22, 0.5, 0.8, 1)), 1)
     names = []
-    for j in range(ny):
-        for i in range(nx):
-            left, top = i * TILE[0], j * TILE[1]
-            names.append(out.save(f"Glow{j}x{i}", whole.crop((left, top, left + TILE[0], top + TILE[1]))))
+    for palette in ("", *PALETTES):
+        stops = colors
+        if palette:  # 光の中心ほど明るくする
+            dark, middle, light = (rgb(c) for c in PALETTES[palette][0])
+            stops = ["#%02x%02x%02x" % tuple(int(v) for v in c)
+                     for c in (light * 0.4 + 153, light, middle, dark, dark * 0.8)]
+        whole = render((0, 0, nx * TILE[0], ny * TILE[1]), lambda x, y: gradient(
+            stops, np.hypot(x - half[0], y - half[1]) / 330, (0, 0.22, 0.5, 0.8, 1)), 1)
+        for j in range(ny):
+            for i in range(nx):
+                left, top = i * TILE[0], j * TILE[1]
+                # 1分に1回しか使わないので、選べる配色は小さくなる形式にする
+                names.append(out.save(f"Glow{palette}{j}x{i}", whole.crop(
+                    (left, top, left + TILE[0], top + TILE[1])), bool(palette)))
     out.const("GLOW_CENTER", list(half), " as Array<Number>", "光の絵の中での、光の中心")
     out.const("GLOW_TILE", list(TILE), " as Array<Number>", "分けた1枚の大きさ")
     out.const("GLOW_COLUMNS", nx, "", "横に並ぶ数")
     out.const("GLOW_ROWS", ny, "", "縦に並ぶ数")
-    out.picker("glow", names, "光の絵。左上から横に並ぶ")
+    out.picker("glow", names, "光の絵。配色ごとに、左上から横に並ぶ")
 
     full = (0, 0, SCREEN, SCREEN)
     circle = shape(full, lambda x, y: np.abs(np.hypot(x - C, y - C) - 190) <= 1, 4)
     ring = Image.new("RGB", circle.size)
     ring.paste(Image.new("RGB", circle.size, "#2f3336"), (0, 0), circle)
     write_ring(out, ring)
+    lights = ", ".join("0x" + stops[2][1:].upper() for stops, _ in PALETTES.values())
+    out.const("PALETTE_LIGHTS", f"[{lights}]", " as Array<Number>", "選べる配色ごとの、分を示す弧の色")
     names, places = [], []
     for minute in range(60):
         points = [polar(minute * 6 + a, r) for a in range(-11, 12) for r in (183, 193)]
@@ -420,7 +453,7 @@ def luminous(folder):
                 px, py = polar(minute * 6 + side, 188)
                 inside |= np.hypot(x - px, y - py) <= 4
             return inside
-        names.append(out.save(f"Beam{minute}", tint(shape(box, beam), "#eafff2")))
+        names.append(out.white(f"Beam{minute}", shape(box, beam)))
         places.append(box[:2])
     out.table("BEAM_AT", places, "分を示す弧の左上。分の順")
     out.picker("beam", names, "分を示す弧")
@@ -454,8 +487,8 @@ def contour(folder):
     colors = ("#d9f27a", "#3ecf8e", "#138a9c", "#2a4fb8")
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 2, 1, lambda x, y, v: gradient(
-        colors, ((x - 110) * 170 + (y - 80) * 230) / (170 ** 2 + 230 ** 2)))
+    write_colors(out, face, 2, 1, colors, lambda x, y, v, c: gradient(
+        c if c is colors else c[::-1], ((x - 110) * 170 + (y - 80) * 230) / (170 ** 2 + 230 ** 2)))
     box = face.block(2, 2)
     names = []
     for hour in range(24):
@@ -515,7 +548,7 @@ def tracklane(folder):
     colors = ("#ff9f45", "#ff5d6c", "#c04bd6")
     out = Output(folder)
     write_digits(out, face, block_digit(face, lanes=True))
-    write_colors(out, face, 2, 1, lambda x, y, v: gradient(colors, (y - 80) / 230))
+    write_colors(out, face, 2, 1, colors, lambda x, y, v, c: gradient(c, (y - 80) / 230))
     out.close()
     write_launcher(folder, face, colors, colors[1])
 
@@ -552,7 +585,7 @@ def distances(face, i, n, fine=2):
 
 
 def echoes(face, i, fields, digits, fine=2):
-    """4つの数字(時の十、一、分の十、一)を囲む輪郭線。色と濃さを返す。"""
+    """4つの数字(時の十、一、分の十、一)を囲む輪郭線。線の濃さと、外ほど薄くする割合を返す。"""
     N = SCREEN * fine
     field = np.full((N, N), 999, np.float32)
     for k, n in enumerate(digits):
@@ -579,9 +612,8 @@ def echoes(face, i, fields, digits, fine=2):
     smooth = smooth[edge:-edge, edge:-edge] - closing
     # 塞いだ隙間の口では値の変わり方が緩い。傾きで割って、線までの距離に直す
     slope = np.clip(np.hypot(*np.gradient(smooth)) * fine * 1.15, 0.05, 1)
-    colors = ("#4cc9ff", "#2b6fb0", "#16314f")
     alpha = np.zeros((SCREEN, SCREEN))
-    pixels = np.zeros((SCREEN, SCREEN, 3))
+    fade = np.zeros((SCREEN, SCREEN))
     for k, distance in enumerate(ECHOES):
         width = 3 - 0.3 * k
         # 数字の間に閉じ込められた線は描かない。外から届く所だけを残す
@@ -609,17 +641,17 @@ def echoes(face, i, fields, digits, fine=2):
         near = np.repeat(np.repeat(near, 6, 0), 6, 1)[:N, :N]
         line = np.clip((width / 2 - np.abs(smooth - distance) / slope) * fine + 0.5, 0, 1) * near
         line = line.reshape(SCREEN, fine, SCREEN, fine).mean((1, 3))
-        pixels[line > alpha] = gradient(colors, k / 4)
+        fade[line > alpha] = np.interp(k / 4, (0, 0.5, 1), (1, 0.66, 0.31))
         alpha = np.maximum(alpha, line)
-    return pixels, alpha
+    return alpha, fade
 
 
-def echo_image(pixels, alpha, box):
+def echo_image(alpha, fade, box):
+    """白い線。色は時計がつける。"""
     x0, y0, x1, y1 = box
-    image = Image.fromarray(np.round(pixels[y0:y1, x0:x1]).astype(np.uint8)).convert("RGBA")
     # 枚数が多いので、濃淡を16段に減らして小さくする。画面の色の段より細かい
-    image.putalpha(correct(alpha[y0:y1, x0:x1]).point([round(v / 17) * 17 for v in range(256)]))
-    return image
+    levels = np.asarray(correct(alpha[y0:y1, x0:x1])) * fade[y0:y1, x0:x1]
+    return Image.fromarray((np.round(levels / 17) * 17).astype(np.uint8))
 
 
 def echo_boxes(face, i):
@@ -637,7 +669,7 @@ def ridgeline(folder):
     colors = ("#4cc9ff", "#8fe3ff", "#fff4d6")
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 1, 1, lambda x, y, v: gradient(colors, (y - 85) / 110))
+    write_colors(out, face, 1, 1, colors, lambda x, y, v, c: gradient(c, (y - 85) / 110))
     names, places = [], []
     for i, size in enumerate(SIZES):
         # 線の形は太字の数字から作り、どの太さでも同じものを使う。細い数字は太字の内側に収まる
@@ -648,11 +680,11 @@ def ridgeline(folder):
         cases += [(f"Left{h}{m}", 2, (h, 0, m, 0)) for h in range(3) for m in range(6)]
         cases += [(f"Right{h}{m}", 3, (0, h, 0, m)) for h in range(10) for m in range(10)]
         for name, side, digits in cases:
-            pixels, alpha = echoes(face, i, fields, digits)
+            alpha, fade = echoes(face, i, fields, digits)
             x0, y0, x1, y1 = boxes[side]
             ys, xs = np.nonzero(alpha[y0:y1, x0:x1] > 0.004)
             box = (x0 + int(xs.min()), y0 + int(ys.min()), x0 + int(xs.max()) + 1, y0 + int(ys.max()) + 1)
-            names.append(out.save(f"{name}{size}", echo_image(pixels, alpha, box)))
+            names.append(out.white(f"{name}{size}", echo_image(alpha, fade, box)))
             places.append(box[:2])
     out.const("ECHO_SET", len(names) // 3, "", "1つの大きさの輪郭線の数")
     out.const("ECHO_START", [0, 24, 84, 102], " as Array<Number>", "上、下、左、右の最初の番号")
@@ -672,9 +704,9 @@ def horizon(folder):
     """地平線が時の数字を横切る。上は空の色、下は白。"""
     face = Face((*BIG, (98, 116)), (98, 116), (0.105, 36 / 98))
 
-    def paint(x, y, v):
+    def paint(x, y, v, colors):
         level = HORIZONS[v % 2]
-        pixels = gradient(SKIES[v // 2], (y - 74) / (level + 5 - 74))
+        pixels = gradient(colors, (y - 74) / (level + 5 - 74))
         below = (y - level + (x - C) * HORIZON_TILT) * math.cos(math.radians(6))
         pixels[below > -3] = 0
         pixels[below >= 3] = 255
@@ -682,7 +714,7 @@ def horizon(folder):
 
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 1, 8, paint)
+    write_colors(out, face, 1, 8, lambda v: SKIES[v // 2], paint, 2)
     names, places = [], []
     for i, size in enumerate(SIZES):
         inner = 109 * face.scale(i)
@@ -696,6 +728,8 @@ def horizon(folder):
     out.picker("edge", names, "数字の外に出る地平線")
     out.table("LEVELS", [[round(C + (h - C) * face.scale(i)) for h in HORIZONS] for i in range(3)],
               "地平線の高さ。大きさごとに、時が太字のとき、それ以外のとき")
+    lines = ", ".join("0x" + stops[2][1:].upper() for stops, _ in PALETTES.values())
+    out.const("PALETTE_LINES", f"[{lines}]", " as Array<Number>", "選べる配色ごとの、地平線の色")
     out.close()
     write_launcher(folder, face, SKIES[0], SKIES[0][2])
 
@@ -714,8 +748,7 @@ def summit(folder):
         return list(zip(*points))
     ridges = [ridge(132, 13, 3), ridge(155, 12, 8), ridge(176, 10, 5, 20)]
 
-    def paint(x, y, v):
-        colors = SKIES[v]
+    def paint(x, y, v, colors):
         pixels = gradient(colors, (y - 75) / 75)
         for (xs, ys), white in zip(ridges, (0, 0.3, 0.62)):
             pixels[y >= np.interp(x, xs, ys)] = gradient((colors[0], "#ffffff"), white)
@@ -723,7 +756,7 @@ def summit(folder):
 
     out = Output(folder)
     write_digits(out, face, block_digit(face))
-    write_colors(out, face, 1, 4, paint)
+    write_colors(out, face, 1, 4, lambda v: SKIES[v], paint)
     out.close()
     write_launcher(folder, face, SKIES[0], SKIES[0][0])
 

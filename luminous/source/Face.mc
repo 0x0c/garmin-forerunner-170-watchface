@@ -11,6 +11,7 @@ module Face {
     const DATA = [false, false, false, false] as Array<Boolean>;
 
     class View extends FaceView {
+        private const BEAM_COLOR = 0xEAFFF2;
         private const ICON_COLOR = 0x7FE3C4;
         private const LIGHT_RADIUS = 176; // 光の中心が回る円の半径
 
@@ -70,7 +71,7 @@ module Face {
                     var left = x - Digits.GLOW_CENTER[0] + column * width - _left;
                     if (left < glow.getWidth() && left + width > 0) {
                         dc.drawBitmap(left, top, WatchUi.loadResource(
-                            Digits.glow(row * Digits.GLOW_COLUMNS + column)) as BitmapType);
+                            Digits.glow((_palette * Digits.GLOW_ROWS + row) * Digits.GLOW_COLUMNS + column)) as BitmapType);
                     }
                 }
             }
@@ -82,11 +83,12 @@ module Face {
 
         protected function drawBack(dc as Dc) as Void {
             (_ring as Ring).draw(dc);
-            dc.drawBitmap(_beamAt[0], _beamAt[1], _beam as BitmapType);
+            dc.drawBitmap2(_beamAt[0], _beamAt[1], _beam as BitmapType,
+                           {:tintColor => pick(Digits.PALETTE_LIGHTS, BEAM_COLOR)});
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, ICON_COLOR);
+            drawData(dc, CENTER, accent(ICON_COLOR));
         }
     }
 }

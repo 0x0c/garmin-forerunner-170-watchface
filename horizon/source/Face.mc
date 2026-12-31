@@ -37,12 +37,16 @@ module Face {
             return _sky * 2 + (isHourBold() ? 0 : 1);
         }
 
+        protected function paletteVariant() as Number {
+            return isHourBold() ? 0 : 1;
+        }
+
         protected function drawFront(dc as Dc) as Void {
             for (var i = 0; i < 2; i++) {
                 var at = Digits.EDGE_AT[_size * 2 + i];
-                dc.drawBitmap2(at[0], at[1] + _level, _edges[i], {:tintColor => LINE_COLORS[_sky]});
+                dc.drawBitmap2(at[0], at[1] + _level, _edges[i], {:tintColor => pick(Digits.PALETTE_LINES, LINE_COLORS[_sky])});
             }
-            drawData(dc, _level + 65, Sun.SKY_COLORS[_sky]);
+            drawData(dc, _level + 65, accent(Sun.SKY_COLORS[_sky]));
         }
     }
 }

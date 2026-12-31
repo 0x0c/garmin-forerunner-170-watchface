@@ -104,15 +104,44 @@ module Digits {
     // 縦に並ぶ数
     const GLOW_ROWS = 4;
 
-    // 光の絵。左上から横に並ぶ
+    // 光の絵。配色ごとに、左上から横に並ぶ
     function glow(i as Number) as ResourceId {
         switch (i / 10) {
             case 0:
                 return ([Rez.Drawables.Glow0x0, Rez.Drawables.Glow0x1, Rez.Drawables.Glow0x2, Rez.Drawables.Glow0x3, Rez.Drawables.Glow1x0,
                         Rez.Drawables.Glow1x1, Rez.Drawables.Glow1x2, Rez.Drawables.Glow1x3, Rez.Drawables.Glow2x0, Rez.Drawables.Glow2x1] as Array<ResourceId>)[i % 10];
-            default:
+            case 1:
                 return ([Rez.Drawables.Glow2x2, Rez.Drawables.Glow2x3, Rez.Drawables.Glow3x0, Rez.Drawables.Glow3x1, Rez.Drawables.Glow3x2,
-                        Rez.Drawables.Glow3x3] as Array<ResourceId>)[i % 10];
+                        Rez.Drawables.Glow3x3, Rez.Drawables.GlowOcean0x0, Rez.Drawables.GlowOcean0x1, Rez.Drawables.GlowOcean0x2, Rez.Drawables.GlowOcean0x3] as Array<ResourceId>)[i % 10];
+            case 2:
+                return ([Rez.Drawables.GlowOcean1x0, Rez.Drawables.GlowOcean1x1, Rez.Drawables.GlowOcean1x2, Rez.Drawables.GlowOcean1x3, Rez.Drawables.GlowOcean2x0,
+                        Rez.Drawables.GlowOcean2x1, Rez.Drawables.GlowOcean2x2, Rez.Drawables.GlowOcean2x3, Rez.Drawables.GlowOcean3x0, Rez.Drawables.GlowOcean3x1] as Array<ResourceId>)[i % 10];
+            case 3:
+                return ([Rez.Drawables.GlowOcean3x2, Rez.Drawables.GlowOcean3x3, Rez.Drawables.GlowAurora0x0, Rez.Drawables.GlowAurora0x1, Rez.Drawables.GlowAurora0x2,
+                        Rez.Drawables.GlowAurora0x3, Rez.Drawables.GlowAurora1x0, Rez.Drawables.GlowAurora1x1, Rez.Drawables.GlowAurora1x2, Rez.Drawables.GlowAurora1x3] as Array<ResourceId>)[i % 10];
+            case 4:
+                return ([Rez.Drawables.GlowAurora2x0, Rez.Drawables.GlowAurora2x1, Rez.Drawables.GlowAurora2x2, Rez.Drawables.GlowAurora2x3, Rez.Drawables.GlowAurora3x0,
+                        Rez.Drawables.GlowAurora3x1, Rez.Drawables.GlowAurora3x2, Rez.Drawables.GlowAurora3x3, Rez.Drawables.GlowForest0x0, Rez.Drawables.GlowForest0x1] as Array<ResourceId>)[i % 10];
+            case 5:
+                return ([Rez.Drawables.GlowForest0x2, Rez.Drawables.GlowForest0x3, Rez.Drawables.GlowForest1x0, Rez.Drawables.GlowForest1x1, Rez.Drawables.GlowForest1x2,
+                        Rez.Drawables.GlowForest1x3, Rez.Drawables.GlowForest2x0, Rez.Drawables.GlowForest2x1, Rez.Drawables.GlowForest2x2, Rez.Drawables.GlowForest2x3] as Array<ResourceId>)[i % 10];
+            case 6:
+                return ([Rez.Drawables.GlowForest3x0, Rez.Drawables.GlowForest3x1, Rez.Drawables.GlowForest3x2, Rez.Drawables.GlowForest3x3, Rez.Drawables.GlowFlame0x0,
+                        Rez.Drawables.GlowFlame0x1, Rez.Drawables.GlowFlame0x2, Rez.Drawables.GlowFlame0x3, Rez.Drawables.GlowFlame1x0, Rez.Drawables.GlowFlame1x1] as Array<ResourceId>)[i % 10];
+            case 7:
+                return ([Rez.Drawables.GlowFlame1x2, Rez.Drawables.GlowFlame1x3, Rez.Drawables.GlowFlame2x0, Rez.Drawables.GlowFlame2x1, Rez.Drawables.GlowFlame2x2,
+                        Rez.Drawables.GlowFlame2x3, Rez.Drawables.GlowFlame3x0, Rez.Drawables.GlowFlame3x1, Rez.Drawables.GlowFlame3x2, Rez.Drawables.GlowFlame3x3] as Array<ResourceId>)[i % 10];
+            case 8:
+                return ([Rez.Drawables.GlowSakura0x0, Rez.Drawables.GlowSakura0x1, Rez.Drawables.GlowSakura0x2, Rez.Drawables.GlowSakura0x3, Rez.Drawables.GlowSakura1x0,
+                        Rez.Drawables.GlowSakura1x1, Rez.Drawables.GlowSakura1x2, Rez.Drawables.GlowSakura1x3, Rez.Drawables.GlowSakura2x0, Rez.Drawables.GlowSakura2x1] as Array<ResourceId>)[i % 10];
+            case 9:
+                return ([Rez.Drawables.GlowSakura2x2, Rez.Drawables.GlowSakura2x3, Rez.Drawables.GlowSakura3x0, Rez.Drawables.GlowSakura3x1, Rez.Drawables.GlowSakura3x2,
+                        Rez.Drawables.GlowSakura3x3, Rez.Drawables.GlowMono0x0, Rez.Drawables.GlowMono0x1, Rez.Drawables.GlowMono0x2, Rez.Drawables.GlowMono0x3] as Array<ResourceId>)[i % 10];
+            case 10:
+                return ([Rez.Drawables.GlowMono1x0, Rez.Drawables.GlowMono1x1, Rez.Drawables.GlowMono1x2, Rez.Drawables.GlowMono1x3, Rez.Drawables.GlowMono2x0,
+                        Rez.Drawables.GlowMono2x1, Rez.Drawables.GlowMono2x2, Rez.Drawables.GlowMono2x3, Rez.Drawables.GlowMono3x0, Rez.Drawables.GlowMono3x1] as Array<ResourceId>)[i % 10];
+            default:
+                return ([Rez.Drawables.GlowMono3x2, Rez.Drawables.GlowMono3x3] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -138,6 +167,9 @@ module Digits {
                         Rez.Drawables.RingRight91, Rez.Drawables.RingLeft299, Rez.Drawables.RingRight299, Rez.Drawables.RingLeft358, Rez.Drawables.RingRight358] as Array<ResourceId>)[i % 10];
         }
     }
+
+    // 選べる配色ごとの、分を示す弧の色
+    const PALETTE_LIGHTS = [0xA8F5E6, 0x8DFF9A, 0xF0F27A, 0xFFE04A, 0xFFE0E6, 0xFFFFFF] as Array<Number>;
 
     // 分を示す弧の左上。分の順
     const BEAM_AT = [
@@ -226,4 +258,7 @@ module Digits {
                         Rez.Drawables.Beam55, Rez.Drawables.Beam56, Rez.Drawables.Beam57, Rez.Drawables.Beam58, Rez.Drawables.Beam59] as Array<ResourceId>)[i % 10];
         }
     }
+
+    // 選べる配色ごとの、アイコンの色
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
 }

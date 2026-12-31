@@ -92,8 +92,14 @@ module Digits {
         }
     }
 
-    // 色の画像の種類の数
-    const COLORS = 1;
+    // 1つの大きさの、色の画像の数
+    const COLORS = 7;
+
+    // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
+    const OWN_COLORS = 1;
+
+    // 選べる配色1つの、色の画像の数
+    const PALETTE_VARIANTS = 1;
 
     // 色の画像の左上。大きさの順
     const COLOR_AT = [
@@ -105,8 +111,14 @@ module Digits {
     // 大きさ * COLORS + 種類
     function color(i as Number) as ResourceId {
         switch (i / 10) {
+            case 0:
+                return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorOceanSmall0, Rez.Drawables.ColorAuroraSmall0, Rez.Drawables.ColorForestSmall0, Rez.Drawables.ColorFlameSmall0,
+                        Rez.Drawables.ColorSakuraSmall0, Rez.Drawables.ColorMonoSmall0, Rez.Drawables.ColorMedium0, Rez.Drawables.ColorOceanMedium0, Rez.Drawables.ColorAuroraMedium0] as Array<ResourceId>)[i % 10];
+            case 1:
+                return ([Rez.Drawables.ColorForestMedium0, Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0, Rez.Drawables.ColorLarge0,
+                        Rez.Drawables.ColorOceanLarge0, Rez.Drawables.ColorAuroraLarge0, Rez.Drawables.ColorForestLarge0, Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorMedium0, Rez.Drawables.ColorLarge0] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorMonoLarge0] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -126,7 +138,7 @@ module Digits {
         [95, 2],
     ] as Array<Array<Number>>;
 
-    // 何番目か * 6 + 塗った分の数
+    // (配色 * 12 + 何番目か) * 6 + 塗った分の数
     function sector(i as Number) as ResourceId {
         switch (i / 10) {
             case 0:
@@ -150,8 +162,140 @@ module Digits {
             case 6:
                 return ([Rez.Drawables.Sector10x0, Rez.Drawables.Sector10x1, Rez.Drawables.Sector10x2, Rez.Drawables.Sector10x3, Rez.Drawables.Sector10x4,
                         Rez.Drawables.Sector10x5, Rez.Drawables.Sector11x0, Rez.Drawables.Sector11x1, Rez.Drawables.Sector11x2, Rez.Drawables.Sector11x3] as Array<ResourceId>)[i % 10];
+            case 7:
+                return ([Rez.Drawables.Sector11x4, Rez.Drawables.Sector11x5, Rez.Drawables.SectorOcean0x0, Rez.Drawables.SectorOcean0x1, Rez.Drawables.SectorOcean0x2,
+                        Rez.Drawables.SectorOcean0x3, Rez.Drawables.SectorOcean0x4, Rez.Drawables.SectorOcean0x5, Rez.Drawables.SectorOcean1x0, Rez.Drawables.SectorOcean1x1] as Array<ResourceId>)[i % 10];
+            case 8:
+                return ([Rez.Drawables.SectorOcean1x2, Rez.Drawables.SectorOcean1x3, Rez.Drawables.SectorOcean1x4, Rez.Drawables.SectorOcean1x5, Rez.Drawables.SectorOcean2x0,
+                        Rez.Drawables.SectorOcean2x1, Rez.Drawables.SectorOcean2x2, Rez.Drawables.SectorOcean2x3, Rez.Drawables.SectorOcean2x4, Rez.Drawables.SectorOcean2x5] as Array<ResourceId>)[i % 10];
+            case 9:
+                return ([Rez.Drawables.SectorOcean3x0, Rez.Drawables.SectorOcean3x1, Rez.Drawables.SectorOcean3x2, Rez.Drawables.SectorOcean3x3, Rez.Drawables.SectorOcean3x4,
+                        Rez.Drawables.SectorOcean3x5, Rez.Drawables.SectorOcean4x0, Rez.Drawables.SectorOcean4x1, Rez.Drawables.SectorOcean4x2, Rez.Drawables.SectorOcean4x3] as Array<ResourceId>)[i % 10];
+            case 10:
+                return ([Rez.Drawables.SectorOcean4x4, Rez.Drawables.SectorOcean4x5, Rez.Drawables.SectorOcean5x0, Rez.Drawables.SectorOcean5x1, Rez.Drawables.SectorOcean5x2,
+                        Rez.Drawables.SectorOcean5x3, Rez.Drawables.SectorOcean5x4, Rez.Drawables.SectorOcean5x5, Rez.Drawables.SectorOcean6x0, Rez.Drawables.SectorOcean6x1] as Array<ResourceId>)[i % 10];
+            case 11:
+                return ([Rez.Drawables.SectorOcean6x2, Rez.Drawables.SectorOcean6x3, Rez.Drawables.SectorOcean6x4, Rez.Drawables.SectorOcean6x5, Rez.Drawables.SectorOcean7x0,
+                        Rez.Drawables.SectorOcean7x1, Rez.Drawables.SectorOcean7x2, Rez.Drawables.SectorOcean7x3, Rez.Drawables.SectorOcean7x4, Rez.Drawables.SectorOcean7x5] as Array<ResourceId>)[i % 10];
+            case 12:
+                return ([Rez.Drawables.SectorOcean8x0, Rez.Drawables.SectorOcean8x1, Rez.Drawables.SectorOcean8x2, Rez.Drawables.SectorOcean8x3, Rez.Drawables.SectorOcean8x4,
+                        Rez.Drawables.SectorOcean8x5, Rez.Drawables.SectorOcean9x0, Rez.Drawables.SectorOcean9x1, Rez.Drawables.SectorOcean9x2, Rez.Drawables.SectorOcean9x3] as Array<ResourceId>)[i % 10];
+            case 13:
+                return ([Rez.Drawables.SectorOcean9x4, Rez.Drawables.SectorOcean9x5, Rez.Drawables.SectorOcean10x0, Rez.Drawables.SectorOcean10x1, Rez.Drawables.SectorOcean10x2,
+                        Rez.Drawables.SectorOcean10x3, Rez.Drawables.SectorOcean10x4, Rez.Drawables.SectorOcean10x5, Rez.Drawables.SectorOcean11x0, Rez.Drawables.SectorOcean11x1] as Array<ResourceId>)[i % 10];
+            case 14:
+                return ([Rez.Drawables.SectorOcean11x2, Rez.Drawables.SectorOcean11x3, Rez.Drawables.SectorOcean11x4, Rez.Drawables.SectorOcean11x5, Rez.Drawables.SectorAurora0x0,
+                        Rez.Drawables.SectorAurora0x1, Rez.Drawables.SectorAurora0x2, Rez.Drawables.SectorAurora0x3, Rez.Drawables.SectorAurora0x4, Rez.Drawables.SectorAurora0x5] as Array<ResourceId>)[i % 10];
+            case 15:
+                return ([Rez.Drawables.SectorAurora1x0, Rez.Drawables.SectorAurora1x1, Rez.Drawables.SectorAurora1x2, Rez.Drawables.SectorAurora1x3, Rez.Drawables.SectorAurora1x4,
+                        Rez.Drawables.SectorAurora1x5, Rez.Drawables.SectorAurora2x0, Rez.Drawables.SectorAurora2x1, Rez.Drawables.SectorAurora2x2, Rez.Drawables.SectorAurora2x3] as Array<ResourceId>)[i % 10];
+            case 16:
+                return ([Rez.Drawables.SectorAurora2x4, Rez.Drawables.SectorAurora2x5, Rez.Drawables.SectorAurora3x0, Rez.Drawables.SectorAurora3x1, Rez.Drawables.SectorAurora3x2,
+                        Rez.Drawables.SectorAurora3x3, Rez.Drawables.SectorAurora3x4, Rez.Drawables.SectorAurora3x5, Rez.Drawables.SectorAurora4x0, Rez.Drawables.SectorAurora4x1] as Array<ResourceId>)[i % 10];
+            case 17:
+                return ([Rez.Drawables.SectorAurora4x2, Rez.Drawables.SectorAurora4x3, Rez.Drawables.SectorAurora4x4, Rez.Drawables.SectorAurora4x5, Rez.Drawables.SectorAurora5x0,
+                        Rez.Drawables.SectorAurora5x1, Rez.Drawables.SectorAurora5x2, Rez.Drawables.SectorAurora5x3, Rez.Drawables.SectorAurora5x4, Rez.Drawables.SectorAurora5x5] as Array<ResourceId>)[i % 10];
+            case 18:
+                return ([Rez.Drawables.SectorAurora6x0, Rez.Drawables.SectorAurora6x1, Rez.Drawables.SectorAurora6x2, Rez.Drawables.SectorAurora6x3, Rez.Drawables.SectorAurora6x4,
+                        Rez.Drawables.SectorAurora6x5, Rez.Drawables.SectorAurora7x0, Rez.Drawables.SectorAurora7x1, Rez.Drawables.SectorAurora7x2, Rez.Drawables.SectorAurora7x3] as Array<ResourceId>)[i % 10];
+            case 19:
+                return ([Rez.Drawables.SectorAurora7x4, Rez.Drawables.SectorAurora7x5, Rez.Drawables.SectorAurora8x0, Rez.Drawables.SectorAurora8x1, Rez.Drawables.SectorAurora8x2,
+                        Rez.Drawables.SectorAurora8x3, Rez.Drawables.SectorAurora8x4, Rez.Drawables.SectorAurora8x5, Rez.Drawables.SectorAurora9x0, Rez.Drawables.SectorAurora9x1] as Array<ResourceId>)[i % 10];
+            case 20:
+                return ([Rez.Drawables.SectorAurora9x2, Rez.Drawables.SectorAurora9x3, Rez.Drawables.SectorAurora9x4, Rez.Drawables.SectorAurora9x5, Rez.Drawables.SectorAurora10x0,
+                        Rez.Drawables.SectorAurora10x1, Rez.Drawables.SectorAurora10x2, Rez.Drawables.SectorAurora10x3, Rez.Drawables.SectorAurora10x4, Rez.Drawables.SectorAurora10x5] as Array<ResourceId>)[i % 10];
+            case 21:
+                return ([Rez.Drawables.SectorAurora11x0, Rez.Drawables.SectorAurora11x1, Rez.Drawables.SectorAurora11x2, Rez.Drawables.SectorAurora11x3, Rez.Drawables.SectorAurora11x4,
+                        Rez.Drawables.SectorAurora11x5, Rez.Drawables.SectorForest0x0, Rez.Drawables.SectorForest0x1, Rez.Drawables.SectorForest0x2, Rez.Drawables.SectorForest0x3] as Array<ResourceId>)[i % 10];
+            case 22:
+                return ([Rez.Drawables.SectorForest0x4, Rez.Drawables.SectorForest0x5, Rez.Drawables.SectorForest1x0, Rez.Drawables.SectorForest1x1, Rez.Drawables.SectorForest1x2,
+                        Rez.Drawables.SectorForest1x3, Rez.Drawables.SectorForest1x4, Rez.Drawables.SectorForest1x5, Rez.Drawables.SectorForest2x0, Rez.Drawables.SectorForest2x1] as Array<ResourceId>)[i % 10];
+            case 23:
+                return ([Rez.Drawables.SectorForest2x2, Rez.Drawables.SectorForest2x3, Rez.Drawables.SectorForest2x4, Rez.Drawables.SectorForest2x5, Rez.Drawables.SectorForest3x0,
+                        Rez.Drawables.SectorForest3x1, Rez.Drawables.SectorForest3x2, Rez.Drawables.SectorForest3x3, Rez.Drawables.SectorForest3x4, Rez.Drawables.SectorForest3x5] as Array<ResourceId>)[i % 10];
+            case 24:
+                return ([Rez.Drawables.SectorForest4x0, Rez.Drawables.SectorForest4x1, Rez.Drawables.SectorForest4x2, Rez.Drawables.SectorForest4x3, Rez.Drawables.SectorForest4x4,
+                        Rez.Drawables.SectorForest4x5, Rez.Drawables.SectorForest5x0, Rez.Drawables.SectorForest5x1, Rez.Drawables.SectorForest5x2, Rez.Drawables.SectorForest5x3] as Array<ResourceId>)[i % 10];
+            case 25:
+                return ([Rez.Drawables.SectorForest5x4, Rez.Drawables.SectorForest5x5, Rez.Drawables.SectorForest6x0, Rez.Drawables.SectorForest6x1, Rez.Drawables.SectorForest6x2,
+                        Rez.Drawables.SectorForest6x3, Rez.Drawables.SectorForest6x4, Rez.Drawables.SectorForest6x5, Rez.Drawables.SectorForest7x0, Rez.Drawables.SectorForest7x1] as Array<ResourceId>)[i % 10];
+            case 26:
+                return ([Rez.Drawables.SectorForest7x2, Rez.Drawables.SectorForest7x3, Rez.Drawables.SectorForest7x4, Rez.Drawables.SectorForest7x5, Rez.Drawables.SectorForest8x0,
+                        Rez.Drawables.SectorForest8x1, Rez.Drawables.SectorForest8x2, Rez.Drawables.SectorForest8x3, Rez.Drawables.SectorForest8x4, Rez.Drawables.SectorForest8x5] as Array<ResourceId>)[i % 10];
+            case 27:
+                return ([Rez.Drawables.SectorForest9x0, Rez.Drawables.SectorForest9x1, Rez.Drawables.SectorForest9x2, Rez.Drawables.SectorForest9x3, Rez.Drawables.SectorForest9x4,
+                        Rez.Drawables.SectorForest9x5, Rez.Drawables.SectorForest10x0, Rez.Drawables.SectorForest10x1, Rez.Drawables.SectorForest10x2, Rez.Drawables.SectorForest10x3] as Array<ResourceId>)[i % 10];
+            case 28:
+                return ([Rez.Drawables.SectorForest10x4, Rez.Drawables.SectorForest10x5, Rez.Drawables.SectorForest11x0, Rez.Drawables.SectorForest11x1, Rez.Drawables.SectorForest11x2,
+                        Rez.Drawables.SectorForest11x3, Rez.Drawables.SectorForest11x4, Rez.Drawables.SectorForest11x5, Rez.Drawables.SectorFlame0x0, Rez.Drawables.SectorFlame0x1] as Array<ResourceId>)[i % 10];
+            case 29:
+                return ([Rez.Drawables.SectorFlame0x2, Rez.Drawables.SectorFlame0x3, Rez.Drawables.SectorFlame0x4, Rez.Drawables.SectorFlame0x5, Rez.Drawables.SectorFlame1x0,
+                        Rez.Drawables.SectorFlame1x1, Rez.Drawables.SectorFlame1x2, Rez.Drawables.SectorFlame1x3, Rez.Drawables.SectorFlame1x4, Rez.Drawables.SectorFlame1x5] as Array<ResourceId>)[i % 10];
+            case 30:
+                return ([Rez.Drawables.SectorFlame2x0, Rez.Drawables.SectorFlame2x1, Rez.Drawables.SectorFlame2x2, Rez.Drawables.SectorFlame2x3, Rez.Drawables.SectorFlame2x4,
+                        Rez.Drawables.SectorFlame2x5, Rez.Drawables.SectorFlame3x0, Rez.Drawables.SectorFlame3x1, Rez.Drawables.SectorFlame3x2, Rez.Drawables.SectorFlame3x3] as Array<ResourceId>)[i % 10];
+            case 31:
+                return ([Rez.Drawables.SectorFlame3x4, Rez.Drawables.SectorFlame3x5, Rez.Drawables.SectorFlame4x0, Rez.Drawables.SectorFlame4x1, Rez.Drawables.SectorFlame4x2,
+                        Rez.Drawables.SectorFlame4x3, Rez.Drawables.SectorFlame4x4, Rez.Drawables.SectorFlame4x5, Rez.Drawables.SectorFlame5x0, Rez.Drawables.SectorFlame5x1] as Array<ResourceId>)[i % 10];
+            case 32:
+                return ([Rez.Drawables.SectorFlame5x2, Rez.Drawables.SectorFlame5x3, Rez.Drawables.SectorFlame5x4, Rez.Drawables.SectorFlame5x5, Rez.Drawables.SectorFlame6x0,
+                        Rez.Drawables.SectorFlame6x1, Rez.Drawables.SectorFlame6x2, Rez.Drawables.SectorFlame6x3, Rez.Drawables.SectorFlame6x4, Rez.Drawables.SectorFlame6x5] as Array<ResourceId>)[i % 10];
+            case 33:
+                return ([Rez.Drawables.SectorFlame7x0, Rez.Drawables.SectorFlame7x1, Rez.Drawables.SectorFlame7x2, Rez.Drawables.SectorFlame7x3, Rez.Drawables.SectorFlame7x4,
+                        Rez.Drawables.SectorFlame7x5, Rez.Drawables.SectorFlame8x0, Rez.Drawables.SectorFlame8x1, Rez.Drawables.SectorFlame8x2, Rez.Drawables.SectorFlame8x3] as Array<ResourceId>)[i % 10];
+            case 34:
+                return ([Rez.Drawables.SectorFlame8x4, Rez.Drawables.SectorFlame8x5, Rez.Drawables.SectorFlame9x0, Rez.Drawables.SectorFlame9x1, Rez.Drawables.SectorFlame9x2,
+                        Rez.Drawables.SectorFlame9x3, Rez.Drawables.SectorFlame9x4, Rez.Drawables.SectorFlame9x5, Rez.Drawables.SectorFlame10x0, Rez.Drawables.SectorFlame10x1] as Array<ResourceId>)[i % 10];
+            case 35:
+                return ([Rez.Drawables.SectorFlame10x2, Rez.Drawables.SectorFlame10x3, Rez.Drawables.SectorFlame10x4, Rez.Drawables.SectorFlame10x5, Rez.Drawables.SectorFlame11x0,
+                        Rez.Drawables.SectorFlame11x1, Rez.Drawables.SectorFlame11x2, Rez.Drawables.SectorFlame11x3, Rez.Drawables.SectorFlame11x4, Rez.Drawables.SectorFlame11x5] as Array<ResourceId>)[i % 10];
+            case 36:
+                return ([Rez.Drawables.SectorSakura0x0, Rez.Drawables.SectorSakura0x1, Rez.Drawables.SectorSakura0x2, Rez.Drawables.SectorSakura0x3, Rez.Drawables.SectorSakura0x4,
+                        Rez.Drawables.SectorSakura0x5, Rez.Drawables.SectorSakura1x0, Rez.Drawables.SectorSakura1x1, Rez.Drawables.SectorSakura1x2, Rez.Drawables.SectorSakura1x3] as Array<ResourceId>)[i % 10];
+            case 37:
+                return ([Rez.Drawables.SectorSakura1x4, Rez.Drawables.SectorSakura1x5, Rez.Drawables.SectorSakura2x0, Rez.Drawables.SectorSakura2x1, Rez.Drawables.SectorSakura2x2,
+                        Rez.Drawables.SectorSakura2x3, Rez.Drawables.SectorSakura2x4, Rez.Drawables.SectorSakura2x5, Rez.Drawables.SectorSakura3x0, Rez.Drawables.SectorSakura3x1] as Array<ResourceId>)[i % 10];
+            case 38:
+                return ([Rez.Drawables.SectorSakura3x2, Rez.Drawables.SectorSakura3x3, Rez.Drawables.SectorSakura3x4, Rez.Drawables.SectorSakura3x5, Rez.Drawables.SectorSakura4x0,
+                        Rez.Drawables.SectorSakura4x1, Rez.Drawables.SectorSakura4x2, Rez.Drawables.SectorSakura4x3, Rez.Drawables.SectorSakura4x4, Rez.Drawables.SectorSakura4x5] as Array<ResourceId>)[i % 10];
+            case 39:
+                return ([Rez.Drawables.SectorSakura5x0, Rez.Drawables.SectorSakura5x1, Rez.Drawables.SectorSakura5x2, Rez.Drawables.SectorSakura5x3, Rez.Drawables.SectorSakura5x4,
+                        Rez.Drawables.SectorSakura5x5, Rez.Drawables.SectorSakura6x0, Rez.Drawables.SectorSakura6x1, Rez.Drawables.SectorSakura6x2, Rez.Drawables.SectorSakura6x3] as Array<ResourceId>)[i % 10];
+            case 40:
+                return ([Rez.Drawables.SectorSakura6x4, Rez.Drawables.SectorSakura6x5, Rez.Drawables.SectorSakura7x0, Rez.Drawables.SectorSakura7x1, Rez.Drawables.SectorSakura7x2,
+                        Rez.Drawables.SectorSakura7x3, Rez.Drawables.SectorSakura7x4, Rez.Drawables.SectorSakura7x5, Rez.Drawables.SectorSakura8x0, Rez.Drawables.SectorSakura8x1] as Array<ResourceId>)[i % 10];
+            case 41:
+                return ([Rez.Drawables.SectorSakura8x2, Rez.Drawables.SectorSakura8x3, Rez.Drawables.SectorSakura8x4, Rez.Drawables.SectorSakura8x5, Rez.Drawables.SectorSakura9x0,
+                        Rez.Drawables.SectorSakura9x1, Rez.Drawables.SectorSakura9x2, Rez.Drawables.SectorSakura9x3, Rez.Drawables.SectorSakura9x4, Rez.Drawables.SectorSakura9x5] as Array<ResourceId>)[i % 10];
+            case 42:
+                return ([Rez.Drawables.SectorSakura10x0, Rez.Drawables.SectorSakura10x1, Rez.Drawables.SectorSakura10x2, Rez.Drawables.SectorSakura10x3, Rez.Drawables.SectorSakura10x4,
+                        Rez.Drawables.SectorSakura10x5, Rez.Drawables.SectorSakura11x0, Rez.Drawables.SectorSakura11x1, Rez.Drawables.SectorSakura11x2, Rez.Drawables.SectorSakura11x3] as Array<ResourceId>)[i % 10];
+            case 43:
+                return ([Rez.Drawables.SectorSakura11x4, Rez.Drawables.SectorSakura11x5, Rez.Drawables.SectorMono0x0, Rez.Drawables.SectorMono0x1, Rez.Drawables.SectorMono0x2,
+                        Rez.Drawables.SectorMono0x3, Rez.Drawables.SectorMono0x4, Rez.Drawables.SectorMono0x5, Rez.Drawables.SectorMono1x0, Rez.Drawables.SectorMono1x1] as Array<ResourceId>)[i % 10];
+            case 44:
+                return ([Rez.Drawables.SectorMono1x2, Rez.Drawables.SectorMono1x3, Rez.Drawables.SectorMono1x4, Rez.Drawables.SectorMono1x5, Rez.Drawables.SectorMono2x0,
+                        Rez.Drawables.SectorMono2x1, Rez.Drawables.SectorMono2x2, Rez.Drawables.SectorMono2x3, Rez.Drawables.SectorMono2x4, Rez.Drawables.SectorMono2x5] as Array<ResourceId>)[i % 10];
+            case 45:
+                return ([Rez.Drawables.SectorMono3x0, Rez.Drawables.SectorMono3x1, Rez.Drawables.SectorMono3x2, Rez.Drawables.SectorMono3x3, Rez.Drawables.SectorMono3x4,
+                        Rez.Drawables.SectorMono3x5, Rez.Drawables.SectorMono4x0, Rez.Drawables.SectorMono4x1, Rez.Drawables.SectorMono4x2, Rez.Drawables.SectorMono4x3] as Array<ResourceId>)[i % 10];
+            case 46:
+                return ([Rez.Drawables.SectorMono4x4, Rez.Drawables.SectorMono4x5, Rez.Drawables.SectorMono5x0, Rez.Drawables.SectorMono5x1, Rez.Drawables.SectorMono5x2,
+                        Rez.Drawables.SectorMono5x3, Rez.Drawables.SectorMono5x4, Rez.Drawables.SectorMono5x5, Rez.Drawables.SectorMono6x0, Rez.Drawables.SectorMono6x1] as Array<ResourceId>)[i % 10];
+            case 47:
+                return ([Rez.Drawables.SectorMono6x2, Rez.Drawables.SectorMono6x3, Rez.Drawables.SectorMono6x4, Rez.Drawables.SectorMono6x5, Rez.Drawables.SectorMono7x0,
+                        Rez.Drawables.SectorMono7x1, Rez.Drawables.SectorMono7x2, Rez.Drawables.SectorMono7x3, Rez.Drawables.SectorMono7x4, Rez.Drawables.SectorMono7x5] as Array<ResourceId>)[i % 10];
+            case 48:
+                return ([Rez.Drawables.SectorMono8x0, Rez.Drawables.SectorMono8x1, Rez.Drawables.SectorMono8x2, Rez.Drawables.SectorMono8x3, Rez.Drawables.SectorMono8x4,
+                        Rez.Drawables.SectorMono8x5, Rez.Drawables.SectorMono9x0, Rez.Drawables.SectorMono9x1, Rez.Drawables.SectorMono9x2, Rez.Drawables.SectorMono9x3] as Array<ResourceId>)[i % 10];
+            case 49:
+                return ([Rez.Drawables.SectorMono9x4, Rez.Drawables.SectorMono9x5, Rez.Drawables.SectorMono10x0, Rez.Drawables.SectorMono10x1, Rez.Drawables.SectorMono10x2,
+                        Rez.Drawables.SectorMono10x3, Rez.Drawables.SectorMono10x4, Rez.Drawables.SectorMono10x5, Rez.Drawables.SectorMono11x0, Rez.Drawables.SectorMono11x1] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.Sector11x4, Rez.Drawables.Sector11x5] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.SectorMono11x2, Rez.Drawables.SectorMono11x3, Rez.Drawables.SectorMono11x4, Rez.Drawables.SectorMono11x5] as Array<ResourceId>)[i % 10];
         }
     }
+
+    // 選べる配色ごとの、アイコンの色
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
 }

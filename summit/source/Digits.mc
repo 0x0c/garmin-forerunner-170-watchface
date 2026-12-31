@@ -119,8 +119,14 @@ module Digits {
         }
     }
 
-    // 色の画像の種類の数
-    const COLORS = 4;
+    // 1つの大きさの、色の画像の数
+    const COLORS = 10;
+
+    // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
+    const OWN_COLORS = 4;
+
+    // 選べる配色1つの、色の画像の数
+    const PALETTE_VARIANTS = 1;
 
     // 色の画像の左上。大きさの順
     const COLOR_AT = [
@@ -133,10 +139,17 @@ module Digits {
     function color(i as Number) as ResourceId {
         switch (i / 10) {
             case 0:
-                return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorSmall1, Rez.Drawables.ColorSmall2, Rez.Drawables.ColorSmall3, Rez.Drawables.ColorMedium0,
-                        Rez.Drawables.ColorMedium1, Rez.Drawables.ColorMedium2, Rez.Drawables.ColorMedium3, Rez.Drawables.ColorLarge0, Rez.Drawables.ColorLarge1] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorSmall1, Rez.Drawables.ColorSmall2, Rez.Drawables.ColorSmall3, Rez.Drawables.ColorOceanSmall0,
+                        Rez.Drawables.ColorAuroraSmall0, Rez.Drawables.ColorForestSmall0, Rez.Drawables.ColorFlameSmall0, Rez.Drawables.ColorSakuraSmall0, Rez.Drawables.ColorMonoSmall0] as Array<ResourceId>)[i % 10];
+            case 1:
+                return ([Rez.Drawables.ColorMedium0, Rez.Drawables.ColorMedium1, Rez.Drawables.ColorMedium2, Rez.Drawables.ColorMedium3, Rez.Drawables.ColorOceanMedium0,
+                        Rez.Drawables.ColorAuroraMedium0, Rez.Drawables.ColorForestMedium0, Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.ColorLarge2, Rez.Drawables.ColorLarge3] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorLarge0, Rez.Drawables.ColorLarge1, Rez.Drawables.ColorLarge2, Rez.Drawables.ColorLarge3, Rez.Drawables.ColorOceanLarge0,
+                        Rez.Drawables.ColorAuroraLarge0, Rez.Drawables.ColorForestLarge0, Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0, Rez.Drawables.ColorMonoLarge0] as Array<ResourceId>)[i % 10];
         }
     }
+
+    // 選べる配色ごとの、アイコンの色
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
 }

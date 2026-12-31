@@ -22,6 +22,7 @@ class FaceView extends WatchUi.WatchFace {
 
     protected var _size as Number = -1;
     protected var _weight as Number = -1;
+    protected var _palette as Number = DigitSettings.ORIGINAL;
     protected var _dx as Number = 0; // 数字全体を画面の中央からずらす量
     protected var _dy as Number = 0;
     protected var _tint as Number? = null; // 白い数字を別の色で置くときの色
@@ -59,9 +60,11 @@ class FaceView extends WatchUi.WatchFace {
     function onShow() as Void {
         var size = DigitSettings.size();
         var weight = DigitSettings.weight();
-        if (size != _size || weight != _weight) {
+        var palette = DigitSettings.palette();
+        if (size != _size || weight != _weight || palette != _palette) {
             _size = size;
             _weight = weight;
+            _palette = palette;
             _minute = -1;
         }
         _data.reload();
@@ -160,6 +163,15 @@ class FaceView extends WatchUi.WatchFace {
             return hour;
         }
         return hour % 12 == 0 ? 12 : hour % 12;
+    }
+
+    // 配色を選んでいればその色、選んでいなければ元の色
+    protected function accent(original as Number) as Number {
+        return pick(Digits.PALETTE_COLORS, original);
+    }
+
+    protected function pick(colors as Array<Number>, original as Number) as Number {
+        return _palette == DigitSettings.ORIGINAL ? original : colors[_palette - 1];
     }
 
     protected function isHourBold() as Boolean {

@@ -30,7 +30,7 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, Sun.SKY_COLORS[_sky]);
+            drawData(dc, CENTER, accent(Sun.SKY_COLORS[_sky]));
         }
     }
 }

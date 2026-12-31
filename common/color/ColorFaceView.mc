@@ -11,13 +11,19 @@ class ColorFaceView extends FaceView {
         FaceView.initialize();
     }
 
-    // 色の画像の種類
+    // 元の色での、色の画像の種類
     protected function colorVariant() as Number {
         return 0;
     }
 
+    // 選べる配色での種類。1つの配色に画像が何枚かある文字盤だけが上書きする
+    protected function paletteVariant() as Number {
+        return 0;
+    }
+
     protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
-        var index = _size * Digits.COLORS + colorVariant();
+        var index = _size * Digits.COLORS + (_palette == DigitSettings.ORIGINAL ? colorVariant()
+            : Digits.OWN_COLORS + (_palette - 1) * Digits.PALETTE_VARIANTS + paletteVariant());
         if (index != _index) {
             _index = index;
             _color = WatchUi.loadResource(Digits.color(index)) as BitmapType;

@@ -181,6 +181,24 @@
     <bitmap id="LineBoldLarge8" filename="LineBoldLarge8.png" packingFormat="png"/>
     <bitmap id="LineBoldLarge9" filename="LineBoldLarge9.png" packingFormat="png"/>
     <bitmap id="ColorSmall0" filename="ColorSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanSmall0" filename="ColorOceanSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraSmall0" filename="ColorAuroraSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestSmall0" filename="ColorForestSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameSmall0" filename="ColorFlameSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraSmall0" filename="ColorSakuraSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoSmall0" filename="ColorMonoSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanMedium0" filename="ColorOceanMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraMedium0" filename="ColorAuroraMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestMedium0" filename="ColorForestMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameMedium0" filename="ColorFlameMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraMedium0" filename="ColorSakuraMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoMedium0" filename="ColorMonoMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorOceanLarge0" filename="ColorOceanLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorAuroraLarge0" filename="ColorAuroraLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorForestLarge0" filename="ColorForestLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorFlameLarge0" filename="ColorFlameLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSakuraLarge0" filename="ColorSakuraLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorMonoLarge0" filename="ColorMonoLarge0.png" packingFormat="default" dithering="none"/>
 </drawables>

@@ -33,7 +33,7 @@ module Face {
             _dx = Math.round(-12 * Math.sin(angle) - side * 10).toNumber();
             _dy = Math.round(12 * Math.cos(angle)).toNumber();
             _dataX = CENTER + _dx + side * 127;
-            _wave = WatchUi.loadResource(Digits.wave(minute)) as BitmapType;
+            _wave = WatchUi.loadResource(Digits.wave(_palette * 60 + minute)) as BitmapType;
             _waveAt = Digits.WAVE_AT[minute];
             ColorFaceView.onMinute(hour, minute, newHour);
         }
@@ -44,13 +44,14 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
+            var color = accent(ICON_COLOR);
             // 片方だけのときは、縦の中央に置く
             var both = _data.isShown(DataSettings.HEART) && _data.isShown(DataSettings.STEPS);
-            _data.draw(dc, DataSettings.HEART, _dataX, CENTER + _dy - (both ? 28 : 0), ICON_COLOR,
+            _data.draw(dc, DataSettings.HEART, _dataX, CENTER + _dy - (both ? 28 : 0), color,
                        Graphics.COLOR_WHITE);
-            _data.draw(dc, DataSettings.STEPS, _dataX, CENTER + _dy + (both ? 30 : 0), ICON_COLOR,
+            _data.draw(dc, DataSettings.STEPS, _dataX, CENTER + _dy + (both ? 30 : 0), color,
                        Graphics.COLOR_WHITE);
-            drawDateAndBattery(dc, ICON_COLOR);
+            drawDateAndBattery(dc, color);
         }
     }
 }

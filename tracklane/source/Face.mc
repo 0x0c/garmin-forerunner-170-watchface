@@ -17,7 +17,7 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, ICON_COLOR);
+            drawData(dc, CENTER, accent(ICON_COLOR));
         }
     }
 }

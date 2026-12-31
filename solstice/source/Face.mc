@@ -84,7 +84,7 @@ module Face {
 
             var day = newBlock();
             var dayDc = day.getDc();
-            dayDc.setColor(DAY_COLOR, DAY_COLOR);
+            dayDc.setColor(accent(DAY_COLOR), accent(DAY_COLOR));
             dayDc.clear();
             _tint = Graphics.COLOR_BLACK;
             drawPlain(dayDc);
@@ -110,7 +110,7 @@ module Face {
 
         protected function drawBack(dc as Dc) as Void {
             dc.setAntiAlias(true);
-            dc.setColor(DAY_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(accent(DAY_COLOR), Graphics.COLOR_TRANSPARENT);
             dc.fillPolygon([[0, 0], [2 * CENTER, 0], [2 * CENTER, _rightY], [0, _leftY]]);
         }
 
@@ -162,7 +162,7 @@ module Face {
 
         private function drawSide(dc as Dc, item as Number, x as Number, y as Number,
                                   inDay as Boolean) as Void {
-            _data.draw(dc, item, x, y, inDay ? Graphics.COLOR_BLACK : DAY_COLOR,
+            _data.draw(dc, item, x, y, inDay ? Graphics.COLOR_BLACK : accent(DAY_COLOR),
                        inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE);
         }
     }
