@@ -2,7 +2,7 @@
 
 Ten Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Daybreak around sunrise, by day, around sunset and at night](docs/images/daybreak.png)
+![Fourteen screens: all ten faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
 
 ## Watch faces
 
@@ -32,7 +32,7 @@ An earlier version of Daybreak has been checked on a real Forerunner 170. The cu
 ### About the pictures
 
 - **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
-- **Drawings**: every picture of Daybreak. They use the same shapes and colors as the face, with sample values for heart rate and steps.
+- **Drawings**: the picture at the top and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The picture at the top is put together from the images that go on the watch.
 
 ## Settings
 
@@ -76,6 +76,8 @@ Digit color starts as Standard, and the date and battery start hidden. The rest 
 | `solstice` | Large | Bold | Shown |
 
 ## Daybreak in detail
+
+![Daybreak around sunrise, by day, around sunset and at night](docs/images/daybreak.png)
 
 - **Sky colors**: In the Standard color, the hour digits change around sunrise, by day, around sunset and at night.
 - **Day ring**: One turn is 24 hours, with noon at the top. Ticks are warm and long from sunrise to sunset, and blue and short for the rest. The white dot marks the current time.
@@ -178,6 +180,12 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `make_data_icons.py` | Icons for heart rate, steps, weekday and battery |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The six extra colors, used by every face |
+
+`make digits` does not redraw the picture at the top of this README. To change it, edit the list of screens in `tools/make_variations.py` and run the script.
+
+```bash
+python3 tools/make_variations.py
+```
 
 The Nagare digits come from the finished images in `tools/nagare/`.
 
