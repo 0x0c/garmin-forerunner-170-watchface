@@ -9,6 +9,7 @@ class DayApp extends Application.AppBase {
         AppBase.initialize();
         DigitSettings.hasShapes = true;
         DigitSettings.hasSlants = true;
+        DigitSettings.hasPalettes = true;
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {

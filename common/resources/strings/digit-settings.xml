@@ -9,6 +9,14 @@
     <string id="SlantTitle">Digit slant</string>
     <string id="SlantSlanted">Slanted</string>
     <string id="SlantUpright">Upright</string>
+    <string id="PaletteTitle">Digit color</string>
+    <string id="PaletteOriginal">Standard</string>
+    <string id="PaletteOcean">Ocean</string>
+    <string id="PaletteAurora">Aurora</string>
+    <string id="PaletteForest">Forest</string>
+    <string id="PaletteFlame">Flame</string>
+    <string id="PaletteSakura">Sakura</string>
+    <string id="PaletteMono">Mono</string>
     <string id="SizeTitle">Digit size</string>
     <string id="SizeSmall">Small</string>
     <string id="SizeMedium">Medium</string>

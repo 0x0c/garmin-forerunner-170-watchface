@@ -28,6 +28,7 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageChops, ImageColor, ImageDraw
 
 import digit_shapes
+from palettes import PALETTES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FACE = os.path.join(HERE, "..", "day")
@@ -351,8 +352,9 @@ def main():
     names = [name for _, digits in lists for name in digits]
     sky_lists = []
     for size, (W, H) in SIZES.items():
-        skies = [f"Sky{sky_name}{size}" for sky_name in SKIES]
-        for sky_image, colors in zip(skies, SKIES.values()):
+        gradients = {**SKIES, **{name: stops for name, (stops, _) in PALETTES.items()}}
+        skies = [f"Sky{sky_name}{size}" for sky_name in gradients]
+        for sky_image, colors in zip(skies, gradients.values()):
             sky(colors, W, H).save(os.path.join(IMAGES, sky_image + ".png"), optimize=True)
         names += skies
         sky_lists.append(skies)
@@ -388,10 +390,12 @@ def main():
                 f.write(",\n" if k + 2 < len(digits) else "\n")
             f.write("                ];\n")
         f.write("        }\n        return [];\n    }\n\n"
-                "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順\n    const SKIES = [\n")
+                "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順、続けて配色の順\n    const SKIES = [\n")
         for skies in sky_lists:
             f.write("        [" + ", ".join(f"Rez.Drawables.{s}" for s in skies) + "],\n")
-        f.write("    ] as Array<Array<ResourceId>>;\n\n"
+        f.write("    ] as Array<Array<ResourceId>>;\n\n    // 配色ごとの、アイコンの色\n    const PALETTE_COLORS = ["
+                + ", ".join("0x" + icon[1:].upper() for _, icon in PALETTES.values())
+                + "] as Array<Number>;\n\n"
                 "    // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる\n    const RINGS = [\n")
         for side in ("Left", "Right"):
             for kind in TICK_LENGTHS:
