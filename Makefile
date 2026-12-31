@@ -34,7 +34,7 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 #
-# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice
+# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice pulse isoline stride
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
 HERE    := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))

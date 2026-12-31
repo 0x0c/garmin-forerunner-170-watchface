@@ -20,6 +20,7 @@ import math
 import multiprocessing
 import os
 import random
+import re
 import shutil
 import sys
 
@@ -35,6 +36,7 @@ C = SCREEN / 2
 WEIGHTS = ("Light", "Regular", "Bold")
 SIZES = ("Small", "Medium", "Large")
 SLANT = math.tan(math.radians(12))
+SHAPE_WEIGHTS = dict(base.WEIGHTS)  # 1本の線で書く文字盤でも、ほかの形の太さはこれにする
 LIGHT = base.WEIGHTS["Light"]
 REGULAR = base.WEIGHTS["Regular"]
 SKIES = list(base.SKIES.values())
@@ -305,6 +307,7 @@ class Output:
         os.makedirs(self.images)
         self.names = []
         self.code = []
+        self.data = []
 
     def save(self, name, image, small=False):
         image.save(os.path.join(self.images, name + ".png"), optimize=True)
@@ -312,6 +315,12 @@ class Output:
         # ただし圧縮が効かないので、枚数の多い絵はsmallでpngにする
         how = 'packingFormat="png"' if small or image.mode == "RGBA" else 'packingFormat="default" dithering="none"'
         self.names.append((name, how))
+        return name
+
+    def json(self, name, value):
+        with open(os.path.join(self.images, name + ".json"), "w") as f:
+            json.dump(value, f, separators=(",", ":"))
+        self.data.append(name)
         return name
 
     def white(self, name, alpha, color=255):
@@ -330,12 +339,12 @@ class Output:
         self.code.append(f"    // {note}\n    function {function}(i as Number) {kind.strip()} {{\n        switch (i) {{\n"
                          f"{cases}            default: return {json.dumps(rows[-1])}{kind};\n        }}\n    }}\n")
 
-    def picker(self, function, names, note):
+    def picker(self, function, names, note, kind="Drawables"):
         """番号から画像を選ぶ関数。起動を遅くしないよう、一覧は全部を一度に作らない。"""
         out = [f"    // {note}\n    function {function}(i as Number) as ResourceId {{\n        switch (i / 10) {{\n"]
         for k in range(0, len(names), 10):
             row = ",\n                        ".join(
-                ", ".join(f"Rez.Drawables.{n}" for n in names[j:j + 5]) for j in range(k, min(k + 10, len(names)), 5))
+                ", ".join(f"Rez.{kind}.{n}" for n in names[j:j + 5]) for j in range(k, min(k + 10, len(names)), 5))
             head = f"            case {k // 10}:\n" if k + 10 < len(names) else "            default:\n"
             out.append(f"{head}                return ([{row}] as Array<ResourceId>)[i % 10];\n")
         out.append("        }\n    }\n")
@@ -348,6 +357,12 @@ class Output:
             for name, how in self.names:
                 f.write(f'    <bitmap id="{name}" filename="{name}.png" {how}/>\n')
             f.write("</drawables>\n")
+        if self.data:
+            with open(os.path.join(self.images, "data.xml"), "w") as f:
+                f.write("<!-- tools/make_faces.py が書き出す。直接は編集しない -->\n<resources>\n")
+                for name in self.data:
+                    f.write(f'    <jsonData id="{name}" filename="{name}.json"/>\n')
+                f.write("</resources>\n")
         with open(os.path.join(self.folder, "source", "Digits.mc"), "w") as f:
             f.write("// tools/make_faces.py が書き出す。直接は編集しない\nimport Toybox.Lang;\n\nmodule Digits {\n")
             f.write("\n".join(self.code) + "}\n")
@@ -1047,23 +1062,44 @@ def skeleton(n, x, y, W, H, r):
 STROKES = {"Light": 13, "Regular": 21, "Bold": 30}  # 線の太さ。元の絵は30
 
 
-def solstice(folder):
-    """日の出と日の入りを結ぶ線より上が昼。線をまたぐ数字は、色が入れ替わる。"""
-    face = Face(((78, 109), (92, 129), (106, 148)), (106, 148), REGULAR, gap=(6, 8, 8), row_gap=(12, 14, 16),
-                slants=("Upright",))  # 傾けると、上下の端が丸い画面からはみ出す
+def stroke_digit(face, strokes, corner, fixed=False, round_ends=False, shear=0.0):
+    """1本の線で書く数字。strokesは元の絵での線の太さ、corner(大きさの番号, 線の半分)は線の中心の角の丸み。
+
+    「標準」以外の形は make_digits.py のものを使う。
+    fixedなら、線の中心の位置をどの太さでも太字に合わせる。round_endsは線の端を丸める。
+    shearは横に倒す量で、画像の幅は左右に shear_pad ずつ広がる。
+    """
+    def other(n, i, weight, line, shape, skew):
+        W, H = face.sizes[i]
+        base.WEIGHTS = SHAPE_WEIGHTS
+        if not shear:
+            return base.draw_digit(n, W, H, weight, line, shape, skew)
+        margin, side = 4, shear_pad(H, shear)
+        solid = base.solid_digit(n, W, H, weight, shape, skew, margin)
+        size = (W + 2 * (margin + side), solid.height // SS)
+        image = Image.new("L", (size[0] * SS, solid.height))
+        image.paste(solid, (side * SS, 0))
+        image = lean(image, shear)
+        image = base.smooth(base.outline(image) if line else image, size, shape in base.CRISP)
+        cut = margin - PAD
+        return image.crop((cut, cut, size[0] - cut, size[1] - cut))
 
     def draw(n, i, weight, line, shape, skew):
-        W, H = face.sizes[i]
         if shape != "Standard":
-            return base.draw_digit(n, W, H, weight, line, shape, skew)
-        width = STROKES[weight] * face.scale(i)
+            return other(n, i, weight, line, shape, skew)
+        W, H = face.sizes[i]
+        width = strokes[weight] * face.scale(i)
         margin = 4
-        size = (W + 2 * margin, H + 2 * margin)
+        side = shear_pad(H, shear)
+        size = (W + 2 * (margin + side), H + 2 * margin)
         image = Image.new("L", (size[0] * SS, size[1] * SS))
         pen = ImageDraw.Draw(image)
         half = width / 2
-        # 外側の角の丸みは、太さによらず同じにする
-        paths = skeleton(n, margin + half, margin + half, W - width, H - width, 37 * face.scale(i) - half)
+        inset = strokes["Bold"] * face.scale(i) / 2 if fixed else half
+        paths = skeleton(n, margin + side + inset, margin + inset, W - 2 * inset, H - 2 * inset, corner(i, half))
+        def dot(px, py):
+            pen.ellipse([(px - half) * SS - 0.5, (py - half) * SS - 0.5,
+                         (px + half) * SS - 0.5, (py + half) * SS - 0.5], fill=255)
         for points, closed in paths:
             for (ax, ay), (bx, by) in zip(points, points[1:]):
                 length = math.hypot(bx - ax, by - ay)
@@ -1075,17 +1111,21 @@ def solstice(folder):
             corners = list(zip(points, points[1:], points[2:]))
             if closed:
                 corners.append((points[-2], points[0], points[1]))
+            elif round_ends:
+                dot(*points[0])
+                dot(*points[-1])
             for (ax, ay), (px, py), (bx, by) in corners:
                 a0, a1 = math.atan2(py - ay, px - ax), math.atan2(by - py, bx - px)
                 if abs((a1 - a0 + math.pi) % math.tau - math.pi) > 0.4:
-                    pen.ellipse([(px - half) * SS - 0.5, (py - half) * SS - 0.5,
-                                 (px + half) * SS - 0.5, (py + half) * SS - 0.5], fill=255)
+                    dot(px, py)
                     continue
                 # 曲線の途中は、線の隙間だけを埋める。円を置くと、線の端から丸くはみ出す
-                for side in (half, -half):
+                for side_ in (half, -half):
                     pen.polygon([(vx * SS - 0.5, vy * SS - 0.5) for vx, vy in (
-                        (px, py), (px + side * math.sin(a0), py - side * math.cos(a0)),
-                        (px + side * math.sin(a1), py - side * math.cos(a1)))], fill=255)
+                        (px, py), (px + side_ * math.sin(a0), py - side_ * math.cos(a0)),
+                        (px + side_ * math.sin(a1), py - side_ * math.cos(a1)))], fill=255)
+        if shear:
+            image = lean(image, shear)
         # 継ぎ目に残る細い隙間を塞ぐ。残すと、常時表示の輪郭に余計な線が出る
         image = image.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
         if line:
@@ -1093,14 +1133,334 @@ def solstice(folder):
         image = base.smooth(image, size)
         cut = margin - PAD
         return image.crop((cut, cut, size[0] - cut, size[1] - cut))
+    return draw
 
+
+def lean(image, shear):
+    """高さの中央を軸に、横に倒す。"""
+    return image.transform(image.size, Image.AFFINE, (1, shear, -shear * image.height / 2, 0, 1, 0), Image.BILINEAR)
+
+
+def shear_pad(H, shear):
+    return math.ceil(H * shear / 2)
+
+
+def solstice(folder):
+    """日の出と日の入りを結ぶ線より上が昼。線をまたぐ数字は、色が入れ替わる。"""
+    face = Face(((78, 109), (92, 129), (106, 148)), (106, 148), REGULAR, gap=(6, 8, 8), row_gap=(12, 14, 16),
+                slants=("Upright",))  # 傾けると、上下の端が丸い画面からはみ出す
+    write = stroke_digit(face, STROKES, lambda i, half: 37 * face.scale(i) - half)
     out = Output(folder)
-    write_digits(out, face, draw, plate=False)
+    write_digits(out, face, write, plate=False)
     out.close()
     write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#ffb000", "#ffb000"), "#ffb000")
 
 
-FACES = (heartbeat, afterglow, luminous, contour, tracklane, ridgeline, horizon, summit, solstice)
+PULSE_STROKES = {"Light": 7, "Regular": 13, "Bold": 22}
+
+
+def pulse(folder):
+    """60本の目盛りが、今の分を頂点に大きく波打つ。今の分の1本だけ色が違う。"""
+    face = Face(((63, 86), (73, 99), (84, 114)), (84, 114), REGULAR, gap=(8, 8, 10), row_gap=(12, 14, 16),
+                slants=("Upright",), brush=0.86)  # 傾けると、波を避けて動いた数字が反対側の目盛りに当たる
+    out = Output(folder)
+    write_digits(out, face, stroke_digit(face, PULSE_STROKES, lambda i, half: 16 * face.scale(i), fixed=True),
+                 plate=False)
+
+    def ticks(box, marks):
+        """(番号, 頂点からの近さ, 濃さ) の目盛りを描いた濃淡。近さが1の、今の分は太い。"""
+        image = np.zeros((box[3] - box[1], box[2] - box[0]))
+        for i, e, strength in marks:
+            ends = (*polar(i * 6, 190), *polar(i * 6, 180 - 68 * e))
+            width = 2 + 1.2 * e + (1.4 if e == 1 else 0)
+            image = np.maximum(image, np.asarray(shape(box, lambda x, y: segment(x, y, *ends, width)), float) * strength)
+        return Image.fromarray(np.round(image).astype(np.uint8))
+
+    flat = ticks((0, 0, SCREEN, SCREEN), [(i, 0, 1) for i in range(60)])
+    ring = Image.new("RGB", flat.size)
+    ring.paste(Image.new("RGB", flat.size, "#f2f2f2"), (0, 0), flat)
+    write_ring(out, ring)
+
+    # 波の色は、頂点に近いほど白から配色の濃い色へ進む。4枚を順に重ねて作り、最後に今の分を置く。
+    # どの配色でも同じ画像を使い、時計が色を付ける
+    def wave(k):
+        minute, layer = divmod(k, 5)
+        marks = [((minute + d) % 60, math.exp(-(d / 4.4) ** 2)) for d in range(-10, 11)]
+        if layer == 4:
+            marks = [(minute, 1, 1)]
+        else:
+            marks = [(i, e, 1 if layer == 0 else min(max(3 * e - layer + 1, 0), 1)) for i, e in marks if e < 1]
+            marks = [mark for mark in marks if mark[2] > 0.02]
+        points = [polar(i * 6, r) for i, e, _ in marks for r in (194, 176 - 68 * e)]
+        box = [max(0, math.floor(min(p[k] for p in points)) - 3) for k in (0, 1)]
+        box += [min(SCREEN, math.ceil(max(p[k] for p in points)) + 3) for k in (0, 1)]
+        return ticks(box, marks), box[:2]
+    waves = share_all(wave, 300)
+    names = [out.white(f"Wave{k // 5}x{k % 5}", image) for k, (image, _) in enumerate(waves)]
+    out.const("WAVE_AT", '"' + "".join(f"{x:03d}{y:03d}" for _, (x, y) in waves) + '"', "",
+              "波の絵の左上。xとyを3桁ずつ並べる")
+    out.picker("wave", names, "波の絵。分 * 5 + 重ねる順。最後は今の分の目盛り")
+    rows = [["0xF2F2F2"] * 4 + ["0xFF5A32"]]
+    rows += [["0xF2F2F2", *("0x" + c[1:].upper() for c in stops[::-1]), "0xFFFFFF"] for stops, _ in PALETTES.values()]
+    out.table("WAVE_COLORS", rows, "波の色。重ねる順。元の色、続けて配色の順")
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#ffffff", "#ffffff"), "#ff5a32")
+
+
+# 等高線の、数字の縁から線の内側までの距離と、線の太さ。4本に1本は太い
+ISOLINES = ((8, 2), (13, 2), (18, 2), (24, 3), (33, 2), (43, 2), (54, 2), (66, 3), (80, 2), (95, 2), (111, 2))
+ISO_STROKES = {"Light": (4, 5, 6), "Regular": (7, 8, 9), "Bold": (10, 11, 13)}  # 線の太さの半分。大きさの順
+ISO_MARGIN = 122  # 数字の枠の外側に、等高線のために取る余白
+
+
+def spread(mask, limit):
+    """maskが真の所からの距離。行ごとに調べた横の距離に、縦の距離を合わせる。"""
+    H, W = mask.shape
+    xs = np.arange(W)
+    left = np.maximum.accumulate(np.where(mask, xs, -10 ** 6), 1)
+    right = np.minimum.accumulate(np.where(mask, xs, 10 ** 6)[:, ::-1], 1)[:, ::-1]
+    flat = np.minimum(np.minimum(xs - left, right - xs), 10 ** 4).astype(np.float64) ** 2
+    best = flat.copy()
+    for d in range(1, limit + 1):
+        best[d:] = np.minimum(best[d:], flat[:-d] + d * d)
+        best[:-d] = np.minimum(best[:-d], flat[d:] + d * d)
+    return np.sqrt(best)
+
+
+def trace(field, level):
+    """fieldがlevelになる線を、閉じた折れ線の組にする。低い側を左に見て進む。"""
+    high = field >= level
+    code = high[:-1, :-1] * 1 + high[:-1, 1:] * 2 + high[1:, 1:] * 4 + high[1:, :-1] * 8
+    # 升目の辺は 0が上、1が右、2が下、3が左
+    steps = {1: ((0, 3),), 2: ((1, 0),), 4: ((2, 1),), 8: ((3, 2),), 3: ((1, 3),), 6: ((2, 0),), 12: ((3, 1),),
+             9: ((0, 2),), 14: ((3, 0),), 13: ((0, 1),), 11: ((1, 2),), 7: ((2, 3),),
+             5: ((0, 1), (2, 3)), 10: ((1, 2), (3, 0))}
+
+    def cross(y, x, side):
+        ends = {0: ((y, x), (y, x + 1)), 1: ((y, x + 1), (y + 1, x + 1)),
+                2: ((y + 1, x), (y + 1, x + 1)), 3: ((y, x), (y + 1, x))}[side]
+        a, b = (field[p] for p in ends)
+        t = (level - a) / (b - a)
+        return ends[0][1] + t * (ends[1][1] - ends[0][1]), ends[0][0] + t * (ends[1][0] - ends[0][0])
+
+    def key(y, x, side):
+        return {0: (y, x, 0), 1: (y, x + 1, 1), 2: (y + 1, x, 0), 3: (y, x, 1)}[side]
+    after = {}
+    for y, x in zip(*np.nonzero((code > 0) & (code < 15))):
+        for a, b in steps[int(code[y, x])]:
+            after[key(y, x, a)] = (key(y, x, b), cross(y, x, a))
+    loops = []
+    while after:
+        first = here = next(iter(after))
+        loop = []
+        while here in after:
+            here, point = after.pop(here)
+            loop.append(point)
+        if here == first and len(loop) > 8:
+            loops.append(loop)
+    return loops
+
+
+def simplify(loop, tolerance):
+    """閉じた折れ線から、形がtolerance以上変わらない範囲で点を減らす。"""
+    points = np.array(loop)
+    # 始まりは、必ず残る所にする
+    start = int(np.argmax(points @ (1.0, 0.37)))
+    points = np.roll(points, -start, 0)
+    points = np.vstack([points, points[:1]])
+    keep = {0, len(points) - 1}
+    ranges = [(0, len(points) - 1)]
+    while ranges:
+        a, b = ranges.pop()
+        if b - a < 2:
+            continue
+        line = points[b] - points[a]
+        rest = points[a + 1:b] - points[a]
+        length = math.hypot(*line)
+        gaps = (np.hypot(*rest.T) if length < 1e-6 else abs(rest[:, 0] * line[1] - rest[:, 1] * line[0]) / length)
+        k = int(np.argmax(gaps))
+        if gaps[k] > tolerance:
+            keep.add(a + 1 + k)
+            ranges += [(a, a + 1 + k), (a + 1 + k, b)]
+    return points[sorted(keep)[:-1]]
+
+
+def iso_loops(alpha, margin, gap=0):
+    """数字の絵から、等高線を多角形で取り出す。[外側の線, 囲みの中の線] の順に、内側の線から並べる。
+
+    gap は、線を引く前に塞ぐ隙間の幅の半分。点の並びや中の線を無視して、外側の形に沿わせる。
+    1つの点は、線の数字に近い側の位置と、遠い側までのずれを1つの数に詰めたもの。
+    ずれが全部0なら、線ではなく塗りつぶす。時計が描ける多角形は64点まで
+    """
+    fine = 2
+    W, H = alpha.size
+    canvas = Image.new("L", (W + 2 * margin, H + 2 * margin))
+    canvas.paste(alpha, (margin, margin))
+    canvas = canvas.resize((canvas.width * fine, canvas.height * fine), Image.BICUBIC)
+    solid = np.asarray(canvas) >= 128
+    if gap:  # 広げてから縮めて、字の中の細い隙間を塞ぐ
+        solid = spread(solid, math.ceil(gap * fine)) > gap * fine
+        solid = spread(solid, math.ceil(gap * fine)) > gap * fine
+    field = spread(solid, margin * fine) / fine
+
+    def pack(loop, width, solid=False):
+        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], 0.3)
+        tolerance = 0.3
+        while len(points) > 64:
+            tolerance += 0.1
+            points = simplify(points, tolerance)
+        packed = []
+        for (ax, ay), (x, y), (bx, by) in zip(np.roll(points, 1, 0), points, np.roll(points, -1, 0)):
+            a, b = math.hypot(x - ax, y - ay), math.hypot(bx - x, by - y)
+            # 進む向きの右が、数字から遠い側
+            n = np.array(((ay - y) / a + (y - by) / b, (x - ax) / a + (bx - x) / b))
+            n *= 2 / max(n @ n, 0.8)
+            near = [int(round(v)) for v in (x - n[0] * width / 2, y - n[1] * width / 2)]
+            far = [int(round(v)) for v in (x + n[0] * width / 2, y + n[1] * width / 2)]
+            dx, dy = (0, 0) if solid else (max(-8, min(7, f - v)) for f, v in zip(far, near))
+            packed.append((near[0] + 256) << 18 | (near[1] + 256) << 8 | (dx + 8) << 4 | dy + 8)
+        return packed
+
+    outer, inner = [], []
+    for distance, width in ISOLINES:
+        loops = trace(field, distance + width / 2)
+
+        def area(loop):
+            x, y = np.array(loop).T
+            return abs(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
+        loops.sort(key=area, reverse=True)
+        outer.append(pack(loops[0], width))
+        # 線の内側に隙間が残らない狭い所は、ずれを0にして、塗りつぶす印にする
+        inner.append([])
+        for loop in loops[1:]:
+            x0, y0 = (int(v) for v in np.min(loop, 0))
+            x1, y1 = (int(v) + 2 for v in np.max(loop, 0))
+            inner[-1].append(pack(loop, width, field[y0:y1, x0:x1].max() < distance + width + 0.75))
+    return [outer, inner]
+
+
+ISO_GAPS = {"Standard": 0, "Nagare": 4}  # ほかの形は6
+
+
+def isoline(folder):
+    """数字の周りに、縁から同じ距離の線が画面いっぱいに広がる。"""
+    face = Face(((76, 88), (86, 102), (100, 118)), (100, 118), REGULAR, gap=(10, 10, 12), row_gap=(12, 14, 16))
+    out = Output(folder)
+    widths = {w: [2 * h / face.scale(i) for i, h in enumerate(v)] for w, v in ISO_STROKES.items()}
+
+    def draw(n, i, weight, line, shape, skew):
+        strokes = {w: v[i] for w, v in widths.items()}
+        return stroke_digit(face, strokes, lambda i, half: 16 * face.scale(i), fixed=True, round_ends=True)(
+            n, i, weight, line, shape, skew)
+    write_digits(out, face, draw, plate=False)
+
+    styles = [(shape, slant) for shape in face.shapes[:-1] for slant in face.slants] + [("Nagare", "Slanted")]
+    jobs = list(itertools.product(styles, range(3), WEIGHTS, range(10)))
+
+    def loops(k):
+        (shape, slant), i, weight, n = jobs[k]
+        # 時計が数字の画像を置くのと同じ位置を原点にする
+        style, numbered = (shape, slant), (i, SIZES[i])
+        sheet = draw_sheets(face, draw, False, style, numbered, weight, "Plate")[n // PER_IMAGE["Plate"]]
+        width = sheet.width // PER_IMAGE["Plate"]
+        left = n % PER_IMAGE["Plate"] * width
+        return iso_loops(sheet.crop((left, 0, left + width, sheet.height)), ISO_MARGIN, ISO_GAPS.get(shape, 6))
+    names = [out.json(f"Lines{shape}{slant}{SIZES[i]}{weight}{n}", value)
+             for ((shape, slant), i, weight, n), value in zip(jobs, share_all(loops, len(jobs)))]
+    out.picker("isolines", names, "等高線の多角形。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 10 + 数字。ナガレは傾き0だけ",
+               "JsonData")
+    out.const("ISOLINES", len(ISOLINES), "", "等高線の数")
+    rows = [["0xFF8A1F"] * len(ISOLINES)]
+    for stops, _ in PALETTES.values():
+        colors = gradient(stops[::-1], np.linspace(0, 1, len(ISOLINES)))
+        rows.append(["0x%02X%02X%02X" % tuple(int(round(v)) for v in c) for c in colors])
+    out.table("LINE_COLORS", rows, "線の色。元の色と、選べる配色ごと。内側から")
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#ffffff", "#ffffff"), "#ff8a1f")
+
+
+STRIDE_STROKES = {"Light": 11, "Regular": 20, "Bold": 31}
+# 筋のアイコン。上の筋から順。中心が0,0で、一辺20の枠に収まる。重なった所は抜ける
+STREAK_ICONS = {
+    "Battery": "M-9 -6H6.5V-2.5H9V2.5H6.5V6H-9ZM-6.5 -3.5V3.5H4V-3.5Z",
+    "Stress": "M-10 -1H-5.5L-3 -9H-.5L2.8 3.5L4.5 -1H10V2H6.5L4 9H1.5L-1.7 -3.5L-3.4 2H-10Z",
+    "Heart": base.HEART,
+    "Floors": "M-9 9V4H-4V-1H1V-6H9V9Z",
+    "Active": "M-2.5 -10H2.5V-7.6H-2.5ZM0 -6.5C4.42 -6.5 8 -2.92 8 1.5C8 5.92 4.42 9.5 0 9.5C-4.42 9.5 -8 5.92 -8 1.5"
+              "C-8 -2.92 -4.42 -6.5 0 -6.5ZM-1.2 -3.5V2.7H4.5V.3H1.2V-3.5Z",
+    "Steps": base.STEPS,
+    "Body": "M2 -10L-7 2H-1L-3 10L7 -3H1Z",
+}
+
+
+def path_icon(path, scale):
+    """パスを塗った絵。scaleは、一辺20の枠を縮める割合。"""
+    size = 2 * math.ceil(10 * scale + 1)
+    solid = np.zeros((size * SS, size * SS), bool)
+    points = []
+    for command, rest in re.findall(r"([MCLHVZ])([^MCLHVZ]*)", path):
+        v = [float(t) for t in re.findall(r"-?(?:\d+\.\d+|\d+|\.\d+)", rest)]
+        if command in "ML":
+            points.append((v[0], v[1]))
+        elif command == "H":
+            points.append((v[0], points[-1][1]))
+        elif command == "V":
+            points.append((points[-1][0], v[0]))
+        elif command == "C":
+            for i in range(0, len(v), 6):
+                p = [points[-1], *zip(v[i:i + 6:2], v[i + 1:i + 6:2])]
+                for t in np.arange(1, 13) / 12:
+                    w = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+                    points.append(tuple(sum(a * q[j] for a, q in zip(w, p)) for j in (0, 1)))
+        else:
+            part = Image.new("L", (size * SS, size * SS))
+            ImageDraw.Draw(part).polygon([((x * scale + size / 2) * SS - 0.5, (y * scale + size / 2) * SS - 0.5)
+                                          for x, y in points], fill=255)
+            solid ^= np.asarray(part) > 0
+            points = []
+    return base.smooth(Image.fromarray(solid.astype(np.uint8) * 255), (size, size))
+
+
+class LeaningFace(Face):
+    """文字を横に倒す文字盤。4つの数字の境も、同じだけ倒れる。"""
+
+    def cells(self, i, mode):
+        if mode == "Brush":
+            return super().cells(i, mode)
+        if (i, mode) not in self.known:
+            W, H = self.sizes[i]
+            gap, row_gap, side = self.gap[i], self.row_gap[i], shear_pad(H, SLANT)
+            places = [(self.left(i, column) - side, self.top(i, row, column, 0)) for row in (0, 1) for column in (0, 1)]
+            shift = side + H * SLANT / 2
+            x0, x1 = places[0][0], places[1][0] + W + 2 * side
+            y0, y1 = places[0][1], places[2][1] + H
+            self.known[i, mode] = Cells(places, SLANT, 0, (shift - gap / 2, shift + W + gap / 2),
+                                        (-row_gap / 2, H + row_gap / 2), (2, 2), [[x0, y0, x1 - x0, y1 - y0]],
+                                        row_gap // 2 + H + 20)
+        return self.known[i, mode]
+
+
+def stride(folder):
+    """横に倒した数字の左に、1本ごとに違う値の筋が伸びる。筋は時計が描く。"""
+    face = LeaningFace(((66, 97), (77, 112), (88, 129)), (88, 129), REGULAR, gap=(8, 10, 11), row_gap=(6, 6, 7),
+                       slants=("Upright",), brush=1.0)  # どの形も、この文字盤の角度に倒しておく
+    out = Output(folder)
+    write_digits(out, face, stroke_digit(face, STRIDE_STROKES, lambda i, half: 20 * face.scale(i),
+                                         fixed=True, shear=SLANT), plate=False)
+    names = [out.white(f"Streak{name}{size}", path_icon(path, 0.66 * face.scale(i)))
+             for i, size in enumerate(SIZES) for name, path in STREAK_ICONS.items()]
+    out.picker("streakIcon", names, "筋のアイコン。大きさ * 筋の数 + 筋")
+    out.const("SCALES", [round(face.scale(i), 3) for i in range(3)], " as Array<Float>", "「大」を1とした数字の大きさ")
+    # 角の丸くない形は、左下が丸い画面からはみ出さないよう控える。ナガレはもともと段がずれている
+    out.table("ROW_SHIFTS", [[round(d * face.scale(i)) for d in shifts]
+                             for shifts in ((33, -43), (33, -33), (17, 0)) for i in range(3)],
+              "時と分を左右にずらす量。(標準、ほかの形、ナガレ) * 3 + 大きさ")
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#c8f31d", "#c8f31d"), "#c8f31d")
+
+
+FACES = (heartbeat, afterglow, luminous, contour, tracklane, ridgeline, horizon, summit, solstice,
+         pulse, isoline, stride)
 
 if __name__ == "__main__":
     for make in FACES:
