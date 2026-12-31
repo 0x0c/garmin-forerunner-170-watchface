@@ -1,0 +1,9 @@
+# 初回のみ make setup を実行して有効にする
+assert_lefthook_installed: true
+
+pre-commit:
+  commands:
+    gitleaks:
+      run: gitleaks git --pre-commit --staged --redact --verbose --no-banner
+    private-key-files:
+      run: sh scripts/check-private-keys.sh

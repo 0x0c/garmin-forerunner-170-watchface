@@ -1,0 +1,33 @@
+# 署名用の秘密鍵。絶対にコミットしない
+developer_key
+developer_key.*
+*.der
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# 環境変数と認証情報
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+
+# Connect IQ のビルド結果
+bin/
+gen/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# ローカル環境
+.DS_Store
+*.log
+lefthook-local.yml
+
+# Python
+__pycache__/
