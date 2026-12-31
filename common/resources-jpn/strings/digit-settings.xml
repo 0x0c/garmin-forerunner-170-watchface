@@ -6,9 +6,11 @@
     <string id="ShapeInline">インライン</string>
     <string id="ShapeShadow">シャドウ</string>
     <string id="ShapeHalftone">ハーフトーン</string>
+    <string id="ShapeNagare">ナガレ</string>
     <string id="SlantTitle">数字の傾き</string>
     <string id="SlantSlanted">傾きあり</string>
     <string id="SlantUpright">傾きなし</string>
+    <string id="SlantFixed">ナガレは傾きありのみ</string>
     <string id="PaletteTitle">数字の色</string>
     <string id="PaletteOriginal">標準</string>
     <string id="PaletteOcean">オーシャン</string>

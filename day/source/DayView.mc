@@ -24,6 +24,8 @@ class DayView extends WatchUi.WatchFace {
     private const HEART_X = [63, 63, 56];
     private const STEPS_X = [328, 328, 336];
     private const DATA_DISTANCES = [130, 140, 148]; // 画面の中央から、日付と電池の中心まで
+    private const BRUSH_DATA_DISTANCES = [130, 140, 152];
+    private const BRUSH_STRIP = 4; // ナガレの時の数字に色を付ける帯の高さ
 
     private const TICKS_PER_HOUR = 4;
     private const TICK_MIDDLE = 185; // 目盛りの中ほどの半径
@@ -51,6 +53,7 @@ class DayView extends WatchUi.WatchFace {
     private var _hourPair as Array<[BitmapType, Number]> = [];
     private var _minutePair as Array<[BitmapType, Number]> = [];
     private var _skyImage as BitmapType?;
+    private var _brushHour as BufferedBitmap?; // ナガレの時の数字。色と、後ろの目盛りも描いてある
     private var _sky as Number = -1;
     private var _dotX as Number = 0;
     private var _dotY as Number = 0;
@@ -81,6 +84,9 @@ class DayView extends WatchUi.WatchFace {
             _weight = weight;
             _minute = -1;
             _sky = -1;
+            _brushHour = null;
+            _skyImage = null;
+            _hourPair = [];
         }
     }
 
@@ -127,12 +133,19 @@ class DayView extends WatchUi.WatchFace {
         // 標準の配色は時間帯で変わる。ほかは一日中同じ
         var sky = _palette == DigitSettings.ORIGINAL ? Sun.sky(now, _sun[0], _sun[1])
                                                      : Sun.SKY_COLORS.size() + _palette - 1;
-        if (sky != _sky) {
-            _sky = sky;
-            _skyImage = WatchUi.loadResource(Digits.SKIES[_size][sky]) as BitmapType;
-        }
-        if (newHour) {
-            _hourPair = loadPair(HOUR, false, shownHour(clock.hour));
+        var newSky = sky != _sky;
+        _sky = sky;
+        if (isBrush()) {
+            if (newHour || newSky) {
+                paintBrushHour(shownHour(clock.hour));
+            }
+        } else {
+            if (newSky) {
+                _skyImage = WatchUi.loadResource(Digits.SKIES[_size][sky]) as BitmapType;
+            }
+            if (newHour) {
+                _hourPair = loadPair(HOUR, false, shownHour(clock.hour));
+            }
         }
         _minutePair = loadPair(MINUTE, false, clock.min);
         var angle = angleOf(now);
@@ -143,17 +156,15 @@ class DayView extends WatchUi.WatchFace {
     private function drawAwake(dc as Dc) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
-        drawRing(dc);
+        drawRing(dc, 0, 0);
 
-        // グラデーションを置き、数字の形に穴の開いた黒い板を重ねる
-        for (var column = 0; column < 2; column++) {
-            var x = digitLeft(column) - PAD;
-            var y = digitTop(HOUR, column);
-            dc.setClip(x, y, cellWidth(), cellHeight());
-            dc.drawBitmap(x, CENTER - SKY_HEIGHTS[_size] - SKY_LEAD, _skyImage as BitmapType);
-            drawDigit(dc, x, y, _hourPair[column]);
+        if (isBrush()) {
+            dc.drawBitmap(cellLeft(HOUR, 0), cellTop(HOUR, 1), _brushHour as BufferedBitmap);
+            drawPair(dc, MINUTE, _minutePair, 0, 0);
+        } else {
+            drawHour(dc);
+            drawMinute(dc);
         }
-        drawMinute(dc);
         dc.clearClip();
 
         dc.setAntiAlias(true);
@@ -164,8 +175,9 @@ class DayView extends WatchUi.WatchFace {
         var white = Graphics.COLOR_WHITE;
         _data.draw(dc, DataSettings.HEART, HEART_X[_size], CENTER, color, white);
         _data.draw(dc, DataSettings.STEPS, STEPS_X[_size], CENTER, color, white);
-        _data.drawInline(dc, DataSettings.DATE, CENTER, CENTER - DATA_DISTANCES[_size], color, white);
-        _data.drawInline(dc, DataSettings.BATTERY, CENTER, CENTER + DATA_DISTANCES[_size], color, white);
+        var distance = (isBrush() ? BRUSH_DATA_DISTANCES : DATA_DISTANCES)[_size];
+        _data.drawInline(dc, DataSettings.DATE, CENTER, CENTER - distance, color, white);
+        _data.drawInline(dc, DataSettings.BATTERY, CENTER, CENTER + distance, color, white);
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
@@ -216,15 +228,15 @@ class DayView extends WatchUi.WatchFace {
         return Math.round(CENTER - Math.cos(angleOf(hour)) * TICK_MIDDLE).toNumber();
     }
 
-    private function drawRing(dc as Dc) as Void {
+    private function drawRing(dc as Dc, dx as Number, dy as Number) as Void {
         for (var i = 0; i < _ring.size(); i++) {
             var part = _ring[i];
             if (part[4] > 0) {
-                dc.setClip(0, part[3], 2 * CENTER, part[4]);
-                dc.drawBitmap(part[1], part[2], part[0]);
+                dc.setClip(0, part[3] + dy, 2 * CENTER, part[4]);
+                dc.drawBitmap(part[1] + dx, part[2] + dy, part[0]);
                 dc.clearClip();
             } else {
-                dc.drawBitmap(part[1], part[2], part[0]);
+                dc.drawBitmap(part[1] + dx, part[2] + dy, part[0]);
             }
         }
     }
@@ -255,6 +267,62 @@ class DayView extends WatchUi.WatchFace {
                 digit % count * cellWidth()];
     }
 
+    // ナガレは、隣の字の枠と重なるので板を使えない。白い字を帯ごとの色で置く。
+    // 帯の数だけ描くことになるので、時か色が変わったときに、後ろの目盛りごと1枚の絵にしておく
+    private function paintBrushHour(hour as Number) as Void {
+        var left = cellLeft(HOUR, 0);
+        var top = cellTop(HOUR, 1);
+        var width = cellLeft(HOUR, 1) + cellWidth() - left;
+        var height = cellTop(HOUR, 0) + cellHeight() - top;
+        if (_brushHour == null) {
+            _brushHour = Graphics.createBufferedBitmap({:width => width, :height => height}).get()
+                as BufferedBitmap;
+        }
+        var dc = (_brushHour as BufferedBitmap).getDc();
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        drawRing(dc, -left, -top);
+        var pair = loadPair(HOUR, false, hour);
+        var tens = pair[0];
+        var ones = pair[1];
+        var onesLeft = cellLeft(HOUR, 1) - left - ones[1];
+        var tensTop = cellTop(HOUR, 0) - top;
+        for (var row = 0; row < height; row += BRUSH_STRIP) {
+            // 隣の字も同じ画像に並んでいるので、1文字ずつ見せる
+            var tint = {:tintColor => skyColor((row + BRUSH_STRIP / 2.0) / (CENTER - top))};
+            dc.setClip(0, row, cellWidth(), BRUSH_STRIP);
+            dc.drawBitmap2(-tens[1], tensTop, tens[0], tint);
+            dc.setClip(cellLeft(HOUR, 1) - left, row, cellWidth(), BRUSH_STRIP);
+            dc.drawBitmap2(onesLeft, 0, ones[0], tint);
+        }
+        dc.clearClip();
+    }
+
+    // グラデーションの中の色。atは上の端が0、画面の中央が1
+    private function skyColor(at as Float) as Number {
+        var stops = Digits.SKY_STOPS[_sky];
+        var t = at < 1 ? at * 2 : 2.0;
+        var i = t < 1 ? 0 : 1;
+        var color = 0;
+        for (var shift = 16; shift >= 0; shift -= 8) {
+            var a = (stops[i] >> shift) & 0xFF;
+            var b = (stops[i + 1] >> shift) & 0xFF;
+            color |= Math.round(a + (b - a) * (t - i)).toNumber() << shift;
+        }
+        return color;
+    }
+
+    // グラデーションを置き、数字の形に穴の開いた黒い板を重ねる
+    private function drawHour(dc as Dc) as Void {
+        for (var column = 0; column < 2; column++) {
+            var x = cellLeft(HOUR, column);
+            var y = cellTop(HOUR, column);
+            dc.setClip(x, y, cellWidth(), cellHeight());
+            dc.drawBitmap(x, CENTER - SKY_HEIGHTS[_size] - SKY_LEAD, _skyImage as BitmapType);
+            drawDigit(dc, x, y, _hourPair[column]);
+        }
+    }
+
     // 白い四角に黒い板を重ねる。傾いていると、板の四隅が時の数字にかかる。
     // 縦の帯に分け、帯ごとに上下を詰めて、時の数字を消さないようにする
     private function drawMinute(dc as Dc) as Void {
@@ -263,8 +331,8 @@ class DayView extends WatchUi.WatchFace {
         var strips = _skew > 0 ? SLANT_STRIPS : 1;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
         for (var column = 0; column < 2; column++) {
-            var x = digitLeft(column) - PAD;
-            var y = digitTop(MINUTE, column);
+            var x = cellLeft(MINUTE, column);
+            var y = cellTop(MINUTE, column);
             for (var i = 0; i < strips; i++) {
                 var left = width * i / strips;
                 var right = width * (i + 1) / strips;
@@ -281,8 +349,8 @@ class DayView extends WatchUi.WatchFace {
     private function drawPair(dc as Dc, row as Number, pair as Array<[BitmapType, Number]>,
                               dx as Number, dy as Number) as Void {
         for (var column = 0; column < 2; column++) {
-            var x = digitLeft(column) - PAD + dx;
-            var y = digitTop(row, column) + dy;
+            var x = cellLeft(row, column) + dx;
+            var y = cellTop(row, column) + dy;
             dc.setClip(x, y, cellWidth(), cellHeight());
             drawDigit(dc, x, y, pair[column]);
         }
@@ -305,12 +373,31 @@ class DayView extends WatchUi.WatchFace {
         return Math.round(top - (right - CENTER) * _skew).toNumber() - PAD;
     }
 
+    private function isBrush() as Boolean {
+        return _shape == DigitSettings.NAGARE;
+    }
+
+    // 1文字の画像を置く左上
+    private function cellLeft(row as Number, column as Number) as Number {
+        return isBrush() ? Digits.BRUSH[_size][2 + (row * 2 + column) * 2] : digitLeft(column) - PAD;
+    }
+
+    private function cellTop(row as Number, column as Number) as Number {
+        return isBrush() ? Digits.BRUSH[_size][3 + (row * 2 + column) * 2] : digitTop(row, column);
+    }
+
     // 画像の中で1文字が占める幅と高さ
     private function cellWidth() as Number {
+        if (isBrush()) {
+            return Digits.BRUSH[_size][0];
+        }
         return WIDTHS[_size] + 2 * PAD;
     }
 
     private function cellHeight() as Number {
+        if (isBrush()) {
+            return Digits.BRUSH[_size][1];
+        }
         return HEIGHTS[_size] + Math.ceil(WIDTHS[_size] * _skew).toNumber() + 2 * PAD;
     }
 }

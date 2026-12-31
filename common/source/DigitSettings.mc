@@ -27,7 +27,8 @@ module DigitSettings {
         PIXEL,
         INLINE,
         SHADOW,
-        HALFTONE
+        HALFTONE,
+        NAGARE // 筆の字。傾きありだけがある
     }
 
     enum Slant {
@@ -61,11 +62,16 @@ module DigitSettings {
     var hasPalettes as Boolean = false;
 
     function shape() as Number {
-        return hasShapes ? load(SHAPE_KEY, HALFTONE, STANDARD) : STANDARD;
+        return hasShapes ? load(SHAPE_KEY, NAGARE, STANDARD) : STANDARD;
+    }
+
+    // 今の形で傾きを選べるか。選べない間も、保存した値は残す
+    function canSlant() as Boolean {
+        return shape() != NAGARE;
     }
 
     function slant() as Number {
-        return hasSlants ? load(SLANT_KEY, UPRIGHT, SLANTED) : SLANTED;
+        return hasSlants && canSlant() ? load(SLANT_KEY, UPRIGHT, SLANTED) : SLANTED;
     }
 
     function palette() as Number {
@@ -90,7 +96,8 @@ module DigitSettings {
 
     function shapeLabels() as Array<ResourceId> {
         return [Rez.Strings.ShapeStandard, Rez.Strings.ShapeChamfer, Rez.Strings.ShapePixel,
-                Rez.Strings.ShapeInline, Rez.Strings.ShapeShadow, Rez.Strings.ShapeHalftone];
+                Rez.Strings.ShapeInline, Rez.Strings.ShapeShadow, Rez.Strings.ShapeHalftone,
+                Rez.Strings.ShapeNagare];
     }
 
     function slantLabels() as Array<ResourceId> {
@@ -136,6 +143,16 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
             DigitSettings.weightLabels()[DigitSettings.weight()], DigitSettings.WEIGHT_KEY, null));
         DataSettings.addItems(self);
     }
+
+    // 形を選んで戻ったときも、ここを通る。傾きを選べない形なら、その行で断る
+    function onShow() as Void {
+        Menu2.onShow();
+        var index = findItemById(DigitSettings.SLANT_KEY);
+        if (index >= 0) {
+            (getItem(index) as MenuItem).setSubLabel(DigitSettings.canSlant()
+                ? DigitSettings.slantLabels()[DigitSettings.slant()] : Rez.Strings.SlantFixed);
+        }
+    }
 }
 
 class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
@@ -155,6 +172,9 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
             labels = DigitSettings.shapeLabels();
             current = DigitSettings.shape();
         } else if (key.equals(DigitSettings.SLANT_KEY)) {
+            if (!DigitSettings.canSlant()) {
+                return;
+            }
             title = Rez.Strings.SlantTitle;
             labels = DigitSettings.slantLabels();
             current = DigitSettings.slant();
