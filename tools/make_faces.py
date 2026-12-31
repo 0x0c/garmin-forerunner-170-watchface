@@ -413,10 +413,11 @@ def draw_sheets(face, draw, plate, style, numbered, weight, kind):
     return sheets
 
 
-def write_digits(out, face, draw, plate=True, colored=False):
+def write_digits(out, face, draw, plate=True, colored=False, coarse=False):
     """数字の画像と寸法。draw(n, 大きさの番号, 太さ, 輪郭か, 形, 傾き) は、周りに PAD の付いた濃淡を返す。
 
     plate を偽にすると、板ではなく白い数字にする。colored は、分にも色を付けるか。
+    coarse を付けると、濃淡を16段に減らしてファイルを小さくする。
     """
     sets = [(shape, slant) for shape in face.shapes if shape != "Nagare" for slant in face.slants]
     if "Nagare" in face.shapes:
@@ -431,6 +432,8 @@ def write_digits(out, face, draw, plate=True, colored=False):
     for (((shape, slant), (_, size), weight, kind), sheets) in zip(jobs, share(work, len(jobs))):
         color = 0x9A if kind == "Line" else 0 if plate else 255
         for k, sheet in enumerate(sheets):
+            if coarse:
+                sheet = sheet.point(lambda v: round(v / 17) * 17)
             names.append(out.white(f"{kind}{shape}{slant}{weight}{size}{k * PER_IMAGE[kind]}", sheet, color))
     layouts = [face.cells(i, mode) for mode in face.modes() for i in range(3)]
     numbers = " as Array<Number>"
@@ -1165,7 +1168,7 @@ def pulse(folder):
                 slants=("Upright",), brush=0.86)  # 傾けると、波を避けて動いた数字が反対側の目盛りに当たる
     out = Output(folder)
     write_digits(out, face, stroke_digit(face, PULSE_STROKES, lambda i, half: 16 * face.scale(i), fixed=True),
-                 plate=False)
+                 plate=False, coarse=True)
 
     def ticks(box, marks):
         """(番号, 頂点からの近さ, 濃さ) の目盛りを描いた濃淡。近さが1の、今の分は太い。"""
@@ -1285,12 +1288,20 @@ def simplify(loop, tolerance):
     return points[sorted(keep)[:-1]]
 
 
+def pack_point(x, y, dx, dy):
+    """点を4文字にする。数の並びで持つより、ファイルも時計のメモリーも少なくて済む。"""
+    x, y, dx, dy = x + 128, y + 128, dx + 7, dy + 7
+    assert 0 <= x < 640 and 0 <= y < 450
+    value = ((x * 450 + y) * 15 + dx) * 15 + dy
+    return "".join(chr(35 + value // 90 ** k % 90) for k in (3, 2, 1, 0))
+
+
 def iso_loops(alpha, margin, gap=0):
     """数字の絵から、等高線を多角形で取り出す。[外側の線, 囲みの中の線] の順に、内側の線から並べる。
 
     gap は、線を引く前に塞ぐ隙間の幅の半分。点の並びや中の線を無視して、外側の形に沿わせる。
-    1つの点は、線の数字に近い側の位置と、遠い側までのずれを1つの数に詰めたもの。
-    ずれが全部0なら、線ではなく塗りつぶす。時計が描ける多角形は64点まで
+    1本は文字列で、4文字が1つの点。線の数字に近い側の位置と、遠い側までのずれを pack_point で詰める。
+    線ではなく塗りつぶす多角形は、頭に ! を付ける。時計が描ける多角形は64点まで
     """
     fine = 2
     W, H = alpha.size
@@ -1304,8 +1315,8 @@ def iso_loops(alpha, margin, gap=0):
     field = spread(solid, margin * fine) / fine
 
     def pack(loop, width, solid=False):
-        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], 0.3)
-        tolerance = 0.3
+        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], 0.45)
+        tolerance = 0.45
         while len(points) > 64:
             tolerance += 0.1
             points = simplify(points, tolerance)
@@ -1317,9 +1328,8 @@ def iso_loops(alpha, margin, gap=0):
             n *= 2 / max(n @ n, 0.8)
             near = [int(round(v)) for v in (x - n[0] * width / 2, y - n[1] * width / 2)]
             far = [int(round(v)) for v in (x + n[0] * width / 2, y + n[1] * width / 2)]
-            dx, dy = (0, 0) if solid else (max(-8, min(7, f - v)) for f, v in zip(far, near))
-            packed.append((near[0] + 256) << 18 | (near[1] + 256) << 8 | (dx + 8) << 4 | dy + 8)
-        return packed
+            packed.append(pack_point(*near, *(max(-7, min(7, f - v)) for f, v in zip(far, near))))
+        return ("!" if solid else "") + "".join(packed)
 
     outer, inner = [], []
     for distance, width in ISOLINES:
@@ -1352,7 +1362,7 @@ def isoline(folder):
         strokes = {w: v[i] for w, v in widths.items()}
         return stroke_digit(face, strokes, lambda i, half: 16 * face.scale(i), fixed=True, round_ends=True)(
             n, i, weight, line, shape, skew)
-    write_digits(out, face, draw, plate=False)
+    write_digits(out, face, draw, plate=False, coarse=True)
 
     styles = [(shape, slant) for shape in face.shapes[:-1] for slant in face.slants] + [("Nagare", "Slanted")]
     jobs = list(itertools.product(styles, range(3), WEIGHTS, range(10)))
@@ -1365,10 +1375,12 @@ def isoline(folder):
         width = sheet.width // PER_IMAGE["Plate"]
         left = n % PER_IMAGE["Plate"] * width
         return iso_loops(sheet.crop((left, 0, left + width, sheet.height)), ISO_MARGIN, ISO_GAPS.get(shape, 6))
-    names = [out.json(f"Lines{shape}{slant}{SIZES[i]}{weight}{n}", value)
-             for ((shape, slant), i, weight, n), value in zip(jobs, share_all(loops, len(jobs)))]
-    out.picker("isolines", names, "等高線の多角形。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 10 + 数字。ナガレは傾き0だけ",
-               "JsonData")
+    values = share_all(loops, len(jobs))
+    # 番号の一覧がメモリーを使うので、数字5つずつを1つのファイルにする
+    names = [out.json(f"Lines{shape}{slant}{SIZES[i]}{weight}{n}", values[k:k + 5])
+             for k, ((shape, slant), i, weight, n) in enumerate(jobs) if n % 5 == 0]
+    out.picker("isolines", names, "等高線の多角形。数字5つずつ。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 2 + 数字 / 5。"
+                                  "ナガレは傾き0だけ", "JsonData")
     out.const("ISOLINES", len(ISOLINES), "", "等高線の数")
     rows = [["0xFF8A1F"] * len(ISOLINES)]
     for stops, _ in PALETTES.values():
@@ -1446,7 +1458,7 @@ def stride(folder):
                        slants=("Upright",), brush=1.0)  # どの形も、この文字盤の角度に倒しておく
     out = Output(folder)
     write_digits(out, face, stroke_digit(face, STRIDE_STROKES, lambda i, half: 20 * face.scale(i),
-                                         fixed=True, shear=SLANT), plate=False)
+                                         fixed=True, shear=SLANT), plate=False, coarse=True)
     names = [out.white(f"Streak{name}{size}", path_icon(path, 0.66 * face.scale(i)))
              for i, size in enumerate(SIZES) for name, path in STREAK_ICONS.items()]
     out.picker("streakIcon", names, "筋のアイコン。大きさ * 筋の数 + 筋")

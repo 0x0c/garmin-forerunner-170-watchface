@@ -1,1173 +1,237 @@
 <!-- tools/make_faces.py が書き出す。直接は編集しない -->
 <resources>
     <jsonData id="LinesStandardSlantedSmallLight0" filename="LinesStandardSlantedSmallLight0.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight1" filename="LinesStandardSlantedSmallLight1.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight2" filename="LinesStandardSlantedSmallLight2.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight3" filename="LinesStandardSlantedSmallLight3.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight4" filename="LinesStandardSlantedSmallLight4.json"/>
     <jsonData id="LinesStandardSlantedSmallLight5" filename="LinesStandardSlantedSmallLight5.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight6" filename="LinesStandardSlantedSmallLight6.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight7" filename="LinesStandardSlantedSmallLight7.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight8" filename="LinesStandardSlantedSmallLight8.json"/>
-    <jsonData id="LinesStandardSlantedSmallLight9" filename="LinesStandardSlantedSmallLight9.json"/>
     <jsonData id="LinesStandardSlantedSmallRegular0" filename="LinesStandardSlantedSmallRegular0.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular1" filename="LinesStandardSlantedSmallRegular1.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular2" filename="LinesStandardSlantedSmallRegular2.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular3" filename="LinesStandardSlantedSmallRegular3.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular4" filename="LinesStandardSlantedSmallRegular4.json"/>
     <jsonData id="LinesStandardSlantedSmallRegular5" filename="LinesStandardSlantedSmallRegular5.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular6" filename="LinesStandardSlantedSmallRegular6.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular7" filename="LinesStandardSlantedSmallRegular7.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular8" filename="LinesStandardSlantedSmallRegular8.json"/>
-    <jsonData id="LinesStandardSlantedSmallRegular9" filename="LinesStandardSlantedSmallRegular9.json"/>
     <jsonData id="LinesStandardSlantedSmallBold0" filename="LinesStandardSlantedSmallBold0.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold1" filename="LinesStandardSlantedSmallBold1.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold2" filename="LinesStandardSlantedSmallBold2.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold3" filename="LinesStandardSlantedSmallBold3.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold4" filename="LinesStandardSlantedSmallBold4.json"/>
     <jsonData id="LinesStandardSlantedSmallBold5" filename="LinesStandardSlantedSmallBold5.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold6" filename="LinesStandardSlantedSmallBold6.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold7" filename="LinesStandardSlantedSmallBold7.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold8" filename="LinesStandardSlantedSmallBold8.json"/>
-    <jsonData id="LinesStandardSlantedSmallBold9" filename="LinesStandardSlantedSmallBold9.json"/>
     <jsonData id="LinesStandardSlantedMediumLight0" filename="LinesStandardSlantedMediumLight0.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight1" filename="LinesStandardSlantedMediumLight1.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight2" filename="LinesStandardSlantedMediumLight2.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight3" filename="LinesStandardSlantedMediumLight3.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight4" filename="LinesStandardSlantedMediumLight4.json"/>
     <jsonData id="LinesStandardSlantedMediumLight5" filename="LinesStandardSlantedMediumLight5.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight6" filename="LinesStandardSlantedMediumLight6.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight7" filename="LinesStandardSlantedMediumLight7.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight8" filename="LinesStandardSlantedMediumLight8.json"/>
-    <jsonData id="LinesStandardSlantedMediumLight9" filename="LinesStandardSlantedMediumLight9.json"/>
     <jsonData id="LinesStandardSlantedMediumRegular0" filename="LinesStandardSlantedMediumRegular0.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular1" filename="LinesStandardSlantedMediumRegular1.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular2" filename="LinesStandardSlantedMediumRegular2.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular3" filename="LinesStandardSlantedMediumRegular3.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular4" filename="LinesStandardSlantedMediumRegular4.json"/>
     <jsonData id="LinesStandardSlantedMediumRegular5" filename="LinesStandardSlantedMediumRegular5.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular6" filename="LinesStandardSlantedMediumRegular6.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular7" filename="LinesStandardSlantedMediumRegular7.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular8" filename="LinesStandardSlantedMediumRegular8.json"/>
-    <jsonData id="LinesStandardSlantedMediumRegular9" filename="LinesStandardSlantedMediumRegular9.json"/>
     <jsonData id="LinesStandardSlantedMediumBold0" filename="LinesStandardSlantedMediumBold0.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold1" filename="LinesStandardSlantedMediumBold1.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold2" filename="LinesStandardSlantedMediumBold2.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold3" filename="LinesStandardSlantedMediumBold3.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold4" filename="LinesStandardSlantedMediumBold4.json"/>
     <jsonData id="LinesStandardSlantedMediumBold5" filename="LinesStandardSlantedMediumBold5.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold6" filename="LinesStandardSlantedMediumBold6.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold7" filename="LinesStandardSlantedMediumBold7.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold8" filename="LinesStandardSlantedMediumBold8.json"/>
-    <jsonData id="LinesStandardSlantedMediumBold9" filename="LinesStandardSlantedMediumBold9.json"/>
     <jsonData id="LinesStandardSlantedLargeLight0" filename="LinesStandardSlantedLargeLight0.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight1" filename="LinesStandardSlantedLargeLight1.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight2" filename="LinesStandardSlantedLargeLight2.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight3" filename="LinesStandardSlantedLargeLight3.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight4" filename="LinesStandardSlantedLargeLight4.json"/>
     <jsonData id="LinesStandardSlantedLargeLight5" filename="LinesStandardSlantedLargeLight5.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight6" filename="LinesStandardSlantedLargeLight6.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight7" filename="LinesStandardSlantedLargeLight7.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight8" filename="LinesStandardSlantedLargeLight8.json"/>
-    <jsonData id="LinesStandardSlantedLargeLight9" filename="LinesStandardSlantedLargeLight9.json"/>
     <jsonData id="LinesStandardSlantedLargeRegular0" filename="LinesStandardSlantedLargeRegular0.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular1" filename="LinesStandardSlantedLargeRegular1.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular2" filename="LinesStandardSlantedLargeRegular2.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular3" filename="LinesStandardSlantedLargeRegular3.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular4" filename="LinesStandardSlantedLargeRegular4.json"/>
     <jsonData id="LinesStandardSlantedLargeRegular5" filename="LinesStandardSlantedLargeRegular5.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular6" filename="LinesStandardSlantedLargeRegular6.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular7" filename="LinesStandardSlantedLargeRegular7.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular8" filename="LinesStandardSlantedLargeRegular8.json"/>
-    <jsonData id="LinesStandardSlantedLargeRegular9" filename="LinesStandardSlantedLargeRegular9.json"/>
     <jsonData id="LinesStandardSlantedLargeBold0" filename="LinesStandardSlantedLargeBold0.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold1" filename="LinesStandardSlantedLargeBold1.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold2" filename="LinesStandardSlantedLargeBold2.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold3" filename="LinesStandardSlantedLargeBold3.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold4" filename="LinesStandardSlantedLargeBold4.json"/>
     <jsonData id="LinesStandardSlantedLargeBold5" filename="LinesStandardSlantedLargeBold5.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold6" filename="LinesStandardSlantedLargeBold6.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold7" filename="LinesStandardSlantedLargeBold7.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold8" filename="LinesStandardSlantedLargeBold8.json"/>
-    <jsonData id="LinesStandardSlantedLargeBold9" filename="LinesStandardSlantedLargeBold9.json"/>
     <jsonData id="LinesStandardUprightSmallLight0" filename="LinesStandardUprightSmallLight0.json"/>
-    <jsonData id="LinesStandardUprightSmallLight1" filename="LinesStandardUprightSmallLight1.json"/>
-    <jsonData id="LinesStandardUprightSmallLight2" filename="LinesStandardUprightSmallLight2.json"/>
-    <jsonData id="LinesStandardUprightSmallLight3" filename="LinesStandardUprightSmallLight3.json"/>
-    <jsonData id="LinesStandardUprightSmallLight4" filename="LinesStandardUprightSmallLight4.json"/>
     <jsonData id="LinesStandardUprightSmallLight5" filename="LinesStandardUprightSmallLight5.json"/>
-    <jsonData id="LinesStandardUprightSmallLight6" filename="LinesStandardUprightSmallLight6.json"/>
-    <jsonData id="LinesStandardUprightSmallLight7" filename="LinesStandardUprightSmallLight7.json"/>
-    <jsonData id="LinesStandardUprightSmallLight8" filename="LinesStandardUprightSmallLight8.json"/>
-    <jsonData id="LinesStandardUprightSmallLight9" filename="LinesStandardUprightSmallLight9.json"/>
     <jsonData id="LinesStandardUprightSmallRegular0" filename="LinesStandardUprightSmallRegular0.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular1" filename="LinesStandardUprightSmallRegular1.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular2" filename="LinesStandardUprightSmallRegular2.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular3" filename="LinesStandardUprightSmallRegular3.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular4" filename="LinesStandardUprightSmallRegular4.json"/>
     <jsonData id="LinesStandardUprightSmallRegular5" filename="LinesStandardUprightSmallRegular5.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular6" filename="LinesStandardUprightSmallRegular6.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular7" filename="LinesStandardUprightSmallRegular7.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular8" filename="LinesStandardUprightSmallRegular8.json"/>
-    <jsonData id="LinesStandardUprightSmallRegular9" filename="LinesStandardUprightSmallRegular9.json"/>
     <jsonData id="LinesStandardUprightSmallBold0" filename="LinesStandardUprightSmallBold0.json"/>
-    <jsonData id="LinesStandardUprightSmallBold1" filename="LinesStandardUprightSmallBold1.json"/>
-    <jsonData id="LinesStandardUprightSmallBold2" filename="LinesStandardUprightSmallBold2.json"/>
-    <jsonData id="LinesStandardUprightSmallBold3" filename="LinesStandardUprightSmallBold3.json"/>
-    <jsonData id="LinesStandardUprightSmallBold4" filename="LinesStandardUprightSmallBold4.json"/>
     <jsonData id="LinesStandardUprightSmallBold5" filename="LinesStandardUprightSmallBold5.json"/>
-    <jsonData id="LinesStandardUprightSmallBold6" filename="LinesStandardUprightSmallBold6.json"/>
-    <jsonData id="LinesStandardUprightSmallBold7" filename="LinesStandardUprightSmallBold7.json"/>
-    <jsonData id="LinesStandardUprightSmallBold8" filename="LinesStandardUprightSmallBold8.json"/>
-    <jsonData id="LinesStandardUprightSmallBold9" filename="LinesStandardUprightSmallBold9.json"/>
     <jsonData id="LinesStandardUprightMediumLight0" filename="LinesStandardUprightMediumLight0.json"/>
-    <jsonData id="LinesStandardUprightMediumLight1" filename="LinesStandardUprightMediumLight1.json"/>
-    <jsonData id="LinesStandardUprightMediumLight2" filename="LinesStandardUprightMediumLight2.json"/>
-    <jsonData id="LinesStandardUprightMediumLight3" filename="LinesStandardUprightMediumLight3.json"/>
-    <jsonData id="LinesStandardUprightMediumLight4" filename="LinesStandardUprightMediumLight4.json"/>
     <jsonData id="LinesStandardUprightMediumLight5" filename="LinesStandardUprightMediumLight5.json"/>
-    <jsonData id="LinesStandardUprightMediumLight6" filename="LinesStandardUprightMediumLight6.json"/>
-    <jsonData id="LinesStandardUprightMediumLight7" filename="LinesStandardUprightMediumLight7.json"/>
-    <jsonData id="LinesStandardUprightMediumLight8" filename="LinesStandardUprightMediumLight8.json"/>
-    <jsonData id="LinesStandardUprightMediumLight9" filename="LinesStandardUprightMediumLight9.json"/>
     <jsonData id="LinesStandardUprightMediumRegular0" filename="LinesStandardUprightMediumRegular0.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular1" filename="LinesStandardUprightMediumRegular1.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular2" filename="LinesStandardUprightMediumRegular2.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular3" filename="LinesStandardUprightMediumRegular3.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular4" filename="LinesStandardUprightMediumRegular4.json"/>
     <jsonData id="LinesStandardUprightMediumRegular5" filename="LinesStandardUprightMediumRegular5.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular6" filename="LinesStandardUprightMediumRegular6.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular7" filename="LinesStandardUprightMediumRegular7.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular8" filename="LinesStandardUprightMediumRegular8.json"/>
-    <jsonData id="LinesStandardUprightMediumRegular9" filename="LinesStandardUprightMediumRegular9.json"/>
     <jsonData id="LinesStandardUprightMediumBold0" filename="LinesStandardUprightMediumBold0.json"/>
-    <jsonData id="LinesStandardUprightMediumBold1" filename="LinesStandardUprightMediumBold1.json"/>
-    <jsonData id="LinesStandardUprightMediumBold2" filename="LinesStandardUprightMediumBold2.json"/>
-    <jsonData id="LinesStandardUprightMediumBold3" filename="LinesStandardUprightMediumBold3.json"/>
-    <jsonData id="LinesStandardUprightMediumBold4" filename="LinesStandardUprightMediumBold4.json"/>
     <jsonData id="LinesStandardUprightMediumBold5" filename="LinesStandardUprightMediumBold5.json"/>
-    <jsonData id="LinesStandardUprightMediumBold6" filename="LinesStandardUprightMediumBold6.json"/>
-    <jsonData id="LinesStandardUprightMediumBold7" filename="LinesStandardUprightMediumBold7.json"/>
-    <jsonData id="LinesStandardUprightMediumBold8" filename="LinesStandardUprightMediumBold8.json"/>
-    <jsonData id="LinesStandardUprightMediumBold9" filename="LinesStandardUprightMediumBold9.json"/>
     <jsonData id="LinesStandardUprightLargeLight0" filename="LinesStandardUprightLargeLight0.json"/>
-    <jsonData id="LinesStandardUprightLargeLight1" filename="LinesStandardUprightLargeLight1.json"/>
-    <jsonData id="LinesStandardUprightLargeLight2" filename="LinesStandardUprightLargeLight2.json"/>
-    <jsonData id="LinesStandardUprightLargeLight3" filename="LinesStandardUprightLargeLight3.json"/>
-    <jsonData id="LinesStandardUprightLargeLight4" filename="LinesStandardUprightLargeLight4.json"/>
     <jsonData id="LinesStandardUprightLargeLight5" filename="LinesStandardUprightLargeLight5.json"/>
-    <jsonData id="LinesStandardUprightLargeLight6" filename="LinesStandardUprightLargeLight6.json"/>
-    <jsonData id="LinesStandardUprightLargeLight7" filename="LinesStandardUprightLargeLight7.json"/>
-    <jsonData id="LinesStandardUprightLargeLight8" filename="LinesStandardUprightLargeLight8.json"/>
-    <jsonData id="LinesStandardUprightLargeLight9" filename="LinesStandardUprightLargeLight9.json"/>
     <jsonData id="LinesStandardUprightLargeRegular0" filename="LinesStandardUprightLargeRegular0.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular1" filename="LinesStandardUprightLargeRegular1.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular2" filename="LinesStandardUprightLargeRegular2.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular3" filename="LinesStandardUprightLargeRegular3.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular4" filename="LinesStandardUprightLargeRegular4.json"/>
     <jsonData id="LinesStandardUprightLargeRegular5" filename="LinesStandardUprightLargeRegular5.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular6" filename="LinesStandardUprightLargeRegular6.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular7" filename="LinesStandardUprightLargeRegular7.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular8" filename="LinesStandardUprightLargeRegular8.json"/>
-    <jsonData id="LinesStandardUprightLargeRegular9" filename="LinesStandardUprightLargeRegular9.json"/>
     <jsonData id="LinesStandardUprightLargeBold0" filename="LinesStandardUprightLargeBold0.json"/>
-    <jsonData id="LinesStandardUprightLargeBold1" filename="LinesStandardUprightLargeBold1.json"/>
-    <jsonData id="LinesStandardUprightLargeBold2" filename="LinesStandardUprightLargeBold2.json"/>
-    <jsonData id="LinesStandardUprightLargeBold3" filename="LinesStandardUprightLargeBold3.json"/>
-    <jsonData id="LinesStandardUprightLargeBold4" filename="LinesStandardUprightLargeBold4.json"/>
     <jsonData id="LinesStandardUprightLargeBold5" filename="LinesStandardUprightLargeBold5.json"/>
-    <jsonData id="LinesStandardUprightLargeBold6" filename="LinesStandardUprightLargeBold6.json"/>
-    <jsonData id="LinesStandardUprightLargeBold7" filename="LinesStandardUprightLargeBold7.json"/>
-    <jsonData id="LinesStandardUprightLargeBold8" filename="LinesStandardUprightLargeBold8.json"/>
-    <jsonData id="LinesStandardUprightLargeBold9" filename="LinesStandardUprightLargeBold9.json"/>
     <jsonData id="LinesChamferSlantedSmallLight0" filename="LinesChamferSlantedSmallLight0.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight1" filename="LinesChamferSlantedSmallLight1.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight2" filename="LinesChamferSlantedSmallLight2.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight3" filename="LinesChamferSlantedSmallLight3.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight4" filename="LinesChamferSlantedSmallLight4.json"/>
     <jsonData id="LinesChamferSlantedSmallLight5" filename="LinesChamferSlantedSmallLight5.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight6" filename="LinesChamferSlantedSmallLight6.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight7" filename="LinesChamferSlantedSmallLight7.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight8" filename="LinesChamferSlantedSmallLight8.json"/>
-    <jsonData id="LinesChamferSlantedSmallLight9" filename="LinesChamferSlantedSmallLight9.json"/>
     <jsonData id="LinesChamferSlantedSmallRegular0" filename="LinesChamferSlantedSmallRegular0.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular1" filename="LinesChamferSlantedSmallRegular1.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular2" filename="LinesChamferSlantedSmallRegular2.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular3" filename="LinesChamferSlantedSmallRegular3.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular4" filename="LinesChamferSlantedSmallRegular4.json"/>
     <jsonData id="LinesChamferSlantedSmallRegular5" filename="LinesChamferSlantedSmallRegular5.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular6" filename="LinesChamferSlantedSmallRegular6.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular7" filename="LinesChamferSlantedSmallRegular7.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular8" filename="LinesChamferSlantedSmallRegular8.json"/>
-    <jsonData id="LinesChamferSlantedSmallRegular9" filename="LinesChamferSlantedSmallRegular9.json"/>
     <jsonData id="LinesChamferSlantedSmallBold0" filename="LinesChamferSlantedSmallBold0.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold1" filename="LinesChamferSlantedSmallBold1.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold2" filename="LinesChamferSlantedSmallBold2.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold3" filename="LinesChamferSlantedSmallBold3.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold4" filename="LinesChamferSlantedSmallBold4.json"/>
     <jsonData id="LinesChamferSlantedSmallBold5" filename="LinesChamferSlantedSmallBold5.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold6" filename="LinesChamferSlantedSmallBold6.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold7" filename="LinesChamferSlantedSmallBold7.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold8" filename="LinesChamferSlantedSmallBold8.json"/>
-    <jsonData id="LinesChamferSlantedSmallBold9" filename="LinesChamferSlantedSmallBold9.json"/>
     <jsonData id="LinesChamferSlantedMediumLight0" filename="LinesChamferSlantedMediumLight0.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight1" filename="LinesChamferSlantedMediumLight1.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight2" filename="LinesChamferSlantedMediumLight2.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight3" filename="LinesChamferSlantedMediumLight3.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight4" filename="LinesChamferSlantedMediumLight4.json"/>
     <jsonData id="LinesChamferSlantedMediumLight5" filename="LinesChamferSlantedMediumLight5.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight6" filename="LinesChamferSlantedMediumLight6.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight7" filename="LinesChamferSlantedMediumLight7.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight8" filename="LinesChamferSlantedMediumLight8.json"/>
-    <jsonData id="LinesChamferSlantedMediumLight9" filename="LinesChamferSlantedMediumLight9.json"/>
     <jsonData id="LinesChamferSlantedMediumRegular0" filename="LinesChamferSlantedMediumRegular0.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular1" filename="LinesChamferSlantedMediumRegular1.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular2" filename="LinesChamferSlantedMediumRegular2.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular3" filename="LinesChamferSlantedMediumRegular3.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular4" filename="LinesChamferSlantedMediumRegular4.json"/>
     <jsonData id="LinesChamferSlantedMediumRegular5" filename="LinesChamferSlantedMediumRegular5.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular6" filename="LinesChamferSlantedMediumRegular6.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular7" filename="LinesChamferSlantedMediumRegular7.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular8" filename="LinesChamferSlantedMediumRegular8.json"/>
-    <jsonData id="LinesChamferSlantedMediumRegular9" filename="LinesChamferSlantedMediumRegular9.json"/>
     <jsonData id="LinesChamferSlantedMediumBold0" filename="LinesChamferSlantedMediumBold0.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold1" filename="LinesChamferSlantedMediumBold1.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold2" filename="LinesChamferSlantedMediumBold2.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold3" filename="LinesChamferSlantedMediumBold3.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold4" filename="LinesChamferSlantedMediumBold4.json"/>
     <jsonData id="LinesChamferSlantedMediumBold5" filename="LinesChamferSlantedMediumBold5.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold6" filename="LinesChamferSlantedMediumBold6.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold7" filename="LinesChamferSlantedMediumBold7.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold8" filename="LinesChamferSlantedMediumBold8.json"/>
-    <jsonData id="LinesChamferSlantedMediumBold9" filename="LinesChamferSlantedMediumBold9.json"/>
     <jsonData id="LinesChamferSlantedLargeLight0" filename="LinesChamferSlantedLargeLight0.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight1" filename="LinesChamferSlantedLargeLight1.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight2" filename="LinesChamferSlantedLargeLight2.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight3" filename="LinesChamferSlantedLargeLight3.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight4" filename="LinesChamferSlantedLargeLight4.json"/>
     <jsonData id="LinesChamferSlantedLargeLight5" filename="LinesChamferSlantedLargeLight5.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight6" filename="LinesChamferSlantedLargeLight6.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight7" filename="LinesChamferSlantedLargeLight7.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight8" filename="LinesChamferSlantedLargeLight8.json"/>
-    <jsonData id="LinesChamferSlantedLargeLight9" filename="LinesChamferSlantedLargeLight9.json"/>
     <jsonData id="LinesChamferSlantedLargeRegular0" filename="LinesChamferSlantedLargeRegular0.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular1" filename="LinesChamferSlantedLargeRegular1.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular2" filename="LinesChamferSlantedLargeRegular2.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular3" filename="LinesChamferSlantedLargeRegular3.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular4" filename="LinesChamferSlantedLargeRegular4.json"/>
     <jsonData id="LinesChamferSlantedLargeRegular5" filename="LinesChamferSlantedLargeRegular5.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular6" filename="LinesChamferSlantedLargeRegular6.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular7" filename="LinesChamferSlantedLargeRegular7.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular8" filename="LinesChamferSlantedLargeRegular8.json"/>
-    <jsonData id="LinesChamferSlantedLargeRegular9" filename="LinesChamferSlantedLargeRegular9.json"/>
     <jsonData id="LinesChamferSlantedLargeBold0" filename="LinesChamferSlantedLargeBold0.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold1" filename="LinesChamferSlantedLargeBold1.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold2" filename="LinesChamferSlantedLargeBold2.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold3" filename="LinesChamferSlantedLargeBold3.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold4" filename="LinesChamferSlantedLargeBold4.json"/>
     <jsonData id="LinesChamferSlantedLargeBold5" filename="LinesChamferSlantedLargeBold5.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold6" filename="LinesChamferSlantedLargeBold6.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold7" filename="LinesChamferSlantedLargeBold7.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold8" filename="LinesChamferSlantedLargeBold8.json"/>
-    <jsonData id="LinesChamferSlantedLargeBold9" filename="LinesChamferSlantedLargeBold9.json"/>
     <jsonData id="LinesChamferUprightSmallLight0" filename="LinesChamferUprightSmallLight0.json"/>
-    <jsonData id="LinesChamferUprightSmallLight1" filename="LinesChamferUprightSmallLight1.json"/>
-    <jsonData id="LinesChamferUprightSmallLight2" filename="LinesChamferUprightSmallLight2.json"/>
-    <jsonData id="LinesChamferUprightSmallLight3" filename="LinesChamferUprightSmallLight3.json"/>
-    <jsonData id="LinesChamferUprightSmallLight4" filename="LinesChamferUprightSmallLight4.json"/>
     <jsonData id="LinesChamferUprightSmallLight5" filename="LinesChamferUprightSmallLight5.json"/>
-    <jsonData id="LinesChamferUprightSmallLight6" filename="LinesChamferUprightSmallLight6.json"/>
-    <jsonData id="LinesChamferUprightSmallLight7" filename="LinesChamferUprightSmallLight7.json"/>
-    <jsonData id="LinesChamferUprightSmallLight8" filename="LinesChamferUprightSmallLight8.json"/>
-    <jsonData id="LinesChamferUprightSmallLight9" filename="LinesChamferUprightSmallLight9.json"/>
     <jsonData id="LinesChamferUprightSmallRegular0" filename="LinesChamferUprightSmallRegular0.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular1" filename="LinesChamferUprightSmallRegular1.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular2" filename="LinesChamferUprightSmallRegular2.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular3" filename="LinesChamferUprightSmallRegular3.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular4" filename="LinesChamferUprightSmallRegular4.json"/>
     <jsonData id="LinesChamferUprightSmallRegular5" filename="LinesChamferUprightSmallRegular5.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular6" filename="LinesChamferUprightSmallRegular6.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular7" filename="LinesChamferUprightSmallRegular7.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular8" filename="LinesChamferUprightSmallRegular8.json"/>
-    <jsonData id="LinesChamferUprightSmallRegular9" filename="LinesChamferUprightSmallRegular9.json"/>
     <jsonData id="LinesChamferUprightSmallBold0" filename="LinesChamferUprightSmallBold0.json"/>
-    <jsonData id="LinesChamferUprightSmallBold1" filename="LinesChamferUprightSmallBold1.json"/>
-    <jsonData id="LinesChamferUprightSmallBold2" filename="LinesChamferUprightSmallBold2.json"/>
-    <jsonData id="LinesChamferUprightSmallBold3" filename="LinesChamferUprightSmallBold3.json"/>
-    <jsonData id="LinesChamferUprightSmallBold4" filename="LinesChamferUprightSmallBold4.json"/>
     <jsonData id="LinesChamferUprightSmallBold5" filename="LinesChamferUprightSmallBold5.json"/>
-    <jsonData id="LinesChamferUprightSmallBold6" filename="LinesChamferUprightSmallBold6.json"/>
-    <jsonData id="LinesChamferUprightSmallBold7" filename="LinesChamferUprightSmallBold7.json"/>
-    <jsonData id="LinesChamferUprightSmallBold8" filename="LinesChamferUprightSmallBold8.json"/>
-    <jsonData id="LinesChamferUprightSmallBold9" filename="LinesChamferUprightSmallBold9.json"/>
     <jsonData id="LinesChamferUprightMediumLight0" filename="LinesChamferUprightMediumLight0.json"/>
-    <jsonData id="LinesChamferUprightMediumLight1" filename="LinesChamferUprightMediumLight1.json"/>
-    <jsonData id="LinesChamferUprightMediumLight2" filename="LinesChamferUprightMediumLight2.json"/>
-    <jsonData id="LinesChamferUprightMediumLight3" filename="LinesChamferUprightMediumLight3.json"/>
-    <jsonData id="LinesChamferUprightMediumLight4" filename="LinesChamferUprightMediumLight4.json"/>
     <jsonData id="LinesChamferUprightMediumLight5" filename="LinesChamferUprightMediumLight5.json"/>
-    <jsonData id="LinesChamferUprightMediumLight6" filename="LinesChamferUprightMediumLight6.json"/>
-    <jsonData id="LinesChamferUprightMediumLight7" filename="LinesChamferUprightMediumLight7.json"/>
-    <jsonData id="LinesChamferUprightMediumLight8" filename="LinesChamferUprightMediumLight8.json"/>
-    <jsonData id="LinesChamferUprightMediumLight9" filename="LinesChamferUprightMediumLight9.json"/>
     <jsonData id="LinesChamferUprightMediumRegular0" filename="LinesChamferUprightMediumRegular0.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular1" filename="LinesChamferUprightMediumRegular1.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular2" filename="LinesChamferUprightMediumRegular2.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular3" filename="LinesChamferUprightMediumRegular3.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular4" filename="LinesChamferUprightMediumRegular4.json"/>
     <jsonData id="LinesChamferUprightMediumRegular5" filename="LinesChamferUprightMediumRegular5.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular6" filename="LinesChamferUprightMediumRegular6.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular7" filename="LinesChamferUprightMediumRegular7.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular8" filename="LinesChamferUprightMediumRegular8.json"/>
-    <jsonData id="LinesChamferUprightMediumRegular9" filename="LinesChamferUprightMediumRegular9.json"/>
     <jsonData id="LinesChamferUprightMediumBold0" filename="LinesChamferUprightMediumBold0.json"/>
-    <jsonData id="LinesChamferUprightMediumBold1" filename="LinesChamferUprightMediumBold1.json"/>
-    <jsonData id="LinesChamferUprightMediumBold2" filename="LinesChamferUprightMediumBold2.json"/>
-    <jsonData id="LinesChamferUprightMediumBold3" filename="LinesChamferUprightMediumBold3.json"/>
-    <jsonData id="LinesChamferUprightMediumBold4" filename="LinesChamferUprightMediumBold4.json"/>
     <jsonData id="LinesChamferUprightMediumBold5" filename="LinesChamferUprightMediumBold5.json"/>
-    <jsonData id="LinesChamferUprightMediumBold6" filename="LinesChamferUprightMediumBold6.json"/>
-    <jsonData id="LinesChamferUprightMediumBold7" filename="LinesChamferUprightMediumBold7.json"/>
-    <jsonData id="LinesChamferUprightMediumBold8" filename="LinesChamferUprightMediumBold8.json"/>
-    <jsonData id="LinesChamferUprightMediumBold9" filename="LinesChamferUprightMediumBold9.json"/>
     <jsonData id="LinesChamferUprightLargeLight0" filename="LinesChamferUprightLargeLight0.json"/>
-    <jsonData id="LinesChamferUprightLargeLight1" filename="LinesChamferUprightLargeLight1.json"/>
-    <jsonData id="LinesChamferUprightLargeLight2" filename="LinesChamferUprightLargeLight2.json"/>
-    <jsonData id="LinesChamferUprightLargeLight3" filename="LinesChamferUprightLargeLight3.json"/>
-    <jsonData id="LinesChamferUprightLargeLight4" filename="LinesChamferUprightLargeLight4.json"/>
     <jsonData id="LinesChamferUprightLargeLight5" filename="LinesChamferUprightLargeLight5.json"/>
-    <jsonData id="LinesChamferUprightLargeLight6" filename="LinesChamferUprightLargeLight6.json"/>
-    <jsonData id="LinesChamferUprightLargeLight7" filename="LinesChamferUprightLargeLight7.json"/>
-    <jsonData id="LinesChamferUprightLargeLight8" filename="LinesChamferUprightLargeLight8.json"/>
-    <jsonData id="LinesChamferUprightLargeLight9" filename="LinesChamferUprightLargeLight9.json"/>
     <jsonData id="LinesChamferUprightLargeRegular0" filename="LinesChamferUprightLargeRegular0.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular1" filename="LinesChamferUprightLargeRegular1.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular2" filename="LinesChamferUprightLargeRegular2.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular3" filename="LinesChamferUprightLargeRegular3.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular4" filename="LinesChamferUprightLargeRegular4.json"/>
     <jsonData id="LinesChamferUprightLargeRegular5" filename="LinesChamferUprightLargeRegular5.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular6" filename="LinesChamferUprightLargeRegular6.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular7" filename="LinesChamferUprightLargeRegular7.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular8" filename="LinesChamferUprightLargeRegular8.json"/>
-    <jsonData id="LinesChamferUprightLargeRegular9" filename="LinesChamferUprightLargeRegular9.json"/>
     <jsonData id="LinesChamferUprightLargeBold0" filename="LinesChamferUprightLargeBold0.json"/>
-    <jsonData id="LinesChamferUprightLargeBold1" filename="LinesChamferUprightLargeBold1.json"/>
-    <jsonData id="LinesChamferUprightLargeBold2" filename="LinesChamferUprightLargeBold2.json"/>
-    <jsonData id="LinesChamferUprightLargeBold3" filename="LinesChamferUprightLargeBold3.json"/>
-    <jsonData id="LinesChamferUprightLargeBold4" filename="LinesChamferUprightLargeBold4.json"/>
     <jsonData id="LinesChamferUprightLargeBold5" filename="LinesChamferUprightLargeBold5.json"/>
-    <jsonData id="LinesChamferUprightLargeBold6" filename="LinesChamferUprightLargeBold6.json"/>
-    <jsonData id="LinesChamferUprightLargeBold7" filename="LinesChamferUprightLargeBold7.json"/>
-    <jsonData id="LinesChamferUprightLargeBold8" filename="LinesChamferUprightLargeBold8.json"/>
-    <jsonData id="LinesChamferUprightLargeBold9" filename="LinesChamferUprightLargeBold9.json"/>
     <jsonData id="LinesPixelSlantedSmallLight0" filename="LinesPixelSlantedSmallLight0.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight1" filename="LinesPixelSlantedSmallLight1.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight2" filename="LinesPixelSlantedSmallLight2.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight3" filename="LinesPixelSlantedSmallLight3.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight4" filename="LinesPixelSlantedSmallLight4.json"/>
     <jsonData id="LinesPixelSlantedSmallLight5" filename="LinesPixelSlantedSmallLight5.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight6" filename="LinesPixelSlantedSmallLight6.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight7" filename="LinesPixelSlantedSmallLight7.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight8" filename="LinesPixelSlantedSmallLight8.json"/>
-    <jsonData id="LinesPixelSlantedSmallLight9" filename="LinesPixelSlantedSmallLight9.json"/>
     <jsonData id="LinesPixelSlantedSmallRegular0" filename="LinesPixelSlantedSmallRegular0.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular1" filename="LinesPixelSlantedSmallRegular1.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular2" filename="LinesPixelSlantedSmallRegular2.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular3" filename="LinesPixelSlantedSmallRegular3.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular4" filename="LinesPixelSlantedSmallRegular4.json"/>
     <jsonData id="LinesPixelSlantedSmallRegular5" filename="LinesPixelSlantedSmallRegular5.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular6" filename="LinesPixelSlantedSmallRegular6.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular7" filename="LinesPixelSlantedSmallRegular7.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular8" filename="LinesPixelSlantedSmallRegular8.json"/>
-    <jsonData id="LinesPixelSlantedSmallRegular9" filename="LinesPixelSlantedSmallRegular9.json"/>
     <jsonData id="LinesPixelSlantedSmallBold0" filename="LinesPixelSlantedSmallBold0.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold1" filename="LinesPixelSlantedSmallBold1.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold2" filename="LinesPixelSlantedSmallBold2.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold3" filename="LinesPixelSlantedSmallBold3.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold4" filename="LinesPixelSlantedSmallBold4.json"/>
     <jsonData id="LinesPixelSlantedSmallBold5" filename="LinesPixelSlantedSmallBold5.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold6" filename="LinesPixelSlantedSmallBold6.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold7" filename="LinesPixelSlantedSmallBold7.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold8" filename="LinesPixelSlantedSmallBold8.json"/>
-    <jsonData id="LinesPixelSlantedSmallBold9" filename="LinesPixelSlantedSmallBold9.json"/>
     <jsonData id="LinesPixelSlantedMediumLight0" filename="LinesPixelSlantedMediumLight0.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight1" filename="LinesPixelSlantedMediumLight1.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight2" filename="LinesPixelSlantedMediumLight2.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight3" filename="LinesPixelSlantedMediumLight3.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight4" filename="LinesPixelSlantedMediumLight4.json"/>
     <jsonData id="LinesPixelSlantedMediumLight5" filename="LinesPixelSlantedMediumLight5.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight6" filename="LinesPixelSlantedMediumLight6.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight7" filename="LinesPixelSlantedMediumLight7.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight8" filename="LinesPixelSlantedMediumLight8.json"/>
-    <jsonData id="LinesPixelSlantedMediumLight9" filename="LinesPixelSlantedMediumLight9.json"/>
     <jsonData id="LinesPixelSlantedMediumRegular0" filename="LinesPixelSlantedMediumRegular0.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular1" filename="LinesPixelSlantedMediumRegular1.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular2" filename="LinesPixelSlantedMediumRegular2.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular3" filename="LinesPixelSlantedMediumRegular3.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular4" filename="LinesPixelSlantedMediumRegular4.json"/>
     <jsonData id="LinesPixelSlantedMediumRegular5" filename="LinesPixelSlantedMediumRegular5.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular6" filename="LinesPixelSlantedMediumRegular6.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular7" filename="LinesPixelSlantedMediumRegular7.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular8" filename="LinesPixelSlantedMediumRegular8.json"/>
-    <jsonData id="LinesPixelSlantedMediumRegular9" filename="LinesPixelSlantedMediumRegular9.json"/>
     <jsonData id="LinesPixelSlantedMediumBold0" filename="LinesPixelSlantedMediumBold0.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold1" filename="LinesPixelSlantedMediumBold1.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold2" filename="LinesPixelSlantedMediumBold2.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold3" filename="LinesPixelSlantedMediumBold3.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold4" filename="LinesPixelSlantedMediumBold4.json"/>
     <jsonData id="LinesPixelSlantedMediumBold5" filename="LinesPixelSlantedMediumBold5.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold6" filename="LinesPixelSlantedMediumBold6.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold7" filename="LinesPixelSlantedMediumBold7.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold8" filename="LinesPixelSlantedMediumBold8.json"/>
-    <jsonData id="LinesPixelSlantedMediumBold9" filename="LinesPixelSlantedMediumBold9.json"/>
     <jsonData id="LinesPixelSlantedLargeLight0" filename="LinesPixelSlantedLargeLight0.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight1" filename="LinesPixelSlantedLargeLight1.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight2" filename="LinesPixelSlantedLargeLight2.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight3" filename="LinesPixelSlantedLargeLight3.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight4" filename="LinesPixelSlantedLargeLight4.json"/>
     <jsonData id="LinesPixelSlantedLargeLight5" filename="LinesPixelSlantedLargeLight5.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight6" filename="LinesPixelSlantedLargeLight6.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight7" filename="LinesPixelSlantedLargeLight7.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight8" filename="LinesPixelSlantedLargeLight8.json"/>
-    <jsonData id="LinesPixelSlantedLargeLight9" filename="LinesPixelSlantedLargeLight9.json"/>
     <jsonData id="LinesPixelSlantedLargeRegular0" filename="LinesPixelSlantedLargeRegular0.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular1" filename="LinesPixelSlantedLargeRegular1.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular2" filename="LinesPixelSlantedLargeRegular2.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular3" filename="LinesPixelSlantedLargeRegular3.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular4" filename="LinesPixelSlantedLargeRegular4.json"/>
     <jsonData id="LinesPixelSlantedLargeRegular5" filename="LinesPixelSlantedLargeRegular5.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular6" filename="LinesPixelSlantedLargeRegular6.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular7" filename="LinesPixelSlantedLargeRegular7.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular8" filename="LinesPixelSlantedLargeRegular8.json"/>
-    <jsonData id="LinesPixelSlantedLargeRegular9" filename="LinesPixelSlantedLargeRegular9.json"/>
     <jsonData id="LinesPixelSlantedLargeBold0" filename="LinesPixelSlantedLargeBold0.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold1" filename="LinesPixelSlantedLargeBold1.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold2" filename="LinesPixelSlantedLargeBold2.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold3" filename="LinesPixelSlantedLargeBold3.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold4" filename="LinesPixelSlantedLargeBold4.json"/>
     <jsonData id="LinesPixelSlantedLargeBold5" filename="LinesPixelSlantedLargeBold5.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold6" filename="LinesPixelSlantedLargeBold6.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold7" filename="LinesPixelSlantedLargeBold7.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold8" filename="LinesPixelSlantedLargeBold8.json"/>
-    <jsonData id="LinesPixelSlantedLargeBold9" filename="LinesPixelSlantedLargeBold9.json"/>
     <jsonData id="LinesPixelUprightSmallLight0" filename="LinesPixelUprightSmallLight0.json"/>
-    <jsonData id="LinesPixelUprightSmallLight1" filename="LinesPixelUprightSmallLight1.json"/>
-    <jsonData id="LinesPixelUprightSmallLight2" filename="LinesPixelUprightSmallLight2.json"/>
-    <jsonData id="LinesPixelUprightSmallLight3" filename="LinesPixelUprightSmallLight3.json"/>
-    <jsonData id="LinesPixelUprightSmallLight4" filename="LinesPixelUprightSmallLight4.json"/>
     <jsonData id="LinesPixelUprightSmallLight5" filename="LinesPixelUprightSmallLight5.json"/>
-    <jsonData id="LinesPixelUprightSmallLight6" filename="LinesPixelUprightSmallLight6.json"/>
-    <jsonData id="LinesPixelUprightSmallLight7" filename="LinesPixelUprightSmallLight7.json"/>
-    <jsonData id="LinesPixelUprightSmallLight8" filename="LinesPixelUprightSmallLight8.json"/>
-    <jsonData id="LinesPixelUprightSmallLight9" filename="LinesPixelUprightSmallLight9.json"/>
     <jsonData id="LinesPixelUprightSmallRegular0" filename="LinesPixelUprightSmallRegular0.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular1" filename="LinesPixelUprightSmallRegular1.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular2" filename="LinesPixelUprightSmallRegular2.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular3" filename="LinesPixelUprightSmallRegular3.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular4" filename="LinesPixelUprightSmallRegular4.json"/>
     <jsonData id="LinesPixelUprightSmallRegular5" filename="LinesPixelUprightSmallRegular5.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular6" filename="LinesPixelUprightSmallRegular6.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular7" filename="LinesPixelUprightSmallRegular7.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular8" filename="LinesPixelUprightSmallRegular8.json"/>
-    <jsonData id="LinesPixelUprightSmallRegular9" filename="LinesPixelUprightSmallRegular9.json"/>
     <jsonData id="LinesPixelUprightSmallBold0" filename="LinesPixelUprightSmallBold0.json"/>
-    <jsonData id="LinesPixelUprightSmallBold1" filename="LinesPixelUprightSmallBold1.json"/>
-    <jsonData id="LinesPixelUprightSmallBold2" filename="LinesPixelUprightSmallBold2.json"/>
-    <jsonData id="LinesPixelUprightSmallBold3" filename="LinesPixelUprightSmallBold3.json"/>
-    <jsonData id="LinesPixelUprightSmallBold4" filename="LinesPixelUprightSmallBold4.json"/>
     <jsonData id="LinesPixelUprightSmallBold5" filename="LinesPixelUprightSmallBold5.json"/>
-    <jsonData id="LinesPixelUprightSmallBold6" filename="LinesPixelUprightSmallBold6.json"/>
-    <jsonData id="LinesPixelUprightSmallBold7" filename="LinesPixelUprightSmallBold7.json"/>
-    <jsonData id="LinesPixelUprightSmallBold8" filename="LinesPixelUprightSmallBold8.json"/>
-    <jsonData id="LinesPixelUprightSmallBold9" filename="LinesPixelUprightSmallBold9.json"/>
     <jsonData id="LinesPixelUprightMediumLight0" filename="LinesPixelUprightMediumLight0.json"/>
-    <jsonData id="LinesPixelUprightMediumLight1" filename="LinesPixelUprightMediumLight1.json"/>
-    <jsonData id="LinesPixelUprightMediumLight2" filename="LinesPixelUprightMediumLight2.json"/>
-    <jsonData id="LinesPixelUprightMediumLight3" filename="LinesPixelUprightMediumLight3.json"/>
-    <jsonData id="LinesPixelUprightMediumLight4" filename="LinesPixelUprightMediumLight4.json"/>
     <jsonData id="LinesPixelUprightMediumLight5" filename="LinesPixelUprightMediumLight5.json"/>
-    <jsonData id="LinesPixelUprightMediumLight6" filename="LinesPixelUprightMediumLight6.json"/>
-    <jsonData id="LinesPixelUprightMediumLight7" filename="LinesPixelUprightMediumLight7.json"/>
-    <jsonData id="LinesPixelUprightMediumLight8" filename="LinesPixelUprightMediumLight8.json"/>
-    <jsonData id="LinesPixelUprightMediumLight9" filename="LinesPixelUprightMediumLight9.json"/>
     <jsonData id="LinesPixelUprightMediumRegular0" filename="LinesPixelUprightMediumRegular0.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular1" filename="LinesPixelUprightMediumRegular1.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular2" filename="LinesPixelUprightMediumRegular2.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular3" filename="LinesPixelUprightMediumRegular3.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular4" filename="LinesPixelUprightMediumRegular4.json"/>
     <jsonData id="LinesPixelUprightMediumRegular5" filename="LinesPixelUprightMediumRegular5.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular6" filename="LinesPixelUprightMediumRegular6.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular7" filename="LinesPixelUprightMediumRegular7.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular8" filename="LinesPixelUprightMediumRegular8.json"/>
-    <jsonData id="LinesPixelUprightMediumRegular9" filename="LinesPixelUprightMediumRegular9.json"/>
     <jsonData id="LinesPixelUprightMediumBold0" filename="LinesPixelUprightMediumBold0.json"/>
-    <jsonData id="LinesPixelUprightMediumBold1" filename="LinesPixelUprightMediumBold1.json"/>
-    <jsonData id="LinesPixelUprightMediumBold2" filename="LinesPixelUprightMediumBold2.json"/>
-    <jsonData id="LinesPixelUprightMediumBold3" filename="LinesPixelUprightMediumBold3.json"/>
-    <jsonData id="LinesPixelUprightMediumBold4" filename="LinesPixelUprightMediumBold4.json"/>
     <jsonData id="LinesPixelUprightMediumBold5" filename="LinesPixelUprightMediumBold5.json"/>
-    <jsonData id="LinesPixelUprightMediumBold6" filename="LinesPixelUprightMediumBold6.json"/>
-    <jsonData id="LinesPixelUprightMediumBold7" filename="LinesPixelUprightMediumBold7.json"/>
-    <jsonData id="LinesPixelUprightMediumBold8" filename="LinesPixelUprightMediumBold8.json"/>
-    <jsonData id="LinesPixelUprightMediumBold9" filename="LinesPixelUprightMediumBold9.json"/>
     <jsonData id="LinesPixelUprightLargeLight0" filename="LinesPixelUprightLargeLight0.json"/>
-    <jsonData id="LinesPixelUprightLargeLight1" filename="LinesPixelUprightLargeLight1.json"/>
-    <jsonData id="LinesPixelUprightLargeLight2" filename="LinesPixelUprightLargeLight2.json"/>
-    <jsonData id="LinesPixelUprightLargeLight3" filename="LinesPixelUprightLargeLight3.json"/>
-    <jsonData id="LinesPixelUprightLargeLight4" filename="LinesPixelUprightLargeLight4.json"/>
     <jsonData id="LinesPixelUprightLargeLight5" filename="LinesPixelUprightLargeLight5.json"/>
-    <jsonData id="LinesPixelUprightLargeLight6" filename="LinesPixelUprightLargeLight6.json"/>
-    <jsonData id="LinesPixelUprightLargeLight7" filename="LinesPixelUprightLargeLight7.json"/>
-    <jsonData id="LinesPixelUprightLargeLight8" filename="LinesPixelUprightLargeLight8.json"/>
-    <jsonData id="LinesPixelUprightLargeLight9" filename="LinesPixelUprightLargeLight9.json"/>
     <jsonData id="LinesPixelUprightLargeRegular0" filename="LinesPixelUprightLargeRegular0.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular1" filename="LinesPixelUprightLargeRegular1.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular2" filename="LinesPixelUprightLargeRegular2.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular3" filename="LinesPixelUprightLargeRegular3.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular4" filename="LinesPixelUprightLargeRegular4.json"/>
     <jsonData id="LinesPixelUprightLargeRegular5" filename="LinesPixelUprightLargeRegular5.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular6" filename="LinesPixelUprightLargeRegular6.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular7" filename="LinesPixelUprightLargeRegular7.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular8" filename="LinesPixelUprightLargeRegular8.json"/>
-    <jsonData id="LinesPixelUprightLargeRegular9" filename="LinesPixelUprightLargeRegular9.json"/>
     <jsonData id="LinesPixelUprightLargeBold0" filename="LinesPixelUprightLargeBold0.json"/>
-    <jsonData id="LinesPixelUprightLargeBold1" filename="LinesPixelUprightLargeBold1.json"/>
-    <jsonData id="LinesPixelUprightLargeBold2" filename="LinesPixelUprightLargeBold2.json"/>
-    <jsonData id="LinesPixelUprightLargeBold3" filename="LinesPixelUprightLargeBold3.json"/>
-    <jsonData id="LinesPixelUprightLargeBold4" filename="LinesPixelUprightLargeBold4.json"/>
     <jsonData id="LinesPixelUprightLargeBold5" filename="LinesPixelUprightLargeBold5.json"/>
-    <jsonData id="LinesPixelUprightLargeBold6" filename="LinesPixelUprightLargeBold6.json"/>
-    <jsonData id="LinesPixelUprightLargeBold7" filename="LinesPixelUprightLargeBold7.json"/>
-    <jsonData id="LinesPixelUprightLargeBold8" filename="LinesPixelUprightLargeBold8.json"/>
-    <jsonData id="LinesPixelUprightLargeBold9" filename="LinesPixelUprightLargeBold9.json"/>
     <jsonData id="LinesInlineSlantedSmallLight0" filename="LinesInlineSlantedSmallLight0.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight1" filename="LinesInlineSlantedSmallLight1.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight2" filename="LinesInlineSlantedSmallLight2.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight3" filename="LinesInlineSlantedSmallLight3.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight4" filename="LinesInlineSlantedSmallLight4.json"/>
     <jsonData id="LinesInlineSlantedSmallLight5" filename="LinesInlineSlantedSmallLight5.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight6" filename="LinesInlineSlantedSmallLight6.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight7" filename="LinesInlineSlantedSmallLight7.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight8" filename="LinesInlineSlantedSmallLight8.json"/>
-    <jsonData id="LinesInlineSlantedSmallLight9" filename="LinesInlineSlantedSmallLight9.json"/>
     <jsonData id="LinesInlineSlantedSmallRegular0" filename="LinesInlineSlantedSmallRegular0.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular1" filename="LinesInlineSlantedSmallRegular1.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular2" filename="LinesInlineSlantedSmallRegular2.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular3" filename="LinesInlineSlantedSmallRegular3.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular4" filename="LinesInlineSlantedSmallRegular4.json"/>
     <jsonData id="LinesInlineSlantedSmallRegular5" filename="LinesInlineSlantedSmallRegular5.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular6" filename="LinesInlineSlantedSmallRegular6.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular7" filename="LinesInlineSlantedSmallRegular7.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular8" filename="LinesInlineSlantedSmallRegular8.json"/>
-    <jsonData id="LinesInlineSlantedSmallRegular9" filename="LinesInlineSlantedSmallRegular9.json"/>
     <jsonData id="LinesInlineSlantedSmallBold0" filename="LinesInlineSlantedSmallBold0.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold1" filename="LinesInlineSlantedSmallBold1.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold2" filename="LinesInlineSlantedSmallBold2.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold3" filename="LinesInlineSlantedSmallBold3.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold4" filename="LinesInlineSlantedSmallBold4.json"/>
     <jsonData id="LinesInlineSlantedSmallBold5" filename="LinesInlineSlantedSmallBold5.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold6" filename="LinesInlineSlantedSmallBold6.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold7" filename="LinesInlineSlantedSmallBold7.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold8" filename="LinesInlineSlantedSmallBold8.json"/>
-    <jsonData id="LinesInlineSlantedSmallBold9" filename="LinesInlineSlantedSmallBold9.json"/>
     <jsonData id="LinesInlineSlantedMediumLight0" filename="LinesInlineSlantedMediumLight0.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight1" filename="LinesInlineSlantedMediumLight1.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight2" filename="LinesInlineSlantedMediumLight2.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight3" filename="LinesInlineSlantedMediumLight3.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight4" filename="LinesInlineSlantedMediumLight4.json"/>
     <jsonData id="LinesInlineSlantedMediumLight5" filename="LinesInlineSlantedMediumLight5.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight6" filename="LinesInlineSlantedMediumLight6.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight7" filename="LinesInlineSlantedMediumLight7.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight8" filename="LinesInlineSlantedMediumLight8.json"/>
-    <jsonData id="LinesInlineSlantedMediumLight9" filename="LinesInlineSlantedMediumLight9.json"/>
     <jsonData id="LinesInlineSlantedMediumRegular0" filename="LinesInlineSlantedMediumRegular0.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular1" filename="LinesInlineSlantedMediumRegular1.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular2" filename="LinesInlineSlantedMediumRegular2.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular3" filename="LinesInlineSlantedMediumRegular3.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular4" filename="LinesInlineSlantedMediumRegular4.json"/>
     <jsonData id="LinesInlineSlantedMediumRegular5" filename="LinesInlineSlantedMediumRegular5.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular6" filename="LinesInlineSlantedMediumRegular6.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular7" filename="LinesInlineSlantedMediumRegular7.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular8" filename="LinesInlineSlantedMediumRegular8.json"/>
-    <jsonData id="LinesInlineSlantedMediumRegular9" filename="LinesInlineSlantedMediumRegular9.json"/>
     <jsonData id="LinesInlineSlantedMediumBold0" filename="LinesInlineSlantedMediumBold0.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold1" filename="LinesInlineSlantedMediumBold1.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold2" filename="LinesInlineSlantedMediumBold2.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold3" filename="LinesInlineSlantedMediumBold3.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold4" filename="LinesInlineSlantedMediumBold4.json"/>
     <jsonData id="LinesInlineSlantedMediumBold5" filename="LinesInlineSlantedMediumBold5.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold6" filename="LinesInlineSlantedMediumBold6.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold7" filename="LinesInlineSlantedMediumBold7.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold8" filename="LinesInlineSlantedMediumBold8.json"/>
-    <jsonData id="LinesInlineSlantedMediumBold9" filename="LinesInlineSlantedMediumBold9.json"/>
     <jsonData id="LinesInlineSlantedLargeLight0" filename="LinesInlineSlantedLargeLight0.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight1" filename="LinesInlineSlantedLargeLight1.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight2" filename="LinesInlineSlantedLargeLight2.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight3" filename="LinesInlineSlantedLargeLight3.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight4" filename="LinesInlineSlantedLargeLight4.json"/>
     <jsonData id="LinesInlineSlantedLargeLight5" filename="LinesInlineSlantedLargeLight5.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight6" filename="LinesInlineSlantedLargeLight6.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight7" filename="LinesInlineSlantedLargeLight7.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight8" filename="LinesInlineSlantedLargeLight8.json"/>
-    <jsonData id="LinesInlineSlantedLargeLight9" filename="LinesInlineSlantedLargeLight9.json"/>
     <jsonData id="LinesInlineSlantedLargeRegular0" filename="LinesInlineSlantedLargeRegular0.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular1" filename="LinesInlineSlantedLargeRegular1.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular2" filename="LinesInlineSlantedLargeRegular2.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular3" filename="LinesInlineSlantedLargeRegular3.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular4" filename="LinesInlineSlantedLargeRegular4.json"/>
     <jsonData id="LinesInlineSlantedLargeRegular5" filename="LinesInlineSlantedLargeRegular5.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular6" filename="LinesInlineSlantedLargeRegular6.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular7" filename="LinesInlineSlantedLargeRegular7.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular8" filename="LinesInlineSlantedLargeRegular8.json"/>
-    <jsonData id="LinesInlineSlantedLargeRegular9" filename="LinesInlineSlantedLargeRegular9.json"/>
     <jsonData id="LinesInlineSlantedLargeBold0" filename="LinesInlineSlantedLargeBold0.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold1" filename="LinesInlineSlantedLargeBold1.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold2" filename="LinesInlineSlantedLargeBold2.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold3" filename="LinesInlineSlantedLargeBold3.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold4" filename="LinesInlineSlantedLargeBold4.json"/>
     <jsonData id="LinesInlineSlantedLargeBold5" filename="LinesInlineSlantedLargeBold5.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold6" filename="LinesInlineSlantedLargeBold6.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold7" filename="LinesInlineSlantedLargeBold7.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold8" filename="LinesInlineSlantedLargeBold8.json"/>
-    <jsonData id="LinesInlineSlantedLargeBold9" filename="LinesInlineSlantedLargeBold9.json"/>
     <jsonData id="LinesInlineUprightSmallLight0" filename="LinesInlineUprightSmallLight0.json"/>
-    <jsonData id="LinesInlineUprightSmallLight1" filename="LinesInlineUprightSmallLight1.json"/>
-    <jsonData id="LinesInlineUprightSmallLight2" filename="LinesInlineUprightSmallLight2.json"/>
-    <jsonData id="LinesInlineUprightSmallLight3" filename="LinesInlineUprightSmallLight3.json"/>
-    <jsonData id="LinesInlineUprightSmallLight4" filename="LinesInlineUprightSmallLight4.json"/>
     <jsonData id="LinesInlineUprightSmallLight5" filename="LinesInlineUprightSmallLight5.json"/>
-    <jsonData id="LinesInlineUprightSmallLight6" filename="LinesInlineUprightSmallLight6.json"/>
-    <jsonData id="LinesInlineUprightSmallLight7" filename="LinesInlineUprightSmallLight7.json"/>
-    <jsonData id="LinesInlineUprightSmallLight8" filename="LinesInlineUprightSmallLight8.json"/>
-    <jsonData id="LinesInlineUprightSmallLight9" filename="LinesInlineUprightSmallLight9.json"/>
     <jsonData id="LinesInlineUprightSmallRegular0" filename="LinesInlineUprightSmallRegular0.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular1" filename="LinesInlineUprightSmallRegular1.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular2" filename="LinesInlineUprightSmallRegular2.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular3" filename="LinesInlineUprightSmallRegular3.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular4" filename="LinesInlineUprightSmallRegular4.json"/>
     <jsonData id="LinesInlineUprightSmallRegular5" filename="LinesInlineUprightSmallRegular5.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular6" filename="LinesInlineUprightSmallRegular6.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular7" filename="LinesInlineUprightSmallRegular7.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular8" filename="LinesInlineUprightSmallRegular8.json"/>
-    <jsonData id="LinesInlineUprightSmallRegular9" filename="LinesInlineUprightSmallRegular9.json"/>
     <jsonData id="LinesInlineUprightSmallBold0" filename="LinesInlineUprightSmallBold0.json"/>
-    <jsonData id="LinesInlineUprightSmallBold1" filename="LinesInlineUprightSmallBold1.json"/>
-    <jsonData id="LinesInlineUprightSmallBold2" filename="LinesInlineUprightSmallBold2.json"/>
-    <jsonData id="LinesInlineUprightSmallBold3" filename="LinesInlineUprightSmallBold3.json"/>
-    <jsonData id="LinesInlineUprightSmallBold4" filename="LinesInlineUprightSmallBold4.json"/>
     <jsonData id="LinesInlineUprightSmallBold5" filename="LinesInlineUprightSmallBold5.json"/>
-    <jsonData id="LinesInlineUprightSmallBold6" filename="LinesInlineUprightSmallBold6.json"/>
-    <jsonData id="LinesInlineUprightSmallBold7" filename="LinesInlineUprightSmallBold7.json"/>
-    <jsonData id="LinesInlineUprightSmallBold8" filename="LinesInlineUprightSmallBold8.json"/>
-    <jsonData id="LinesInlineUprightSmallBold9" filename="LinesInlineUprightSmallBold9.json"/>
     <jsonData id="LinesInlineUprightMediumLight0" filename="LinesInlineUprightMediumLight0.json"/>
-    <jsonData id="LinesInlineUprightMediumLight1" filename="LinesInlineUprightMediumLight1.json"/>
-    <jsonData id="LinesInlineUprightMediumLight2" filename="LinesInlineUprightMediumLight2.json"/>
-    <jsonData id="LinesInlineUprightMediumLight3" filename="LinesInlineUprightMediumLight3.json"/>
-    <jsonData id="LinesInlineUprightMediumLight4" filename="LinesInlineUprightMediumLight4.json"/>
     <jsonData id="LinesInlineUprightMediumLight5" filename="LinesInlineUprightMediumLight5.json"/>
-    <jsonData id="LinesInlineUprightMediumLight6" filename="LinesInlineUprightMediumLight6.json"/>
-    <jsonData id="LinesInlineUprightMediumLight7" filename="LinesInlineUprightMediumLight7.json"/>
-    <jsonData id="LinesInlineUprightMediumLight8" filename="LinesInlineUprightMediumLight8.json"/>
-    <jsonData id="LinesInlineUprightMediumLight9" filename="LinesInlineUprightMediumLight9.json"/>
     <jsonData id="LinesInlineUprightMediumRegular0" filename="LinesInlineUprightMediumRegular0.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular1" filename="LinesInlineUprightMediumRegular1.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular2" filename="LinesInlineUprightMediumRegular2.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular3" filename="LinesInlineUprightMediumRegular3.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular4" filename="LinesInlineUprightMediumRegular4.json"/>
     <jsonData id="LinesInlineUprightMediumRegular5" filename="LinesInlineUprightMediumRegular5.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular6" filename="LinesInlineUprightMediumRegular6.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular7" filename="LinesInlineUprightMediumRegular7.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular8" filename="LinesInlineUprightMediumRegular8.json"/>
-    <jsonData id="LinesInlineUprightMediumRegular9" filename="LinesInlineUprightMediumRegular9.json"/>
     <jsonData id="LinesInlineUprightMediumBold0" filename="LinesInlineUprightMediumBold0.json"/>
-    <jsonData id="LinesInlineUprightMediumBold1" filename="LinesInlineUprightMediumBold1.json"/>
-    <jsonData id="LinesInlineUprightMediumBold2" filename="LinesInlineUprightMediumBold2.json"/>
-    <jsonData id="LinesInlineUprightMediumBold3" filename="LinesInlineUprightMediumBold3.json"/>
-    <jsonData id="LinesInlineUprightMediumBold4" filename="LinesInlineUprightMediumBold4.json"/>
     <jsonData id="LinesInlineUprightMediumBold5" filename="LinesInlineUprightMediumBold5.json"/>
-    <jsonData id="LinesInlineUprightMediumBold6" filename="LinesInlineUprightMediumBold6.json"/>
-    <jsonData id="LinesInlineUprightMediumBold7" filename="LinesInlineUprightMediumBold7.json"/>
-    <jsonData id="LinesInlineUprightMediumBold8" filename="LinesInlineUprightMediumBold8.json"/>
-    <jsonData id="LinesInlineUprightMediumBold9" filename="LinesInlineUprightMediumBold9.json"/>
     <jsonData id="LinesInlineUprightLargeLight0" filename="LinesInlineUprightLargeLight0.json"/>
-    <jsonData id="LinesInlineUprightLargeLight1" filename="LinesInlineUprightLargeLight1.json"/>
-    <jsonData id="LinesInlineUprightLargeLight2" filename="LinesInlineUprightLargeLight2.json"/>
-    <jsonData id="LinesInlineUprightLargeLight3" filename="LinesInlineUprightLargeLight3.json"/>
-    <jsonData id="LinesInlineUprightLargeLight4" filename="LinesInlineUprightLargeLight4.json"/>
     <jsonData id="LinesInlineUprightLargeLight5" filename="LinesInlineUprightLargeLight5.json"/>
-    <jsonData id="LinesInlineUprightLargeLight6" filename="LinesInlineUprightLargeLight6.json"/>
-    <jsonData id="LinesInlineUprightLargeLight7" filename="LinesInlineUprightLargeLight7.json"/>
-    <jsonData id="LinesInlineUprightLargeLight8" filename="LinesInlineUprightLargeLight8.json"/>
-    <jsonData id="LinesInlineUprightLargeLight9" filename="LinesInlineUprightLargeLight9.json"/>
     <jsonData id="LinesInlineUprightLargeRegular0" filename="LinesInlineUprightLargeRegular0.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular1" filename="LinesInlineUprightLargeRegular1.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular2" filename="LinesInlineUprightLargeRegular2.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular3" filename="LinesInlineUprightLargeRegular3.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular4" filename="LinesInlineUprightLargeRegular4.json"/>
     <jsonData id="LinesInlineUprightLargeRegular5" filename="LinesInlineUprightLargeRegular5.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular6" filename="LinesInlineUprightLargeRegular6.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular7" filename="LinesInlineUprightLargeRegular7.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular8" filename="LinesInlineUprightLargeRegular8.json"/>
-    <jsonData id="LinesInlineUprightLargeRegular9" filename="LinesInlineUprightLargeRegular9.json"/>
     <jsonData id="LinesInlineUprightLargeBold0" filename="LinesInlineUprightLargeBold0.json"/>
-    <jsonData id="LinesInlineUprightLargeBold1" filename="LinesInlineUprightLargeBold1.json"/>
-    <jsonData id="LinesInlineUprightLargeBold2" filename="LinesInlineUprightLargeBold2.json"/>
-    <jsonData id="LinesInlineUprightLargeBold3" filename="LinesInlineUprightLargeBold3.json"/>
-    <jsonData id="LinesInlineUprightLargeBold4" filename="LinesInlineUprightLargeBold4.json"/>
     <jsonData id="LinesInlineUprightLargeBold5" filename="LinesInlineUprightLargeBold5.json"/>
-    <jsonData id="LinesInlineUprightLargeBold6" filename="LinesInlineUprightLargeBold6.json"/>
-    <jsonData id="LinesInlineUprightLargeBold7" filename="LinesInlineUprightLargeBold7.json"/>
-    <jsonData id="LinesInlineUprightLargeBold8" filename="LinesInlineUprightLargeBold8.json"/>
-    <jsonData id="LinesInlineUprightLargeBold9" filename="LinesInlineUprightLargeBold9.json"/>
     <jsonData id="LinesShadowSlantedSmallLight0" filename="LinesShadowSlantedSmallLight0.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight1" filename="LinesShadowSlantedSmallLight1.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight2" filename="LinesShadowSlantedSmallLight2.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight3" filename="LinesShadowSlantedSmallLight3.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight4" filename="LinesShadowSlantedSmallLight4.json"/>
     <jsonData id="LinesShadowSlantedSmallLight5" filename="LinesShadowSlantedSmallLight5.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight6" filename="LinesShadowSlantedSmallLight6.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight7" filename="LinesShadowSlantedSmallLight7.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight8" filename="LinesShadowSlantedSmallLight8.json"/>
-    <jsonData id="LinesShadowSlantedSmallLight9" filename="LinesShadowSlantedSmallLight9.json"/>
     <jsonData id="LinesShadowSlantedSmallRegular0" filename="LinesShadowSlantedSmallRegular0.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular1" filename="LinesShadowSlantedSmallRegular1.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular2" filename="LinesShadowSlantedSmallRegular2.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular3" filename="LinesShadowSlantedSmallRegular3.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular4" filename="LinesShadowSlantedSmallRegular4.json"/>
     <jsonData id="LinesShadowSlantedSmallRegular5" filename="LinesShadowSlantedSmallRegular5.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular6" filename="LinesShadowSlantedSmallRegular6.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular7" filename="LinesShadowSlantedSmallRegular7.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular8" filename="LinesShadowSlantedSmallRegular8.json"/>
-    <jsonData id="LinesShadowSlantedSmallRegular9" filename="LinesShadowSlantedSmallRegular9.json"/>
     <jsonData id="LinesShadowSlantedSmallBold0" filename="LinesShadowSlantedSmallBold0.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold1" filename="LinesShadowSlantedSmallBold1.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold2" filename="LinesShadowSlantedSmallBold2.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold3" filename="LinesShadowSlantedSmallBold3.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold4" filename="LinesShadowSlantedSmallBold4.json"/>
     <jsonData id="LinesShadowSlantedSmallBold5" filename="LinesShadowSlantedSmallBold5.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold6" filename="LinesShadowSlantedSmallBold6.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold7" filename="LinesShadowSlantedSmallBold7.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold8" filename="LinesShadowSlantedSmallBold8.json"/>
-    <jsonData id="LinesShadowSlantedSmallBold9" filename="LinesShadowSlantedSmallBold9.json"/>
     <jsonData id="LinesShadowSlantedMediumLight0" filename="LinesShadowSlantedMediumLight0.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight1" filename="LinesShadowSlantedMediumLight1.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight2" filename="LinesShadowSlantedMediumLight2.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight3" filename="LinesShadowSlantedMediumLight3.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight4" filename="LinesShadowSlantedMediumLight4.json"/>
     <jsonData id="LinesShadowSlantedMediumLight5" filename="LinesShadowSlantedMediumLight5.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight6" filename="LinesShadowSlantedMediumLight6.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight7" filename="LinesShadowSlantedMediumLight7.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight8" filename="LinesShadowSlantedMediumLight8.json"/>
-    <jsonData id="LinesShadowSlantedMediumLight9" filename="LinesShadowSlantedMediumLight9.json"/>
     <jsonData id="LinesShadowSlantedMediumRegular0" filename="LinesShadowSlantedMediumRegular0.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular1" filename="LinesShadowSlantedMediumRegular1.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular2" filename="LinesShadowSlantedMediumRegular2.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular3" filename="LinesShadowSlantedMediumRegular3.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular4" filename="LinesShadowSlantedMediumRegular4.json"/>
     <jsonData id="LinesShadowSlantedMediumRegular5" filename="LinesShadowSlantedMediumRegular5.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular6" filename="LinesShadowSlantedMediumRegular6.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular7" filename="LinesShadowSlantedMediumRegular7.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular8" filename="LinesShadowSlantedMediumRegular8.json"/>
-    <jsonData id="LinesShadowSlantedMediumRegular9" filename="LinesShadowSlantedMediumRegular9.json"/>
     <jsonData id="LinesShadowSlantedMediumBold0" filename="LinesShadowSlantedMediumBold0.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold1" filename="LinesShadowSlantedMediumBold1.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold2" filename="LinesShadowSlantedMediumBold2.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold3" filename="LinesShadowSlantedMediumBold3.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold4" filename="LinesShadowSlantedMediumBold4.json"/>
     <jsonData id="LinesShadowSlantedMediumBold5" filename="LinesShadowSlantedMediumBold5.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold6" filename="LinesShadowSlantedMediumBold6.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold7" filename="LinesShadowSlantedMediumBold7.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold8" filename="LinesShadowSlantedMediumBold8.json"/>
-    <jsonData id="LinesShadowSlantedMediumBold9" filename="LinesShadowSlantedMediumBold9.json"/>
     <jsonData id="LinesShadowSlantedLargeLight0" filename="LinesShadowSlantedLargeLight0.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight1" filename="LinesShadowSlantedLargeLight1.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight2" filename="LinesShadowSlantedLargeLight2.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight3" filename="LinesShadowSlantedLargeLight3.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight4" filename="LinesShadowSlantedLargeLight4.json"/>
     <jsonData id="LinesShadowSlantedLargeLight5" filename="LinesShadowSlantedLargeLight5.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight6" filename="LinesShadowSlantedLargeLight6.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight7" filename="LinesShadowSlantedLargeLight7.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight8" filename="LinesShadowSlantedLargeLight8.json"/>
-    <jsonData id="LinesShadowSlantedLargeLight9" filename="LinesShadowSlantedLargeLight9.json"/>
     <jsonData id="LinesShadowSlantedLargeRegular0" filename="LinesShadowSlantedLargeRegular0.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular1" filename="LinesShadowSlantedLargeRegular1.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular2" filename="LinesShadowSlantedLargeRegular2.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular3" filename="LinesShadowSlantedLargeRegular3.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular4" filename="LinesShadowSlantedLargeRegular4.json"/>
     <jsonData id="LinesShadowSlantedLargeRegular5" filename="LinesShadowSlantedLargeRegular5.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular6" filename="LinesShadowSlantedLargeRegular6.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular7" filename="LinesShadowSlantedLargeRegular7.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular8" filename="LinesShadowSlantedLargeRegular8.json"/>
-    <jsonData id="LinesShadowSlantedLargeRegular9" filename="LinesShadowSlantedLargeRegular9.json"/>
     <jsonData id="LinesShadowSlantedLargeBold0" filename="LinesShadowSlantedLargeBold0.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold1" filename="LinesShadowSlantedLargeBold1.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold2" filename="LinesShadowSlantedLargeBold2.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold3" filename="LinesShadowSlantedLargeBold3.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold4" filename="LinesShadowSlantedLargeBold4.json"/>
     <jsonData id="LinesShadowSlantedLargeBold5" filename="LinesShadowSlantedLargeBold5.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold6" filename="LinesShadowSlantedLargeBold6.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold7" filename="LinesShadowSlantedLargeBold7.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold8" filename="LinesShadowSlantedLargeBold8.json"/>
-    <jsonData id="LinesShadowSlantedLargeBold9" filename="LinesShadowSlantedLargeBold9.json"/>
     <jsonData id="LinesShadowUprightSmallLight0" filename="LinesShadowUprightSmallLight0.json"/>
-    <jsonData id="LinesShadowUprightSmallLight1" filename="LinesShadowUprightSmallLight1.json"/>
-    <jsonData id="LinesShadowUprightSmallLight2" filename="LinesShadowUprightSmallLight2.json"/>
-    <jsonData id="LinesShadowUprightSmallLight3" filename="LinesShadowUprightSmallLight3.json"/>
-    <jsonData id="LinesShadowUprightSmallLight4" filename="LinesShadowUprightSmallLight4.json"/>
     <jsonData id="LinesShadowUprightSmallLight5" filename="LinesShadowUprightSmallLight5.json"/>
-    <jsonData id="LinesShadowUprightSmallLight6" filename="LinesShadowUprightSmallLight6.json"/>
-    <jsonData id="LinesShadowUprightSmallLight7" filename="LinesShadowUprightSmallLight7.json"/>
-    <jsonData id="LinesShadowUprightSmallLight8" filename="LinesShadowUprightSmallLight8.json"/>
-    <jsonData id="LinesShadowUprightSmallLight9" filename="LinesShadowUprightSmallLight9.json"/>
     <jsonData id="LinesShadowUprightSmallRegular0" filename="LinesShadowUprightSmallRegular0.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular1" filename="LinesShadowUprightSmallRegular1.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular2" filename="LinesShadowUprightSmallRegular2.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular3" filename="LinesShadowUprightSmallRegular3.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular4" filename="LinesShadowUprightSmallRegular4.json"/>
     <jsonData id="LinesShadowUprightSmallRegular5" filename="LinesShadowUprightSmallRegular5.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular6" filename="LinesShadowUprightSmallRegular6.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular7" filename="LinesShadowUprightSmallRegular7.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular8" filename="LinesShadowUprightSmallRegular8.json"/>
-    <jsonData id="LinesShadowUprightSmallRegular9" filename="LinesShadowUprightSmallRegular9.json"/>
     <jsonData id="LinesShadowUprightSmallBold0" filename="LinesShadowUprightSmallBold0.json"/>
-    <jsonData id="LinesShadowUprightSmallBold1" filename="LinesShadowUprightSmallBold1.json"/>
-    <jsonData id="LinesShadowUprightSmallBold2" filename="LinesShadowUprightSmallBold2.json"/>
-    <jsonData id="LinesShadowUprightSmallBold3" filename="LinesShadowUprightSmallBold3.json"/>
-    <jsonData id="LinesShadowUprightSmallBold4" filename="LinesShadowUprightSmallBold4.json"/>
     <jsonData id="LinesShadowUprightSmallBold5" filename="LinesShadowUprightSmallBold5.json"/>
-    <jsonData id="LinesShadowUprightSmallBold6" filename="LinesShadowUprightSmallBold6.json"/>
-    <jsonData id="LinesShadowUprightSmallBold7" filename="LinesShadowUprightSmallBold7.json"/>
-    <jsonData id="LinesShadowUprightSmallBold8" filename="LinesShadowUprightSmallBold8.json"/>
-    <jsonData id="LinesShadowUprightSmallBold9" filename="LinesShadowUprightSmallBold9.json"/>
     <jsonData id="LinesShadowUprightMediumLight0" filename="LinesShadowUprightMediumLight0.json"/>
-    <jsonData id="LinesShadowUprightMediumLight1" filename="LinesShadowUprightMediumLight1.json"/>
-    <jsonData id="LinesShadowUprightMediumLight2" filename="LinesShadowUprightMediumLight2.json"/>
-    <jsonData id="LinesShadowUprightMediumLight3" filename="LinesShadowUprightMediumLight3.json"/>
-    <jsonData id="LinesShadowUprightMediumLight4" filename="LinesShadowUprightMediumLight4.json"/>
     <jsonData id="LinesShadowUprightMediumLight5" filename="LinesShadowUprightMediumLight5.json"/>
-    <jsonData id="LinesShadowUprightMediumLight6" filename="LinesShadowUprightMediumLight6.json"/>
-    <jsonData id="LinesShadowUprightMediumLight7" filename="LinesShadowUprightMediumLight7.json"/>
-    <jsonData id="LinesShadowUprightMediumLight8" filename="LinesShadowUprightMediumLight8.json"/>
-    <jsonData id="LinesShadowUprightMediumLight9" filename="LinesShadowUprightMediumLight9.json"/>
     <jsonData id="LinesShadowUprightMediumRegular0" filename="LinesShadowUprightMediumRegular0.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular1" filename="LinesShadowUprightMediumRegular1.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular2" filename="LinesShadowUprightMediumRegular2.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular3" filename="LinesShadowUprightMediumRegular3.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular4" filename="LinesShadowUprightMediumRegular4.json"/>
     <jsonData id="LinesShadowUprightMediumRegular5" filename="LinesShadowUprightMediumRegular5.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular6" filename="LinesShadowUprightMediumRegular6.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular7" filename="LinesShadowUprightMediumRegular7.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular8" filename="LinesShadowUprightMediumRegular8.json"/>
-    <jsonData id="LinesShadowUprightMediumRegular9" filename="LinesShadowUprightMediumRegular9.json"/>
     <jsonData id="LinesShadowUprightMediumBold0" filename="LinesShadowUprightMediumBold0.json"/>
-    <jsonData id="LinesShadowUprightMediumBold1" filename="LinesShadowUprightMediumBold1.json"/>
-    <jsonData id="LinesShadowUprightMediumBold2" filename="LinesShadowUprightMediumBold2.json"/>
-    <jsonData id="LinesShadowUprightMediumBold3" filename="LinesShadowUprightMediumBold3.json"/>
-    <jsonData id="LinesShadowUprightMediumBold4" filename="LinesShadowUprightMediumBold4.json"/>
     <jsonData id="LinesShadowUprightMediumBold5" filename="LinesShadowUprightMediumBold5.json"/>
-    <jsonData id="LinesShadowUprightMediumBold6" filename="LinesShadowUprightMediumBold6.json"/>
-    <jsonData id="LinesShadowUprightMediumBold7" filename="LinesShadowUprightMediumBold7.json"/>
-    <jsonData id="LinesShadowUprightMediumBold8" filename="LinesShadowUprightMediumBold8.json"/>
-    <jsonData id="LinesShadowUprightMediumBold9" filename="LinesShadowUprightMediumBold9.json"/>
     <jsonData id="LinesShadowUprightLargeLight0" filename="LinesShadowUprightLargeLight0.json"/>
-    <jsonData id="LinesShadowUprightLargeLight1" filename="LinesShadowUprightLargeLight1.json"/>
-    <jsonData id="LinesShadowUprightLargeLight2" filename="LinesShadowUprightLargeLight2.json"/>
-    <jsonData id="LinesShadowUprightLargeLight3" filename="LinesShadowUprightLargeLight3.json"/>
-    <jsonData id="LinesShadowUprightLargeLight4" filename="LinesShadowUprightLargeLight4.json"/>
     <jsonData id="LinesShadowUprightLargeLight5" filename="LinesShadowUprightLargeLight5.json"/>
-    <jsonData id="LinesShadowUprightLargeLight6" filename="LinesShadowUprightLargeLight6.json"/>
-    <jsonData id="LinesShadowUprightLargeLight7" filename="LinesShadowUprightLargeLight7.json"/>
-    <jsonData id="LinesShadowUprightLargeLight8" filename="LinesShadowUprightLargeLight8.json"/>
-    <jsonData id="LinesShadowUprightLargeLight9" filename="LinesShadowUprightLargeLight9.json"/>
     <jsonData id="LinesShadowUprightLargeRegular0" filename="LinesShadowUprightLargeRegular0.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular1" filename="LinesShadowUprightLargeRegular1.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular2" filename="LinesShadowUprightLargeRegular2.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular3" filename="LinesShadowUprightLargeRegular3.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular4" filename="LinesShadowUprightLargeRegular4.json"/>
     <jsonData id="LinesShadowUprightLargeRegular5" filename="LinesShadowUprightLargeRegular5.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular6" filename="LinesShadowUprightLargeRegular6.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular7" filename="LinesShadowUprightLargeRegular7.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular8" filename="LinesShadowUprightLargeRegular8.json"/>
-    <jsonData id="LinesShadowUprightLargeRegular9" filename="LinesShadowUprightLargeRegular9.json"/>
     <jsonData id="LinesShadowUprightLargeBold0" filename="LinesShadowUprightLargeBold0.json"/>
-    <jsonData id="LinesShadowUprightLargeBold1" filename="LinesShadowUprightLargeBold1.json"/>
-    <jsonData id="LinesShadowUprightLargeBold2" filename="LinesShadowUprightLargeBold2.json"/>
-    <jsonData id="LinesShadowUprightLargeBold3" filename="LinesShadowUprightLargeBold3.json"/>
-    <jsonData id="LinesShadowUprightLargeBold4" filename="LinesShadowUprightLargeBold4.json"/>
     <jsonData id="LinesShadowUprightLargeBold5" filename="LinesShadowUprightLargeBold5.json"/>
-    <jsonData id="LinesShadowUprightLargeBold6" filename="LinesShadowUprightLargeBold6.json"/>
-    <jsonData id="LinesShadowUprightLargeBold7" filename="LinesShadowUprightLargeBold7.json"/>
-    <jsonData id="LinesShadowUprightLargeBold8" filename="LinesShadowUprightLargeBold8.json"/>
-    <jsonData id="LinesShadowUprightLargeBold9" filename="LinesShadowUprightLargeBold9.json"/>
     <jsonData id="LinesHalftoneSlantedSmallLight0" filename="LinesHalftoneSlantedSmallLight0.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight1" filename="LinesHalftoneSlantedSmallLight1.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight2" filename="LinesHalftoneSlantedSmallLight2.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight3" filename="LinesHalftoneSlantedSmallLight3.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight4" filename="LinesHalftoneSlantedSmallLight4.json"/>
     <jsonData id="LinesHalftoneSlantedSmallLight5" filename="LinesHalftoneSlantedSmallLight5.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight6" filename="LinesHalftoneSlantedSmallLight6.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight7" filename="LinesHalftoneSlantedSmallLight7.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight8" filename="LinesHalftoneSlantedSmallLight8.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallLight9" filename="LinesHalftoneSlantedSmallLight9.json"/>
     <jsonData id="LinesHalftoneSlantedSmallRegular0" filename="LinesHalftoneSlantedSmallRegular0.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular1" filename="LinesHalftoneSlantedSmallRegular1.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular2" filename="LinesHalftoneSlantedSmallRegular2.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular3" filename="LinesHalftoneSlantedSmallRegular3.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular4" filename="LinesHalftoneSlantedSmallRegular4.json"/>
     <jsonData id="LinesHalftoneSlantedSmallRegular5" filename="LinesHalftoneSlantedSmallRegular5.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular6" filename="LinesHalftoneSlantedSmallRegular6.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular7" filename="LinesHalftoneSlantedSmallRegular7.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular8" filename="LinesHalftoneSlantedSmallRegular8.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallRegular9" filename="LinesHalftoneSlantedSmallRegular9.json"/>
     <jsonData id="LinesHalftoneSlantedSmallBold0" filename="LinesHalftoneSlantedSmallBold0.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold1" filename="LinesHalftoneSlantedSmallBold1.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold2" filename="LinesHalftoneSlantedSmallBold2.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold3" filename="LinesHalftoneSlantedSmallBold3.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold4" filename="LinesHalftoneSlantedSmallBold4.json"/>
     <jsonData id="LinesHalftoneSlantedSmallBold5" filename="LinesHalftoneSlantedSmallBold5.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold6" filename="LinesHalftoneSlantedSmallBold6.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold7" filename="LinesHalftoneSlantedSmallBold7.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold8" filename="LinesHalftoneSlantedSmallBold8.json"/>
-    <jsonData id="LinesHalftoneSlantedSmallBold9" filename="LinesHalftoneSlantedSmallBold9.json"/>
     <jsonData id="LinesHalftoneSlantedMediumLight0" filename="LinesHalftoneSlantedMediumLight0.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight1" filename="LinesHalftoneSlantedMediumLight1.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight2" filename="LinesHalftoneSlantedMediumLight2.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight3" filename="LinesHalftoneSlantedMediumLight3.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight4" filename="LinesHalftoneSlantedMediumLight4.json"/>
     <jsonData id="LinesHalftoneSlantedMediumLight5" filename="LinesHalftoneSlantedMediumLight5.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight6" filename="LinesHalftoneSlantedMediumLight6.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight7" filename="LinesHalftoneSlantedMediumLight7.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight8" filename="LinesHalftoneSlantedMediumLight8.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumLight9" filename="LinesHalftoneSlantedMediumLight9.json"/>
     <jsonData id="LinesHalftoneSlantedMediumRegular0" filename="LinesHalftoneSlantedMediumRegular0.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular1" filename="LinesHalftoneSlantedMediumRegular1.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular2" filename="LinesHalftoneSlantedMediumRegular2.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular3" filename="LinesHalftoneSlantedMediumRegular3.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular4" filename="LinesHalftoneSlantedMediumRegular4.json"/>
     <jsonData id="LinesHalftoneSlantedMediumRegular5" filename="LinesHalftoneSlantedMediumRegular5.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular6" filename="LinesHalftoneSlantedMediumRegular6.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular7" filename="LinesHalftoneSlantedMediumRegular7.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular8" filename="LinesHalftoneSlantedMediumRegular8.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumRegular9" filename="LinesHalftoneSlantedMediumRegular9.json"/>
     <jsonData id="LinesHalftoneSlantedMediumBold0" filename="LinesHalftoneSlantedMediumBold0.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold1" filename="LinesHalftoneSlantedMediumBold1.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold2" filename="LinesHalftoneSlantedMediumBold2.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold3" filename="LinesHalftoneSlantedMediumBold3.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold4" filename="LinesHalftoneSlantedMediumBold4.json"/>
     <jsonData id="LinesHalftoneSlantedMediumBold5" filename="LinesHalftoneSlantedMediumBold5.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold6" filename="LinesHalftoneSlantedMediumBold6.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold7" filename="LinesHalftoneSlantedMediumBold7.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold8" filename="LinesHalftoneSlantedMediumBold8.json"/>
-    <jsonData id="LinesHalftoneSlantedMediumBold9" filename="LinesHalftoneSlantedMediumBold9.json"/>
     <jsonData id="LinesHalftoneSlantedLargeLight0" filename="LinesHalftoneSlantedLargeLight0.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight1" filename="LinesHalftoneSlantedLargeLight1.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight2" filename="LinesHalftoneSlantedLargeLight2.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight3" filename="LinesHalftoneSlantedLargeLight3.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight4" filename="LinesHalftoneSlantedLargeLight4.json"/>
     <jsonData id="LinesHalftoneSlantedLargeLight5" filename="LinesHalftoneSlantedLargeLight5.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight6" filename="LinesHalftoneSlantedLargeLight6.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight7" filename="LinesHalftoneSlantedLargeLight7.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight8" filename="LinesHalftoneSlantedLargeLight8.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeLight9" filename="LinesHalftoneSlantedLargeLight9.json"/>
     <jsonData id="LinesHalftoneSlantedLargeRegular0" filename="LinesHalftoneSlantedLargeRegular0.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular1" filename="LinesHalftoneSlantedLargeRegular1.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular2" filename="LinesHalftoneSlantedLargeRegular2.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular3" filename="LinesHalftoneSlantedLargeRegular3.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular4" filename="LinesHalftoneSlantedLargeRegular4.json"/>
     <jsonData id="LinesHalftoneSlantedLargeRegular5" filename="LinesHalftoneSlantedLargeRegular5.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular6" filename="LinesHalftoneSlantedLargeRegular6.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular7" filename="LinesHalftoneSlantedLargeRegular7.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular8" filename="LinesHalftoneSlantedLargeRegular8.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeRegular9" filename="LinesHalftoneSlantedLargeRegular9.json"/>
     <jsonData id="LinesHalftoneSlantedLargeBold0" filename="LinesHalftoneSlantedLargeBold0.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold1" filename="LinesHalftoneSlantedLargeBold1.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold2" filename="LinesHalftoneSlantedLargeBold2.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold3" filename="LinesHalftoneSlantedLargeBold3.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold4" filename="LinesHalftoneSlantedLargeBold4.json"/>
     <jsonData id="LinesHalftoneSlantedLargeBold5" filename="LinesHalftoneSlantedLargeBold5.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold6" filename="LinesHalftoneSlantedLargeBold6.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold7" filename="LinesHalftoneSlantedLargeBold7.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold8" filename="LinesHalftoneSlantedLargeBold8.json"/>
-    <jsonData id="LinesHalftoneSlantedLargeBold9" filename="LinesHalftoneSlantedLargeBold9.json"/>
     <jsonData id="LinesHalftoneUprightSmallLight0" filename="LinesHalftoneUprightSmallLight0.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight1" filename="LinesHalftoneUprightSmallLight1.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight2" filename="LinesHalftoneUprightSmallLight2.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight3" filename="LinesHalftoneUprightSmallLight3.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight4" filename="LinesHalftoneUprightSmallLight4.json"/>
     <jsonData id="LinesHalftoneUprightSmallLight5" filename="LinesHalftoneUprightSmallLight5.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight6" filename="LinesHalftoneUprightSmallLight6.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight7" filename="LinesHalftoneUprightSmallLight7.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight8" filename="LinesHalftoneUprightSmallLight8.json"/>
-    <jsonData id="LinesHalftoneUprightSmallLight9" filename="LinesHalftoneUprightSmallLight9.json"/>
     <jsonData id="LinesHalftoneUprightSmallRegular0" filename="LinesHalftoneUprightSmallRegular0.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular1" filename="LinesHalftoneUprightSmallRegular1.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular2" filename="LinesHalftoneUprightSmallRegular2.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular3" filename="LinesHalftoneUprightSmallRegular3.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular4" filename="LinesHalftoneUprightSmallRegular4.json"/>
     <jsonData id="LinesHalftoneUprightSmallRegular5" filename="LinesHalftoneUprightSmallRegular5.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular6" filename="LinesHalftoneUprightSmallRegular6.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular7" filename="LinesHalftoneUprightSmallRegular7.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular8" filename="LinesHalftoneUprightSmallRegular8.json"/>
-    <jsonData id="LinesHalftoneUprightSmallRegular9" filename="LinesHalftoneUprightSmallRegular9.json"/>
     <jsonData id="LinesHalftoneUprightSmallBold0" filename="LinesHalftoneUprightSmallBold0.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold1" filename="LinesHalftoneUprightSmallBold1.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold2" filename="LinesHalftoneUprightSmallBold2.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold3" filename="LinesHalftoneUprightSmallBold3.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold4" filename="LinesHalftoneUprightSmallBold4.json"/>
     <jsonData id="LinesHalftoneUprightSmallBold5" filename="LinesHalftoneUprightSmallBold5.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold6" filename="LinesHalftoneUprightSmallBold6.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold7" filename="LinesHalftoneUprightSmallBold7.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold8" filename="LinesHalftoneUprightSmallBold8.json"/>
-    <jsonData id="LinesHalftoneUprightSmallBold9" filename="LinesHalftoneUprightSmallBold9.json"/>
     <jsonData id="LinesHalftoneUprightMediumLight0" filename="LinesHalftoneUprightMediumLight0.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight1" filename="LinesHalftoneUprightMediumLight1.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight2" filename="LinesHalftoneUprightMediumLight2.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight3" filename="LinesHalftoneUprightMediumLight3.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight4" filename="LinesHalftoneUprightMediumLight4.json"/>
     <jsonData id="LinesHalftoneUprightMediumLight5" filename="LinesHalftoneUprightMediumLight5.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight6" filename="LinesHalftoneUprightMediumLight6.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight7" filename="LinesHalftoneUprightMediumLight7.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight8" filename="LinesHalftoneUprightMediumLight8.json"/>
-    <jsonData id="LinesHalftoneUprightMediumLight9" filename="LinesHalftoneUprightMediumLight9.json"/>
     <jsonData id="LinesHalftoneUprightMediumRegular0" filename="LinesHalftoneUprightMediumRegular0.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular1" filename="LinesHalftoneUprightMediumRegular1.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular2" filename="LinesHalftoneUprightMediumRegular2.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular3" filename="LinesHalftoneUprightMediumRegular3.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular4" filename="LinesHalftoneUprightMediumRegular4.json"/>
     <jsonData id="LinesHalftoneUprightMediumRegular5" filename="LinesHalftoneUprightMediumRegular5.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular6" filename="LinesHalftoneUprightMediumRegular6.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular7" filename="LinesHalftoneUprightMediumRegular7.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular8" filename="LinesHalftoneUprightMediumRegular8.json"/>
-    <jsonData id="LinesHalftoneUprightMediumRegular9" filename="LinesHalftoneUprightMediumRegular9.json"/>
     <jsonData id="LinesHalftoneUprightMediumBold0" filename="LinesHalftoneUprightMediumBold0.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold1" filename="LinesHalftoneUprightMediumBold1.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold2" filename="LinesHalftoneUprightMediumBold2.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold3" filename="LinesHalftoneUprightMediumBold3.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold4" filename="LinesHalftoneUprightMediumBold4.json"/>
     <jsonData id="LinesHalftoneUprightMediumBold5" filename="LinesHalftoneUprightMediumBold5.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold6" filename="LinesHalftoneUprightMediumBold6.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold7" filename="LinesHalftoneUprightMediumBold7.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold8" filename="LinesHalftoneUprightMediumBold8.json"/>
-    <jsonData id="LinesHalftoneUprightMediumBold9" filename="LinesHalftoneUprightMediumBold9.json"/>
     <jsonData id="LinesHalftoneUprightLargeLight0" filename="LinesHalftoneUprightLargeLight0.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight1" filename="LinesHalftoneUprightLargeLight1.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight2" filename="LinesHalftoneUprightLargeLight2.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight3" filename="LinesHalftoneUprightLargeLight3.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight4" filename="LinesHalftoneUprightLargeLight4.json"/>
     <jsonData id="LinesHalftoneUprightLargeLight5" filename="LinesHalftoneUprightLargeLight5.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight6" filename="LinesHalftoneUprightLargeLight6.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight7" filename="LinesHalftoneUprightLargeLight7.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight8" filename="LinesHalftoneUprightLargeLight8.json"/>
-    <jsonData id="LinesHalftoneUprightLargeLight9" filename="LinesHalftoneUprightLargeLight9.json"/>
     <jsonData id="LinesHalftoneUprightLargeRegular0" filename="LinesHalftoneUprightLargeRegular0.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular1" filename="LinesHalftoneUprightLargeRegular1.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular2" filename="LinesHalftoneUprightLargeRegular2.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular3" filename="LinesHalftoneUprightLargeRegular3.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular4" filename="LinesHalftoneUprightLargeRegular4.json"/>
     <jsonData id="LinesHalftoneUprightLargeRegular5" filename="LinesHalftoneUprightLargeRegular5.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular6" filename="LinesHalftoneUprightLargeRegular6.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular7" filename="LinesHalftoneUprightLargeRegular7.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular8" filename="LinesHalftoneUprightLargeRegular8.json"/>
-    <jsonData id="LinesHalftoneUprightLargeRegular9" filename="LinesHalftoneUprightLargeRegular9.json"/>
     <jsonData id="LinesHalftoneUprightLargeBold0" filename="LinesHalftoneUprightLargeBold0.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold1" filename="LinesHalftoneUprightLargeBold1.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold2" filename="LinesHalftoneUprightLargeBold2.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold3" filename="LinesHalftoneUprightLargeBold3.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold4" filename="LinesHalftoneUprightLargeBold4.json"/>
     <jsonData id="LinesHalftoneUprightLargeBold5" filename="LinesHalftoneUprightLargeBold5.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold6" filename="LinesHalftoneUprightLargeBold6.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold7" filename="LinesHalftoneUprightLargeBold7.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold8" filename="LinesHalftoneUprightLargeBold8.json"/>
-    <jsonData id="LinesHalftoneUprightLargeBold9" filename="LinesHalftoneUprightLargeBold9.json"/>
     <jsonData id="LinesNagareSlantedSmallLight0" filename="LinesNagareSlantedSmallLight0.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight1" filename="LinesNagareSlantedSmallLight1.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight2" filename="LinesNagareSlantedSmallLight2.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight3" filename="LinesNagareSlantedSmallLight3.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight4" filename="LinesNagareSlantedSmallLight4.json"/>
     <jsonData id="LinesNagareSlantedSmallLight5" filename="LinesNagareSlantedSmallLight5.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight6" filename="LinesNagareSlantedSmallLight6.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight7" filename="LinesNagareSlantedSmallLight7.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight8" filename="LinesNagareSlantedSmallLight8.json"/>
-    <jsonData id="LinesNagareSlantedSmallLight9" filename="LinesNagareSlantedSmallLight9.json"/>
     <jsonData id="LinesNagareSlantedSmallRegular0" filename="LinesNagareSlantedSmallRegular0.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular1" filename="LinesNagareSlantedSmallRegular1.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular2" filename="LinesNagareSlantedSmallRegular2.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular3" filename="LinesNagareSlantedSmallRegular3.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular4" filename="LinesNagareSlantedSmallRegular4.json"/>
     <jsonData id="LinesNagareSlantedSmallRegular5" filename="LinesNagareSlantedSmallRegular5.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular6" filename="LinesNagareSlantedSmallRegular6.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular7" filename="LinesNagareSlantedSmallRegular7.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular8" filename="LinesNagareSlantedSmallRegular8.json"/>
-    <jsonData id="LinesNagareSlantedSmallRegular9" filename="LinesNagareSlantedSmallRegular9.json"/>
     <jsonData id="LinesNagareSlantedSmallBold0" filename="LinesNagareSlantedSmallBold0.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold1" filename="LinesNagareSlantedSmallBold1.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold2" filename="LinesNagareSlantedSmallBold2.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold3" filename="LinesNagareSlantedSmallBold3.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold4" filename="LinesNagareSlantedSmallBold4.json"/>
     <jsonData id="LinesNagareSlantedSmallBold5" filename="LinesNagareSlantedSmallBold5.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold6" filename="LinesNagareSlantedSmallBold6.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold7" filename="LinesNagareSlantedSmallBold7.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold8" filename="LinesNagareSlantedSmallBold8.json"/>
-    <jsonData id="LinesNagareSlantedSmallBold9" filename="LinesNagareSlantedSmallBold9.json"/>
     <jsonData id="LinesNagareSlantedMediumLight0" filename="LinesNagareSlantedMediumLight0.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight1" filename="LinesNagareSlantedMediumLight1.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight2" filename="LinesNagareSlantedMediumLight2.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight3" filename="LinesNagareSlantedMediumLight3.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight4" filename="LinesNagareSlantedMediumLight4.json"/>
     <jsonData id="LinesNagareSlantedMediumLight5" filename="LinesNagareSlantedMediumLight5.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight6" filename="LinesNagareSlantedMediumLight6.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight7" filename="LinesNagareSlantedMediumLight7.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight8" filename="LinesNagareSlantedMediumLight8.json"/>
-    <jsonData id="LinesNagareSlantedMediumLight9" filename="LinesNagareSlantedMediumLight9.json"/>
     <jsonData id="LinesNagareSlantedMediumRegular0" filename="LinesNagareSlantedMediumRegular0.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular1" filename="LinesNagareSlantedMediumRegular1.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular2" filename="LinesNagareSlantedMediumRegular2.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular3" filename="LinesNagareSlantedMediumRegular3.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular4" filename="LinesNagareSlantedMediumRegular4.json"/>
     <jsonData id="LinesNagareSlantedMediumRegular5" filename="LinesNagareSlantedMediumRegular5.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular6" filename="LinesNagareSlantedMediumRegular6.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular7" filename="LinesNagareSlantedMediumRegular7.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular8" filename="LinesNagareSlantedMediumRegular8.json"/>
-    <jsonData id="LinesNagareSlantedMediumRegular9" filename="LinesNagareSlantedMediumRegular9.json"/>
     <jsonData id="LinesNagareSlantedMediumBold0" filename="LinesNagareSlantedMediumBold0.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold1" filename="LinesNagareSlantedMediumBold1.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold2" filename="LinesNagareSlantedMediumBold2.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold3" filename="LinesNagareSlantedMediumBold3.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold4" filename="LinesNagareSlantedMediumBold4.json"/>
     <jsonData id="LinesNagareSlantedMediumBold5" filename="LinesNagareSlantedMediumBold5.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold6" filename="LinesNagareSlantedMediumBold6.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold7" filename="LinesNagareSlantedMediumBold7.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold8" filename="LinesNagareSlantedMediumBold8.json"/>
-    <jsonData id="LinesNagareSlantedMediumBold9" filename="LinesNagareSlantedMediumBold9.json"/>
     <jsonData id="LinesNagareSlantedLargeLight0" filename="LinesNagareSlantedLargeLight0.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight1" filename="LinesNagareSlantedLargeLight1.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight2" filename="LinesNagareSlantedLargeLight2.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight3" filename="LinesNagareSlantedLargeLight3.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight4" filename="LinesNagareSlantedLargeLight4.json"/>
     <jsonData id="LinesNagareSlantedLargeLight5" filename="LinesNagareSlantedLargeLight5.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight6" filename="LinesNagareSlantedLargeLight6.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight7" filename="LinesNagareSlantedLargeLight7.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight8" filename="LinesNagareSlantedLargeLight8.json"/>
-    <jsonData id="LinesNagareSlantedLargeLight9" filename="LinesNagareSlantedLargeLight9.json"/>
     <jsonData id="LinesNagareSlantedLargeRegular0" filename="LinesNagareSlantedLargeRegular0.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular1" filename="LinesNagareSlantedLargeRegular1.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular2" filename="LinesNagareSlantedLargeRegular2.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular3" filename="LinesNagareSlantedLargeRegular3.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular4" filename="LinesNagareSlantedLargeRegular4.json"/>
     <jsonData id="LinesNagareSlantedLargeRegular5" filename="LinesNagareSlantedLargeRegular5.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular6" filename="LinesNagareSlantedLargeRegular6.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular7" filename="LinesNagareSlantedLargeRegular7.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular8" filename="LinesNagareSlantedLargeRegular8.json"/>
-    <jsonData id="LinesNagareSlantedLargeRegular9" filename="LinesNagareSlantedLargeRegular9.json"/>
     <jsonData id="LinesNagareSlantedLargeBold0" filename="LinesNagareSlantedLargeBold0.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold1" filename="LinesNagareSlantedLargeBold1.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold2" filename="LinesNagareSlantedLargeBold2.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold3" filename="LinesNagareSlantedLargeBold3.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold4" filename="LinesNagareSlantedLargeBold4.json"/>
     <jsonData id="LinesNagareSlantedLargeBold5" filename="LinesNagareSlantedLargeBold5.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold6" filename="LinesNagareSlantedLargeBold6.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold7" filename="LinesNagareSlantedLargeBold7.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold8" filename="LinesNagareSlantedLargeBold8.json"/>
-    <jsonData id="LinesNagareSlantedLargeBold9" filename="LinesNagareSlantedLargeBold9.json"/>
 </resources>

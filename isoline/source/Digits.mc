@@ -350,360 +350,80 @@ module Digits {
     // 画面の中央から、日付と電池の中心まで。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
     const DATA_DISTANCES = [123, 138, 155, 114, 129, 146, 122, 138, 155] as Array<Number>;
 
-    // 等高線の多角形。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 10 + 数字。ナガレは傾き0だけ
+    // 等高線の多角形。数字5つずつ。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 2 + 数字 / 5。ナガレは傾き0だけ
     function isolines(i as Number) as ResourceId {
         switch (i / 10) {
             case 0:
-                return ([Rez.JsonData.LinesStandardSlantedSmallLight0, Rez.JsonData.LinesStandardSlantedSmallLight1, Rez.JsonData.LinesStandardSlantedSmallLight2, Rez.JsonData.LinesStandardSlantedSmallLight3, Rez.JsonData.LinesStandardSlantedSmallLight4,
-                        Rez.JsonData.LinesStandardSlantedSmallLight5, Rez.JsonData.LinesStandardSlantedSmallLight6, Rez.JsonData.LinesStandardSlantedSmallLight7, Rez.JsonData.LinesStandardSlantedSmallLight8, Rez.JsonData.LinesStandardSlantedSmallLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesStandardSlantedSmallLight0, Rez.JsonData.LinesStandardSlantedSmallLight5, Rez.JsonData.LinesStandardSlantedSmallRegular0, Rez.JsonData.LinesStandardSlantedSmallRegular5, Rez.JsonData.LinesStandardSlantedSmallBold0,
+                        Rez.JsonData.LinesStandardSlantedSmallBold5, Rez.JsonData.LinesStandardSlantedMediumLight0, Rez.JsonData.LinesStandardSlantedMediumLight5, Rez.JsonData.LinesStandardSlantedMediumRegular0, Rez.JsonData.LinesStandardSlantedMediumRegular5] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.JsonData.LinesStandardSlantedSmallRegular0, Rez.JsonData.LinesStandardSlantedSmallRegular1, Rez.JsonData.LinesStandardSlantedSmallRegular2, Rez.JsonData.LinesStandardSlantedSmallRegular3, Rez.JsonData.LinesStandardSlantedSmallRegular4,
-                        Rez.JsonData.LinesStandardSlantedSmallRegular5, Rez.JsonData.LinesStandardSlantedSmallRegular6, Rez.JsonData.LinesStandardSlantedSmallRegular7, Rez.JsonData.LinesStandardSlantedSmallRegular8, Rez.JsonData.LinesStandardSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesStandardSlantedMediumBold0, Rez.JsonData.LinesStandardSlantedMediumBold5, Rez.JsonData.LinesStandardSlantedLargeLight0, Rez.JsonData.LinesStandardSlantedLargeLight5, Rez.JsonData.LinesStandardSlantedLargeRegular0,
+                        Rez.JsonData.LinesStandardSlantedLargeRegular5, Rez.JsonData.LinesStandardSlantedLargeBold0, Rez.JsonData.LinesStandardSlantedLargeBold5, Rez.JsonData.LinesStandardUprightSmallLight0, Rez.JsonData.LinesStandardUprightSmallLight5] as Array<ResourceId>)[i % 10];
             case 2:
-                return ([Rez.JsonData.LinesStandardSlantedSmallBold0, Rez.JsonData.LinesStandardSlantedSmallBold1, Rez.JsonData.LinesStandardSlantedSmallBold2, Rez.JsonData.LinesStandardSlantedSmallBold3, Rez.JsonData.LinesStandardSlantedSmallBold4,
-                        Rez.JsonData.LinesStandardSlantedSmallBold5, Rez.JsonData.LinesStandardSlantedSmallBold6, Rez.JsonData.LinesStandardSlantedSmallBold7, Rez.JsonData.LinesStandardSlantedSmallBold8, Rez.JsonData.LinesStandardSlantedSmallBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesStandardUprightSmallRegular0, Rez.JsonData.LinesStandardUprightSmallRegular5, Rez.JsonData.LinesStandardUprightSmallBold0, Rez.JsonData.LinesStandardUprightSmallBold5, Rez.JsonData.LinesStandardUprightMediumLight0,
+                        Rez.JsonData.LinesStandardUprightMediumLight5, Rez.JsonData.LinesStandardUprightMediumRegular0, Rez.JsonData.LinesStandardUprightMediumRegular5, Rez.JsonData.LinesStandardUprightMediumBold0, Rez.JsonData.LinesStandardUprightMediumBold5] as Array<ResourceId>)[i % 10];
             case 3:
-                return ([Rez.JsonData.LinesStandardSlantedMediumLight0, Rez.JsonData.LinesStandardSlantedMediumLight1, Rez.JsonData.LinesStandardSlantedMediumLight2, Rez.JsonData.LinesStandardSlantedMediumLight3, Rez.JsonData.LinesStandardSlantedMediumLight4,
-                        Rez.JsonData.LinesStandardSlantedMediumLight5, Rez.JsonData.LinesStandardSlantedMediumLight6, Rez.JsonData.LinesStandardSlantedMediumLight7, Rez.JsonData.LinesStandardSlantedMediumLight8, Rez.JsonData.LinesStandardSlantedMediumLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesStandardUprightLargeLight0, Rez.JsonData.LinesStandardUprightLargeLight5, Rez.JsonData.LinesStandardUprightLargeRegular0, Rez.JsonData.LinesStandardUprightLargeRegular5, Rez.JsonData.LinesStandardUprightLargeBold0,
+                        Rez.JsonData.LinesStandardUprightLargeBold5, Rez.JsonData.LinesChamferSlantedSmallLight0, Rez.JsonData.LinesChamferSlantedSmallLight5, Rez.JsonData.LinesChamferSlantedSmallRegular0, Rez.JsonData.LinesChamferSlantedSmallRegular5] as Array<ResourceId>)[i % 10];
             case 4:
-                return ([Rez.JsonData.LinesStandardSlantedMediumRegular0, Rez.JsonData.LinesStandardSlantedMediumRegular1, Rez.JsonData.LinesStandardSlantedMediumRegular2, Rez.JsonData.LinesStandardSlantedMediumRegular3, Rez.JsonData.LinesStandardSlantedMediumRegular4,
-                        Rez.JsonData.LinesStandardSlantedMediumRegular5, Rez.JsonData.LinesStandardSlantedMediumRegular6, Rez.JsonData.LinesStandardSlantedMediumRegular7, Rez.JsonData.LinesStandardSlantedMediumRegular8, Rez.JsonData.LinesStandardSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesChamferSlantedSmallBold0, Rez.JsonData.LinesChamferSlantedSmallBold5, Rez.JsonData.LinesChamferSlantedMediumLight0, Rez.JsonData.LinesChamferSlantedMediumLight5, Rez.JsonData.LinesChamferSlantedMediumRegular0,
+                        Rez.JsonData.LinesChamferSlantedMediumRegular5, Rez.JsonData.LinesChamferSlantedMediumBold0, Rez.JsonData.LinesChamferSlantedMediumBold5, Rez.JsonData.LinesChamferSlantedLargeLight0, Rez.JsonData.LinesChamferSlantedLargeLight5] as Array<ResourceId>)[i % 10];
             case 5:
-                return ([Rez.JsonData.LinesStandardSlantedMediumBold0, Rez.JsonData.LinesStandardSlantedMediumBold1, Rez.JsonData.LinesStandardSlantedMediumBold2, Rez.JsonData.LinesStandardSlantedMediumBold3, Rez.JsonData.LinesStandardSlantedMediumBold4,
-                        Rez.JsonData.LinesStandardSlantedMediumBold5, Rez.JsonData.LinesStandardSlantedMediumBold6, Rez.JsonData.LinesStandardSlantedMediumBold7, Rez.JsonData.LinesStandardSlantedMediumBold8, Rez.JsonData.LinesStandardSlantedMediumBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesChamferSlantedLargeRegular0, Rez.JsonData.LinesChamferSlantedLargeRegular5, Rez.JsonData.LinesChamferSlantedLargeBold0, Rez.JsonData.LinesChamferSlantedLargeBold5, Rez.JsonData.LinesChamferUprightSmallLight0,
+                        Rez.JsonData.LinesChamferUprightSmallLight5, Rez.JsonData.LinesChamferUprightSmallRegular0, Rez.JsonData.LinesChamferUprightSmallRegular5, Rez.JsonData.LinesChamferUprightSmallBold0, Rez.JsonData.LinesChamferUprightSmallBold5] as Array<ResourceId>)[i % 10];
             case 6:
-                return ([Rez.JsonData.LinesStandardSlantedLargeLight0, Rez.JsonData.LinesStandardSlantedLargeLight1, Rez.JsonData.LinesStandardSlantedLargeLight2, Rez.JsonData.LinesStandardSlantedLargeLight3, Rez.JsonData.LinesStandardSlantedLargeLight4,
-                        Rez.JsonData.LinesStandardSlantedLargeLight5, Rez.JsonData.LinesStandardSlantedLargeLight6, Rez.JsonData.LinesStandardSlantedLargeLight7, Rez.JsonData.LinesStandardSlantedLargeLight8, Rez.JsonData.LinesStandardSlantedLargeLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesChamferUprightMediumLight0, Rez.JsonData.LinesChamferUprightMediumLight5, Rez.JsonData.LinesChamferUprightMediumRegular0, Rez.JsonData.LinesChamferUprightMediumRegular5, Rez.JsonData.LinesChamferUprightMediumBold0,
+                        Rez.JsonData.LinesChamferUprightMediumBold5, Rez.JsonData.LinesChamferUprightLargeLight0, Rez.JsonData.LinesChamferUprightLargeLight5, Rez.JsonData.LinesChamferUprightLargeRegular0, Rez.JsonData.LinesChamferUprightLargeRegular5] as Array<ResourceId>)[i % 10];
             case 7:
-                return ([Rez.JsonData.LinesStandardSlantedLargeRegular0, Rez.JsonData.LinesStandardSlantedLargeRegular1, Rez.JsonData.LinesStandardSlantedLargeRegular2, Rez.JsonData.LinesStandardSlantedLargeRegular3, Rez.JsonData.LinesStandardSlantedLargeRegular4,
-                        Rez.JsonData.LinesStandardSlantedLargeRegular5, Rez.JsonData.LinesStandardSlantedLargeRegular6, Rez.JsonData.LinesStandardSlantedLargeRegular7, Rez.JsonData.LinesStandardSlantedLargeRegular8, Rez.JsonData.LinesStandardSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesChamferUprightLargeBold0, Rez.JsonData.LinesChamferUprightLargeBold5, Rez.JsonData.LinesPixelSlantedSmallLight0, Rez.JsonData.LinesPixelSlantedSmallLight5, Rez.JsonData.LinesPixelSlantedSmallRegular0,
+                        Rez.JsonData.LinesPixelSlantedSmallRegular5, Rez.JsonData.LinesPixelSlantedSmallBold0, Rez.JsonData.LinesPixelSlantedSmallBold5, Rez.JsonData.LinesPixelSlantedMediumLight0, Rez.JsonData.LinesPixelSlantedMediumLight5] as Array<ResourceId>)[i % 10];
             case 8:
-                return ([Rez.JsonData.LinesStandardSlantedLargeBold0, Rez.JsonData.LinesStandardSlantedLargeBold1, Rez.JsonData.LinesStandardSlantedLargeBold2, Rez.JsonData.LinesStandardSlantedLargeBold3, Rez.JsonData.LinesStandardSlantedLargeBold4,
-                        Rez.JsonData.LinesStandardSlantedLargeBold5, Rez.JsonData.LinesStandardSlantedLargeBold6, Rez.JsonData.LinesStandardSlantedLargeBold7, Rez.JsonData.LinesStandardSlantedLargeBold8, Rez.JsonData.LinesStandardSlantedLargeBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesPixelSlantedMediumRegular0, Rez.JsonData.LinesPixelSlantedMediumRegular5, Rez.JsonData.LinesPixelSlantedMediumBold0, Rez.JsonData.LinesPixelSlantedMediumBold5, Rez.JsonData.LinesPixelSlantedLargeLight0,
+                        Rez.JsonData.LinesPixelSlantedLargeLight5, Rez.JsonData.LinesPixelSlantedLargeRegular0, Rez.JsonData.LinesPixelSlantedLargeRegular5, Rez.JsonData.LinesPixelSlantedLargeBold0, Rez.JsonData.LinesPixelSlantedLargeBold5] as Array<ResourceId>)[i % 10];
             case 9:
-                return ([Rez.JsonData.LinesStandardUprightSmallLight0, Rez.JsonData.LinesStandardUprightSmallLight1, Rez.JsonData.LinesStandardUprightSmallLight2, Rez.JsonData.LinesStandardUprightSmallLight3, Rez.JsonData.LinesStandardUprightSmallLight4,
-                        Rez.JsonData.LinesStandardUprightSmallLight5, Rez.JsonData.LinesStandardUprightSmallLight6, Rez.JsonData.LinesStandardUprightSmallLight7, Rez.JsonData.LinesStandardUprightSmallLight8, Rez.JsonData.LinesStandardUprightSmallLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesPixelUprightSmallLight0, Rez.JsonData.LinesPixelUprightSmallLight5, Rez.JsonData.LinesPixelUprightSmallRegular0, Rez.JsonData.LinesPixelUprightSmallRegular5, Rez.JsonData.LinesPixelUprightSmallBold0,
+                        Rez.JsonData.LinesPixelUprightSmallBold5, Rez.JsonData.LinesPixelUprightMediumLight0, Rez.JsonData.LinesPixelUprightMediumLight5, Rez.JsonData.LinesPixelUprightMediumRegular0, Rez.JsonData.LinesPixelUprightMediumRegular5] as Array<ResourceId>)[i % 10];
             case 10:
-                return ([Rez.JsonData.LinesStandardUprightSmallRegular0, Rez.JsonData.LinesStandardUprightSmallRegular1, Rez.JsonData.LinesStandardUprightSmallRegular2, Rez.JsonData.LinesStandardUprightSmallRegular3, Rez.JsonData.LinesStandardUprightSmallRegular4,
-                        Rez.JsonData.LinesStandardUprightSmallRegular5, Rez.JsonData.LinesStandardUprightSmallRegular6, Rez.JsonData.LinesStandardUprightSmallRegular7, Rez.JsonData.LinesStandardUprightSmallRegular8, Rez.JsonData.LinesStandardUprightSmallRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesPixelUprightMediumBold0, Rez.JsonData.LinesPixelUprightMediumBold5, Rez.JsonData.LinesPixelUprightLargeLight0, Rez.JsonData.LinesPixelUprightLargeLight5, Rez.JsonData.LinesPixelUprightLargeRegular0,
+                        Rez.JsonData.LinesPixelUprightLargeRegular5, Rez.JsonData.LinesPixelUprightLargeBold0, Rez.JsonData.LinesPixelUprightLargeBold5, Rez.JsonData.LinesInlineSlantedSmallLight0, Rez.JsonData.LinesInlineSlantedSmallLight5] as Array<ResourceId>)[i % 10];
             case 11:
-                return ([Rez.JsonData.LinesStandardUprightSmallBold0, Rez.JsonData.LinesStandardUprightSmallBold1, Rez.JsonData.LinesStandardUprightSmallBold2, Rez.JsonData.LinesStandardUprightSmallBold3, Rez.JsonData.LinesStandardUprightSmallBold4,
-                        Rez.JsonData.LinesStandardUprightSmallBold5, Rez.JsonData.LinesStandardUprightSmallBold6, Rez.JsonData.LinesStandardUprightSmallBold7, Rez.JsonData.LinesStandardUprightSmallBold8, Rez.JsonData.LinesStandardUprightSmallBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesInlineSlantedSmallRegular0, Rez.JsonData.LinesInlineSlantedSmallRegular5, Rez.JsonData.LinesInlineSlantedSmallBold0, Rez.JsonData.LinesInlineSlantedSmallBold5, Rez.JsonData.LinesInlineSlantedMediumLight0,
+                        Rez.JsonData.LinesInlineSlantedMediumLight5, Rez.JsonData.LinesInlineSlantedMediumRegular0, Rez.JsonData.LinesInlineSlantedMediumRegular5, Rez.JsonData.LinesInlineSlantedMediumBold0, Rez.JsonData.LinesInlineSlantedMediumBold5] as Array<ResourceId>)[i % 10];
             case 12:
-                return ([Rez.JsonData.LinesStandardUprightMediumLight0, Rez.JsonData.LinesStandardUprightMediumLight1, Rez.JsonData.LinesStandardUprightMediumLight2, Rez.JsonData.LinesStandardUprightMediumLight3, Rez.JsonData.LinesStandardUprightMediumLight4,
-                        Rez.JsonData.LinesStandardUprightMediumLight5, Rez.JsonData.LinesStandardUprightMediumLight6, Rez.JsonData.LinesStandardUprightMediumLight7, Rez.JsonData.LinesStandardUprightMediumLight8, Rez.JsonData.LinesStandardUprightMediumLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesInlineSlantedLargeLight0, Rez.JsonData.LinesInlineSlantedLargeLight5, Rez.JsonData.LinesInlineSlantedLargeRegular0, Rez.JsonData.LinesInlineSlantedLargeRegular5, Rez.JsonData.LinesInlineSlantedLargeBold0,
+                        Rez.JsonData.LinesInlineSlantedLargeBold5, Rez.JsonData.LinesInlineUprightSmallLight0, Rez.JsonData.LinesInlineUprightSmallLight5, Rez.JsonData.LinesInlineUprightSmallRegular0, Rez.JsonData.LinesInlineUprightSmallRegular5] as Array<ResourceId>)[i % 10];
             case 13:
-                return ([Rez.JsonData.LinesStandardUprightMediumRegular0, Rez.JsonData.LinesStandardUprightMediumRegular1, Rez.JsonData.LinesStandardUprightMediumRegular2, Rez.JsonData.LinesStandardUprightMediumRegular3, Rez.JsonData.LinesStandardUprightMediumRegular4,
-                        Rez.JsonData.LinesStandardUprightMediumRegular5, Rez.JsonData.LinesStandardUprightMediumRegular6, Rez.JsonData.LinesStandardUprightMediumRegular7, Rez.JsonData.LinesStandardUprightMediumRegular8, Rez.JsonData.LinesStandardUprightMediumRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesInlineUprightSmallBold0, Rez.JsonData.LinesInlineUprightSmallBold5, Rez.JsonData.LinesInlineUprightMediumLight0, Rez.JsonData.LinesInlineUprightMediumLight5, Rez.JsonData.LinesInlineUprightMediumRegular0,
+                        Rez.JsonData.LinesInlineUprightMediumRegular5, Rez.JsonData.LinesInlineUprightMediumBold0, Rez.JsonData.LinesInlineUprightMediumBold5, Rez.JsonData.LinesInlineUprightLargeLight0, Rez.JsonData.LinesInlineUprightLargeLight5] as Array<ResourceId>)[i % 10];
             case 14:
-                return ([Rez.JsonData.LinesStandardUprightMediumBold0, Rez.JsonData.LinesStandardUprightMediumBold1, Rez.JsonData.LinesStandardUprightMediumBold2, Rez.JsonData.LinesStandardUprightMediumBold3, Rez.JsonData.LinesStandardUprightMediumBold4,
-                        Rez.JsonData.LinesStandardUprightMediumBold5, Rez.JsonData.LinesStandardUprightMediumBold6, Rez.JsonData.LinesStandardUprightMediumBold7, Rez.JsonData.LinesStandardUprightMediumBold8, Rez.JsonData.LinesStandardUprightMediumBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesInlineUprightLargeRegular0, Rez.JsonData.LinesInlineUprightLargeRegular5, Rez.JsonData.LinesInlineUprightLargeBold0, Rez.JsonData.LinesInlineUprightLargeBold5, Rez.JsonData.LinesShadowSlantedSmallLight0,
+                        Rez.JsonData.LinesShadowSlantedSmallLight5, Rez.JsonData.LinesShadowSlantedSmallRegular0, Rez.JsonData.LinesShadowSlantedSmallRegular5, Rez.JsonData.LinesShadowSlantedSmallBold0, Rez.JsonData.LinesShadowSlantedSmallBold5] as Array<ResourceId>)[i % 10];
             case 15:
-                return ([Rez.JsonData.LinesStandardUprightLargeLight0, Rez.JsonData.LinesStandardUprightLargeLight1, Rez.JsonData.LinesStandardUprightLargeLight2, Rez.JsonData.LinesStandardUprightLargeLight3, Rez.JsonData.LinesStandardUprightLargeLight4,
-                        Rez.JsonData.LinesStandardUprightLargeLight5, Rez.JsonData.LinesStandardUprightLargeLight6, Rez.JsonData.LinesStandardUprightLargeLight7, Rez.JsonData.LinesStandardUprightLargeLight8, Rez.JsonData.LinesStandardUprightLargeLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesShadowSlantedMediumLight0, Rez.JsonData.LinesShadowSlantedMediumLight5, Rez.JsonData.LinesShadowSlantedMediumRegular0, Rez.JsonData.LinesShadowSlantedMediumRegular5, Rez.JsonData.LinesShadowSlantedMediumBold0,
+                        Rez.JsonData.LinesShadowSlantedMediumBold5, Rez.JsonData.LinesShadowSlantedLargeLight0, Rez.JsonData.LinesShadowSlantedLargeLight5, Rez.JsonData.LinesShadowSlantedLargeRegular0, Rez.JsonData.LinesShadowSlantedLargeRegular5] as Array<ResourceId>)[i % 10];
             case 16:
-                return ([Rez.JsonData.LinesStandardUprightLargeRegular0, Rez.JsonData.LinesStandardUprightLargeRegular1, Rez.JsonData.LinesStandardUprightLargeRegular2, Rez.JsonData.LinesStandardUprightLargeRegular3, Rez.JsonData.LinesStandardUprightLargeRegular4,
-                        Rez.JsonData.LinesStandardUprightLargeRegular5, Rez.JsonData.LinesStandardUprightLargeRegular6, Rez.JsonData.LinesStandardUprightLargeRegular7, Rez.JsonData.LinesStandardUprightLargeRegular8, Rez.JsonData.LinesStandardUprightLargeRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesShadowSlantedLargeBold0, Rez.JsonData.LinesShadowSlantedLargeBold5, Rez.JsonData.LinesShadowUprightSmallLight0, Rez.JsonData.LinesShadowUprightSmallLight5, Rez.JsonData.LinesShadowUprightSmallRegular0,
+                        Rez.JsonData.LinesShadowUprightSmallRegular5, Rez.JsonData.LinesShadowUprightSmallBold0, Rez.JsonData.LinesShadowUprightSmallBold5, Rez.JsonData.LinesShadowUprightMediumLight0, Rez.JsonData.LinesShadowUprightMediumLight5] as Array<ResourceId>)[i % 10];
             case 17:
-                return ([Rez.JsonData.LinesStandardUprightLargeBold0, Rez.JsonData.LinesStandardUprightLargeBold1, Rez.JsonData.LinesStandardUprightLargeBold2, Rez.JsonData.LinesStandardUprightLargeBold3, Rez.JsonData.LinesStandardUprightLargeBold4,
-                        Rez.JsonData.LinesStandardUprightLargeBold5, Rez.JsonData.LinesStandardUprightLargeBold6, Rez.JsonData.LinesStandardUprightLargeBold7, Rez.JsonData.LinesStandardUprightLargeBold8, Rez.JsonData.LinesStandardUprightLargeBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesShadowUprightMediumRegular0, Rez.JsonData.LinesShadowUprightMediumRegular5, Rez.JsonData.LinesShadowUprightMediumBold0, Rez.JsonData.LinesShadowUprightMediumBold5, Rez.JsonData.LinesShadowUprightLargeLight0,
+                        Rez.JsonData.LinesShadowUprightLargeLight5, Rez.JsonData.LinesShadowUprightLargeRegular0, Rez.JsonData.LinesShadowUprightLargeRegular5, Rez.JsonData.LinesShadowUprightLargeBold0, Rez.JsonData.LinesShadowUprightLargeBold5] as Array<ResourceId>)[i % 10];
             case 18:
-                return ([Rez.JsonData.LinesChamferSlantedSmallLight0, Rez.JsonData.LinesChamferSlantedSmallLight1, Rez.JsonData.LinesChamferSlantedSmallLight2, Rez.JsonData.LinesChamferSlantedSmallLight3, Rez.JsonData.LinesChamferSlantedSmallLight4,
-                        Rez.JsonData.LinesChamferSlantedSmallLight5, Rez.JsonData.LinesChamferSlantedSmallLight6, Rez.JsonData.LinesChamferSlantedSmallLight7, Rez.JsonData.LinesChamferSlantedSmallLight8, Rez.JsonData.LinesChamferSlantedSmallLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesHalftoneSlantedSmallLight0, Rez.JsonData.LinesHalftoneSlantedSmallLight5, Rez.JsonData.LinesHalftoneSlantedSmallRegular0, Rez.JsonData.LinesHalftoneSlantedSmallRegular5, Rez.JsonData.LinesHalftoneSlantedSmallBold0,
+                        Rez.JsonData.LinesHalftoneSlantedSmallBold5, Rez.JsonData.LinesHalftoneSlantedMediumLight0, Rez.JsonData.LinesHalftoneSlantedMediumLight5, Rez.JsonData.LinesHalftoneSlantedMediumRegular0, Rez.JsonData.LinesHalftoneSlantedMediumRegular5] as Array<ResourceId>)[i % 10];
             case 19:
-                return ([Rez.JsonData.LinesChamferSlantedSmallRegular0, Rez.JsonData.LinesChamferSlantedSmallRegular1, Rez.JsonData.LinesChamferSlantedSmallRegular2, Rez.JsonData.LinesChamferSlantedSmallRegular3, Rez.JsonData.LinesChamferSlantedSmallRegular4,
-                        Rez.JsonData.LinesChamferSlantedSmallRegular5, Rez.JsonData.LinesChamferSlantedSmallRegular6, Rez.JsonData.LinesChamferSlantedSmallRegular7, Rez.JsonData.LinesChamferSlantedSmallRegular8, Rez.JsonData.LinesChamferSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesHalftoneSlantedMediumBold0, Rez.JsonData.LinesHalftoneSlantedMediumBold5, Rez.JsonData.LinesHalftoneSlantedLargeLight0, Rez.JsonData.LinesHalftoneSlantedLargeLight5, Rez.JsonData.LinesHalftoneSlantedLargeRegular0,
+                        Rez.JsonData.LinesHalftoneSlantedLargeRegular5, Rez.JsonData.LinesHalftoneSlantedLargeBold0, Rez.JsonData.LinesHalftoneSlantedLargeBold5, Rez.JsonData.LinesHalftoneUprightSmallLight0, Rez.JsonData.LinesHalftoneUprightSmallLight5] as Array<ResourceId>)[i % 10];
             case 20:
-                return ([Rez.JsonData.LinesChamferSlantedSmallBold0, Rez.JsonData.LinesChamferSlantedSmallBold1, Rez.JsonData.LinesChamferSlantedSmallBold2, Rez.JsonData.LinesChamferSlantedSmallBold3, Rez.JsonData.LinesChamferSlantedSmallBold4,
-                        Rez.JsonData.LinesChamferSlantedSmallBold5, Rez.JsonData.LinesChamferSlantedSmallBold6, Rez.JsonData.LinesChamferSlantedSmallBold7, Rez.JsonData.LinesChamferSlantedSmallBold8, Rez.JsonData.LinesChamferSlantedSmallBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesHalftoneUprightSmallRegular0, Rez.JsonData.LinesHalftoneUprightSmallRegular5, Rez.JsonData.LinesHalftoneUprightSmallBold0, Rez.JsonData.LinesHalftoneUprightSmallBold5, Rez.JsonData.LinesHalftoneUprightMediumLight0,
+                        Rez.JsonData.LinesHalftoneUprightMediumLight5, Rez.JsonData.LinesHalftoneUprightMediumRegular0, Rez.JsonData.LinesHalftoneUprightMediumRegular5, Rez.JsonData.LinesHalftoneUprightMediumBold0, Rez.JsonData.LinesHalftoneUprightMediumBold5] as Array<ResourceId>)[i % 10];
             case 21:
-                return ([Rez.JsonData.LinesChamferSlantedMediumLight0, Rez.JsonData.LinesChamferSlantedMediumLight1, Rez.JsonData.LinesChamferSlantedMediumLight2, Rez.JsonData.LinesChamferSlantedMediumLight3, Rez.JsonData.LinesChamferSlantedMediumLight4,
-                        Rez.JsonData.LinesChamferSlantedMediumLight5, Rez.JsonData.LinesChamferSlantedMediumLight6, Rez.JsonData.LinesChamferSlantedMediumLight7, Rez.JsonData.LinesChamferSlantedMediumLight8, Rez.JsonData.LinesChamferSlantedMediumLight9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesHalftoneUprightLargeLight0, Rez.JsonData.LinesHalftoneUprightLargeLight5, Rez.JsonData.LinesHalftoneUprightLargeRegular0, Rez.JsonData.LinesHalftoneUprightLargeRegular5, Rez.JsonData.LinesHalftoneUprightLargeBold0,
+                        Rez.JsonData.LinesHalftoneUprightLargeBold5, Rez.JsonData.LinesNagareSlantedSmallLight0, Rez.JsonData.LinesNagareSlantedSmallLight5, Rez.JsonData.LinesNagareSlantedSmallRegular0, Rez.JsonData.LinesNagareSlantedSmallRegular5] as Array<ResourceId>)[i % 10];
             case 22:
-                return ([Rez.JsonData.LinesChamferSlantedMediumRegular0, Rez.JsonData.LinesChamferSlantedMediumRegular1, Rez.JsonData.LinesChamferSlantedMediumRegular2, Rez.JsonData.LinesChamferSlantedMediumRegular3, Rez.JsonData.LinesChamferSlantedMediumRegular4,
-                        Rez.JsonData.LinesChamferSlantedMediumRegular5, Rez.JsonData.LinesChamferSlantedMediumRegular6, Rez.JsonData.LinesChamferSlantedMediumRegular7, Rez.JsonData.LinesChamferSlantedMediumRegular8, Rez.JsonData.LinesChamferSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 23:
-                return ([Rez.JsonData.LinesChamferSlantedMediumBold0, Rez.JsonData.LinesChamferSlantedMediumBold1, Rez.JsonData.LinesChamferSlantedMediumBold2, Rez.JsonData.LinesChamferSlantedMediumBold3, Rez.JsonData.LinesChamferSlantedMediumBold4,
-                        Rez.JsonData.LinesChamferSlantedMediumBold5, Rez.JsonData.LinesChamferSlantedMediumBold6, Rez.JsonData.LinesChamferSlantedMediumBold7, Rez.JsonData.LinesChamferSlantedMediumBold8, Rez.JsonData.LinesChamferSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 24:
-                return ([Rez.JsonData.LinesChamferSlantedLargeLight0, Rez.JsonData.LinesChamferSlantedLargeLight1, Rez.JsonData.LinesChamferSlantedLargeLight2, Rez.JsonData.LinesChamferSlantedLargeLight3, Rez.JsonData.LinesChamferSlantedLargeLight4,
-                        Rez.JsonData.LinesChamferSlantedLargeLight5, Rez.JsonData.LinesChamferSlantedLargeLight6, Rez.JsonData.LinesChamferSlantedLargeLight7, Rez.JsonData.LinesChamferSlantedLargeLight8, Rez.JsonData.LinesChamferSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 25:
-                return ([Rez.JsonData.LinesChamferSlantedLargeRegular0, Rez.JsonData.LinesChamferSlantedLargeRegular1, Rez.JsonData.LinesChamferSlantedLargeRegular2, Rez.JsonData.LinesChamferSlantedLargeRegular3, Rez.JsonData.LinesChamferSlantedLargeRegular4,
-                        Rez.JsonData.LinesChamferSlantedLargeRegular5, Rez.JsonData.LinesChamferSlantedLargeRegular6, Rez.JsonData.LinesChamferSlantedLargeRegular7, Rez.JsonData.LinesChamferSlantedLargeRegular8, Rez.JsonData.LinesChamferSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 26:
-                return ([Rez.JsonData.LinesChamferSlantedLargeBold0, Rez.JsonData.LinesChamferSlantedLargeBold1, Rez.JsonData.LinesChamferSlantedLargeBold2, Rez.JsonData.LinesChamferSlantedLargeBold3, Rez.JsonData.LinesChamferSlantedLargeBold4,
-                        Rez.JsonData.LinesChamferSlantedLargeBold5, Rez.JsonData.LinesChamferSlantedLargeBold6, Rez.JsonData.LinesChamferSlantedLargeBold7, Rez.JsonData.LinesChamferSlantedLargeBold8, Rez.JsonData.LinesChamferSlantedLargeBold9] as Array<ResourceId>)[i % 10];
-            case 27:
-                return ([Rez.JsonData.LinesChamferUprightSmallLight0, Rez.JsonData.LinesChamferUprightSmallLight1, Rez.JsonData.LinesChamferUprightSmallLight2, Rez.JsonData.LinesChamferUprightSmallLight3, Rez.JsonData.LinesChamferUprightSmallLight4,
-                        Rez.JsonData.LinesChamferUprightSmallLight5, Rez.JsonData.LinesChamferUprightSmallLight6, Rez.JsonData.LinesChamferUprightSmallLight7, Rez.JsonData.LinesChamferUprightSmallLight8, Rez.JsonData.LinesChamferUprightSmallLight9] as Array<ResourceId>)[i % 10];
-            case 28:
-                return ([Rez.JsonData.LinesChamferUprightSmallRegular0, Rez.JsonData.LinesChamferUprightSmallRegular1, Rez.JsonData.LinesChamferUprightSmallRegular2, Rez.JsonData.LinesChamferUprightSmallRegular3, Rez.JsonData.LinesChamferUprightSmallRegular4,
-                        Rez.JsonData.LinesChamferUprightSmallRegular5, Rez.JsonData.LinesChamferUprightSmallRegular6, Rez.JsonData.LinesChamferUprightSmallRegular7, Rez.JsonData.LinesChamferUprightSmallRegular8, Rez.JsonData.LinesChamferUprightSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 29:
-                return ([Rez.JsonData.LinesChamferUprightSmallBold0, Rez.JsonData.LinesChamferUprightSmallBold1, Rez.JsonData.LinesChamferUprightSmallBold2, Rez.JsonData.LinesChamferUprightSmallBold3, Rez.JsonData.LinesChamferUprightSmallBold4,
-                        Rez.JsonData.LinesChamferUprightSmallBold5, Rez.JsonData.LinesChamferUprightSmallBold6, Rez.JsonData.LinesChamferUprightSmallBold7, Rez.JsonData.LinesChamferUprightSmallBold8, Rez.JsonData.LinesChamferUprightSmallBold9] as Array<ResourceId>)[i % 10];
-            case 30:
-                return ([Rez.JsonData.LinesChamferUprightMediumLight0, Rez.JsonData.LinesChamferUprightMediumLight1, Rez.JsonData.LinesChamferUprightMediumLight2, Rez.JsonData.LinesChamferUprightMediumLight3, Rez.JsonData.LinesChamferUprightMediumLight4,
-                        Rez.JsonData.LinesChamferUprightMediumLight5, Rez.JsonData.LinesChamferUprightMediumLight6, Rez.JsonData.LinesChamferUprightMediumLight7, Rez.JsonData.LinesChamferUprightMediumLight8, Rez.JsonData.LinesChamferUprightMediumLight9] as Array<ResourceId>)[i % 10];
-            case 31:
-                return ([Rez.JsonData.LinesChamferUprightMediumRegular0, Rez.JsonData.LinesChamferUprightMediumRegular1, Rez.JsonData.LinesChamferUprightMediumRegular2, Rez.JsonData.LinesChamferUprightMediumRegular3, Rez.JsonData.LinesChamferUprightMediumRegular4,
-                        Rez.JsonData.LinesChamferUprightMediumRegular5, Rez.JsonData.LinesChamferUprightMediumRegular6, Rez.JsonData.LinesChamferUprightMediumRegular7, Rez.JsonData.LinesChamferUprightMediumRegular8, Rez.JsonData.LinesChamferUprightMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 32:
-                return ([Rez.JsonData.LinesChamferUprightMediumBold0, Rez.JsonData.LinesChamferUprightMediumBold1, Rez.JsonData.LinesChamferUprightMediumBold2, Rez.JsonData.LinesChamferUprightMediumBold3, Rez.JsonData.LinesChamferUprightMediumBold4,
-                        Rez.JsonData.LinesChamferUprightMediumBold5, Rez.JsonData.LinesChamferUprightMediumBold6, Rez.JsonData.LinesChamferUprightMediumBold7, Rez.JsonData.LinesChamferUprightMediumBold8, Rez.JsonData.LinesChamferUprightMediumBold9] as Array<ResourceId>)[i % 10];
-            case 33:
-                return ([Rez.JsonData.LinesChamferUprightLargeLight0, Rez.JsonData.LinesChamferUprightLargeLight1, Rez.JsonData.LinesChamferUprightLargeLight2, Rez.JsonData.LinesChamferUprightLargeLight3, Rez.JsonData.LinesChamferUprightLargeLight4,
-                        Rez.JsonData.LinesChamferUprightLargeLight5, Rez.JsonData.LinesChamferUprightLargeLight6, Rez.JsonData.LinesChamferUprightLargeLight7, Rez.JsonData.LinesChamferUprightLargeLight8, Rez.JsonData.LinesChamferUprightLargeLight9] as Array<ResourceId>)[i % 10];
-            case 34:
-                return ([Rez.JsonData.LinesChamferUprightLargeRegular0, Rez.JsonData.LinesChamferUprightLargeRegular1, Rez.JsonData.LinesChamferUprightLargeRegular2, Rez.JsonData.LinesChamferUprightLargeRegular3, Rez.JsonData.LinesChamferUprightLargeRegular4,
-                        Rez.JsonData.LinesChamferUprightLargeRegular5, Rez.JsonData.LinesChamferUprightLargeRegular6, Rez.JsonData.LinesChamferUprightLargeRegular7, Rez.JsonData.LinesChamferUprightLargeRegular8, Rez.JsonData.LinesChamferUprightLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 35:
-                return ([Rez.JsonData.LinesChamferUprightLargeBold0, Rez.JsonData.LinesChamferUprightLargeBold1, Rez.JsonData.LinesChamferUprightLargeBold2, Rez.JsonData.LinesChamferUprightLargeBold3, Rez.JsonData.LinesChamferUprightLargeBold4,
-                        Rez.JsonData.LinesChamferUprightLargeBold5, Rez.JsonData.LinesChamferUprightLargeBold6, Rez.JsonData.LinesChamferUprightLargeBold7, Rez.JsonData.LinesChamferUprightLargeBold8, Rez.JsonData.LinesChamferUprightLargeBold9] as Array<ResourceId>)[i % 10];
-            case 36:
-                return ([Rez.JsonData.LinesPixelSlantedSmallLight0, Rez.JsonData.LinesPixelSlantedSmallLight1, Rez.JsonData.LinesPixelSlantedSmallLight2, Rez.JsonData.LinesPixelSlantedSmallLight3, Rez.JsonData.LinesPixelSlantedSmallLight4,
-                        Rez.JsonData.LinesPixelSlantedSmallLight5, Rez.JsonData.LinesPixelSlantedSmallLight6, Rez.JsonData.LinesPixelSlantedSmallLight7, Rez.JsonData.LinesPixelSlantedSmallLight8, Rez.JsonData.LinesPixelSlantedSmallLight9] as Array<ResourceId>)[i % 10];
-            case 37:
-                return ([Rez.JsonData.LinesPixelSlantedSmallRegular0, Rez.JsonData.LinesPixelSlantedSmallRegular1, Rez.JsonData.LinesPixelSlantedSmallRegular2, Rez.JsonData.LinesPixelSlantedSmallRegular3, Rez.JsonData.LinesPixelSlantedSmallRegular4,
-                        Rez.JsonData.LinesPixelSlantedSmallRegular5, Rez.JsonData.LinesPixelSlantedSmallRegular6, Rez.JsonData.LinesPixelSlantedSmallRegular7, Rez.JsonData.LinesPixelSlantedSmallRegular8, Rez.JsonData.LinesPixelSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 38:
-                return ([Rez.JsonData.LinesPixelSlantedSmallBold0, Rez.JsonData.LinesPixelSlantedSmallBold1, Rez.JsonData.LinesPixelSlantedSmallBold2, Rez.JsonData.LinesPixelSlantedSmallBold3, Rez.JsonData.LinesPixelSlantedSmallBold4,
-                        Rez.JsonData.LinesPixelSlantedSmallBold5, Rez.JsonData.LinesPixelSlantedSmallBold6, Rez.JsonData.LinesPixelSlantedSmallBold7, Rez.JsonData.LinesPixelSlantedSmallBold8, Rez.JsonData.LinesPixelSlantedSmallBold9] as Array<ResourceId>)[i % 10];
-            case 39:
-                return ([Rez.JsonData.LinesPixelSlantedMediumLight0, Rez.JsonData.LinesPixelSlantedMediumLight1, Rez.JsonData.LinesPixelSlantedMediumLight2, Rez.JsonData.LinesPixelSlantedMediumLight3, Rez.JsonData.LinesPixelSlantedMediumLight4,
-                        Rez.JsonData.LinesPixelSlantedMediumLight5, Rez.JsonData.LinesPixelSlantedMediumLight6, Rez.JsonData.LinesPixelSlantedMediumLight7, Rez.JsonData.LinesPixelSlantedMediumLight8, Rez.JsonData.LinesPixelSlantedMediumLight9] as Array<ResourceId>)[i % 10];
-            case 40:
-                return ([Rez.JsonData.LinesPixelSlantedMediumRegular0, Rez.JsonData.LinesPixelSlantedMediumRegular1, Rez.JsonData.LinesPixelSlantedMediumRegular2, Rez.JsonData.LinesPixelSlantedMediumRegular3, Rez.JsonData.LinesPixelSlantedMediumRegular4,
-                        Rez.JsonData.LinesPixelSlantedMediumRegular5, Rez.JsonData.LinesPixelSlantedMediumRegular6, Rez.JsonData.LinesPixelSlantedMediumRegular7, Rez.JsonData.LinesPixelSlantedMediumRegular8, Rez.JsonData.LinesPixelSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 41:
-                return ([Rez.JsonData.LinesPixelSlantedMediumBold0, Rez.JsonData.LinesPixelSlantedMediumBold1, Rez.JsonData.LinesPixelSlantedMediumBold2, Rez.JsonData.LinesPixelSlantedMediumBold3, Rez.JsonData.LinesPixelSlantedMediumBold4,
-                        Rez.JsonData.LinesPixelSlantedMediumBold5, Rez.JsonData.LinesPixelSlantedMediumBold6, Rez.JsonData.LinesPixelSlantedMediumBold7, Rez.JsonData.LinesPixelSlantedMediumBold8, Rez.JsonData.LinesPixelSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 42:
-                return ([Rez.JsonData.LinesPixelSlantedLargeLight0, Rez.JsonData.LinesPixelSlantedLargeLight1, Rez.JsonData.LinesPixelSlantedLargeLight2, Rez.JsonData.LinesPixelSlantedLargeLight3, Rez.JsonData.LinesPixelSlantedLargeLight4,
-                        Rez.JsonData.LinesPixelSlantedLargeLight5, Rez.JsonData.LinesPixelSlantedLargeLight6, Rez.JsonData.LinesPixelSlantedLargeLight7, Rez.JsonData.LinesPixelSlantedLargeLight8, Rez.JsonData.LinesPixelSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 43:
-                return ([Rez.JsonData.LinesPixelSlantedLargeRegular0, Rez.JsonData.LinesPixelSlantedLargeRegular1, Rez.JsonData.LinesPixelSlantedLargeRegular2, Rez.JsonData.LinesPixelSlantedLargeRegular3, Rez.JsonData.LinesPixelSlantedLargeRegular4,
-                        Rez.JsonData.LinesPixelSlantedLargeRegular5, Rez.JsonData.LinesPixelSlantedLargeRegular6, Rez.JsonData.LinesPixelSlantedLargeRegular7, Rez.JsonData.LinesPixelSlantedLargeRegular8, Rez.JsonData.LinesPixelSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 44:
-                return ([Rez.JsonData.LinesPixelSlantedLargeBold0, Rez.JsonData.LinesPixelSlantedLargeBold1, Rez.JsonData.LinesPixelSlantedLargeBold2, Rez.JsonData.LinesPixelSlantedLargeBold3, Rez.JsonData.LinesPixelSlantedLargeBold4,
-                        Rez.JsonData.LinesPixelSlantedLargeBold5, Rez.JsonData.LinesPixelSlantedLargeBold6, Rez.JsonData.LinesPixelSlantedLargeBold7, Rez.JsonData.LinesPixelSlantedLargeBold8, Rez.JsonData.LinesPixelSlantedLargeBold9] as Array<ResourceId>)[i % 10];
-            case 45:
-                return ([Rez.JsonData.LinesPixelUprightSmallLight0, Rez.JsonData.LinesPixelUprightSmallLight1, Rez.JsonData.LinesPixelUprightSmallLight2, Rez.JsonData.LinesPixelUprightSmallLight3, Rez.JsonData.LinesPixelUprightSmallLight4,
-                        Rez.JsonData.LinesPixelUprightSmallLight5, Rez.JsonData.LinesPixelUprightSmallLight6, Rez.JsonData.LinesPixelUprightSmallLight7, Rez.JsonData.LinesPixelUprightSmallLight8, Rez.JsonData.LinesPixelUprightSmallLight9] as Array<ResourceId>)[i % 10];
-            case 46:
-                return ([Rez.JsonData.LinesPixelUprightSmallRegular0, Rez.JsonData.LinesPixelUprightSmallRegular1, Rez.JsonData.LinesPixelUprightSmallRegular2, Rez.JsonData.LinesPixelUprightSmallRegular3, Rez.JsonData.LinesPixelUprightSmallRegular4,
-                        Rez.JsonData.LinesPixelUprightSmallRegular5, Rez.JsonData.LinesPixelUprightSmallRegular6, Rez.JsonData.LinesPixelUprightSmallRegular7, Rez.JsonData.LinesPixelUprightSmallRegular8, Rez.JsonData.LinesPixelUprightSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 47:
-                return ([Rez.JsonData.LinesPixelUprightSmallBold0, Rez.JsonData.LinesPixelUprightSmallBold1, Rez.JsonData.LinesPixelUprightSmallBold2, Rez.JsonData.LinesPixelUprightSmallBold3, Rez.JsonData.LinesPixelUprightSmallBold4,
-                        Rez.JsonData.LinesPixelUprightSmallBold5, Rez.JsonData.LinesPixelUprightSmallBold6, Rez.JsonData.LinesPixelUprightSmallBold7, Rez.JsonData.LinesPixelUprightSmallBold8, Rez.JsonData.LinesPixelUprightSmallBold9] as Array<ResourceId>)[i % 10];
-            case 48:
-                return ([Rez.JsonData.LinesPixelUprightMediumLight0, Rez.JsonData.LinesPixelUprightMediumLight1, Rez.JsonData.LinesPixelUprightMediumLight2, Rez.JsonData.LinesPixelUprightMediumLight3, Rez.JsonData.LinesPixelUprightMediumLight4,
-                        Rez.JsonData.LinesPixelUprightMediumLight5, Rez.JsonData.LinesPixelUprightMediumLight6, Rez.JsonData.LinesPixelUprightMediumLight7, Rez.JsonData.LinesPixelUprightMediumLight8, Rez.JsonData.LinesPixelUprightMediumLight9] as Array<ResourceId>)[i % 10];
-            case 49:
-                return ([Rez.JsonData.LinesPixelUprightMediumRegular0, Rez.JsonData.LinesPixelUprightMediumRegular1, Rez.JsonData.LinesPixelUprightMediumRegular2, Rez.JsonData.LinesPixelUprightMediumRegular3, Rez.JsonData.LinesPixelUprightMediumRegular4,
-                        Rez.JsonData.LinesPixelUprightMediumRegular5, Rez.JsonData.LinesPixelUprightMediumRegular6, Rez.JsonData.LinesPixelUprightMediumRegular7, Rez.JsonData.LinesPixelUprightMediumRegular8, Rez.JsonData.LinesPixelUprightMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 50:
-                return ([Rez.JsonData.LinesPixelUprightMediumBold0, Rez.JsonData.LinesPixelUprightMediumBold1, Rez.JsonData.LinesPixelUprightMediumBold2, Rez.JsonData.LinesPixelUprightMediumBold3, Rez.JsonData.LinesPixelUprightMediumBold4,
-                        Rez.JsonData.LinesPixelUprightMediumBold5, Rez.JsonData.LinesPixelUprightMediumBold6, Rez.JsonData.LinesPixelUprightMediumBold7, Rez.JsonData.LinesPixelUprightMediumBold8, Rez.JsonData.LinesPixelUprightMediumBold9] as Array<ResourceId>)[i % 10];
-            case 51:
-                return ([Rez.JsonData.LinesPixelUprightLargeLight0, Rez.JsonData.LinesPixelUprightLargeLight1, Rez.JsonData.LinesPixelUprightLargeLight2, Rez.JsonData.LinesPixelUprightLargeLight3, Rez.JsonData.LinesPixelUprightLargeLight4,
-                        Rez.JsonData.LinesPixelUprightLargeLight5, Rez.JsonData.LinesPixelUprightLargeLight6, Rez.JsonData.LinesPixelUprightLargeLight7, Rez.JsonData.LinesPixelUprightLargeLight8, Rez.JsonData.LinesPixelUprightLargeLight9] as Array<ResourceId>)[i % 10];
-            case 52:
-                return ([Rez.JsonData.LinesPixelUprightLargeRegular0, Rez.JsonData.LinesPixelUprightLargeRegular1, Rez.JsonData.LinesPixelUprightLargeRegular2, Rez.JsonData.LinesPixelUprightLargeRegular3, Rez.JsonData.LinesPixelUprightLargeRegular4,
-                        Rez.JsonData.LinesPixelUprightLargeRegular5, Rez.JsonData.LinesPixelUprightLargeRegular6, Rez.JsonData.LinesPixelUprightLargeRegular7, Rez.JsonData.LinesPixelUprightLargeRegular8, Rez.JsonData.LinesPixelUprightLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 53:
-                return ([Rez.JsonData.LinesPixelUprightLargeBold0, Rez.JsonData.LinesPixelUprightLargeBold1, Rez.JsonData.LinesPixelUprightLargeBold2, Rez.JsonData.LinesPixelUprightLargeBold3, Rez.JsonData.LinesPixelUprightLargeBold4,
-                        Rez.JsonData.LinesPixelUprightLargeBold5, Rez.JsonData.LinesPixelUprightLargeBold6, Rez.JsonData.LinesPixelUprightLargeBold7, Rez.JsonData.LinesPixelUprightLargeBold8, Rez.JsonData.LinesPixelUprightLargeBold9] as Array<ResourceId>)[i % 10];
-            case 54:
-                return ([Rez.JsonData.LinesInlineSlantedSmallLight0, Rez.JsonData.LinesInlineSlantedSmallLight1, Rez.JsonData.LinesInlineSlantedSmallLight2, Rez.JsonData.LinesInlineSlantedSmallLight3, Rez.JsonData.LinesInlineSlantedSmallLight4,
-                        Rez.JsonData.LinesInlineSlantedSmallLight5, Rez.JsonData.LinesInlineSlantedSmallLight6, Rez.JsonData.LinesInlineSlantedSmallLight7, Rez.JsonData.LinesInlineSlantedSmallLight8, Rez.JsonData.LinesInlineSlantedSmallLight9] as Array<ResourceId>)[i % 10];
-            case 55:
-                return ([Rez.JsonData.LinesInlineSlantedSmallRegular0, Rez.JsonData.LinesInlineSlantedSmallRegular1, Rez.JsonData.LinesInlineSlantedSmallRegular2, Rez.JsonData.LinesInlineSlantedSmallRegular3, Rez.JsonData.LinesInlineSlantedSmallRegular4,
-                        Rez.JsonData.LinesInlineSlantedSmallRegular5, Rez.JsonData.LinesInlineSlantedSmallRegular6, Rez.JsonData.LinesInlineSlantedSmallRegular7, Rez.JsonData.LinesInlineSlantedSmallRegular8, Rez.JsonData.LinesInlineSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 56:
-                return ([Rez.JsonData.LinesInlineSlantedSmallBold0, Rez.JsonData.LinesInlineSlantedSmallBold1, Rez.JsonData.LinesInlineSlantedSmallBold2, Rez.JsonData.LinesInlineSlantedSmallBold3, Rez.JsonData.LinesInlineSlantedSmallBold4,
-                        Rez.JsonData.LinesInlineSlantedSmallBold5, Rez.JsonData.LinesInlineSlantedSmallBold6, Rez.JsonData.LinesInlineSlantedSmallBold7, Rez.JsonData.LinesInlineSlantedSmallBold8, Rez.JsonData.LinesInlineSlantedSmallBold9] as Array<ResourceId>)[i % 10];
-            case 57:
-                return ([Rez.JsonData.LinesInlineSlantedMediumLight0, Rez.JsonData.LinesInlineSlantedMediumLight1, Rez.JsonData.LinesInlineSlantedMediumLight2, Rez.JsonData.LinesInlineSlantedMediumLight3, Rez.JsonData.LinesInlineSlantedMediumLight4,
-                        Rez.JsonData.LinesInlineSlantedMediumLight5, Rez.JsonData.LinesInlineSlantedMediumLight6, Rez.JsonData.LinesInlineSlantedMediumLight7, Rez.JsonData.LinesInlineSlantedMediumLight8, Rez.JsonData.LinesInlineSlantedMediumLight9] as Array<ResourceId>)[i % 10];
-            case 58:
-                return ([Rez.JsonData.LinesInlineSlantedMediumRegular0, Rez.JsonData.LinesInlineSlantedMediumRegular1, Rez.JsonData.LinesInlineSlantedMediumRegular2, Rez.JsonData.LinesInlineSlantedMediumRegular3, Rez.JsonData.LinesInlineSlantedMediumRegular4,
-                        Rez.JsonData.LinesInlineSlantedMediumRegular5, Rez.JsonData.LinesInlineSlantedMediumRegular6, Rez.JsonData.LinesInlineSlantedMediumRegular7, Rez.JsonData.LinesInlineSlantedMediumRegular8, Rez.JsonData.LinesInlineSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 59:
-                return ([Rez.JsonData.LinesInlineSlantedMediumBold0, Rez.JsonData.LinesInlineSlantedMediumBold1, Rez.JsonData.LinesInlineSlantedMediumBold2, Rez.JsonData.LinesInlineSlantedMediumBold3, Rez.JsonData.LinesInlineSlantedMediumBold4,
-                        Rez.JsonData.LinesInlineSlantedMediumBold5, Rez.JsonData.LinesInlineSlantedMediumBold6, Rez.JsonData.LinesInlineSlantedMediumBold7, Rez.JsonData.LinesInlineSlantedMediumBold8, Rez.JsonData.LinesInlineSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 60:
-                return ([Rez.JsonData.LinesInlineSlantedLargeLight0, Rez.JsonData.LinesInlineSlantedLargeLight1, Rez.JsonData.LinesInlineSlantedLargeLight2, Rez.JsonData.LinesInlineSlantedLargeLight3, Rez.JsonData.LinesInlineSlantedLargeLight4,
-                        Rez.JsonData.LinesInlineSlantedLargeLight5, Rez.JsonData.LinesInlineSlantedLargeLight6, Rez.JsonData.LinesInlineSlantedLargeLight7, Rez.JsonData.LinesInlineSlantedLargeLight8, Rez.JsonData.LinesInlineSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 61:
-                return ([Rez.JsonData.LinesInlineSlantedLargeRegular0, Rez.JsonData.LinesInlineSlantedLargeRegular1, Rez.JsonData.LinesInlineSlantedLargeRegular2, Rez.JsonData.LinesInlineSlantedLargeRegular3, Rez.JsonData.LinesInlineSlantedLargeRegular4,
-                        Rez.JsonData.LinesInlineSlantedLargeRegular5, Rez.JsonData.LinesInlineSlantedLargeRegular6, Rez.JsonData.LinesInlineSlantedLargeRegular7, Rez.JsonData.LinesInlineSlantedLargeRegular8, Rez.JsonData.LinesInlineSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 62:
-                return ([Rez.JsonData.LinesInlineSlantedLargeBold0, Rez.JsonData.LinesInlineSlantedLargeBold1, Rez.JsonData.LinesInlineSlantedLargeBold2, Rez.JsonData.LinesInlineSlantedLargeBold3, Rez.JsonData.LinesInlineSlantedLargeBold4,
-                        Rez.JsonData.LinesInlineSlantedLargeBold5, Rez.JsonData.LinesInlineSlantedLargeBold6, Rez.JsonData.LinesInlineSlantedLargeBold7, Rez.JsonData.LinesInlineSlantedLargeBold8, Rez.JsonData.LinesInlineSlantedLargeBold9] as Array<ResourceId>)[i % 10];
-            case 63:
-                return ([Rez.JsonData.LinesInlineUprightSmallLight0, Rez.JsonData.LinesInlineUprightSmallLight1, Rez.JsonData.LinesInlineUprightSmallLight2, Rez.JsonData.LinesInlineUprightSmallLight3, Rez.JsonData.LinesInlineUprightSmallLight4,
-                        Rez.JsonData.LinesInlineUprightSmallLight5, Rez.JsonData.LinesInlineUprightSmallLight6, Rez.JsonData.LinesInlineUprightSmallLight7, Rez.JsonData.LinesInlineUprightSmallLight8, Rez.JsonData.LinesInlineUprightSmallLight9] as Array<ResourceId>)[i % 10];
-            case 64:
-                return ([Rez.JsonData.LinesInlineUprightSmallRegular0, Rez.JsonData.LinesInlineUprightSmallRegular1, Rez.JsonData.LinesInlineUprightSmallRegular2, Rez.JsonData.LinesInlineUprightSmallRegular3, Rez.JsonData.LinesInlineUprightSmallRegular4,
-                        Rez.JsonData.LinesInlineUprightSmallRegular5, Rez.JsonData.LinesInlineUprightSmallRegular6, Rez.JsonData.LinesInlineUprightSmallRegular7, Rez.JsonData.LinesInlineUprightSmallRegular8, Rez.JsonData.LinesInlineUprightSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 65:
-                return ([Rez.JsonData.LinesInlineUprightSmallBold0, Rez.JsonData.LinesInlineUprightSmallBold1, Rez.JsonData.LinesInlineUprightSmallBold2, Rez.JsonData.LinesInlineUprightSmallBold3, Rez.JsonData.LinesInlineUprightSmallBold4,
-                        Rez.JsonData.LinesInlineUprightSmallBold5, Rez.JsonData.LinesInlineUprightSmallBold6, Rez.JsonData.LinesInlineUprightSmallBold7, Rez.JsonData.LinesInlineUprightSmallBold8, Rez.JsonData.LinesInlineUprightSmallBold9] as Array<ResourceId>)[i % 10];
-            case 66:
-                return ([Rez.JsonData.LinesInlineUprightMediumLight0, Rez.JsonData.LinesInlineUprightMediumLight1, Rez.JsonData.LinesInlineUprightMediumLight2, Rez.JsonData.LinesInlineUprightMediumLight3, Rez.JsonData.LinesInlineUprightMediumLight4,
-                        Rez.JsonData.LinesInlineUprightMediumLight5, Rez.JsonData.LinesInlineUprightMediumLight6, Rez.JsonData.LinesInlineUprightMediumLight7, Rez.JsonData.LinesInlineUprightMediumLight8, Rez.JsonData.LinesInlineUprightMediumLight9] as Array<ResourceId>)[i % 10];
-            case 67:
-                return ([Rez.JsonData.LinesInlineUprightMediumRegular0, Rez.JsonData.LinesInlineUprightMediumRegular1, Rez.JsonData.LinesInlineUprightMediumRegular2, Rez.JsonData.LinesInlineUprightMediumRegular3, Rez.JsonData.LinesInlineUprightMediumRegular4,
-                        Rez.JsonData.LinesInlineUprightMediumRegular5, Rez.JsonData.LinesInlineUprightMediumRegular6, Rez.JsonData.LinesInlineUprightMediumRegular7, Rez.JsonData.LinesInlineUprightMediumRegular8, Rez.JsonData.LinesInlineUprightMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 68:
-                return ([Rez.JsonData.LinesInlineUprightMediumBold0, Rez.JsonData.LinesInlineUprightMediumBold1, Rez.JsonData.LinesInlineUprightMediumBold2, Rez.JsonData.LinesInlineUprightMediumBold3, Rez.JsonData.LinesInlineUprightMediumBold4,
-                        Rez.JsonData.LinesInlineUprightMediumBold5, Rez.JsonData.LinesInlineUprightMediumBold6, Rez.JsonData.LinesInlineUprightMediumBold7, Rez.JsonData.LinesInlineUprightMediumBold8, Rez.JsonData.LinesInlineUprightMediumBold9] as Array<ResourceId>)[i % 10];
-            case 69:
-                return ([Rez.JsonData.LinesInlineUprightLargeLight0, Rez.JsonData.LinesInlineUprightLargeLight1, Rez.JsonData.LinesInlineUprightLargeLight2, Rez.JsonData.LinesInlineUprightLargeLight3, Rez.JsonData.LinesInlineUprightLargeLight4,
-                        Rez.JsonData.LinesInlineUprightLargeLight5, Rez.JsonData.LinesInlineUprightLargeLight6, Rez.JsonData.LinesInlineUprightLargeLight7, Rez.JsonData.LinesInlineUprightLargeLight8, Rez.JsonData.LinesInlineUprightLargeLight9] as Array<ResourceId>)[i % 10];
-            case 70:
-                return ([Rez.JsonData.LinesInlineUprightLargeRegular0, Rez.JsonData.LinesInlineUprightLargeRegular1, Rez.JsonData.LinesInlineUprightLargeRegular2, Rez.JsonData.LinesInlineUprightLargeRegular3, Rez.JsonData.LinesInlineUprightLargeRegular4,
-                        Rez.JsonData.LinesInlineUprightLargeRegular5, Rez.JsonData.LinesInlineUprightLargeRegular6, Rez.JsonData.LinesInlineUprightLargeRegular7, Rez.JsonData.LinesInlineUprightLargeRegular8, Rez.JsonData.LinesInlineUprightLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 71:
-                return ([Rez.JsonData.LinesInlineUprightLargeBold0, Rez.JsonData.LinesInlineUprightLargeBold1, Rez.JsonData.LinesInlineUprightLargeBold2, Rez.JsonData.LinesInlineUprightLargeBold3, Rez.JsonData.LinesInlineUprightLargeBold4,
-                        Rez.JsonData.LinesInlineUprightLargeBold5, Rez.JsonData.LinesInlineUprightLargeBold6, Rez.JsonData.LinesInlineUprightLargeBold7, Rez.JsonData.LinesInlineUprightLargeBold8, Rez.JsonData.LinesInlineUprightLargeBold9] as Array<ResourceId>)[i % 10];
-            case 72:
-                return ([Rez.JsonData.LinesShadowSlantedSmallLight0, Rez.JsonData.LinesShadowSlantedSmallLight1, Rez.JsonData.LinesShadowSlantedSmallLight2, Rez.JsonData.LinesShadowSlantedSmallLight3, Rez.JsonData.LinesShadowSlantedSmallLight4,
-                        Rez.JsonData.LinesShadowSlantedSmallLight5, Rez.JsonData.LinesShadowSlantedSmallLight6, Rez.JsonData.LinesShadowSlantedSmallLight7, Rez.JsonData.LinesShadowSlantedSmallLight8, Rez.JsonData.LinesShadowSlantedSmallLight9] as Array<ResourceId>)[i % 10];
-            case 73:
-                return ([Rez.JsonData.LinesShadowSlantedSmallRegular0, Rez.JsonData.LinesShadowSlantedSmallRegular1, Rez.JsonData.LinesShadowSlantedSmallRegular2, Rez.JsonData.LinesShadowSlantedSmallRegular3, Rez.JsonData.LinesShadowSlantedSmallRegular4,
-                        Rez.JsonData.LinesShadowSlantedSmallRegular5, Rez.JsonData.LinesShadowSlantedSmallRegular6, Rez.JsonData.LinesShadowSlantedSmallRegular7, Rez.JsonData.LinesShadowSlantedSmallRegular8, Rez.JsonData.LinesShadowSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 74:
-                return ([Rez.JsonData.LinesShadowSlantedSmallBold0, Rez.JsonData.LinesShadowSlantedSmallBold1, Rez.JsonData.LinesShadowSlantedSmallBold2, Rez.JsonData.LinesShadowSlantedSmallBold3, Rez.JsonData.LinesShadowSlantedSmallBold4,
-                        Rez.JsonData.LinesShadowSlantedSmallBold5, Rez.JsonData.LinesShadowSlantedSmallBold6, Rez.JsonData.LinesShadowSlantedSmallBold7, Rez.JsonData.LinesShadowSlantedSmallBold8, Rez.JsonData.LinesShadowSlantedSmallBold9] as Array<ResourceId>)[i % 10];
-            case 75:
-                return ([Rez.JsonData.LinesShadowSlantedMediumLight0, Rez.JsonData.LinesShadowSlantedMediumLight1, Rez.JsonData.LinesShadowSlantedMediumLight2, Rez.JsonData.LinesShadowSlantedMediumLight3, Rez.JsonData.LinesShadowSlantedMediumLight4,
-                        Rez.JsonData.LinesShadowSlantedMediumLight5, Rez.JsonData.LinesShadowSlantedMediumLight6, Rez.JsonData.LinesShadowSlantedMediumLight7, Rez.JsonData.LinesShadowSlantedMediumLight8, Rez.JsonData.LinesShadowSlantedMediumLight9] as Array<ResourceId>)[i % 10];
-            case 76:
-                return ([Rez.JsonData.LinesShadowSlantedMediumRegular0, Rez.JsonData.LinesShadowSlantedMediumRegular1, Rez.JsonData.LinesShadowSlantedMediumRegular2, Rez.JsonData.LinesShadowSlantedMediumRegular3, Rez.JsonData.LinesShadowSlantedMediumRegular4,
-                        Rez.JsonData.LinesShadowSlantedMediumRegular5, Rez.JsonData.LinesShadowSlantedMediumRegular6, Rez.JsonData.LinesShadowSlantedMediumRegular7, Rez.JsonData.LinesShadowSlantedMediumRegular8, Rez.JsonData.LinesShadowSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 77:
-                return ([Rez.JsonData.LinesShadowSlantedMediumBold0, Rez.JsonData.LinesShadowSlantedMediumBold1, Rez.JsonData.LinesShadowSlantedMediumBold2, Rez.JsonData.LinesShadowSlantedMediumBold3, Rez.JsonData.LinesShadowSlantedMediumBold4,
-                        Rez.JsonData.LinesShadowSlantedMediumBold5, Rez.JsonData.LinesShadowSlantedMediumBold6, Rez.JsonData.LinesShadowSlantedMediumBold7, Rez.JsonData.LinesShadowSlantedMediumBold8, Rez.JsonData.LinesShadowSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 78:
-                return ([Rez.JsonData.LinesShadowSlantedLargeLight0, Rez.JsonData.LinesShadowSlantedLargeLight1, Rez.JsonData.LinesShadowSlantedLargeLight2, Rez.JsonData.LinesShadowSlantedLargeLight3, Rez.JsonData.LinesShadowSlantedLargeLight4,
-                        Rez.JsonData.LinesShadowSlantedLargeLight5, Rez.JsonData.LinesShadowSlantedLargeLight6, Rez.JsonData.LinesShadowSlantedLargeLight7, Rez.JsonData.LinesShadowSlantedLargeLight8, Rez.JsonData.LinesShadowSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 79:
-                return ([Rez.JsonData.LinesShadowSlantedLargeRegular0, Rez.JsonData.LinesShadowSlantedLargeRegular1, Rez.JsonData.LinesShadowSlantedLargeRegular2, Rez.JsonData.LinesShadowSlantedLargeRegular3, Rez.JsonData.LinesShadowSlantedLargeRegular4,
-                        Rez.JsonData.LinesShadowSlantedLargeRegular5, Rez.JsonData.LinesShadowSlantedLargeRegular6, Rez.JsonData.LinesShadowSlantedLargeRegular7, Rez.JsonData.LinesShadowSlantedLargeRegular8, Rez.JsonData.LinesShadowSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 80:
-                return ([Rez.JsonData.LinesShadowSlantedLargeBold0, Rez.JsonData.LinesShadowSlantedLargeBold1, Rez.JsonData.LinesShadowSlantedLargeBold2, Rez.JsonData.LinesShadowSlantedLargeBold3, Rez.JsonData.LinesShadowSlantedLargeBold4,
-                        Rez.JsonData.LinesShadowSlantedLargeBold5, Rez.JsonData.LinesShadowSlantedLargeBold6, Rez.JsonData.LinesShadowSlantedLargeBold7, Rez.JsonData.LinesShadowSlantedLargeBold8, Rez.JsonData.LinesShadowSlantedLargeBold9] as Array<ResourceId>)[i % 10];
-            case 81:
-                return ([Rez.JsonData.LinesShadowUprightSmallLight0, Rez.JsonData.LinesShadowUprightSmallLight1, Rez.JsonData.LinesShadowUprightSmallLight2, Rez.JsonData.LinesShadowUprightSmallLight3, Rez.JsonData.LinesShadowUprightSmallLight4,
-                        Rez.JsonData.LinesShadowUprightSmallLight5, Rez.JsonData.LinesShadowUprightSmallLight6, Rez.JsonData.LinesShadowUprightSmallLight7, Rez.JsonData.LinesShadowUprightSmallLight8, Rez.JsonData.LinesShadowUprightSmallLight9] as Array<ResourceId>)[i % 10];
-            case 82:
-                return ([Rez.JsonData.LinesShadowUprightSmallRegular0, Rez.JsonData.LinesShadowUprightSmallRegular1, Rez.JsonData.LinesShadowUprightSmallRegular2, Rez.JsonData.LinesShadowUprightSmallRegular3, Rez.JsonData.LinesShadowUprightSmallRegular4,
-                        Rez.JsonData.LinesShadowUprightSmallRegular5, Rez.JsonData.LinesShadowUprightSmallRegular6, Rez.JsonData.LinesShadowUprightSmallRegular7, Rez.JsonData.LinesShadowUprightSmallRegular8, Rez.JsonData.LinesShadowUprightSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 83:
-                return ([Rez.JsonData.LinesShadowUprightSmallBold0, Rez.JsonData.LinesShadowUprightSmallBold1, Rez.JsonData.LinesShadowUprightSmallBold2, Rez.JsonData.LinesShadowUprightSmallBold3, Rez.JsonData.LinesShadowUprightSmallBold4,
-                        Rez.JsonData.LinesShadowUprightSmallBold5, Rez.JsonData.LinesShadowUprightSmallBold6, Rez.JsonData.LinesShadowUprightSmallBold7, Rez.JsonData.LinesShadowUprightSmallBold8, Rez.JsonData.LinesShadowUprightSmallBold9] as Array<ResourceId>)[i % 10];
-            case 84:
-                return ([Rez.JsonData.LinesShadowUprightMediumLight0, Rez.JsonData.LinesShadowUprightMediumLight1, Rez.JsonData.LinesShadowUprightMediumLight2, Rez.JsonData.LinesShadowUprightMediumLight3, Rez.JsonData.LinesShadowUprightMediumLight4,
-                        Rez.JsonData.LinesShadowUprightMediumLight5, Rez.JsonData.LinesShadowUprightMediumLight6, Rez.JsonData.LinesShadowUprightMediumLight7, Rez.JsonData.LinesShadowUprightMediumLight8, Rez.JsonData.LinesShadowUprightMediumLight9] as Array<ResourceId>)[i % 10];
-            case 85:
-                return ([Rez.JsonData.LinesShadowUprightMediumRegular0, Rez.JsonData.LinesShadowUprightMediumRegular1, Rez.JsonData.LinesShadowUprightMediumRegular2, Rez.JsonData.LinesShadowUprightMediumRegular3, Rez.JsonData.LinesShadowUprightMediumRegular4,
-                        Rez.JsonData.LinesShadowUprightMediumRegular5, Rez.JsonData.LinesShadowUprightMediumRegular6, Rez.JsonData.LinesShadowUprightMediumRegular7, Rez.JsonData.LinesShadowUprightMediumRegular8, Rez.JsonData.LinesShadowUprightMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 86:
-                return ([Rez.JsonData.LinesShadowUprightMediumBold0, Rez.JsonData.LinesShadowUprightMediumBold1, Rez.JsonData.LinesShadowUprightMediumBold2, Rez.JsonData.LinesShadowUprightMediumBold3, Rez.JsonData.LinesShadowUprightMediumBold4,
-                        Rez.JsonData.LinesShadowUprightMediumBold5, Rez.JsonData.LinesShadowUprightMediumBold6, Rez.JsonData.LinesShadowUprightMediumBold7, Rez.JsonData.LinesShadowUprightMediumBold8, Rez.JsonData.LinesShadowUprightMediumBold9] as Array<ResourceId>)[i % 10];
-            case 87:
-                return ([Rez.JsonData.LinesShadowUprightLargeLight0, Rez.JsonData.LinesShadowUprightLargeLight1, Rez.JsonData.LinesShadowUprightLargeLight2, Rez.JsonData.LinesShadowUprightLargeLight3, Rez.JsonData.LinesShadowUprightLargeLight4,
-                        Rez.JsonData.LinesShadowUprightLargeLight5, Rez.JsonData.LinesShadowUprightLargeLight6, Rez.JsonData.LinesShadowUprightLargeLight7, Rez.JsonData.LinesShadowUprightLargeLight8, Rez.JsonData.LinesShadowUprightLargeLight9] as Array<ResourceId>)[i % 10];
-            case 88:
-                return ([Rez.JsonData.LinesShadowUprightLargeRegular0, Rez.JsonData.LinesShadowUprightLargeRegular1, Rez.JsonData.LinesShadowUprightLargeRegular2, Rez.JsonData.LinesShadowUprightLargeRegular3, Rez.JsonData.LinesShadowUprightLargeRegular4,
-                        Rez.JsonData.LinesShadowUprightLargeRegular5, Rez.JsonData.LinesShadowUprightLargeRegular6, Rez.JsonData.LinesShadowUprightLargeRegular7, Rez.JsonData.LinesShadowUprightLargeRegular8, Rez.JsonData.LinesShadowUprightLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 89:
-                return ([Rez.JsonData.LinesShadowUprightLargeBold0, Rez.JsonData.LinesShadowUprightLargeBold1, Rez.JsonData.LinesShadowUprightLargeBold2, Rez.JsonData.LinesShadowUprightLargeBold3, Rez.JsonData.LinesShadowUprightLargeBold4,
-                        Rez.JsonData.LinesShadowUprightLargeBold5, Rez.JsonData.LinesShadowUprightLargeBold6, Rez.JsonData.LinesShadowUprightLargeBold7, Rez.JsonData.LinesShadowUprightLargeBold8, Rez.JsonData.LinesShadowUprightLargeBold9] as Array<ResourceId>)[i % 10];
-            case 90:
-                return ([Rez.JsonData.LinesHalftoneSlantedSmallLight0, Rez.JsonData.LinesHalftoneSlantedSmallLight1, Rez.JsonData.LinesHalftoneSlantedSmallLight2, Rez.JsonData.LinesHalftoneSlantedSmallLight3, Rez.JsonData.LinesHalftoneSlantedSmallLight4,
-                        Rez.JsonData.LinesHalftoneSlantedSmallLight5, Rez.JsonData.LinesHalftoneSlantedSmallLight6, Rez.JsonData.LinesHalftoneSlantedSmallLight7, Rez.JsonData.LinesHalftoneSlantedSmallLight8, Rez.JsonData.LinesHalftoneSlantedSmallLight9] as Array<ResourceId>)[i % 10];
-            case 91:
-                return ([Rez.JsonData.LinesHalftoneSlantedSmallRegular0, Rez.JsonData.LinesHalftoneSlantedSmallRegular1, Rez.JsonData.LinesHalftoneSlantedSmallRegular2, Rez.JsonData.LinesHalftoneSlantedSmallRegular3, Rez.JsonData.LinesHalftoneSlantedSmallRegular4,
-                        Rez.JsonData.LinesHalftoneSlantedSmallRegular5, Rez.JsonData.LinesHalftoneSlantedSmallRegular6, Rez.JsonData.LinesHalftoneSlantedSmallRegular7, Rez.JsonData.LinesHalftoneSlantedSmallRegular8, Rez.JsonData.LinesHalftoneSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 92:
-                return ([Rez.JsonData.LinesHalftoneSlantedSmallBold0, Rez.JsonData.LinesHalftoneSlantedSmallBold1, Rez.JsonData.LinesHalftoneSlantedSmallBold2, Rez.JsonData.LinesHalftoneSlantedSmallBold3, Rez.JsonData.LinesHalftoneSlantedSmallBold4,
-                        Rez.JsonData.LinesHalftoneSlantedSmallBold5, Rez.JsonData.LinesHalftoneSlantedSmallBold6, Rez.JsonData.LinesHalftoneSlantedSmallBold7, Rez.JsonData.LinesHalftoneSlantedSmallBold8, Rez.JsonData.LinesHalftoneSlantedSmallBold9] as Array<ResourceId>)[i % 10];
-            case 93:
-                return ([Rez.JsonData.LinesHalftoneSlantedMediumLight0, Rez.JsonData.LinesHalftoneSlantedMediumLight1, Rez.JsonData.LinesHalftoneSlantedMediumLight2, Rez.JsonData.LinesHalftoneSlantedMediumLight3, Rez.JsonData.LinesHalftoneSlantedMediumLight4,
-                        Rez.JsonData.LinesHalftoneSlantedMediumLight5, Rez.JsonData.LinesHalftoneSlantedMediumLight6, Rez.JsonData.LinesHalftoneSlantedMediumLight7, Rez.JsonData.LinesHalftoneSlantedMediumLight8, Rez.JsonData.LinesHalftoneSlantedMediumLight9] as Array<ResourceId>)[i % 10];
-            case 94:
-                return ([Rez.JsonData.LinesHalftoneSlantedMediumRegular0, Rez.JsonData.LinesHalftoneSlantedMediumRegular1, Rez.JsonData.LinesHalftoneSlantedMediumRegular2, Rez.JsonData.LinesHalftoneSlantedMediumRegular3, Rez.JsonData.LinesHalftoneSlantedMediumRegular4,
-                        Rez.JsonData.LinesHalftoneSlantedMediumRegular5, Rez.JsonData.LinesHalftoneSlantedMediumRegular6, Rez.JsonData.LinesHalftoneSlantedMediumRegular7, Rez.JsonData.LinesHalftoneSlantedMediumRegular8, Rez.JsonData.LinesHalftoneSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 95:
-                return ([Rez.JsonData.LinesHalftoneSlantedMediumBold0, Rez.JsonData.LinesHalftoneSlantedMediumBold1, Rez.JsonData.LinesHalftoneSlantedMediumBold2, Rez.JsonData.LinesHalftoneSlantedMediumBold3, Rez.JsonData.LinesHalftoneSlantedMediumBold4,
-                        Rez.JsonData.LinesHalftoneSlantedMediumBold5, Rez.JsonData.LinesHalftoneSlantedMediumBold6, Rez.JsonData.LinesHalftoneSlantedMediumBold7, Rez.JsonData.LinesHalftoneSlantedMediumBold8, Rez.JsonData.LinesHalftoneSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 96:
-                return ([Rez.JsonData.LinesHalftoneSlantedLargeLight0, Rez.JsonData.LinesHalftoneSlantedLargeLight1, Rez.JsonData.LinesHalftoneSlantedLargeLight2, Rez.JsonData.LinesHalftoneSlantedLargeLight3, Rez.JsonData.LinesHalftoneSlantedLargeLight4,
-                        Rez.JsonData.LinesHalftoneSlantedLargeLight5, Rez.JsonData.LinesHalftoneSlantedLargeLight6, Rez.JsonData.LinesHalftoneSlantedLargeLight7, Rez.JsonData.LinesHalftoneSlantedLargeLight8, Rez.JsonData.LinesHalftoneSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 97:
-                return ([Rez.JsonData.LinesHalftoneSlantedLargeRegular0, Rez.JsonData.LinesHalftoneSlantedLargeRegular1, Rez.JsonData.LinesHalftoneSlantedLargeRegular2, Rez.JsonData.LinesHalftoneSlantedLargeRegular3, Rez.JsonData.LinesHalftoneSlantedLargeRegular4,
-                        Rez.JsonData.LinesHalftoneSlantedLargeRegular5, Rez.JsonData.LinesHalftoneSlantedLargeRegular6, Rez.JsonData.LinesHalftoneSlantedLargeRegular7, Rez.JsonData.LinesHalftoneSlantedLargeRegular8, Rez.JsonData.LinesHalftoneSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 98:
-                return ([Rez.JsonData.LinesHalftoneSlantedLargeBold0, Rez.JsonData.LinesHalftoneSlantedLargeBold1, Rez.JsonData.LinesHalftoneSlantedLargeBold2, Rez.JsonData.LinesHalftoneSlantedLargeBold3, Rez.JsonData.LinesHalftoneSlantedLargeBold4,
-                        Rez.JsonData.LinesHalftoneSlantedLargeBold5, Rez.JsonData.LinesHalftoneSlantedLargeBold6, Rez.JsonData.LinesHalftoneSlantedLargeBold7, Rez.JsonData.LinesHalftoneSlantedLargeBold8, Rez.JsonData.LinesHalftoneSlantedLargeBold9] as Array<ResourceId>)[i % 10];
-            case 99:
-                return ([Rez.JsonData.LinesHalftoneUprightSmallLight0, Rez.JsonData.LinesHalftoneUprightSmallLight1, Rez.JsonData.LinesHalftoneUprightSmallLight2, Rez.JsonData.LinesHalftoneUprightSmallLight3, Rez.JsonData.LinesHalftoneUprightSmallLight4,
-                        Rez.JsonData.LinesHalftoneUprightSmallLight5, Rez.JsonData.LinesHalftoneUprightSmallLight6, Rez.JsonData.LinesHalftoneUprightSmallLight7, Rez.JsonData.LinesHalftoneUprightSmallLight8, Rez.JsonData.LinesHalftoneUprightSmallLight9] as Array<ResourceId>)[i % 10];
-            case 100:
-                return ([Rez.JsonData.LinesHalftoneUprightSmallRegular0, Rez.JsonData.LinesHalftoneUprightSmallRegular1, Rez.JsonData.LinesHalftoneUprightSmallRegular2, Rez.JsonData.LinesHalftoneUprightSmallRegular3, Rez.JsonData.LinesHalftoneUprightSmallRegular4,
-                        Rez.JsonData.LinesHalftoneUprightSmallRegular5, Rez.JsonData.LinesHalftoneUprightSmallRegular6, Rez.JsonData.LinesHalftoneUprightSmallRegular7, Rez.JsonData.LinesHalftoneUprightSmallRegular8, Rez.JsonData.LinesHalftoneUprightSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 101:
-                return ([Rez.JsonData.LinesHalftoneUprightSmallBold0, Rez.JsonData.LinesHalftoneUprightSmallBold1, Rez.JsonData.LinesHalftoneUprightSmallBold2, Rez.JsonData.LinesHalftoneUprightSmallBold3, Rez.JsonData.LinesHalftoneUprightSmallBold4,
-                        Rez.JsonData.LinesHalftoneUprightSmallBold5, Rez.JsonData.LinesHalftoneUprightSmallBold6, Rez.JsonData.LinesHalftoneUprightSmallBold7, Rez.JsonData.LinesHalftoneUprightSmallBold8, Rez.JsonData.LinesHalftoneUprightSmallBold9] as Array<ResourceId>)[i % 10];
-            case 102:
-                return ([Rez.JsonData.LinesHalftoneUprightMediumLight0, Rez.JsonData.LinesHalftoneUprightMediumLight1, Rez.JsonData.LinesHalftoneUprightMediumLight2, Rez.JsonData.LinesHalftoneUprightMediumLight3, Rez.JsonData.LinesHalftoneUprightMediumLight4,
-                        Rez.JsonData.LinesHalftoneUprightMediumLight5, Rez.JsonData.LinesHalftoneUprightMediumLight6, Rez.JsonData.LinesHalftoneUprightMediumLight7, Rez.JsonData.LinesHalftoneUprightMediumLight8, Rez.JsonData.LinesHalftoneUprightMediumLight9] as Array<ResourceId>)[i % 10];
-            case 103:
-                return ([Rez.JsonData.LinesHalftoneUprightMediumRegular0, Rez.JsonData.LinesHalftoneUprightMediumRegular1, Rez.JsonData.LinesHalftoneUprightMediumRegular2, Rez.JsonData.LinesHalftoneUprightMediumRegular3, Rez.JsonData.LinesHalftoneUprightMediumRegular4,
-                        Rez.JsonData.LinesHalftoneUprightMediumRegular5, Rez.JsonData.LinesHalftoneUprightMediumRegular6, Rez.JsonData.LinesHalftoneUprightMediumRegular7, Rez.JsonData.LinesHalftoneUprightMediumRegular8, Rez.JsonData.LinesHalftoneUprightMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 104:
-                return ([Rez.JsonData.LinesHalftoneUprightMediumBold0, Rez.JsonData.LinesHalftoneUprightMediumBold1, Rez.JsonData.LinesHalftoneUprightMediumBold2, Rez.JsonData.LinesHalftoneUprightMediumBold3, Rez.JsonData.LinesHalftoneUprightMediumBold4,
-                        Rez.JsonData.LinesHalftoneUprightMediumBold5, Rez.JsonData.LinesHalftoneUprightMediumBold6, Rez.JsonData.LinesHalftoneUprightMediumBold7, Rez.JsonData.LinesHalftoneUprightMediumBold8, Rez.JsonData.LinesHalftoneUprightMediumBold9] as Array<ResourceId>)[i % 10];
-            case 105:
-                return ([Rez.JsonData.LinesHalftoneUprightLargeLight0, Rez.JsonData.LinesHalftoneUprightLargeLight1, Rez.JsonData.LinesHalftoneUprightLargeLight2, Rez.JsonData.LinesHalftoneUprightLargeLight3, Rez.JsonData.LinesHalftoneUprightLargeLight4,
-                        Rez.JsonData.LinesHalftoneUprightLargeLight5, Rez.JsonData.LinesHalftoneUprightLargeLight6, Rez.JsonData.LinesHalftoneUprightLargeLight7, Rez.JsonData.LinesHalftoneUprightLargeLight8, Rez.JsonData.LinesHalftoneUprightLargeLight9] as Array<ResourceId>)[i % 10];
-            case 106:
-                return ([Rez.JsonData.LinesHalftoneUprightLargeRegular0, Rez.JsonData.LinesHalftoneUprightLargeRegular1, Rez.JsonData.LinesHalftoneUprightLargeRegular2, Rez.JsonData.LinesHalftoneUprightLargeRegular3, Rez.JsonData.LinesHalftoneUprightLargeRegular4,
-                        Rez.JsonData.LinesHalftoneUprightLargeRegular5, Rez.JsonData.LinesHalftoneUprightLargeRegular6, Rez.JsonData.LinesHalftoneUprightLargeRegular7, Rez.JsonData.LinesHalftoneUprightLargeRegular8, Rez.JsonData.LinesHalftoneUprightLargeRegular9] as Array<ResourceId>)[i % 10];
-            case 107:
-                return ([Rez.JsonData.LinesHalftoneUprightLargeBold0, Rez.JsonData.LinesHalftoneUprightLargeBold1, Rez.JsonData.LinesHalftoneUprightLargeBold2, Rez.JsonData.LinesHalftoneUprightLargeBold3, Rez.JsonData.LinesHalftoneUprightLargeBold4,
-                        Rez.JsonData.LinesHalftoneUprightLargeBold5, Rez.JsonData.LinesHalftoneUprightLargeBold6, Rez.JsonData.LinesHalftoneUprightLargeBold7, Rez.JsonData.LinesHalftoneUprightLargeBold8, Rez.JsonData.LinesHalftoneUprightLargeBold9] as Array<ResourceId>)[i % 10];
-            case 108:
-                return ([Rez.JsonData.LinesNagareSlantedSmallLight0, Rez.JsonData.LinesNagareSlantedSmallLight1, Rez.JsonData.LinesNagareSlantedSmallLight2, Rez.JsonData.LinesNagareSlantedSmallLight3, Rez.JsonData.LinesNagareSlantedSmallLight4,
-                        Rez.JsonData.LinesNagareSlantedSmallLight5, Rez.JsonData.LinesNagareSlantedSmallLight6, Rez.JsonData.LinesNagareSlantedSmallLight7, Rez.JsonData.LinesNagareSlantedSmallLight8, Rez.JsonData.LinesNagareSlantedSmallLight9] as Array<ResourceId>)[i % 10];
-            case 109:
-                return ([Rez.JsonData.LinesNagareSlantedSmallRegular0, Rez.JsonData.LinesNagareSlantedSmallRegular1, Rez.JsonData.LinesNagareSlantedSmallRegular2, Rez.JsonData.LinesNagareSlantedSmallRegular3, Rez.JsonData.LinesNagareSlantedSmallRegular4,
-                        Rez.JsonData.LinesNagareSlantedSmallRegular5, Rez.JsonData.LinesNagareSlantedSmallRegular6, Rez.JsonData.LinesNagareSlantedSmallRegular7, Rez.JsonData.LinesNagareSlantedSmallRegular8, Rez.JsonData.LinesNagareSlantedSmallRegular9] as Array<ResourceId>)[i % 10];
-            case 110:
-                return ([Rez.JsonData.LinesNagareSlantedSmallBold0, Rez.JsonData.LinesNagareSlantedSmallBold1, Rez.JsonData.LinesNagareSlantedSmallBold2, Rez.JsonData.LinesNagareSlantedSmallBold3, Rez.JsonData.LinesNagareSlantedSmallBold4,
-                        Rez.JsonData.LinesNagareSlantedSmallBold5, Rez.JsonData.LinesNagareSlantedSmallBold6, Rez.JsonData.LinesNagareSlantedSmallBold7, Rez.JsonData.LinesNagareSlantedSmallBold8, Rez.JsonData.LinesNagareSlantedSmallBold9] as Array<ResourceId>)[i % 10];
-            case 111:
-                return ([Rez.JsonData.LinesNagareSlantedMediumLight0, Rez.JsonData.LinesNagareSlantedMediumLight1, Rez.JsonData.LinesNagareSlantedMediumLight2, Rez.JsonData.LinesNagareSlantedMediumLight3, Rez.JsonData.LinesNagareSlantedMediumLight4,
-                        Rez.JsonData.LinesNagareSlantedMediumLight5, Rez.JsonData.LinesNagareSlantedMediumLight6, Rez.JsonData.LinesNagareSlantedMediumLight7, Rez.JsonData.LinesNagareSlantedMediumLight8, Rez.JsonData.LinesNagareSlantedMediumLight9] as Array<ResourceId>)[i % 10];
-            case 112:
-                return ([Rez.JsonData.LinesNagareSlantedMediumRegular0, Rez.JsonData.LinesNagareSlantedMediumRegular1, Rez.JsonData.LinesNagareSlantedMediumRegular2, Rez.JsonData.LinesNagareSlantedMediumRegular3, Rez.JsonData.LinesNagareSlantedMediumRegular4,
-                        Rez.JsonData.LinesNagareSlantedMediumRegular5, Rez.JsonData.LinesNagareSlantedMediumRegular6, Rez.JsonData.LinesNagareSlantedMediumRegular7, Rez.JsonData.LinesNagareSlantedMediumRegular8, Rez.JsonData.LinesNagareSlantedMediumRegular9] as Array<ResourceId>)[i % 10];
-            case 113:
-                return ([Rez.JsonData.LinesNagareSlantedMediumBold0, Rez.JsonData.LinesNagareSlantedMediumBold1, Rez.JsonData.LinesNagareSlantedMediumBold2, Rez.JsonData.LinesNagareSlantedMediumBold3, Rez.JsonData.LinesNagareSlantedMediumBold4,
-                        Rez.JsonData.LinesNagareSlantedMediumBold5, Rez.JsonData.LinesNagareSlantedMediumBold6, Rez.JsonData.LinesNagareSlantedMediumBold7, Rez.JsonData.LinesNagareSlantedMediumBold8, Rez.JsonData.LinesNagareSlantedMediumBold9] as Array<ResourceId>)[i % 10];
-            case 114:
-                return ([Rez.JsonData.LinesNagareSlantedLargeLight0, Rez.JsonData.LinesNagareSlantedLargeLight1, Rez.JsonData.LinesNagareSlantedLargeLight2, Rez.JsonData.LinesNagareSlantedLargeLight3, Rez.JsonData.LinesNagareSlantedLargeLight4,
-                        Rez.JsonData.LinesNagareSlantedLargeLight5, Rez.JsonData.LinesNagareSlantedLargeLight6, Rez.JsonData.LinesNagareSlantedLargeLight7, Rez.JsonData.LinesNagareSlantedLargeLight8, Rez.JsonData.LinesNagareSlantedLargeLight9] as Array<ResourceId>)[i % 10];
-            case 115:
-                return ([Rez.JsonData.LinesNagareSlantedLargeRegular0, Rez.JsonData.LinesNagareSlantedLargeRegular1, Rez.JsonData.LinesNagareSlantedLargeRegular2, Rez.JsonData.LinesNagareSlantedLargeRegular3, Rez.JsonData.LinesNagareSlantedLargeRegular4,
-                        Rez.JsonData.LinesNagareSlantedLargeRegular5, Rez.JsonData.LinesNagareSlantedLargeRegular6, Rez.JsonData.LinesNagareSlantedLargeRegular7, Rez.JsonData.LinesNagareSlantedLargeRegular8, Rez.JsonData.LinesNagareSlantedLargeRegular9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesNagareSlantedSmallBold0, Rez.JsonData.LinesNagareSlantedSmallBold5, Rez.JsonData.LinesNagareSlantedMediumLight0, Rez.JsonData.LinesNagareSlantedMediumLight5, Rez.JsonData.LinesNagareSlantedMediumRegular0,
+                        Rez.JsonData.LinesNagareSlantedMediumRegular5, Rez.JsonData.LinesNagareSlantedMediumBold0, Rez.JsonData.LinesNagareSlantedMediumBold5, Rez.JsonData.LinesNagareSlantedLargeLight0, Rez.JsonData.LinesNagareSlantedLargeLight5] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.JsonData.LinesNagareSlantedLargeBold0, Rez.JsonData.LinesNagareSlantedLargeBold1, Rez.JsonData.LinesNagareSlantedLargeBold2, Rez.JsonData.LinesNagareSlantedLargeBold3, Rez.JsonData.LinesNagareSlantedLargeBold4,
-                        Rez.JsonData.LinesNagareSlantedLargeBold5, Rez.JsonData.LinesNagareSlantedLargeBold6, Rez.JsonData.LinesNagareSlantedLargeBold7, Rez.JsonData.LinesNagareSlantedLargeBold8, Rez.JsonData.LinesNagareSlantedLargeBold9] as Array<ResourceId>)[i % 10];
+                return ([Rez.JsonData.LinesNagareSlantedLargeRegular0, Rez.JsonData.LinesNagareSlantedLargeRegular5, Rez.JsonData.LinesNagareSlantedLargeBold0, Rez.JsonData.LinesNagareSlantedLargeBold5] as Array<ResourceId>)[i % 10];
         }
     }
 

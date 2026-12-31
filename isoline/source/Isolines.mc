@@ -12,13 +12,13 @@ class Isolines {
     static const STEPS = Digits.ISOLINES + 1;
 
     private const SIDE = 390;
-    private const SOLID = 136; // 囲みの中を塗りつぶす印。ずれが0の点
+    private const SOLID = 33; // 線ではなく塗りつぶす多角形の、頭の文字
 
     private var _key as Array<Number> = [];
     private var _bitmap as BufferedBitmap?;
     private var _left as Number = 0; // 残りの回数
-    private var _outer as Array<Array<Array<Number>>> = []; // 4つの数字の、周りの線
-    private var _inner as Array<Array<Array<Array<Number>>>> = []; // 囲みの中の線
+    private var _outer as Array<Array<String>> = []; // 4つの数字の、周りの線
+    private var _inner as Array<Array<Array<String>>> = []; // 囲みの中の線
     private var _xs as Array<Number> = [];
     private var _ys as Array<Number> = [];
 
@@ -40,9 +40,10 @@ class Isolines {
         _xs = [];
         _ys = [];
         for (var i = 0; i < 4; i++) {
-            var lines = WatchUi.loadResource(Digits.isolines(sets[i / 2] * 10 + digits[i])) as Array;
-            _outer.add(lines[0] as Array<Array<Number>>);
-            _inner.add(lines[1] as Array<Array<Array<Number>>>);
+            var five = WatchUi.loadResource(Digits.isolines(sets[i / 2] * 2 + digits[i] / 5)) as Array;
+            var lines = five[digits[i] % 5] as Array;
+            _outer.add(lines[0] as Array<String>);
+            _inner.add(lines[1] as Array<Array<String>>);
             _xs.add(cells[2 + 2 * i]);
             _ys.add(cells[3 + 2 * i]);
         }
@@ -83,7 +84,7 @@ class Isolines {
                     var sides = unpack(i, holes[k]);
                     dc.setColor(Digits.LINE_COLORS[_key[2]][line], Graphics.COLOR_TRANSPARENT);
                     dc.fillPolygon(sides[0]);
-                    if ((holes[k][0] & 255) != SOLID) {
+                    if (sides.size() > 1) {
                         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
                         dc.fillPolygon(sides[1]);
                     }
@@ -95,21 +96,29 @@ class Isolines {
         _inner = [];
     }
 
-    // 線の、数字に近い側と遠い側の縁の多角形。点の詰め方は tools/make_faces.py の iso_loops にある
-    private function unpack(digit as Number, line as Array<Number>) as Array<Array<Graphics.Point2D>> {
-        var left = _xs[digit] - 256;
-        var top = _ys[digit] - 256;
-        var count = line.size();
+    // 線の、数字に近い側と遠い側の縁の多角形。塗りつぶすものは、遠い側を返さない。
+    // 点の詰め方は tools/make_faces.py の pack_point にある
+    private function unpack(digit as Number, line as String) as Array<Array<Graphics.Point2D>> {
+        var codes = line.toUtf8Array() as Array<Number>;
+        var left = _xs[digit] - 128;
+        var top = _ys[digit] - 128;
+        var at = codes[0] == SOLID ? 1 : 0;
+        var isLine = at == 0;
+        var count = codes.size() / 4;
         var near = new Array<Graphics.Point2D>[count];
-        var far = new Array<Graphics.Point2D>[count];
+        var far = new Array<Graphics.Point2D>[isLine ? count : 0];
         for (var i = 0; i < count; i++) {
-            var point = line[i];
-            var x = left + (point >> 18);
-            var y = top + (point >> 8 & 1023);
+            // 4文字とも35からずれているので、まとめて引く
+            var value = ((codes[at] * 90 + codes[at + 1]) * 90 + codes[at + 2]) * 90 + codes[at + 3] - 25801685;
+            at += 4;
+            var x = left + value / 101250;
+            var y = top + value / 225 % 450;
             near[i] = [x, y];
-            far[i] = [x + (point >> 4 & 15) - 8, y + (point & 15) - 8];
+            if (isLine) {
+                far[i] = [x + value / 15 % 15 - 7, y + value % 15 - 7];
+            }
         }
-        return [near, far];
+        return isLine ? [near, far] : [near];
     }
 
     function draw(dc as Dc) as Void {
