@@ -1,41 +1,98 @@
 # Forerunner 170 Watch Faces
 
-Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
+Ten Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
 ![Daybreak around sunrise, by day, around sunset and at night](docs/images/daybreak.png)
 
 ## Watch faces
 
-| Name | Folder | Description |
+Each face is a separate app. The folder name is what you pass to `make`. The watch lists a face by its Japanese name, whatever language it is set to.
+
+| | Name | Folder | Design |
+|---|---|---|---|
+| <img src="docs/images/faces/day.png" width="150" alt="Daybreak"> | **Daybreak**<br>デイブレイク | `day` | Hour digits in the colors of the sky, inside a ring that shows the whole day |
+| <img src="docs/images/faces/heartbeat.png" width="150" alt="Heartbeat"> | **Heartbeat**<br>ハートビート | `heartbeat` | Ticks around the edge swell into a wave at the current minute |
+| <img src="docs/images/faces/afterglow.png" width="150" alt="Afterglow"> | **Afterglow**<br>アフターグロウ | `afterglow` | Slanted cuts run through the digits, and the outer ring fills up over the hour |
+| <img src="docs/images/faces/luminous.png" width="150" alt="Luminous"> | **Luminous**<br>ルミナス | `luminous` | Light spreads across the digits from the current minute on the edge |
+| <img src="docs/images/faces/contour.png" width="150" alt="Contour"> | **Contour**<br>コンター | `contour` | Map contour lines cut into the digits, with new terrain every hour |
+| <img src="docs/images/faces/tracklane.png" width="150" alt="Track Lane"> | **Track Lane**<br>トラックレーン | `tracklane` | Digits drawn as the lanes of a running track |
+| <img src="docs/images/faces/ridgeline.png" width="150" alt="Ridgeline"> | **Ridgeline**<br>リッジライン | `ridgeline` | Outlines spread from the digits and fade into black |
+| <img src="docs/images/faces/horizon.png" width="150" alt="Horizon"> | **Horizon**<br>ホライズン | `horizon` | A horizon crosses the hour, under a sky that follows sunrise and sunset |
+| <img src="docs/images/faces/summit.png" width="150" alt="Summit"> | **Summit**<br>サミット | `summit` | Mountains inside the hour, under a sky that follows sunrise and sunset |
+| <img src="docs/images/faces/solstice.png" width="150" alt="Solstice"> | **Solstice**<br>ソルスティス | `solstice` | A line from sunrise to sunset splits day from night, and colors swap where they cross it |
+
+All names except Daybreak are provisional.
+
+Every face follows the watch's 12-hour or 24-hour setting. On the always-on display, only gray outlines of the digits stay on, and they move a little every minute to prevent burn-in.
+
+### What has been tested
+
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other nine faces have been checked only in the Connect IQ simulator.
+
+### About the pictures
+
+- **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
+- **Drawings**: every picture of Daybreak. They use the same shapes and colors as the face, with sample values for heart rate and steps.
+
+## Settings
+
+Select the face on the watch and choose the option to customize it. Each face stores its own settings on the watch.
+
+| Setting | Options | Faces |
 |---|---|---|
-| [Daybreak](#daybreak) | `day/` | Large digits in the colors of the sky, inside a ring that shows the whole day |
+| Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | `day` |
+| Digit slant | Slanted, Upright | `day` |
+| Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono | All |
+| Digit size | Small, Medium, Large | All |
+| Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
+| Heart rate | Shown, Hidden | All |
+| Steps | Shown, Hidden | All |
+| Date and weekday | Shown, Hidden | All |
+| Battery | Shown, Hidden | All |
 
-## Daybreak
+### Color
 
-The watch lists this face as デイブレイク, whatever language it is set to.
+Standard is each face's own color. The other six are the same on every face. These examples also show all four values switched on. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
 
-- **Time**: The hour is above the minute. The face follows the watch's 12-hour or 24-hour setting.
-- **Sky colors**: The hour digits change color around sunrise, by day, around sunset and at night.
+![Six faces, each in one of the six extra colors](docs/images/colors.png)
+
+On `day`, `horizon` and `summit`, only Standard changes with the time of day. The other colors stay the same all day.
+
+### Defaults
+
+Digit color starts as Standard, and the date and battery start hidden. The rest depends on the face.
+
+| Folder | Digit size | Digit weight | Heart rate and steps |
+|---|---|---|---|
+| `day` | Medium | Bold hour with light minute | Shown |
+| `heartbeat` | Medium | Bold hour with light minute | Shown |
+| `afterglow` | Large | Regular | Shown |
+| `luminous` | Large | Bold | Hidden |
+| `contour` | Large | Bold | Hidden |
+| `tracklane` | Large | Regular | Shown |
+| `ridgeline` | Medium | Bold hour with light minute | Hidden |
+| `horizon` | Large | Bold hour with light minute | Shown |
+| `summit` | Large | Bold | Hidden |
+| `solstice` | Large | Bold | Shown |
+
+## Daybreak in detail
+
+- **Sky colors**: In the Standard color, the hour digits change around sunrise, by day, around sunset and at night.
 - **Day ring**: One turn is 24 hours, with noon at the top. Ticks are warm and long from sunrise to sunset, and blue and short for the rest. The white dot marks the current time.
-- **Heart rate and steps**: Your heart rate is on the left and today's steps are on the right. `--` means the watch has no value.
-- **Always-on display**: Only gray outlines of the digits stay on. They move a little every minute to prevent burn-in.
 
-Sunrise and sunset come from the watch. If it has no times, the face uses 6:00 and 18:00.
+Sunrise and sunset come from the watch. If it has no times, the face uses 6:00 and 18:00. `horizon`, `summit` and `solstice` do the same.
 
-### Digit size and weight
+### Shape and slant
 
-Select the face on the watch and choose the option to customize it. The watch stores your choices.
+Daybreak starts with the Standard shape, slanted. Nagare, the brush shape, is always slanted, so the slant setting has no effect while it is selected.
 
-| Setting | Options | Default |
-|---|---|---|
-| Digit size | Small, Medium, Large | Medium |
-| Digit weight | Light, Regular, Bold, Bold hour with light minute | Bold hour with light minute |
+![The seven digit shapes, slanted above and upright below](docs/images/daybreak-shapes.png)
+
+### Size and weight
 
 ![The three digit sizes and the always-on display](docs/images/daybreak-sizes.png)
 
 ![The four digit weights](docs/images/daybreak-weights.png)
-
-The pictures are drawn from the same shapes and colors as the face. The heart rate and steps are sample values.
 
 ## Setup
 
@@ -74,15 +131,17 @@ Keep the key secret. Git ignores both files, and the commit checks reject privat
 
 1. Quit OpenMTP and Garmin Express. Either one can block the connection to the watch.
 2. Connect the watch to the Mac with a USB cable and wait for the watch's screen to change.
-3. Build the face and copy it to the watch.
+3. Build a face and copy it to the watch. Set `FACE` to its folder name from the table above. Without `FACE`, the command copies Daybreak.
 
    ```bash
-   make watch
+   make watch FACE=heartbeat
    ```
 
 4. Unplug the watch. From the current watch face, hold the middle-left button, select Watch Face, and pick the new face.
 
-To test the build and the connection without writing to the watch, run `make watch DRY_RUN=1`.
+Each command copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you copy the next one.
+
+To test the build and the connection without writing to the watch, add `DRY_RUN=1`.
 
 ## Development
 
@@ -91,10 +150,10 @@ To test the build and the connection without writing to the watch, run `make wat
 | Command | What it does |
 |---|---|
 | `make help` | List the commands |
-| `make build` | Build the face into `bin/` |
-| `make watch` | Build the face and copy it to the watch |
-| `make sim` | Run the face in the Connect IQ simulator |
-| `make digits` | Regenerate Daybreak's images |
+| `make build` | Build a face as `bin/watchface-<folder>.prg` |
+| `make watch` | Build a face and copy it to the watch |
+| `make sim` | Run a face in the Connect IQ simulator |
+| `make digits` | Regenerate the images for all faces |
 | `make check` | Look for secrets in the commit history and staged changes |
 
 `make build`, `make watch` and `make sim` accept these variables:
@@ -108,13 +167,28 @@ To test the build and the connection without writing to the watch, run `make wat
 
 ### Images
 
-`tools/make_digits.py` draws Daybreak's digits, ring, icons and launcher icon. To change a shape or color, edit the script and run `make digits`, which needs Python with Pillow. The command overwrites `day/resources/digits/` and `day/source/Digits.mc`, so do not edit those by hand.
+Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or color, edit the script and run `make digits`. It needs Python with Pillow and NumPy, and uses fonts that come with macOS.
+
+| Script | Draws |
+|---|---|
+| `make_digits.py` | Daybreak's images |
+| `make_faces.py` | Images for the other nine faces |
+| `make_data_icons.py` | Icons for heart rate, steps, weekday and battery |
+| `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
+| `palettes.py` | The six extra colors, used by every face |
+
+The Nagare digits come from the finished images in `tools/nagare/`.
+
+`make digits` overwrites every face's `resources/digits/` folder, `source/Digits.mc` and launcher icon, and the icons in `common/resources/data/` and `common/resources-jpn/data/`. Do not edit those by hand.
 
 ### Layout
 
 | Path | Contents |
 |---|---|
-| `day/` | Code and images for Daybreak |
-| `common/` | Digit size and weight settings that faces can share |
-| `tools/` | The image script and the program that copies files to the watch |
+| `day/`, `heartbeat/` and the other face folders | Code, images and app name for one face |
+| `common/` | Code and images that faces share, such as settings, values and sunrise times |
+| `tools/` | The image scripts and the program that copies files to the watch |
 | `scripts/` | The commit check for private keys |
+| `docs/images/` | Pictures for this README |
+
+To rename a face, change `AppName` in both `strings.xml` files in its folder, under `resources/` and `resources-jpn/`. Then update the watch face table in this README.
