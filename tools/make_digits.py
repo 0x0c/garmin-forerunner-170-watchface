@@ -7,7 +7,7 @@ Connect IQのフォントは縁の濃淡が4段しかなく、ぎざぎざに見
 そのため、1文字ずつ、透明度を持つ白い画像にする。
 画像の番号の一覧も day/source/Digits.mc に書き出す。
 
-時の数字(HourPlate)だけは、数字の形に穴を開けた黒い板にする。先に置いた
+時の数字(Plate)だけは、数字の形に穴を開けた黒い板にする。先に置いた
 グラデーションの画像(Sky)の上に重ねると、色のついた数字になる。
 
 数字は横線2本の切れ込みで形を作り、12度傾ける。傾けると右の桁が上にずれるが、
@@ -35,6 +35,13 @@ EDGE_GAMMA = 1.8
 
 # 大きさごとの1文字の幅と高さ。DayView.mc の WIDTHS と HEIGHTS と同じにする
 SIZES = {"Small": (68, 81), "Medium": (84, 100), "Large": (96, 114)}
+# 太さごとの、切れ込みの高さと縦の線の幅。数字の高さと幅に対する比。
+# 横の線は太字で高さの0.26、中字で0.165、細字で0.085になる。並びは Digits.Weight になる
+WEIGHTS = {
+    "Light": ((1 - 3 * 0.085) / 2, 0.115),
+    "Regular": ((1 - 3 * 0.165) / 2, 0.235),
+    "Bold": (0.105, 31 / 84),
+}
 # 時のグラデーション。上、中、下の色。並びは Sun.mc の Sky と同じにする
 SKIES = {
     "Dawn": ("#5b4be0", "#ff6f7d", "#ffc65c"),
@@ -68,8 +75,22 @@ DIGITS_HEAD = """// tools/make_digits.py が書き出す。直接は編集しな
 import Toybox.Lang;
 
 module Digits {
-    // 並びは、大きさ(小、中、大)、時か分か、塗りか線か、の順
-    const IMAGES = [
+    enum Weight {
+        LIGHT,
+        REGULAR,
+        BOLD
+    }
+
+    // PLATEは時に使う、数字の形に穴の開いた黒い板。FILLは分、LINEは常時表示の輪郭
+    enum Kind {
+        PLATE,
+        FILL,
+        LINE
+    }
+
+    // 0から9の画像。起動を遅くしないよう、一覧を全部は作らず、使う組だけを返す
+    function images(size as Number, weight as Weight, kind as Kind) as Array<ResourceId> {
+        switch (size * 9 + weight * 3 + kind) {
 """
 
 
@@ -88,16 +109,14 @@ def rounded(x0, y0, x1, y1, radii):
     return points
 
 
-def digit(n, W, H, light):
+def digit(n, W, H, weight):
     """数字nを (足すか, 多角形) の並びで返す。左上が原点で、まだ傾けていない。"""
-    if light:
-        c, s = H * (1 - 3 * 0.085) / 2, W * 0.115
-    else:
-        c, s = H * 0.105, W * 31 / 84
+    bold = weight == "Bold"
+    c, s = H * WEIGHTS[weight][0], W * WEIGHTS[weight][1]
     b = (H - 2 * c) / 3
     R, r = W * 0.27, W * 0.05
     y1, y2 = b, 2 * b + c
-    e = min(c * 0.45, max(2 if light else c * 0.45, R - s))
+    e = min(c * 0.45, max(c * 0.45 if bold else 2, R - s))
 
     def slit(x0, x1, y):
         left, right = (e if x0 > 0 else 0), (e if x1 < W else 0)
@@ -107,7 +126,7 @@ def digit(n, W, H, light):
         return (1, rounded(0, 0, W, H, radii))
 
     if n == 0:
-        inner = max(R * 0.3, R - s if light else 0)
+        inner = max(R * 0.3, 0 if bold else R - s)
         return [body(R, R, R, R), (0, rounded(s, b, W - s, H - b, (inner,) * 4))]
     if n == 1:
         a = W * 0.5 - s * 0.5
@@ -158,13 +177,13 @@ def outline(mask):
     return ImageChops.subtract(mask, inner)
 
 
-def draw_digit(n, W, H, light, line):
+def draw_digit(n, W, H, weight, line):
     margin = 4
     height = H + math.ceil(W * SKEW)
     size = (W + 2 * margin, height + 2 * margin)
     image = Image.new("L", (size[0] * SS, size[1] * SS))
     pen = ImageDraw.Draw(image)
-    for add, points in digit(n, W, H, light):
+    for add, points in digit(n, W, H, weight):
         pen.polygon(
             # Pillowは端の画素まで塗るので、半画素ずらして太りを打ち消す
             [((x + margin) * SS - 0.5, (y + (W - x) * SKEW + margin) * SS - 0.5) for x, y in points],
@@ -283,23 +302,23 @@ def save_image(name, alpha, color=255):
 
 def main():
     os.makedirs(IMAGES, exist_ok=True)
+    for old in os.listdir(IMAGES):
+        os.remove(os.path.join(IMAGES, old))
     names = []
     lists = []
     sky_lists = []
     for size, (W, H) in SIZES.items():
-        for part, light in (("Hour", False), ("Minute", True)):
-            for suffix, line in (("", False), ("Line", True)):
-                plate = part == "Hour" and not line
-                name = ("HourPlate" if plate else part + suffix) + size
-                digits = [f"{name}{n}" for n in range(10)]
+        for weight in WEIGHTS:
+            for kind in ("Plate", "Fill", "Line"):
+                digits = [f"{kind}{weight}{size}{n}" for n in range(10)]
                 for n, digit_name in enumerate(digits):
-                    image = draw_digit(n, W, H, light, line)
-                    if plate:
+                    image = draw_digit(n, W, H, weight, kind == "Line")
+                    if kind == "Plate":
                         save_image(digit_name, ImageChops.invert(image), 0)
                     else:
-                        save_image(digit_name, image, 0x9A if line else 255)
+                        save_image(digit_name, image, 0x9A if kind == "Line" else 255)
                 names += digits
-                lists.append((size, part, suffix, digits))
+                lists.append((size, weight, kind, digits))
         skies = [f"Sky{sky_name}{size}" for sky_name in SKIES]
         for sky_image, colors in zip(skies, SKIES.values()):
             sky(colors, W, H).save(os.path.join(IMAGES, sky_image + ".png"), optimize=True)
@@ -330,13 +349,13 @@ def main():
 
     with open(os.path.join(FACE, "source", "Digits.mc"), "w") as f:
         f.write(DIGITS_HEAD)
-        for size, part, suffix, digits in lists:
-            f.write(f"        // {size} {part} {suffix}".rstrip() + "\n        [\n")
-            for i in range(0, 10, 5):
-                f.write("            " + ", ".join(f"Rez.Drawables.{d}" for d in digits[i:i + 5]))
-                f.write(",\n" if i == 0 else "\n")
-            f.write("        ],\n")
-        f.write("    ] as Array<Array<ResourceId>>;\n\n"
+        for i, (size, weight, kind, digits) in enumerate(lists):
+            f.write(f"            case {i}: // {size} {weight} {kind}\n                return [\n")
+            for k in range(0, 10, 5):
+                f.write("                    " + ", ".join(f"Rez.Drawables.{d}" for d in digits[k:k + 5]))
+                f.write(",\n" if k == 0 else "\n")
+            f.write("                ];\n")
+        f.write("        }\n        return [];\n    }\n\n"
                 "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順\n    const SKIES = [\n")
         for skies in sky_lists:
             f.write("        [" + ", ".join(f"Rez.Drawables.{s}" for s in skies) + "],\n")
@@ -359,7 +378,7 @@ def main():
     pen.arc((14, 14, s * 4 - 15, s * 4 - 15), 195, 345, fill="#ffc65c", width=12)
     pen.arc((14, 14, s * 4 - 15, s * 4 - 15), 345, 195, fill="#4d55a8", width=12)
     big = big.resize((s, s), Image.LANCZOS)
-    six = draw_digit(6, 24, 28, False, False)
+    six = draw_digit(6, 24, 28, "Bold", False)
     big.paste(Image.new("RGB", six.size, "#ff6f7d"), ((s - six.width) // 2, (s - six.height) // 2), six)
     big.save(os.path.join(FACE, "resources", "drawables", "launcher_icon.png"))
 

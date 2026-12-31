@@ -29,8 +29,16 @@ class DayView extends WatchUi.WatchFace {
 
     private const HOUR = 0;
     private const MINUTE = 1;
+    // 太さの設定ごとの、時と分の太さ。DigitSettings.Weight の順
+    private const WEIGHTS = [
+        [Digits.LIGHT, Digits.LIGHT],
+        [Digits.REGULAR, Digits.REGULAR],
+        [Digits.BOLD, Digits.BOLD],
+        [Digits.BOLD, Digits.LIGHT]
+    ] as Array<Array<Digits.Weight>>;
 
-    private var _size as Number = DigitSize.MEDIUM;
+    private var _size as Number = DigitSettings.MEDIUM;
+    private var _weight as Number = DigitSettings.BOLD_LIGHT;
     private var _asleep as Boolean = false;
     private var _heart as BitmapType?;
     private var _steps as BitmapType?;
@@ -67,11 +75,13 @@ class DayView extends WatchUi.WatchFace {
         }
     }
 
-    // 設定の画面から戻ったときも、ここを通る。大きさが同じなら画像はそのまま使う
+    // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
     function onShow() as Void {
-        var size = DigitSize.load();
-        if (size != _size) {
+        var size = DigitSettings.size();
+        var weight = DigitSettings.weight();
+        if (size != _size || weight != _weight) {
             _size = size;
+            _weight = weight;
             _minute = -1;
             _sky = -1;
         }
@@ -231,7 +241,8 @@ class DayView extends WatchUi.WatchFace {
 
     // 2桁の数字の画像。rowはHOURかMINUTE、lineは常時表示の輪郭
     private function loadPair(row as Number, line as Boolean, value as Number) as Array<BitmapType> {
-        var images = Digits.IMAGES[_size * 4 + row * 2 + (line ? 1 : 0)];
+        var kind = line ? Digits.LINE : row == HOUR ? Digits.PLATE : Digits.FILL;
+        var images = Digits.images(_size, WEIGHTS[_weight][row], kind);
         return [WatchUi.loadResource(images[value / 10]) as BitmapType,
                 WatchUi.loadResource(images[value % 10]) as BitmapType];
     }

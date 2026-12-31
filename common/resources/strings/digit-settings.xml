@@ -1,0 +1,13 @@
+<strings>
+    <string id="SizeTitle">Digit size</string>
+    <string id="SizeSmall">Small</string>
+    <string id="SizeMedium">Medium</string>
+    <string id="SizeLarge">Large</string>
+    <string id="WeightTitle">Digit weight</string>
+    <string id="WeightLight">Light</string>
+    <string id="WeightRegular">Regular</string>
+    <string id="WeightBold">Bold</string>
+    <string id="WeightBoldLight">Bold hour, light min</string>
+    <string id="SettingsTitle">Digits</string>
+    <string id="Selected">Selected</string>
+</strings>

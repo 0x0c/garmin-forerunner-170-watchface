@@ -15,6 +15,6 @@ class DayApp extends Application.AppBase {
 
     // 時計で文字盤を選び、「カスタマイズ」を押すと開く
     function getSettingsView() as [Views] or [Views, InputDelegates] or Null {
-        return [new SizeMenu(), new SizeMenuDelegate()];
+        return [new DigitSettingsMenu(), new DigitSettingsDelegate()];
     }
 }
