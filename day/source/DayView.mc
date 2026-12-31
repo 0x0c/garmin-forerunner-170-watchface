@@ -42,6 +42,7 @@ class DayView extends WatchUi.WatchFace {
 
     private var _shape as Number = DigitSettings.STANDARD;
     private var _skew as Float = SLANT_SKEW;
+    private var _palette as Number = DigitSettings.ORIGINAL;
     private var _size as Number = DigitSettings.MEDIUM;
     private var _weight as Number = DigitSettings.BOLD_LIGHT;
     private var _asleep as Boolean = false;
@@ -84,11 +85,14 @@ class DayView extends WatchUi.WatchFace {
     function onShow() as Void {
         var shape = DigitSettings.shape();
         var skew = DigitSettings.slant() == DigitSettings.SLANTED ? SLANT_SKEW : 0.0;
+        var palette = DigitSettings.palette();
         var size = DigitSettings.size();
         var weight = DigitSettings.weight();
-        if (shape != _shape || skew != _skew || size != _size || weight != _weight) {
+        if (shape != _shape || skew != _skew || palette != _palette ||
+            size != _size || weight != _weight) {
             _shape = shape;
             _skew = skew;
+            _palette = palette;
             _size = size;
             _weight = weight;
             _minute = -1;
@@ -136,7 +140,9 @@ class DayView extends WatchUi.WatchFace {
             }
         }
         var now = minute / 60.0;
-        var sky = Sun.sky(now, _sun[0], _sun[1]);
+        // 標準の配色は時間帯で変わる。ほかは一日中同じ
+        var sky = _palette == DigitSettings.ORIGINAL ? Sun.sky(now, _sun[0], _sun[1])
+                                                     : Sun.SKY_COLORS.size() + _palette - 1;
         if (sky != _sky) {
             _sky = sky;
             _skyImage = WatchUi.loadResource(Digits.SKIES[_size][sky]) as BitmapType;
@@ -170,7 +176,8 @@ class DayView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_dotX, _dotY, 7);
         updateData();
-        var color = Sun.SKY_COLORS[_sky];
+        var color = _palette == DigitSettings.ORIGINAL ? Sun.SKY_COLORS[_sky]
+                                                       : Digits.PALETTE_COLORS[_palette - 1];
         drawData(dc, HEART_X[_size], _heart as BitmapType, _heartText, color);
         drawData(dc, STEPS_X[_size], _steps as BitmapType, _stepsText, color);
     }

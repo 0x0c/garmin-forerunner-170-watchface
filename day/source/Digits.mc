@@ -1105,12 +1105,15 @@ module Digits {
         return [];
     }
 
-    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順
+    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順、続けて配色の順
     const SKIES = [
-        [Rez.Drawables.SkyDawnSmall, Rez.Drawables.SkyDaySmall, Rez.Drawables.SkyDuskSmall, Rez.Drawables.SkyNightSmall],
-        [Rez.Drawables.SkyDawnMedium, Rez.Drawables.SkyDayMedium, Rez.Drawables.SkyDuskMedium, Rez.Drawables.SkyNightMedium],
-        [Rez.Drawables.SkyDawnLarge, Rez.Drawables.SkyDayLarge, Rez.Drawables.SkyDuskLarge, Rez.Drawables.SkyNightLarge],
+        [Rez.Drawables.SkyDawnSmall, Rez.Drawables.SkyDaySmall, Rez.Drawables.SkyDuskSmall, Rez.Drawables.SkyNightSmall, Rez.Drawables.SkyOceanSmall, Rez.Drawables.SkyAuroraSmall, Rez.Drawables.SkyForestSmall, Rez.Drawables.SkyFlameSmall, Rez.Drawables.SkySakuraSmall, Rez.Drawables.SkyMonoSmall],
+        [Rez.Drawables.SkyDawnMedium, Rez.Drawables.SkyDayMedium, Rez.Drawables.SkyDuskMedium, Rez.Drawables.SkyNightMedium, Rez.Drawables.SkyOceanMedium, Rez.Drawables.SkyAuroraMedium, Rez.Drawables.SkyForestMedium, Rez.Drawables.SkyFlameMedium, Rez.Drawables.SkySakuraMedium, Rez.Drawables.SkyMonoMedium],
+        [Rez.Drawables.SkyDawnLarge, Rez.Drawables.SkyDayLarge, Rez.Drawables.SkyDuskLarge, Rez.Drawables.SkyNightLarge, Rez.Drawables.SkyOceanLarge, Rez.Drawables.SkyAuroraLarge, Rez.Drawables.SkyForestLarge, Rez.Drawables.SkyFlameLarge, Rez.Drawables.SkySakuraLarge, Rez.Drawables.SkyMonoLarge],
     ] as Array<Array<ResourceId>>;
+
+    // 配色ごとの、アイコンの色
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
 
     // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる
     const RINGS = [

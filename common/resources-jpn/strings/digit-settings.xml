@@ -9,6 +9,14 @@
     <string id="SlantTitle">数字の傾き</string>
     <string id="SlantSlanted">傾きあり</string>
     <string id="SlantUpright">傾きなし</string>
+    <string id="PaletteTitle">数字の色</string>
+    <string id="PaletteOriginal">標準</string>
+    <string id="PaletteOcean">オーシャン</string>
+    <string id="PaletteAurora">オーロラ</string>
+    <string id="PaletteForest">フォレスト</string>
+    <string id="PaletteFlame">フレイム</string>
+    <string id="PaletteSakura">サクラ</string>
+    <string id="PaletteMono">モノクロ</string>
     <string id="SizeTitle">数字の大きさ</string>
     <string id="SizeSmall">小</string>
     <string id="SizeMedium">中</string>

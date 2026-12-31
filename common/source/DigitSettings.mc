@@ -2,11 +2,11 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-// 数字の形、傾き、大きさ、太さの設定。時計の中に、文字盤ごとに保存する。
+// 数字の形、傾き、色、大きさ、太さの設定。時計の中に、文字盤ごとに保存する。
 // 使う文字盤は、getSettingsViewで [new DigitSettingsMenu(), new DigitSettingsDelegate()] を返し、
 // ViewのonShowで size() と weight() を読み直す。
-// 形や傾きの画像がある文字盤は、AppBaseのinitializeで hasShapes や hasSlants を true にし、
-// shape() と slant() も読み直す
+// 形、傾き、配色の画像がある文字盤は、AppBaseのinitializeで hasShapes、hasSlants、
+// hasPalettes を true にし、shape()、slant()、palette() も読み直す
 module DigitSettings {
     enum Size {
         SMALL,
@@ -35,8 +35,20 @@ module DigitSettings {
         UPRIGHT
     }
 
+    // グラデーションの配色。色は tools/palettes.py にある
+    enum Palette {
+        ORIGINAL, // 文字盤ごとの元の色
+        OCEAN,
+        AURORA,
+        FOREST,
+        FLAME,
+        SAKURA,
+        MONO
+    }
+
     const SHAPE_KEY = "digitShape";
     const SLANT_KEY = "digitSlant";
+    const PALETTE_KEY = "digitPalette";
     const SIZE_KEY = "digitSize";
     const WEIGHT_KEY = "digitWeight";
 
@@ -46,6 +58,7 @@ module DigitSettings {
 
     var hasShapes as Boolean = false;
     var hasSlants as Boolean = false;
+    var hasPalettes as Boolean = false;
 
     function shape() as Number {
         return hasShapes ? load(SHAPE_KEY, HALFTONE, STANDARD) : STANDARD;
@@ -53,6 +66,10 @@ module DigitSettings {
 
     function slant() as Number {
         return hasSlants ? load(SLANT_KEY, UPRIGHT, SLANTED) : SLANTED;
+    }
+
+    function palette() as Number {
+        return hasPalettes ? load(PALETTE_KEY, MONO, ORIGINAL) : ORIGINAL;
     }
 
     function size() as Number {
@@ -80,6 +97,12 @@ module DigitSettings {
         return [Rez.Strings.SlantSlanted, Rez.Strings.SlantUpright];
     }
 
+    function paletteLabels() as Array<ResourceId> {
+        return [Rez.Strings.PaletteOriginal, Rez.Strings.PaletteOcean, Rez.Strings.PaletteAurora,
+                Rez.Strings.PaletteForest, Rez.Strings.PaletteFlame, Rez.Strings.PaletteSakura,
+                Rez.Strings.PaletteMono];
+    }
+
     function sizeLabels() as Array<ResourceId> {
         return [Rez.Strings.SizeSmall, Rez.Strings.SizeMedium, Rez.Strings.SizeLarge];
     }
@@ -102,6 +125,10 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
         if (DigitSettings.hasSlants) {
             addItem(new WatchUi.MenuItem(Rez.Strings.SlantTitle,
                 DigitSettings.slantLabels()[DigitSettings.slant()], DigitSettings.SLANT_KEY, null));
+        }
+        if (DigitSettings.hasPalettes) {
+            addItem(new WatchUi.MenuItem(Rez.Strings.PaletteTitle,
+                DigitSettings.paletteLabels()[DigitSettings.palette()], DigitSettings.PALETTE_KEY, null));
         }
         addItem(new WatchUi.MenuItem(Rez.Strings.SizeTitle,
             DigitSettings.sizeLabels()[DigitSettings.size()], DigitSettings.SIZE_KEY, null));
@@ -131,6 +158,10 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
             title = Rez.Strings.SlantTitle;
             labels = DigitSettings.slantLabels();
             current = DigitSettings.slant();
+        } else if (key.equals(DigitSettings.PALETTE_KEY)) {
+            title = Rez.Strings.PaletteTitle;
+            labels = DigitSettings.paletteLabels();
+            current = DigitSettings.palette();
         } else if (key.equals(DigitSettings.SIZE_KEY)) {
             title = Rez.Strings.SizeTitle;
             labels = DigitSettings.sizeLabels();
