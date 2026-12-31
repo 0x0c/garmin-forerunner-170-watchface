@@ -18,7 +18,9 @@ module Face {
         private const STRIP = 8; // 線をまたぐ値を塗り分ける、縦の帯の幅
 
         private var _sun as [Float, Float] = [Sun.DEFAULT_RISE, Sun.DEFAULT_SET];
-        private var _canvas as BufferedBitmap?; // 今の分の、昼の範囲と数字を描いた画面
+        private var _canvas as BufferedBitmap?; // 今の分の数字。数字を覆う範囲だけを持つ
+        private var _left as Number = 0; // その範囲の左上
+        private var _top as Number = 0;
         private var _leftY as Float = 0.0; // 昼と夜を分ける線の、画面の左端と右端での高さ
         private var _rightY as Float = 0.0;
         private var _isDay as Boolean = true;
@@ -67,40 +69,55 @@ module Face {
             return ((hour - 12) * Math.PI / 12).toFloat();
         }
 
-        // 黒地に白い数字の画面に、昼の色に黒い数字の画面を、線より上だけ重ねる
+        // 黒地に白い数字の絵に、昼の色に黒い数字の絵を、線より上だけ重ねる。
+        // 画面全体の大きさで作ると画像用のメモリを使いすぎるので、数字を覆う範囲だけにする
         private function paint() as Void {
-            var canvas = _canvas;
-            if (canvas == null) {
-                canvas = newScreen();
-                _canvas = canvas;
-            }
+            _canvas = null;
+            _left = digitLeft(0) - 1;
+            _top = digitTop(HOUR, 0);
+            _dx = -_left;
+            _dy = -_top;
+
+            var canvas = newBlock();
             var dc = canvas.getDc();
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
             dc.clear();
             drawPlain(dc);
 
-            var day = newScreen();
+            var day = newBlock();
             var dayDc = day.getDc();
             dayDc.setColor(DAY_COLOR, DAY_COLOR);
             dayDc.clear();
             _tint = Graphics.COLOR_BLACK;
             drawPlain(dayDc);
             _tint = null;
+            _dx = 0;
+            _dy = 0;
 
+            var right = canvas.getWidth();
+            var texture = new Graphics.BitmapTexture({:bitmap => day, :offsetX => 0, :offsetY => 0});
             dc.setAntiAlias(true);
-            dc.setFill(new Graphics.BitmapTexture({:bitmap => day, :offsetX => 0, :offsetY => 0}));
-            dc.fillPolygon([[0, 0], [2 * CENTER, 0], [2 * CENTER, _rightY], [0, _leftY]]);
+            dc.setFill(texture);
+            dc.fillPolygon([[0, 0], [right, 0], [right, lineY(_left + right) - _top],
+                            [0, lineY(_left) - _top]]);
+            _canvas = canvas;
         }
 
-        private function newScreen() as BufferedBitmap {
+        private function newBlock() as BufferedBitmap {
             return Graphics.createBufferedBitmap({
-                :width => 2 * CENTER,
-                :height => 2 * CENTER
+                :width => 2 * (CENTER - _left),
+                :height => 2 * (CENTER - _top)
             }).get() as BufferedBitmap;
         }
 
+        protected function drawBack(dc as Dc) as Void {
+            dc.setAntiAlias(true);
+            dc.setColor(DAY_COLOR, Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon([[0, 0], [2 * CENTER, 0], [2 * CENTER, _rightY], [0, _leftY]]);
+        }
+
         protected function drawDigits(dc as Dc) as Void {
-            dc.drawBitmap(0, 0, _canvas as BufferedBitmap);
+            dc.drawBitmap(_left, _top, _canvas as BufferedBitmap);
         }
 
         protected function drawFront(dc as Dc) as Void {
