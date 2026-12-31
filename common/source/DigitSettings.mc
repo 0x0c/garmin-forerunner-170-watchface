@@ -52,6 +52,10 @@ module DigitSettings {
     const SIZE_KEY = "digitSize";
     const WEIGHT_KEY = "digitWeight";
 
+    // 選ぶ前の値。文字盤ごとに変えるときは、AppBaseのinitializeで書き換える
+    var sizePreset as Number = MEDIUM;
+    var weightPreset as Number = BOLD_LIGHT;
+
     var hasShapes as Boolean = false;
     var hasSlants as Boolean = false;
     var hasPalettes as Boolean = false;
@@ -69,11 +73,11 @@ module DigitSettings {
     }
 
     function size() as Number {
-        return load(SIZE_KEY, LARGE, MEDIUM);
+        return load(SIZE_KEY, LARGE, sizePreset);
     }
 
     function weight() as Number {
-        return load(WEIGHT_KEY, BOLD_LIGHT, BOLD_LIGHT);
+        return load(WEIGHT_KEY, BOLD_LIGHT, weightPreset);
     }
 
     function load(key as String, last as Number, preset as Number) as Number {
@@ -130,6 +134,7 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
             DigitSettings.sizeLabels()[DigitSettings.size()], DigitSettings.SIZE_KEY, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.WeightTitle,
             DigitSettings.weightLabels()[DigitSettings.weight()], DigitSettings.WEIGHT_KEY, null));
+        DataSettings.addItems(self);
     }
 }
 
@@ -140,6 +145,7 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as MenuItem) as Void {
+        if (DataSettings.onSelect(item)) { return; }
         var key = item.getId() as String;
         var title = Rez.Strings.WeightTitle;
         var labels = DigitSettings.weightLabels();

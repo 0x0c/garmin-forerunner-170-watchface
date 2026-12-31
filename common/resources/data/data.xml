@@ -1,0 +1,12 @@
+<drawables>
+    <bitmap id="DataHeart" filename="DataHeart.png" packingFormat="png"/>
+    <bitmap id="DataSteps" filename="DataSteps.png" packingFormat="png"/>
+    <bitmap id="DataBattery" filename="DataBattery.png" packingFormat="png"/>
+    <bitmap id="DataSunday" filename="DataSunday.png" packingFormat="png"/>
+    <bitmap id="DataMonday" filename="DataMonday.png" packingFormat="png"/>
+    <bitmap id="DataTuesday" filename="DataTuesday.png" packingFormat="png"/>
+    <bitmap id="DataWednesday" filename="DataWednesday.png" packingFormat="png"/>
+    <bitmap id="DataThursday" filename="DataThursday.png" packingFormat="png"/>
+    <bitmap id="DataFriday" filename="DataFriday.png" packingFormat="png"/>
+    <bitmap id="DataSaturday" filename="DataSaturday.png" packingFormat="png"/>
+</drawables>

@@ -34,6 +34,7 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 #
+# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
 HERE    := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
@@ -65,6 +66,8 @@ sim: sdk ## 文字盤をシミュレーターで動かす
 
 digits: ## 数字の画像を作り直す (PillowとNumPyが必要)
 	@python3 "$(HERE)/tools/make_digits.py"
+	@python3 "$(HERE)/tools/make_faces.py"
+	@python3 "$(HERE)/tools/make_data_icons.py"
 
 sdk:
 	@test -x "$(SDK)/bin/monkeyc" || { echo "Connect IQ SDKが見つかりません。SDK ManagerでSDKを選ぶか、SDK=... で場所を指定してください。"; exit 1; }
