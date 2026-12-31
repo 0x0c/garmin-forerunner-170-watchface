@@ -1,0 +1,9 @@
+<strings>
+    <!-- 時計の言語に関わらず、この名前で出す。変えるときは resources-jpn も直す -->
+    <string id="AppName">デイブレイク</string>
+    <string id="SizeTitle">Digit size</string>
+    <string id="SizeSmall">Small</string>
+    <string id="SizeMedium">Medium</string>
+    <string id="SizeLarge">Large</string>
+    <string id="Selected">Selected</string>
+</strings>

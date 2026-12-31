@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""文字盤「デイブレイク」(day/)の数字とアイコンの画像を書き出す。
+
+使い方: python3 tools/make_digits.py   (Pillowが必要)
+
+Connect IQのフォントは縁の濃淡が4段しかなく、ぎざぎざに見える。
+そのため、1文字ずつ、透明度を持つ白い画像にする。
+画像の番号の一覧も day/source/Digits.mc に書き出す。
+
+時の数字(HourPlate)だけは、数字の形に穴を開けた黒い板にする。先に置いた
+グラデーションの画像(Sky)の上に重ねると、色のついた数字になる。
+
+数字は横線2本の切れ込みで形を作り、12度傾ける。傾けると右の桁が上にずれるが、
+形は同じなので、画像は1文字につき1つで足りる。ずれは DayView.mc が足す。
+"""
+import math
+import os
+import re
+
+from PIL import Image, ImageChops, ImageColor, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FACE = os.path.join(HERE, "..", "day")
+IMAGES = os.path.join(FACE, "resources", "digits")
+SS = 16  # 縁をなめらかにするため、16倍で描いて縮める
+SKEW = math.tan(math.radians(12))
+PAD = 1
+
+# 大きさごとの1文字の幅と高さ。DayView.mc の WIDTHS と HEIGHTS と同じにする
+SIZES = {"Small": (68, 81), "Medium": (84, 100), "Large": (96, 114)}
+# 時のグラデーション。上、中、下の色。並びは Sun.mc の Sky と同じにする
+SKIES = {
+    "Dawn": ("#5b4be0", "#ff6f7d", "#ffc65c"),
+    "Day": ("#2f7df6", "#6fc4ff", "#fff1c9"),
+    "Dusk": ("#7a3fd0", "#ff4f6a", "#ffb03a"),
+    "Night": ("#3a4fd8", "#7f8cf5", "#dfe3ff"),
+}
+SKY_HEIGHT = 1.1  # グラデーションの高さ。数字の高さに対する比
+SKY_LEAD = 20  # その上に足す、上の色だけの行数。DayView.mc と同じにする
+OUTLINE = 1.5  # 常時表示の線の太さ
+
+HEART = "M0 9C-12 1-10-8-4.5-8-2-8-.5-6.5 0-5 .5-6.5 2-8 4.5-8 10-8 12 1 0 9Z"
+STEPS = (
+    "M-6-9C-2.500-9-1.500-5-2.200-1.500L-2.600 1H-8.200L-8.800-2C-9.500-6-9-9-6-9Z"
+    "M-8 3H-2.800C-2.500 8-8 8-8 3ZM6-5C9-5 9.500-2 8.800 2L8.200 5H2.600L2.200 2.500"
+    "C1.500-1 2.500-5 6-5ZM2.800 7H8C8 12 2.500 12 2.800 7Z"
+)
+
+
+DIGITS_HEAD = """// tools/make_digits.py が書き出す。直接は編集しない
+import Toybox.Lang;
+
+module Digits {
+    // 並びは、大きさ(小、中、大)、時か分か、塗りか線か、の順
+    const IMAGES = [
+"""
+
+
+def rounded(x0, y0, x1, y1, radii):
+    """角ごとに半径の違う四角形。radiiは左上、右上、右下、左下の順。"""
+    limit = min(x1 - x0, y1 - y0) * 0.49
+    points = []
+    corners = ((x0, y0, 180), (x1, y0, 270), (x1, y1, 0), (x0, y1, 90))
+    for (cx, cy, start), radius in zip(corners, radii):
+        q = min(radius, limit)
+        ox = cx + (q if cx == x0 else -q)
+        oy = cy + (q if cy == y0 else -q)
+        for turn in range(0, 91, 5) if q else (0,):
+            a = math.radians(start + turn)
+            points.append((ox + q * math.cos(a), oy + q * math.sin(a)))
+    return points
+
+
+def digit(n, W, H, light):
+    """数字nを (足すか, 多角形) の並びで返す。左上が原点で、まだ傾けていない。"""
+    if light:
+        c, s = H * (1 - 3 * 0.085) / 2, W * 0.115
+    else:
+        c, s = H * 0.105, W * 31 / 84
+    b = (H - 2 * c) / 3
+    R, r = W * 0.27, W * 0.05
+    y1, y2 = b, 2 * b + c
+    e = min(c * 0.45, max(2 if light else c * 0.45, R - s))
+
+    def slit(x0, x1, y):
+        left, right = (e if x0 > 0 else 0), (e if x1 < W else 0)
+        return (0, rounded(x0, y, x1, y + c, (left, right, right, left)))
+
+    def body(*radii):
+        return (1, rounded(0, 0, W, H, radii))
+
+    if n == 0:
+        inner = max(R * 0.3, R - s if light else 0)
+        return [body(R, R, R, R), (0, rounded(s, b, W - s, H - b, (inner,) * 4))]
+    if n == 1:
+        a = W * 0.5 - s * 0.5
+        return [
+            (1, rounded(a, 0, a + s * 1.05, H, (0, r, 0, 0))),
+            (1, rounded(W * 0.06, 0, a + 2, b, (r, 0, 0, r))),
+            (1, rounded(W * 0.06, H - b, W * 0.98, H, (r,) * 4)),
+        ]
+    if n == 4:
+        return [
+            body(r, r, r, 0),
+            (0, rounded(s, -1, W - s * 1.05, b + c, (0, 0, e, e))),
+            (0, rounded(-1, 2 * b + c, W - s * 1.05, H + 1, (0,) * 4)),
+        ]
+    if n == 7:
+        d = min(c, H * 0.12)
+        foot = W * 0.62
+        return [
+            (1, rounded(0, 0, W, b, (r, r, 0, r))),
+            (1, [(W, b - 1), (W, b + d), (foot, H), (foot - s * 1.12, H),
+                 (W - s * 1.12, b + d * 0.6), (W - s * 1.12, b - 1)]),
+        ]
+    return {
+        2: [body(R, R, r, R * 0.6), slit(-1, W - s, y1), slit(s, W + 1, y2)],
+        3: [body(r, R, R, r), slit(-1, W - s, y1), slit(-1, W - s, y2)],
+        5: [body(r, r, R, r), slit(s, W + 1, y1), slit(-1, W - s, y2)],
+        6: [body(R, r, R, R), slit(s, W + 1, y1), slit(s, W - s, y2)],
+        8: [body(R, R, R, R), slit(s, W - s, y1), slit(s, W - s, y2)],
+        9: [body(R, R, R, r), slit(s, W - s, y1), slit(-1, W - s, y2)],
+    }[n]
+
+
+def outline(mask):
+    """形の内側に沿った線だけを残す。"""
+    inner = mask
+    distance = OUTLINE * SS
+    for i in range(48):
+        a = math.tau * i / 48
+        dx, dy = round(distance * math.cos(a)), round(distance * math.sin(a))
+        # offsetは端で折り返すが、周りの余白が線より広いので影響しない
+        inner = ImageChops.darker(inner, ImageChops.offset(mask, dx, dy))
+    return ImageChops.subtract(mask, inner)
+
+
+def draw_digit(n, W, H, light, line):
+    margin = 4
+    height = H + math.ceil(W * SKEW)
+    size = (W + 2 * margin, height + 2 * margin)
+    image = Image.new("L", (size[0] * SS, size[1] * SS))
+    pen = ImageDraw.Draw(image)
+    for add, points in digit(n, W, H, light):
+        pen.polygon(
+            # Pillowは端の画素まで塗るので、半画素ずらして太りを打ち消す
+            [((x + margin) * SS - 0.5, (y + (W - x) * SKEW + margin) * SS - 0.5) for x, y in points],
+            fill=255 if add else 0,
+        )
+    if line:
+        image = outline(image)
+    image = image.resize(size, Image.BOX)
+    cut = margin - PAD
+    return image.crop((cut, cut, size[0] - cut, size[1] - cut))
+
+
+def icon(path):
+    size = 24
+    image = Image.new("L", (size * SS, size * SS))
+    pen = ImageDraw.Draw(image)
+    points = []
+    for command, rest in re.findall(r"([MCLHVZ])([^MCLHVZ]*)", path):
+        v = [float(t) for t in re.findall(r"-?(?:\d+\.\d+|\d+|\.\d+)", rest)]
+        if command in "ML":
+            points.append((v[0], v[1]))
+        elif command == "H":
+            points.append((v[0], points[-1][1]))
+        elif command == "C":
+            for i in range(0, len(v), 6):
+                p = [points[-1], *zip(v[i:i + 6:2], v[i + 1:i + 6:2])]
+                for k in range(1, 13):
+                    t = k / 12
+                    w = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+                    points.append(tuple(sum(a * q[j] for a, q in zip(w, p)) for j in (0, 1)))
+        elif command == "Z":
+            pen.polygon([((x + size / 2) * SS, (y + size / 2) * SS) for x, y in points], fill=255)
+            points = []
+    return image.resize((size, size), Image.BOX)
+
+
+BAYER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+
+
+def sky(colors, W, H):
+    """時の数字を覆うグラデーション。1桁分の幅で、下の色が画面の中央に来る。"""
+    middle = round(H * SKY_HEIGHT)
+    height = SKY_LEAD + middle + math.ceil(W * SKEW) + 2
+    image = Image.new("RGB", (W + 2 * PAD, height))
+    stops = [ImageColor.getrgb(c) for c in colors]
+    for y in range(height):
+        t = min(max((y - SKY_LEAD + 0.5) / middle, 0), 1) * 2
+        i = min(int(t), 1)
+        color = [a + (b - a) * (t - i) for a, b in zip(stops[i], stops[i + 1])]
+        for x in range(image.width):
+            # 画面は赤と青が32段、緑が64段。段の間は点を混ぜて、色の縞を目立たなくする
+            threshold = (BAYER[y % 4][x % 4] + 0.5) / 16
+            image.putpixel((x, y), tuple(
+                round(int(c / 255 * top + threshold) * 255 / top)
+                for c, top in zip(color, (31, 63, 31))))
+    return image
+
+
+def save_image(name, alpha, color=255):
+    """1色で塗り、濃淡は透明度として保存する。"""
+    image = Image.new("RGBA", alpha.size, (color, color, color, 0))
+    image.putalpha(alpha)
+    image.save(os.path.join(IMAGES, name + ".png"), optimize=True)
+
+
+def main():
+    os.makedirs(IMAGES, exist_ok=True)
+    names = []
+    lists = []
+    sky_lists = []
+    for size, (W, H) in SIZES.items():
+        for part, light in (("Hour", False), ("Minute", True)):
+            for suffix, line in (("", False), ("Line", True)):
+                plate = part == "Hour" and not line
+                name = ("HourPlate" if plate else part + suffix) + size
+                digits = [f"{name}{n}" for n in range(10)]
+                for n, digit_name in enumerate(digits):
+                    image = draw_digit(n, W, H, light, line)
+                    if plate:
+                        save_image(digit_name, ImageChops.invert(image), 0)
+                    else:
+                        save_image(digit_name, image, 0x9A if line else 255)
+                names += digits
+                lists.append((size, part, suffix, digits))
+        skies = [f"Sky{sky_name}{size}" for sky_name in SKIES]
+        for sky_image, colors in zip(skies, SKIES.values()):
+            sky(colors, W, H).save(os.path.join(IMAGES, sky_image + ".png"), optimize=True)
+        names += skies
+        sky_lists.append(skies)
+    save_image("Heart", icon(HEART))
+    save_image("Steps", icon(STEPS))
+    names += ["Heart", "Steps"]
+    with open(os.path.join(IMAGES, "digits.xml"), "w") as f:
+        f.write("<!-- tools/make_digits.py が書き出す。直接は編集しない -->\n<drawables>\n")
+        for name in names:
+            f.write(f'    <bitmap id="{name}" filename="{name}.png" packingFormat="png"/>\n')
+        f.write("</drawables>\n")
+
+    with open(os.path.join(FACE, "source", "Digits.mc"), "w") as f:
+        f.write(DIGITS_HEAD)
+        for size, part, suffix, digits in lists:
+            f.write(f"        // {size} {part} {suffix}".rstrip() + "\n        [\n")
+            for i in range(0, 10, 5):
+                f.write("            " + ", ".join(f"Rez.Drawables.{d}" for d in digits[i:i + 5]))
+                f.write(",\n" if i == 0 else "\n")
+            f.write("        ],\n")
+        f.write("    ] as Array<Array<ResourceId>>;\n\n"
+                "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順\n    const SKIES = [\n")
+        for skies in sky_lists:
+            f.write("        [" + ", ".join(f"Rez.Drawables.{s}" for s in skies) + "],\n")
+        f.write("    ] as Array<Array<ResourceId>>;\n}\n")
+
+    # 一覧に出るアイコン
+    s = 54
+    big = Image.new("RGB", (s * 4, s * 4))
+    pen = ImageDraw.Draw(big)
+    pen.ellipse((0, 0, s * 4 - 1, s * 4 - 1), fill="#111")
+    pen.arc((14, 14, s * 4 - 15, s * 4 - 15), 195, 345, fill="#ffc65c", width=12)
+    pen.arc((14, 14, s * 4 - 15, s * 4 - 15), 345, 195, fill="#4d55a8", width=12)
+    big = big.resize((s, s), Image.LANCZOS)
+    six = draw_digit(6, 24, 28, False, False)
+    big.paste(Image.new("RGB", six.size, "#ff6f7d"), ((s - six.width) // 2, (s - six.height) // 2), six)
+    big.save(os.path.join(FACE, "resources", "drawables", "launcher_icon.png"))
+
+
+if __name__ == "__main__":
+    main()

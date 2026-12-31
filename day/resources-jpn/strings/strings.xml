@@ -1,0 +1,8 @@
+<strings>
+    <string id="AppName">デイブレイク</string>
+    <string id="SizeTitle">数字の大きさ</string>
+    <string id="SizeSmall">小</string>
+    <string id="SizeMedium">中</string>
+    <string id="SizeLarge">大</string>
+    <string id="Selected">選択中</string>
+</strings>
