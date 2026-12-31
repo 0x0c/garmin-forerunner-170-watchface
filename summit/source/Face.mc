@@ -29,6 +29,15 @@ module Face {
             return _sky;
         }
 
+        // 山並み全体を空の一番上の色で置き、手前の山を白で薄める
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            var color = Digits.HILL_COLORS[_palette == DigitSettings.ORIGINAL ? _sky
+                                                                              : Sun.SKY_COLORS.size() + _palette - 1];
+            drawOver(dc, Digits.hills(_size * 2), Digits.HILLS_AT[_size], dx, dy, color);
+            drawOver(dc, Digits.hills(_size * 2 + 1), Digits.HILLS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
+        }
+
         protected function drawFront(dc as Dc) as Void {
             drawData(dc, CENTER, accent(Sun.SKY_COLORS[_sky]));
         }

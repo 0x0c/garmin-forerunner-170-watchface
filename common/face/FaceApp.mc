@@ -10,6 +10,10 @@ class FaceApp extends Application.AppBase {
         AppBase.initialize();
         DigitSettings.sizePreset = Face.SIZE;
         DigitSettings.weightPreset = Face.WEIGHT;
+        DigitSettings.slantPreset = Digits.SLANT;
+        DigitSettings.hasShapes = Digits.LAST_SHAPE > 0;
+        DigitSettings.lastShape = Digits.LAST_SHAPE;
+        DigitSettings.hasSlants = Digits.HAS_SLANTS;
         DigitSettings.hasPalettes = true;
         DataSettings.preset = Face.DATA;
     }

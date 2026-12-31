@@ -24,9 +24,9 @@ module Face {
             ColorFaceView.onMinute(hour, minute, newHour);
         }
 
-        protected function drawColor(dc as Dc) as Void {
-            ColorFaceView.drawColor(dc);
-            dc.drawBitmap(Digits.TERRAIN_AT[0], Digits.TERRAIN_AT[1], _terrain as BitmapType);
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            dc.drawBitmap(Digits.TERRAIN_AT[0] + dx, Digits.TERRAIN_AT[1] + dy, _terrain as BitmapType);
         }
 
         protected function drawFront(dc as Dc) as Void {

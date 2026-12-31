@@ -203,10 +203,9 @@ def outline(mask):
     return ImageChops.subtract(mask, inner)
 
 
-def draw_digit(n, W, H, weight, line, shape="Standard", skew=SKEW):
-    margin = 4
-    height = H + math.ceil(W * skew)
-    size = (W + 2 * margin, height + 2 * margin)
+def solid_digit(n, W, H, weight, shape, skew, margin):
+    """1文字を、SS倍の大きさの白黒で返す。"""
+    size = (W + 2 * margin, H + math.ceil(W * skew) + 2 * margin)
     if shape == "Standard":
         image = Image.new("L", (size[0] * SS, size[1] * SS))
         pen = ImageDraw.Draw(image)
@@ -216,10 +215,16 @@ def draw_digit(n, W, H, weight, line, shape="Standard", skew=SKEW):
                 [((x + margin) * SS - 0.5, (y + (W - x) * skew + margin) * SS - 0.5) for x, y in points],
                 fill=255 if add else 0,
             )
-    else:
-        image = digit_shapes.mask(shape, n, W, H, weight, margin).transform(
-            (size[0] * SS, size[1] * SS), Image.AFFINE,
-            (1, 0, 0, skew, 1, -(W + margin) * SS * skew))
+        return image
+    return digit_shapes.mask(shape, n, W, H, weight, margin).transform(
+        (size[0] * SS, size[1] * SS), Image.AFFINE,
+        (1, 0, 0, skew, 1, -(W + margin) * SS * skew))
+
+
+def draw_digit(n, W, H, weight, line, shape="Standard", skew=SKEW):
+    margin = 4
+    size = (W + 2 * margin, H + math.ceil(W * skew) + 2 * margin)
+    image = solid_digit(n, W, H, weight, shape, skew, margin)
     if line:
         image = outline(image)
     image = smooth(image, size, shape in CRISP)

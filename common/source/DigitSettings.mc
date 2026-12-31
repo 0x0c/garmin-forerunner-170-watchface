@@ -58,15 +58,17 @@ module DigitSettings {
     const WEIGHT_KEY = "digitWeight";
 
     // 選ぶ前の値。文字盤ごとに変えるときは、AppBaseのinitializeで書き換える
+    var slantPreset as Number = SLANTED;
     var sizePreset as Number = MEDIUM;
     var weightPreset as Number = BOLD_LIGHT;
 
     var hasShapes as Boolean = false;
+    var lastShape as Number = NAGARE; // 選べる形は、STANDARD からここまで
     var hasSlants as Boolean = false;
     var hasPalettes as Boolean = false;
 
     function shape() as Number {
-        return hasShapes ? load(SHAPE_KEY, NAGARE, STANDARD) : STANDARD;
+        return hasShapes ? load(SHAPE_KEY, lastShape, STANDARD) : STANDARD;
     }
 
     // 今の形で傾きを選べるか。選べない間も、保存した値は残す
@@ -75,7 +77,7 @@ module DigitSettings {
     }
 
     function slant() as Number {
-        return hasSlants && canSlant() ? load(SLANT_KEY, UPRIGHT, SLANTED) : SLANTED;
+        return hasSlants && canSlant() ? load(SLANT_KEY, UPRIGHT, slantPreset) : SLANTED;
     }
 
     function palette() as Number {
@@ -101,7 +103,7 @@ module DigitSettings {
     function shapeLabels() as Array<ResourceId> {
         return [Rez.Strings.ShapeStandard, Rez.Strings.ShapeChamfer, Rez.Strings.ShapePixel,
                 Rez.Strings.ShapeInline, Rez.Strings.ShapeShadow, Rez.Strings.ShapeHalftone,
-                Rez.Strings.ShapeNagare];
+                Rez.Strings.ShapeNagare].slice(0, lastShape + 1) as Array<ResourceId>;
     }
 
     function slantLabels() as Array<ResourceId> {

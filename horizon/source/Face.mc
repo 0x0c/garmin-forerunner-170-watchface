@@ -41,6 +41,13 @@ module Face {
             return isHourBold() ? 0 : 1;
         }
 
+        // 地平線の黒い帯と、その下の白
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            drawOver(dc, Digits.ground(_size * 2 + (isHourBold() ? 0 : 1)), Digits.GROUND_AT[_size], dx, dy,
+                     Graphics.COLOR_WHITE);
+        }
+
         protected function drawFront(dc as Dc) as Void {
             for (var i = 0; i < 2; i++) {
                 var at = Digits.EDGE_AT[_size * 2 + i];

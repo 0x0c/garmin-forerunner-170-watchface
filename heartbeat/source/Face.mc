@@ -14,8 +14,8 @@ module Face {
         private const ICON_COLOR = 0xFF6A45;
 
         private var _ring as Ring?;
-        private var _wave as BitmapType?;
-        private var _waveAt as Array<Number> = [0, 0];
+        private var _waves as Array<BitmapType> = []; // 重ねる順
+        private var _minute as Number = 0;
         private var _dataX as Number = 0;
 
         function initialize() {
@@ -33,14 +33,24 @@ module Face {
             _dx = Math.round(-12 * Math.sin(angle) - side * 10).toNumber();
             _dy = Math.round(12 * Math.cos(angle)).toNumber();
             _dataX = CENTER + _dx + side * 127;
-            _wave = WatchUi.loadResource(Digits.wave(_palette * 60 + minute)) as BitmapType;
-            _waveAt = Digits.WAVE_AT[minute];
+            _minute = minute;
+            _waves = [];
+            for (var i = 0; i < 3; i++) {
+                _waves.add(WatchUi.loadResource(Digits.wave(minute * 3 + i)) as BitmapType);
+            }
             ColorFaceView.onMinute(hour, minute, newHour);
         }
 
         protected function drawBack(dc as Dc) as Void {
             (_ring as Ring).draw(dc);
-            dc.drawBitmap(_waveAt[0], _waveAt[1], _wave as BitmapType);
+            for (var i = 0; i < _waves.size(); i++) {
+                var at = (_minute * 3 + i) * 6;
+                dc.drawBitmap2(place(at), place(at + 3), _waves[i], {:tintColor => Digits.WAVE_COLORS[_palette][i]});
+            }
+        }
+
+        private function place(at as Number) as Number {
+            return (Digits.WAVE_AT.substring(at, at + 3) as String).toNumber() as Number;
         }
 
         protected function drawFront(dc as Dc) as Void {

@@ -7,12 +7,13 @@ import Toybox.WatchUi;
 // 時と分を2段に並べる文字盤の土台。違うところは、各文字盤の Face.View が上書きする。
 //
 // 画面の復帰と、ほかの画面からの戻りを待たせないように、onUpdateでは画像を置くだけにする。
-// 重い用意は、分が変わったときに onMinute で済ませる。眠っている間もそうする。
+// 重い用意は、分が変わったときに onMinute と paintDigits で済ませる。眠っている間もそうする。
+//
+// 数字は、分が変わるたびに _digits へ1枚の絵として作っておく。色と白を置き、数字の形に穴の
+// 開いた黒い板を4枚重ねる。板の画像と置き場所は tools/make_faces.py が書き出す
 class FaceView extends WatchUi.WatchFace {
 
     protected const CENTER = 195;
-    private const PAD = 1; // 画像の1文字の周りの余白
-    private const DATA_SPACE = 20; // 数字の端から、上下に置く値の中心まで
 
     protected const HOUR = 0;
     protected const MINUTE = 1;
@@ -20,17 +21,26 @@ class FaceView extends WatchUi.WatchFace {
     // 太さの設定ごとの、時と分の太さ。DigitSettings.Weight の順。0が細字、1が中字、2が太字
     private const WEIGHTS = [[0, 0], [1, 1], [2, 2], [2, 0]] as Array<Array<Number>>;
 
+    private const SKEW = 0.21256; // 12度。tools/make_digits.py と同じ
+    protected var _shape as Number = DigitSettings.STANDARD;
+    protected var _slant as Number = DigitSettings.SLANTED;
     protected var _size as Number = -1;
     protected var _weight as Number = -1;
     protected var _palette as Number = DigitSettings.ORIGINAL;
     protected var _dx as Number = 0; // 数字全体を画面の中央からずらす量
     protected var _dy as Number = 0;
-    protected var _tint as Number? = null; // 白い数字を別の色で置くときの色
-    private var _asleep as Boolean = false;
+    protected var _asleep as Boolean = false;
 
     private var _minute as Number = -1; // 用意が済んでいる時刻。0時からの分
-    private var _hourPair as Array<BitmapType> = [];
-    private var _minutePair as Array<BitmapType> = [];
+    // 2桁の数字の、画像とその中での左端のずれ
+    protected var _hourPair as Array<[BitmapType, Number]> = [];
+    protected var _minutePair as Array<[BitmapType, Number]> = [];
+
+    protected var _layout as Number = 0; // 数字の並べ方の番号。Digits.cells などに渡す
+    private var _cells as Array<Number> = [];
+    private var _blits as Array<Array<Number>> = [];
+    protected var _block as Array<Number> = [0, 0, 0, 0]; // 4つの数字を覆う範囲の、左上と大きさ
+    protected var _digits as BufferedBitmap?; // その範囲の、今の分の絵
 
     protected var _data as FaceData = new FaceData(); // 心拍数、歩数、日付、電池
 
@@ -44,8 +54,8 @@ class FaceView extends WatchUi.WatchFace {
     protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
     }
 
-    // 色のついた数字の下に敷くもの。1桁ごとに、その範囲だけを描けるようにして呼ぶ
-    protected function drawColor(dc as Dc) as Void {
+    // 数字の色を敷く。画面の座標に (dx, dy) を足した所に描く。1分に1度だけ呼ぶ
+    protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
     }
 
     protected function drawBack(dc as Dc) as Void {
@@ -58,13 +68,23 @@ class FaceView extends WatchUi.WatchFace {
 
     // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
     function onShow() as Void {
+        var shape = DigitSettings.shape();
+        var slant = DigitSettings.slant();
         var size = DigitSettings.size();
         var weight = DigitSettings.weight();
         var palette = DigitSettings.palette();
-        if (size != _size || weight != _weight || palette != _palette) {
+        if (shape != _shape || slant != _slant || size != _size || weight != _weight ||
+            palette != _palette) {
+            _shape = shape;
+            _slant = slant;
             _size = size;
             _weight = weight;
             _palette = palette;
+            _layout = (shape == DigitSettings.NAGARE ? slants() : Digits.HAS_SLANTS ? slant : 0) * 3 + size;
+            _cells = Digits.cells(_layout);
+            _blits = Digits.blits(_layout);
+            _block = Digits.block(_layout);
+            _digits = null;
             _minute = -1;
         }
         _data.reload();
@@ -110,39 +130,60 @@ class FaceView extends WatchUi.WatchFace {
         }
         _minutePair = loadPair(MINUTE, false, clock.min);
         onMinute(clock.hour, clock.min, newHour);
+        paintDigits();
     }
 
-    // 色を置き、数字の形に穴の開いた黒い板を重ねる。白い数字はそのまま置く。
-    // 傾いた文字盤では上下の段の板が重なり合うので、板は両方の段の色を置いてから重ねる
+    // 今の分の数字を _digits に作る
+    protected function paintDigits() as Void {
+        if (_digits == null) {
+            _digits = newBlock();
+        }
+        var dc = (_digits as BufferedBitmap).getDc();
+        var dx = -_block[0];
+        var dy = -_block[1];
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        drawColor(dc, dx, dy);
+        if (!Digits.MINUTE_COLORED) {
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+            fill(dc, Digits.minuteArea(_layout));
+        }
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        var outside = Digits.outside(_layout);
+        for (var i = 0; i < outside.size(); i++) {
+            fill(dc, outside[i]);
+        }
+        drawPlain(dc, dx, dy, null);
+    }
+
+    protected function newBlock() as BufferedBitmap {
+        return Graphics.createBufferedBitmap({:width => _block[2], :height => _block[3]}).get()
+            as BufferedBitmap;
+    }
+
+    // xとyを交互に並べた多角形を塗る
+    private function fill(dc as Dc, flat as Array<Number>) as Void {
+        var points = [] as Array<[Numeric, Numeric]>;
+        for (var i = 0; i < flat.size(); i += 2) {
+            points.add([flat[i], flat[i + 1]]);
+        }
+        dc.fillPolygon(points);
+    }
+
+    // 作っておいた絵の、数字のある所だけを写す
     protected function drawDigits(dc as Dc) as Void {
-        var width = Digits.WIDTHS[_size] + 2 * PAD;
-        for (var column = 0; column < 2; column++) {
-            var x = digitLeft(column) - PAD + _dx;
-            var top = digitTop(HOUR, column) + _dy;
-            var lower = digitTop(Digits.MINUTE_COLORED ? MINUTE : HOUR, column) + _dy;
-            dc.setClip(x, top, width, lower + cellHeight() - top);
-            drawColor(dc);
-            dc.drawBitmap(x, top, _hourPair[column]);
-            if (Digits.MINUTE_COLORED) {
-                dc.drawBitmap(x, lower, _minutePair[column]);
-                // 傾いていない文字盤では、段の間がどちらの板にも覆われない
-                var bottom = top + cellHeight();
-                if (bottom < lower) {
-                    dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-                    dc.fillRectangle(x, bottom, width, lower - bottom);
-                }
-            }
+        for (var i = 0; i < _blits.size(); i++) {
+            var part = _blits[i];
+            dc.setClip(part[0] + _dx, part[1] + _dy, part[2], part[3]);
+            dc.drawBitmap(_block[0] + _dx, _block[1] + _dy, _digits as BufferedBitmap);
         }
         dc.clearClip();
-        if (!Digits.MINUTE_COLORED) {
-            drawPair(dc, MINUTE, _minutePair, _dx, _dy);
-        }
     }
 
-    // 用意した数字を、板ではなく白い数字として両方の段に置く
-    protected function drawPlain(dc as Dc) as Void {
-        drawPair(dc, HOUR, _hourPair, _dx, _dy);
-        drawPair(dc, MINUTE, _minutePair, _dx, _dy);
+    // 用意した4つの数字の画像を置く。tintを渡すと、その色にする
+    protected function drawPlain(dc as Dc, dx as Number, dy as Number, tint as Number?) as Void {
+        drawPair(dc, HOUR, _hourPair, dx, dy, tint);
+        drawPair(dc, MINUTE, _minutePair, dx, dy, tint);
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
@@ -152,8 +193,8 @@ class FaceView extends WatchUi.WatchFace {
         var angle = clock.min * 2.4; // 毎分およそ138度。続けて近い場所に来ない
         var dx = Math.round(4 * Math.sin(angle)).toNumber();
         var dy = Math.round(4 * Math.cos(angle)).toNumber();
-        drawPair(dc, HOUR, loadPair(HOUR, true, shownHour(clock.hour)), dx, dy);
-        drawPair(dc, MINUTE, loadPair(MINUTE, true, clock.min), dx, dy);
+        drawPair(dc, HOUR, loadPair(HOUR, true, shownHour(clock.hour)), dx, dy, null);
+        drawPair(dc, MINUTE, loadPair(MINUTE, true, clock.min), dx, dy, null);
     }
 
     // ---- 数字 ----
@@ -174,47 +215,60 @@ class FaceView extends WatchUi.WatchFace {
         return _palette == DigitSettings.ORIGINAL ? original : colors[_palette - 1];
     }
 
+    // 0が細字、1が中字、2が太字
+    protected function weightOf(row as Number) as Number {
+        return WEIGHTS[_weight][row];
+    }
+
     protected function isHourBold() as Boolean {
-        return WEIGHTS[_weight][HOUR] == 2;
+        return weightOf(HOUR) == 2;
     }
 
-    // 2桁の数字の画像。rowはHOURかMINUTE、lineは常時表示の輪郭
-    private function loadPair(row as Number, line as Boolean, value as Number) as Array<BitmapType> {
-        var kind = line ? Digits.LINE_KIND : row == HOUR ? Digits.HOUR_KIND : Digits.MINUTE_KIND;
-        var first = ((_size * 3 + WEIGHTS[_weight][row]) * Digits.KINDS + kind) * 10;
-        return [WatchUi.loadResource(Digits.digit(first + value / 10)) as BitmapType,
-                WatchUi.loadResource(Digits.digit(first + value % 10)) as BitmapType];
+    // 今の数字の傾き。横へ1画素進むごとに上がる量。ナガレは0とみなす
+    protected function skew() as Float {
+        var slant = Digits.HAS_SLANTS ? _slant : Digits.SLANT;
+        return slant == DigitSettings.SLANTED && _shape != DigitSettings.NAGARE ? SKEW : 0.0;
     }
 
-    private function drawPair(dc as Dc, row as Number, pair as Array<BitmapType>,
-                              dx as Number, dy as Number) as Void {
+    // 選べる傾きの数
+    private function slants() as Number {
+        return Digits.HAS_SLANTS ? 2 : 1;
+    }
+
+    // rowはHOURかMINUTE、lineは常時表示の輪郭
+    protected function loadPair(row as Number, line as Boolean,
+                                value as Number) as Array<[BitmapType, Number]> {
+        var slant = Digits.HAS_SLANTS && _shape != DigitSettings.NAGARE ? _slant : 0;
+        var first = (((_shape * slants() + slant) * 3 + _size) * 3 + weightOf(row)) * 7;
+        return [loadDigit(first, line, value / 10), loadDigit(first, line, value % 10)];
+    }
+
+    private function loadDigit(first as Number, line as Boolean, digit as Number) as [BitmapType, Number] {
+        var count = line ? Digits.LINES : Digits.PLATES;
+        var index = first + (line ? 10 / Digits.PLATES : 0) + digit / count;
+        return [WatchUi.loadResource(Digits.digit(index)) as BitmapType, digit % count * _cells[0]];
+    }
+
+    // 1つの画像に数字が並んでいるので、1文字分だけを見せる
+    protected function drawPair(dc as Dc, row as Number, pair as Array<[BitmapType, Number]>,
+                                dx as Number, dy as Number, tint as Number?) as Void {
         for (var column = 0; column < 2; column++) {
-            var x = digitLeft(column) - PAD + dx;
-            var y = digitTop(row, column) + dy;
-            if (_tint == null) {
-                dc.drawBitmap(x, y, pair[column]);
+            var at = 2 + (row * 2 + column) * 2;
+            var x = _cells[at] + dx + rowShift(row);
+            var y = _cells[at + 1] + dy;
+            dc.setClip(x, y, _cells[0], _cells[1]);
+            if (tint == null) {
+                dc.drawBitmap(x - pair[column][1], y, pair[column][0]);
             } else {
-                dc.drawBitmap2(x, y, pair[column], {:tintColor => _tint as Number});
+                dc.drawBitmap2(x - pair[column][1], y, pair[column][0], {:tintColor => tint as Number});
             }
         }
+        dc.clearClip();
     }
 
-    protected function digitLeft(column as Number) as Number {
-        var half = Digits.GAPS[_size] / 2;
-        return column == 0 ? CENTER - half - Digits.WIDTHS[_size] : CENTER + half;
-    }
-
-    // 傾いた文字盤では、右の桁は左の桁より上に来る。画像の余白の分も引いてある
-    protected function digitTop(row as Number, column as Number) as Number {
-        var half = Digits.ROW_GAPS[_size] / 2;
-        var top = row == HOUR ? CENTER - half - Digits.HEIGHTS[_size] : CENTER + half;
-        var right = digitLeft(column) + Digits.WIDTHS[_size];
-        return Math.round(top - (right - CENTER) * Digits.SKEW).toNumber() - PAD;
-    }
-
-    protected function cellHeight() as Number {
-        return Digits.HEIGHTS[_size] + Math.ceil(Digits.WIDTHS[_size] * Digits.SKEW).toNumber()
-            + 2 * PAD;
+    // 段ごとに横へずらす量。段をずらして並べる文字盤だけが上書きする
+    protected function rowShift(row as Number) as Number {
+        return 0;
     }
 
     // ---- 心拍数、歩数、日付、電池 ----
@@ -227,9 +281,7 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     protected function drawDateAndBattery(dc as Dc, color as Number) as Void {
-        // 傾いた文字盤では、値の幅の中でも数字の端の高さが変わる分だけ離す
-        var space = Digits.ROW_GAPS[_size] / 2 + Digits.HEIGHTS[_size] + DATA_SPACE
-            + Math.round(40 * Digits.SKEW).toNumber();
+        var space = Digits.DATA_DISTANCES[_layout];
         _data.drawInline(dc, DataSettings.DATE, CENTER + _dx, CENTER + _dy - space, color,
                          Graphics.COLOR_WHITE);
         _data.drawInline(dc, DataSettings.BATTERY, CENTER + _dx, CENTER + _dy + space, color,

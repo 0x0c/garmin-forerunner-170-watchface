@@ -2,7 +2,7 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-// 色を1枚の画像で持つ文字盤の土台。種類が変わったときだけ読み直す
+// 縦のグラデーションの細い帯を横に並べて、数字の色にする文字盤の土台。種類が変わったときだけ読み直す
 class ColorFaceView extends FaceView {
     private var _color as BitmapType?;
     private var _index as Number = -1;
@@ -30,8 +30,18 @@ class ColorFaceView extends FaceView {
         }
     }
 
-    protected function drawColor(dc as Dc) as Void {
+    protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
         var at = Digits.COLOR_AT[_size];
-        dc.drawBitmap(at[0] + _dx, at[1] + _dy, _color as BitmapType);
+        for (var i = 0; i < at[2]; i++) {
+            dc.drawBitmap(at[0] + dx + i * Digits.STRIP, at[1] + dy - i * Digits.STRIP_LEAN,
+                          _color as BitmapType);
+        }
+    }
+
+    // 色に重ねる絵を置く。atは画面での左上
+    protected function drawOver(dc as Dc, image as ResourceId, at as Array<Number>, dx as Number,
+                                dy as Number, tint as Number) as Void {
+        dc.drawBitmap2(at[0] + dx, at[1] + dy, WatchUi.loadResource(image) as BitmapType,
+                       {:tintColor => tint});
     }
 }

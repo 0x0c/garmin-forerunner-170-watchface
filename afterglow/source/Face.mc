@@ -14,37 +14,47 @@ module Face {
         private const SECTORS = 12;
 
         private var _sectors as Array<BitmapType> = [];
-        private var _loaded as Array<Number> = []; // 読んである画像の番号
+        private var _loaded as Number = -1; // 読んである配色
+        private var _tracks as Array<BitmapType> = []; // まだ塗っていない所。_firstTrack 番目から並ぶ
+        private var _firstTrack as Number = 0;
 
         function initialize() {
             ColorFaceView.initialize();
         }
 
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
-            for (var i = 0; i < SECTORS; i++) {
-                var filled = minute - i * 5;
-                filled = filled < 0 ? 0 : filled > 5 ? 5 : filled;
-                var index = (_palette * SECTORS + i) * 6 + filled;
-                if (_loaded.size() == i) {
-                    _loaded.add(index);
-                    _sectors.add(load(index));
-                } else if (_loaded[i] != index) {
-                    _loaded[i] = index;
-                    _sectors[i] = load(index);
+            if (_loaded != _palette) {
+                _loaded = _palette;
+                _sectors = [];
+                for (var i = 0; i < SECTORS; i++) {
+                    _sectors.add(WatchUi.loadResource(Digits.sector(_palette * SECTORS + i)) as BitmapType);
                 }
             }
+            _firstTrack = minute / 5;
+            _tracks = [];
+            for (var i = _firstTrack; i < SECTORS; i++) {
+                var filled = i == _firstTrack ? minute % 5 : 0;
+                _tracks.add(WatchUi.loadResource(Digits.track(i * 5 + filled)) as BitmapType);
+            }
             ColorFaceView.onMinute(hour, minute, newHour);
-        }
-
-        private function load(index as Number) as BitmapType {
-            return WatchUi.loadResource(Digits.sector(index)) as BitmapType;
         }
 
         protected function drawBack(dc as Dc) as Void {
             for (var i = 0; i < SECTORS; i++) {
                 var at = Digits.SECTOR_AT[i];
-                dc.drawBitmap(at[0], at[1], _sectors[i]);
+                if (i <= _firstTrack) {
+                    dc.drawBitmap(at[0], at[1], _sectors[i]);
+                }
+                if (i >= _firstTrack) {
+                    dc.drawBitmap(at[0], at[1], _tracks[i - _firstTrack]);
+                }
             }
+        }
+
+        // 切れ目は黒い絵
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            drawOver(dc, Digits.cuts(_size), Digits.CUTS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {

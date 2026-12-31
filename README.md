@@ -40,8 +40,8 @@ Select the face on the watch and choose the option to customize it. Each face st
 
 | Setting | Options | Faces |
 |---|---|---|
-| Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | `day` |
-| Digit slant | Slanted, Upright | `day` |
+| Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | All, with the limits below |
+| Digit slant | Slanted, Upright | All except `ridgeline` and `solstice` |
 | Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
@@ -49,6 +49,16 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Steps | Shown, Hidden | All |
 | Date and weekday | Shown, Hidden | All |
 | Battery | Shown, Hidden | All |
+
+### Digit shape
+
+Nagare is a brush script, so it is always slanted. Three faces cannot take every option:
+
+| Folder | Shapes | Slant | Reason |
+|---|---|---|---|
+| `tracklane` | Standard and Chamfer | Both | The lanes follow the edge of each digit. The other shapes are too thin for lanes or have lines of their own inside. |
+| `ridgeline` | All except Nagare | Slanted only | The surrounding lines are drawn in advance to fit these shapes. |
+| `solstice` | All | Upright, and slanted for Nagare | Its digits are so tall that slanting them pushes them off the round screen. |
 
 ### Color
 
@@ -64,7 +74,7 @@ On `day`, `horizon` and `summit`, only Standard changes with the time of day. Th
 
 ### Defaults
 
-Digit color starts as Standard, and the date and battery start hidden. The rest depends on the face.
+Digit shape and color start as Standard, and the date and battery start hidden. The rest depends on the face.
 
 | Folder | Digit size | Digit weight | Heart rate and steps |
 |---|---|---|---|
