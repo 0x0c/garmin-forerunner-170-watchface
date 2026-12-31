@@ -806,6 +806,4 @@
     <bitmap id="RingNightRight2" filename="RingNightRight2.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingNightRight3" filename="RingNightRight3.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingNightRight4" filename="RingNightRight4.png" packingFormat="default" dithering="none"/>
-    <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
-    <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
 </drawables>

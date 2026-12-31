@@ -369,9 +369,6 @@ def main():
                     x0, x1 = SCREEN - x1, SCREEN - x0
                 image.crop((x0, y0, x1, y1)).save(os.path.join(IMAGES, name + ".png"), optimize=True)
             names += ring_names[kind, side]
-    save_image("Heart", icon(HEART))
-    save_image("Steps", icon(STEPS))
-    names += ["Heart", "Steps"]
     with open(os.path.join(IMAGES, "digits.xml"), "w") as f:
         f.write("<!-- tools/make_digits.py が書き出す。直接は編集しない -->\n<drawables>\n")
         for name in names:
