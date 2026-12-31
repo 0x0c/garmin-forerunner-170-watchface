@@ -1,4 +1,14 @@
 <strings>
+    <string id="ShapeTitle">数字の形</string>
+    <string id="ShapeStandard">標準</string>
+    <string id="ShapeChamfer">チャンファー</string>
+    <string id="ShapePixel">ピクセル</string>
+    <string id="ShapeInline">インライン</string>
+    <string id="ShapeShadow">シャドウ</string>
+    <string id="ShapeHalftone">ハーフトーン</string>
+    <string id="SlantTitle">数字の傾き</string>
+    <string id="SlantSlanted">傾きあり</string>
+    <string id="SlantUpright">傾きなし</string>
     <string id="SizeTitle">数字の大きさ</string>
     <string id="SizeSmall">小</string>
     <string id="SizeMedium">中</string>

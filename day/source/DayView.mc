@@ -11,7 +11,10 @@ import Toybox.WatchUi;
 class DayView extends WatchUi.WatchFace {
 
     private const CENTER = 195;
-    private const SKEW = 0.21256; // tan(12度)
+    // 傾けるときに、右へ1画素進むごとに上がる量。tan(12度)
+    private const SLANT_SKEW = 0.21256;
+    // 傾いた分の数字を描くときの、縦の帯の数。帯の中での傾きが、時と分のすき間に収まる
+    private const SLANT_STRIPS = 5;
     private const PAD = 1; // 画像の1文字の周りの余白
 
     // 大きさ(小、中、大)ごとの寸法。数字の幅と高さは tools/make_digits.py と同じにする
@@ -37,6 +40,8 @@ class DayView extends WatchUi.WatchFace {
         [Digits.BOLD, Digits.LIGHT]
     ] as Array<Array<Digits.Weight>>;
 
+    private var _shape as Number = DigitSettings.STANDARD;
+    private var _skew as Float = SLANT_SKEW;
     private var _size as Number = DigitSettings.MEDIUM;
     private var _weight as Number = DigitSettings.BOLD_LIGHT;
     private var _asleep as Boolean = false;
@@ -46,8 +51,8 @@ class DayView extends WatchUi.WatchFace {
 
     // 今の分の表示に使うもの。分が変わったときに作る
     private var _minute as Number = -1; // 0時からの分
-    private var _hourPair as Array<BitmapType> = [];
-    private var _minutePair as Array<BitmapType> = [];
+    private var _hourPair as Array<[BitmapType, Number]> = [];
+    private var _minutePair as Array<[BitmapType, Number]> = [];
     private var _skyImage as BitmapType?;
     private var _sky as Number = -1;
     private var _dotX as Number = 0;
@@ -77,9 +82,13 @@ class DayView extends WatchUi.WatchFace {
 
     // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
     function onShow() as Void {
+        var shape = DigitSettings.shape();
+        var skew = DigitSettings.slant() == DigitSettings.SLANTED ? SLANT_SKEW : 0.0;
         var size = DigitSettings.size();
         var weight = DigitSettings.weight();
-        if (size != _size || weight != _weight) {
+        if (shape != _shape || skew != _skew || size != _size || weight != _weight) {
+            _shape = shape;
+            _skew = skew;
             _size = size;
             _weight = weight;
             _minute = -1;
@@ -147,17 +156,15 @@ class DayView extends WatchUi.WatchFace {
         drawRing(dc);
 
         // グラデーションを置き、数字の形に穴の開いた黒い板を重ねる
-        var width = WIDTHS[_size] + 2 * PAD;
         for (var column = 0; column < 2; column++) {
             var x = digitLeft(column) - PAD;
             var y = digitTop(HOUR, column);
-            var plate = _hourPair[column];
-            dc.setClip(x, y, width, plateHeight());
+            dc.setClip(x, y, cellWidth(), cellHeight());
             dc.drawBitmap(x, CENTER - SKY_HEIGHTS[_size] - SKY_LEAD, _skyImage as BitmapType);
-            dc.drawBitmap(x, y, plate);
+            drawDigit(dc, x, y, _hourPair[column]);
         }
+        drawMinute(dc);
         dc.clearClip();
-        drawPair(dc, MINUTE, _minutePair, 0, 0);
 
         dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -177,6 +184,7 @@ class DayView extends WatchUi.WatchFace {
         var dy = Math.round(4 * Math.cos(angle)).toNumber();
         drawPair(dc, HOUR, loadPair(HOUR, true, shownHour(clock.hour)), dx, dy);
         drawPair(dc, MINUTE, loadPair(MINUTE, true, clock.min), dx, dy);
+        dc.clearClip();
     }
 
     // 一日を1周で表す。正午が真上で、昼は長く明るい目盛り。
@@ -239,18 +247,56 @@ class DayView extends WatchUi.WatchFace {
         return hour % 12 == 0 ? 12 : hour % 12;
     }
 
-    // 2桁の数字の画像。rowはHOURかMINUTE、lineは常時表示の輪郭
-    private function loadPair(row as Number, line as Boolean, value as Number) as Array<BitmapType> {
-        var kind = line ? Digits.LINE : row == HOUR ? Digits.PLATE : Digits.FILL;
-        var images = Digits.images(_size, WEIGHTS[_weight][row], kind);
-        return [WatchUi.loadResource(images[value / 10]) as BitmapType,
-                WatchUi.loadResource(images[value % 10]) as BitmapType];
+    // 2桁の数字の、画像とその中での左端のずれ。rowはHOURかMINUTE、lineは常時表示の輪郭
+    private function loadPair(row as Number, line as Boolean, value as Number) as Array<[BitmapType, Number]> {
+        var kind = line ? Digits.LINE : Digits.PLATE;
+        var slant = _skew > 0 ? DigitSettings.SLANTED : DigitSettings.UPRIGHT;
+        var images = Digits.images(_shape, slant, _size, WEIGHTS[_weight][row], kind);
+        var count = Digits.PER_IMAGE[kind];
+        return [loadDigit(images, count, value / 10), loadDigit(images, count, value % 10)];
     }
 
-    private function drawPair(dc as Dc, row as Number, pair as Array<BitmapType>,
+    private function loadDigit(images as Array<ResourceId>, count as Number,
+                               digit as Number) as [BitmapType, Number] {
+        return [WatchUi.loadResource(images[digit / count]) as BitmapType,
+                digit % count * cellWidth()];
+    }
+
+    // 白い四角に黒い板を重ねる。傾いていると、板の四隅が時の数字にかかる。
+    // 縦の帯に分け、帯ごとに上下を詰めて、時の数字を消さないようにする
+    private function drawMinute(dc as Dc) as Void {
+        var width = cellWidth();
+        var height = cellHeight();
+        var strips = _skew > 0 ? SLANT_STRIPS : 1;
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_WHITE);
+        for (var column = 0; column < 2; column++) {
+            var x = digitLeft(column) - PAD;
+            var y = digitTop(MINUTE, column);
+            for (var i = 0; i < strips; i++) {
+                var left = width * i / strips;
+                var right = width * (i + 1) / strips;
+                // この帯で、数字の枠の上に空く行数
+                var skip = Math.floor((width - right) * _skew).toNumber();
+                dc.setClip(x + left, y + skip, right - left, height - skip);
+                dc.clear();
+                drawDigit(dc, x, y, _minutePair[column]);
+            }
+        }
+    }
+
+    // 画面を切り抜いたままにするので、呼んだ側で clearClip する
+    private function drawPair(dc as Dc, row as Number, pair as Array<[BitmapType, Number]>,
                               dx as Number, dy as Number) as Void {
-        dc.drawBitmap(digitLeft(0) - PAD + dx, digitTop(row, 0) + dy, pair[0]);
-        dc.drawBitmap(digitLeft(1) - PAD + dx, digitTop(row, 1) + dy, pair[1]);
+        for (var column = 0; column < 2; column++) {
+            var x = digitLeft(column) - PAD + dx;
+            var y = digitTop(row, column) + dy;
+            dc.setClip(x, y, cellWidth(), cellHeight());
+            drawDigit(dc, x, y, pair[column]);
+        }
+    }
+
+    private function drawDigit(dc as Dc, x as Number, y as Number, digit as [BitmapType, Number]) as Void {
+        dc.drawBitmap(x - digit[1], y, digit[0]);
     }
 
     private function digitLeft(column as Number) as Number {
@@ -263,12 +309,16 @@ class DayView extends WatchUi.WatchFace {
         var half = GAPS[_size] / 2;
         var top = row == HOUR ? CENTER - half - HEIGHTS[_size] : CENTER + half;
         var right = digitLeft(column) + WIDTHS[_size];
-        return Math.round(top - (right - CENTER) * SKEW).toNumber() - PAD;
+        return Math.round(top - (right - CENTER) * _skew).toNumber() - PAD;
     }
 
-    // 時の画像の高さ
-    private function plateHeight() as Number {
-        return HEIGHTS[_size] + Math.ceil(WIDTHS[_size] * SKEW).toNumber() + 2 * PAD;
+    // 画像の中で1文字が占める幅と高さ
+    private function cellWidth() as Number {
+        return WIDTHS[_size] + 2 * PAD;
+    }
+
+    private function cellHeight() as Number {
+        return HEIGHTS[_size] + Math.ceil(WIDTHS[_size] * _skew).toNumber() + 2 * PAD;
     }
 
     private function drawData(dc as Dc, x as Number, icon as BitmapType, text as String,

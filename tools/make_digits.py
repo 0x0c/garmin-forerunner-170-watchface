@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
 """文字盤「デイブレイク」(day/)の数字、外周の目盛り、アイコンの画像を書き出す。
 
-使い方: python3 tools/make_digits.py   (Pillowが必要)
+使い方: python3 tools/make_digits.py   (PillowとNumPyが必要)
 
 Connect IQのフォントは縁の濃淡が4段しかなく、ぎざぎざに見える。
-そのため、1文字ずつ、透明度を持つ白い画像にする。
-画像の番号の一覧も day/source/Digits.mc に書き出す。
+そのため、透明度を持つ画像にする。画像の番号の一覧も day/source/Digits.mc に書き出す。
 
-時の数字(Plate)だけは、数字の形に穴を開けた黒い板にする。先に置いた
-グラデーションの画像(Sky)の上に重ねると、色のついた数字になる。
+数字は、数字の形に穴を開けた黒い板(Plate)にする。先に置いたグラデーションの画像(Sky)や
+白い四角の上に重ねると、色のついた数字になる。常時表示の輪郭(Line)は、そのまま置く。
 
-数字は横線2本の切れ込みで形を作り、12度傾ける。傾けると右の桁が上にずれるが、
-形は同じなので、画像は1文字につき1つで足りる。ずれは DayView.mc が足す。
+画像は1つ増えるごとに、時計のメモリーをおよそ50バイト使う。数を減らすため、続きの数字を
+横に並べて1つの画像にし、描くときに1文字分だけを見せる。
+
+標準の数字は横線2本の切れ込みで形を作る。傾けるときは12度で、右の桁が上にずれるが、
+形は同じなので、画像は1種類で足りる。ずれは DayView.mc が足す。
 
 外周の目盛りは、時計の drawLine だと端の座標が整数に丸められ、1本ごとに角度が
 ばらつく。そこで、小数の座標のまま描いた画像にする。昼用と夜用の2種類を1周分ずつ
 作り、中が空いているので、左右それぞれ RING_BANDS 段の長方形に切り分ける。
 """
+import itertools
 import math
 import os
 import re
+from concurrent.futures import ProcessPoolExecutor
 
 from PIL import Image, ImageChops, ImageColor, ImageDraw
+
+import digit_shapes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FACE = os.path.join(HERE, "..", "day")
@@ -42,6 +48,12 @@ WEIGHTS = {
     "Regular": ((1 - 3 * 0.165) / 2, 0.235),
     "Bold": (0.105, 31 / 84),
 }
+# 数字の形。並びは common/source/DigitSettings.mc の Shape と同じにする
+SHAPES = ("Standard", *digit_shapes.SHAPES)
+CRISP = ("Pixel", "Halftone")  # 点の間が狭いので、縁をぼかす幅を1画素にとどめる
+SLANTS = {"Slanted": SKEW, "Upright": 0}  # 並びは DigitSettings.mc の Slant と同じにする
+# 1つの画像に並べる数字の数。常時表示は1分に1度しか読まないので、読み込みより数の少なさを取る
+PER_IMAGE = {"Plate": 2, "Line": 5}
 # 時のグラデーション。上、中、下の色。並びは Sun.mc の Sky と同じにする
 SKIES = {
     "Dawn": ("#5b4be0", "#ff6f7d", "#ffc65c"),
@@ -81,16 +93,19 @@ module Digits {
         BOLD
     }
 
-    // PLATEは時に使う、数字の形に穴の開いた黒い板。FILLは分、LINEは常時表示の輪郭
+    // PLATEは数字の形に穴の開いた黒い板、LINEは常時表示の輪郭
     enum Kind {
         PLATE,
-        FILL,
         LINE
     }
 
-    // 0から9の画像。起動を遅くしないよう、一覧を全部は作らず、使う組だけを返す
-    function images(size as Number, weight as Weight, kind as Kind) as Array<ResourceId> {
-        switch (size * 9 + weight * 3 + kind) {
+    // 1つの画像に並んでいる数字の数。Kindの順
+    const PER_IMAGE = [PER_IMAGE_VALUES];
+
+    // 0から9の数字を並べた画像。起動を遅くしないよう、一覧を全部は作らず、使う組だけを返す
+    function images(shape as Number, slant as Number, size as Number, weight as Weight,
+                    kind as Kind) as Array<ResourceId> {
+        switch ((((shape * 2 + slant) * 3 + size) * 3 + weight) * 2 + kind) {
 """
 
 
@@ -159,9 +174,9 @@ def digit(n, W, H, weight):
     }[n]
 
 
-def smooth(image, size):
+def smooth(image, size, crisp=False):
     """縮めて縁をなめらかにする。2画素にまたがる重みで平均し、濃さを補正する。"""
-    small = image.resize(size, Image.BILINEAR)
+    small = image.resize(size, Image.BOX if crisp else Image.BILINEAR)
     return small.point([round(255 * (i / 255) ** (1 / EDGE_GAMMA)) for i in range(256)])
 
 
@@ -177,23 +192,49 @@ def outline(mask):
     return ImageChops.subtract(mask, inner)
 
 
-def draw_digit(n, W, H, weight, line):
+def draw_digit(n, W, H, weight, line, shape="Standard", skew=SKEW):
     margin = 4
-    height = H + math.ceil(W * SKEW)
+    height = H + math.ceil(W * skew)
     size = (W + 2 * margin, height + 2 * margin)
-    image = Image.new("L", (size[0] * SS, size[1] * SS))
-    pen = ImageDraw.Draw(image)
-    for add, points in digit(n, W, H, weight):
-        pen.polygon(
-            # Pillowは端の画素まで塗るので、半画素ずらして太りを打ち消す
-            [((x + margin) * SS - 0.5, (y + (W - x) * SKEW + margin) * SS - 0.5) for x, y in points],
-            fill=255 if add else 0,
-        )
+    if shape == "Standard":
+        image = Image.new("L", (size[0] * SS, size[1] * SS))
+        pen = ImageDraw.Draw(image)
+        for add, points in digit(n, W, H, weight):
+            pen.polygon(
+                # Pillowは端の画素まで塗るので、半画素ずらして太りを打ち消す
+                [((x + margin) * SS - 0.5, (y + (W - x) * skew + margin) * SS - 0.5) for x, y in points],
+                fill=255 if add else 0,
+            )
+    else:
+        image = digit_shapes.mask(shape, n, W, H, weight, margin).transform(
+            (size[0] * SS, size[1] * SS), Image.AFFINE,
+            (1, 0, 0, skew, 1, -(W + margin) * SS * skew))
     if line:
         image = outline(image)
-    image = smooth(image, size)
+    image = smooth(image, size, shape in CRISP)
     cut = margin - PAD
     return image.crop((cut, cut, size[0] - cut, size[1] - cut))
+
+
+def draw_set(job):
+    """1組の画像を書き出し、名前を返す。"""
+    shape, slant, size, weight, kind = job
+    W, H = SIZES[size]
+    count = PER_IMAGE[kind]
+    names = []
+    for first in range(0, 10, count):
+        digits = [draw_digit(n, W, H, weight, kind == "Line", shape, SLANTS[slant])
+                  for n in range(first, first + count)]
+        width, height = digits[0].size
+        image = Image.new("L", (count * width, height))
+        for i, one in enumerate(digits):
+            image.paste(one, (i * width, 0))
+        names.append("".join(job) + str(first))
+        if kind == "Plate":
+            save_image(names[-1], ImageChops.invert(image), 0)
+        else:
+            save_image(names[-1], image, 0x9A)
+    return names
 
 
 def icon(path):
@@ -304,21 +345,12 @@ def main():
     os.makedirs(IMAGES, exist_ok=True)
     for old in os.listdir(IMAGES):
         os.remove(os.path.join(IMAGES, old))
-    names = []
-    lists = []
+    jobs = list(itertools.product(SHAPES, SLANTS, SIZES, WEIGHTS, PER_IMAGE))
+    with ProcessPoolExecutor() as pool:
+        lists = list(zip(jobs, pool.map(draw_set, jobs)))
+    names = [name for _, digits in lists for name in digits]
     sky_lists = []
     for size, (W, H) in SIZES.items():
-        for weight in WEIGHTS:
-            for kind in ("Plate", "Fill", "Line"):
-                digits = [f"{kind}{weight}{size}{n}" for n in range(10)]
-                for n, digit_name in enumerate(digits):
-                    image = draw_digit(n, W, H, weight, kind == "Line")
-                    if kind == "Plate":
-                        save_image(digit_name, ImageChops.invert(image), 0)
-                    else:
-                        save_image(digit_name, image, 0x9A if kind == "Line" else 255)
-                names += digits
-                lists.append((size, weight, kind, digits))
         skies = [f"Sky{sky_name}{size}" for sky_name in SKIES]
         for sky_image, colors in zip(skies, SKIES.values()):
             sky(colors, W, H).save(os.path.join(IMAGES, sky_image + ".png"), optimize=True)
@@ -348,12 +380,12 @@ def main():
         f.write("</drawables>\n")
 
     with open(os.path.join(FACE, "source", "Digits.mc"), "w") as f:
-        f.write(DIGITS_HEAD)
-        for i, (size, weight, kind, digits) in enumerate(lists):
-            f.write(f"            case {i}: // {size} {weight} {kind}\n                return [\n")
-            for k in range(0, 10, 5):
-                f.write("                    " + ", ".join(f"Rez.Drawables.{d}" for d in digits[k:k + 5]))
-                f.write(",\n" if k == 0 else "\n")
+        f.write(DIGITS_HEAD.replace("PER_IMAGE_VALUES", ", ".join(map(str, PER_IMAGE.values()))))
+        for i, (job, digits) in enumerate(lists):
+            f.write(f"            case {i}: // {' '.join(job)}\n                return [\n")
+            for k in range(0, len(digits), 2):
+                f.write("                    " + ", ".join(f"Rez.Drawables.{d}" for d in digits[k:k + 2]))
+                f.write(",\n" if k + 2 < len(digits) else "\n")
             f.write("                ];\n")
         f.write("        }\n        return [];\n    }\n\n"
                 "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順\n    const SKIES = [\n")

@@ -2,9 +2,11 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-// 数字の大きさと太さの設定。時計の中に、文字盤ごとに保存する。
+// 数字の形、傾き、大きさ、太さの設定。時計の中に、文字盤ごとに保存する。
 // 使う文字盤は、getSettingsViewで [new DigitSettingsMenu(), new DigitSettingsDelegate()] を返し、
-// ViewのonShowで size() と weight() を読み直す
+// ViewのonShowで size() と weight() を読み直す。
+// 形や傾きの画像がある文字盤は、AppBaseのinitializeで hasShapes や hasSlants を true にし、
+// shape() と slant() も読み直す
 module DigitSettings {
     enum Size {
         SMALL,
@@ -19,8 +21,35 @@ module DigitSettings {
         BOLD_LIGHT // 時は太字、分は細字
     }
 
+    enum Shape {
+        STANDARD,
+        CHAMFER,
+        PIXEL,
+        INLINE,
+        SHADOW,
+        HALFTONE
+    }
+
+    enum Slant {
+        SLANTED,
+        UPRIGHT
+    }
+
+    const SHAPE_KEY = "digitShape";
+    const SLANT_KEY = "digitSlant";
     const SIZE_KEY = "digitSize";
     const WEIGHT_KEY = "digitWeight";
+
+    var hasShapes as Boolean = false;
+    var hasSlants as Boolean = false;
+
+    function shape() as Number {
+        return hasShapes ? load(SHAPE_KEY, HALFTONE, STANDARD) : STANDARD;
+    }
+
+    function slant() as Number {
+        return hasSlants ? load(SLANT_KEY, UPRIGHT, SLANTED) : SLANTED;
+    }
 
     function size() as Number {
         return load(SIZE_KEY, LARGE, MEDIUM);
@@ -38,6 +67,15 @@ module DigitSettings {
         return preset;
     }
 
+    function shapeLabels() as Array<ResourceId> {
+        return [Rez.Strings.ShapeStandard, Rez.Strings.ShapeChamfer, Rez.Strings.ShapePixel,
+                Rez.Strings.ShapeInline, Rez.Strings.ShapeShadow, Rez.Strings.ShapeHalftone];
+    }
+
+    function slantLabels() as Array<ResourceId> {
+        return [Rez.Strings.SlantSlanted, Rez.Strings.SlantUpright];
+    }
+
     function sizeLabels() as Array<ResourceId> {
         return [Rez.Strings.SizeSmall, Rez.Strings.SizeMedium, Rez.Strings.SizeLarge];
     }
@@ -53,6 +91,14 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
         Menu2.initialize({:title => Rez.Strings.SettingsTitle});
+        if (DigitSettings.hasShapes) {
+            addItem(new WatchUi.MenuItem(Rez.Strings.ShapeTitle,
+                DigitSettings.shapeLabels()[DigitSettings.shape()], DigitSettings.SHAPE_KEY, null));
+        }
+        if (DigitSettings.hasSlants) {
+            addItem(new WatchUi.MenuItem(Rez.Strings.SlantTitle,
+                DigitSettings.slantLabels()[DigitSettings.slant()], DigitSettings.SLANT_KEY, null));
+        }
         addItem(new WatchUi.MenuItem(Rez.Strings.SizeTitle,
             DigitSettings.sizeLabels()[DigitSettings.size()], DigitSettings.SIZE_KEY, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.WeightTitle,
@@ -68,10 +114,22 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item as MenuItem) as Void {
         var key = item.getId() as String;
-        var isSize = key.equals(DigitSettings.SIZE_KEY);
-        var title = isSize ? Rez.Strings.SizeTitle : Rez.Strings.WeightTitle;
-        var labels = isSize ? DigitSettings.sizeLabels() : DigitSettings.weightLabels();
-        var current = isSize ? DigitSettings.size() : DigitSettings.weight();
+        var title = Rez.Strings.WeightTitle;
+        var labels = DigitSettings.weightLabels();
+        var current = DigitSettings.weight();
+        if (key.equals(DigitSettings.SHAPE_KEY)) {
+            title = Rez.Strings.ShapeTitle;
+            labels = DigitSettings.shapeLabels();
+            current = DigitSettings.shape();
+        } else if (key.equals(DigitSettings.SLANT_KEY)) {
+            title = Rez.Strings.SlantTitle;
+            labels = DigitSettings.slantLabels();
+            current = DigitSettings.slant();
+        } else if (key.equals(DigitSettings.SIZE_KEY)) {
+            title = Rez.Strings.SizeTitle;
+            labels = DigitSettings.sizeLabels();
+            current = DigitSettings.size();
+        }
         WatchUi.pushView(new DigitChoiceMenu(title, labels, current),
                          new DigitChoiceDelegate(item, labels), WatchUi.SLIDE_LEFT);
     }

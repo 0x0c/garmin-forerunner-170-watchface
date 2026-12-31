@@ -63,7 +63,7 @@ sim: sdk ## 文字盤をシミュレーターで動かす
 	@sleep 3
 	@"$(SDK)/bin/monkeydo" "$(OUT)/sim.prg" $(DEVICE)
 
-digits: ## 数字の画像を作り直す (Pillowが必要)
+digits: ## 数字の画像を作り直す (PillowとNumPyが必要)
 	@python3 "$(HERE)/tools/make_digits.py"
 
 sdk:
