@@ -26,6 +26,6 @@
     <string id="WeightRegular">中字</string>
     <string id="WeightBold">太字</string>
     <string id="WeightBoldLight">時は太字・分は細字</string>
-    <string id="SettingsTitle">数字</string>
+    <string id="SettingsTitle">設定</string>
     <string id="Selected">選択中</string>
 </strings>

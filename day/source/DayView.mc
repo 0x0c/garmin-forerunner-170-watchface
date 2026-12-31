@@ -1,5 +1,3 @@
-import Toybox.Activity;
-import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -25,10 +23,10 @@ class DayView extends WatchUi.WatchFace {
     private const SKY_LEAD = 20; // その上に足してある行数
     private const HEART_X = [63, 63, 56];
     private const STEPS_X = [328, 328, 336];
+    private const DATA_DISTANCES = [130, 140, 148]; // 画面の中央から、日付と電池の中心まで
 
     private const TICKS_PER_HOUR = 4;
     private const TICK_MIDDLE = 185; // 目盛りの中ほどの半径
-    private const DATA_INTERVAL = 900; // 心拍数と歩数を調べ直す間隔(ミリ秒)
 
     private const HOUR = 0;
     private const MINUTE = 1;
@@ -46,9 +44,7 @@ class DayView extends WatchUi.WatchFace {
     private var _size as Number = DigitSettings.MEDIUM;
     private var _weight as Number = DigitSettings.BOLD_LIGHT;
     private var _asleep as Boolean = false;
-    private var _heart as BitmapType?;
-    private var _steps as BitmapType?;
-    private var _dataFont as FontType = Graphics.FONT_XTINY;
+    private var _data as FaceData = new FaceData();
 
     // 今の分の表示に使うもの。分が変わったときに作る
     private var _minute as Number = -1; // 0時からの分
@@ -64,25 +60,13 @@ class DayView extends WatchUi.WatchFace {
     private var _sun as [Float, Float] = [-1.0, -1.0];
     private var _sunHour as Number = -1; // 日の出入りを最後に調べた時
 
-    private var _heartText as String = "";
-    private var _stepsText as String = "";
-    private var _dataTime as Number? = null; // 最後に調べた時刻
-
     function initialize() {
         WatchFace.initialize();
     }
 
-    function onLayout(dc as Dc) as Void {
-        _heart = WatchUi.loadResource(Rez.Drawables.Heart) as BitmapType;
-        _steps = WatchUi.loadResource(Rez.Drawables.Steps) as BitmapType;
-        var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 23});
-        if (font != null) {
-            _dataFont = font;
-        }
-    }
-
     // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
     function onShow() as Void {
+        _data.reload();
         var shape = DigitSettings.shape();
         var skew = DigitSettings.slant() == DigitSettings.SLANTED ? SLANT_SKEW : 0.0;
         var palette = DigitSettings.palette();
@@ -175,11 +159,13 @@ class DayView extends WatchUi.WatchFace {
         dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_dotX, _dotY, 7);
-        updateData();
         var color = _palette == DigitSettings.ORIGINAL ? Sun.SKY_COLORS[_sky]
                                                        : Digits.PALETTE_COLORS[_palette - 1];
-        drawData(dc, HEART_X[_size], _heart as BitmapType, _heartText, color);
-        drawData(dc, STEPS_X[_size], _steps as BitmapType, _stepsText, color);
+        var white = Graphics.COLOR_WHITE;
+        _data.draw(dc, DataSettings.HEART, HEART_X[_size], CENTER, color, white);
+        _data.draw(dc, DataSettings.STEPS, STEPS_X[_size], CENTER, color, white);
+        _data.drawInline(dc, DataSettings.DATE, CENTER, CENTER - DATA_DISTANCES[_size], color, white);
+        _data.drawInline(dc, DataSettings.BATTERY, CENTER, CENTER + DATA_DISTANCES[_size], color, white);
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
@@ -326,40 +312,5 @@ class DayView extends WatchUi.WatchFace {
 
     private function cellHeight() as Number {
         return HEIGHTS[_size] + Math.ceil(WIDTHS[_size] * _skew).toNumber() + 2 * PAD;
-    }
-
-    private function drawData(dc as Dc, x as Number, icon as BitmapType, text as String,
-                              color as Number) as Void {
-        dc.drawBitmap2(x - 12, 170, icon, {:tintColor => color});
-        dc.drawText(x, 207, _dataFont, text,
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-
-    // 画面の切り替え中は続けて描かれることがあるので、毎回は調べない
-    private function updateData() as Void {
-        var now = System.getTimer();
-        var last = _dataTime;
-        if (last == null || now - last >= DATA_INTERVAL || now < last) {
-            _dataTime = now;
-            _heartText = heartRate();
-            _stepsText = steps();
-        }
-    }
-
-    private function heartRate() as String {
-        var info = Activity.getActivityInfo();
-        var rate = info == null ? null : info.currentHeartRate;
-        return rate == null ? "--" : (rate as Number).toString();
-    }
-
-    private function steps() as String {
-        var steps = ActivityMonitor.getInfo().steps;
-        if (steps == null) {
-            return "--";
-        }
-        if (steps < 1000) {
-            return steps.toString();
-        }
-        return Lang.format("$1$,$2$", [steps / 1000, (steps % 1000).format("%03d")]);
     }
 }
