@@ -120,7 +120,7 @@ module Digits {
     }
 
     // 1つの大きさの、色の画像の数
-    const COLORS = 10;
+    const COLORS = 14;
 
     // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
     const OWN_COLORS = 4;
@@ -142,14 +142,19 @@ module Digits {
                 return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorSmall1, Rez.Drawables.ColorSmall2, Rez.Drawables.ColorSmall3, Rez.Drawables.ColorOceanSmall0,
                         Rez.Drawables.ColorAuroraSmall0, Rez.Drawables.ColorForestSmall0, Rez.Drawables.ColorFlameSmall0, Rez.Drawables.ColorSakuraSmall0, Rez.Drawables.ColorMonoSmall0] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.Drawables.ColorMedium0, Rez.Drawables.ColorMedium1, Rez.Drawables.ColorMedium2, Rez.Drawables.ColorMedium3, Rez.Drawables.ColorOceanMedium0,
-                        Rez.Drawables.ColorAuroraMedium0, Rez.Drawables.ColorForestMedium0, Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorBlackSmall0, Rez.Drawables.ColorWhitestoneSmall0, Rez.Drawables.ColorTealGreenSmall0, Rez.Drawables.ColorRedPinkSmall0, Rez.Drawables.ColorMedium0,
+                        Rez.Drawables.ColorMedium1, Rez.Drawables.ColorMedium2, Rez.Drawables.ColorMedium3, Rez.Drawables.ColorOceanMedium0, Rez.Drawables.ColorAuroraMedium0] as Array<ResourceId>)[i % 10];
+            case 2:
+                return ([Rez.Drawables.ColorForestMedium0, Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0, Rez.Drawables.ColorBlackMedium0,
+                        Rez.Drawables.ColorWhitestoneMedium0, Rez.Drawables.ColorTealGreenMedium0, Rez.Drawables.ColorRedPinkMedium0, Rez.Drawables.ColorLarge0, Rez.Drawables.ColorLarge1] as Array<ResourceId>)[i % 10];
+            case 3:
+                return ([Rez.Drawables.ColorLarge2, Rez.Drawables.ColorLarge3, Rez.Drawables.ColorOceanLarge0, Rez.Drawables.ColorAuroraLarge0, Rez.Drawables.ColorForestLarge0,
+                        Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0, Rez.Drawables.ColorMonoLarge0, Rez.Drawables.ColorBlackLarge0, Rez.Drawables.ColorWhitestoneLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.ColorLarge0, Rez.Drawables.ColorLarge1, Rez.Drawables.ColorLarge2, Rez.Drawables.ColorLarge3, Rez.Drawables.ColorOceanLarge0,
-                        Rez.Drawables.ColorAuroraLarge0, Rez.Drawables.ColorForestLarge0, Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0, Rez.Drawables.ColorMonoLarge0] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorTealGreenLarge0, Rez.Drawables.ColorRedPinkLarge0] as Array<ResourceId>)[i % 10];
         }
     }
 
     // 選べる配色ごとの、アイコンの色
-    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE5EC62, 0xB4D6E3, 0x66BDB0, 0xEE8A7C] as Array<Number>;
 }

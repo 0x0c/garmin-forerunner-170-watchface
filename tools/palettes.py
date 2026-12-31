@@ -3,6 +3,11 @@
 並びは common/source/DigitSettings.mc の Palette と同じにする。その先頭の標準は、
 文字盤ごとの元の色なので、ここには無い。
 値は、グラデーションの上、中、下の色と、アイコンの色。
+
+終わりの4つは、Forerunner 170の本体とバンドの色。Garminの製品写真から採った色を、黒い画面で
+読めるところまで明るくしてある。上が本体、下がバンドの裏の色。
+ティールグリーンとレッドピンクは、170 Musicだけにある。
+写真: https://res.garmin.com/en_AU/products/010-03920-{00,01,12,13}/v/cf-xl.jpg
 """
 
 PALETTES = {
@@ -12,4 +17,13 @@ PALETTES = {
     "Flame": (("#e02f2f", "#ff7a1f", "#ffe04a"), "#ff8a33"),
     "Sakura": (("#c04bd8", "#ff7fb2", "#ffe0e6"), "#ff8fbc"),
     "Mono": (("#7d8694", "#c3c9d2", "#ffffff"), "#c3c9d2"),
+    # 写真では #393939 と #f5fb76 (Black / Amp Yellow)
+    "Black": (("#858a8f", "#cdd45a", "#f7fd7c"), "#e5ec62"),
+    # 写真では #e5e8eb と #c9d3d7 (Whitestone / Cloud Blue)。バンドの色味を強めてある。
+    # 上ほど暗い前提で描く文字盤があるので、これだけ本体の色を下にする
+    "Whitestone": (("#7fb0c6", "#c2dbe5", "#f4f6f8"), "#b4d6e3"),
+    # 写真では #326868 と #ecf1bb (Teal Green / Citron)
+    "TealGreen": (("#2f9292", "#80c8a4", "#ecf1bb"), "#66bdb0"),
+    # 写真では #b96459 と #f2b84c (Red Pink / Mango)
+    "RedPink": (("#dc6a60", "#ec9257", "#f8c454"), "#ee8a7c"),
 }

@@ -829,6 +829,10 @@
     <bitmap id="SkyFlameSmall" filename="SkyFlameSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkySakuraSmall" filename="SkySakuraSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyMonoSmall" filename="SkyMonoSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyBlackSmall" filename="SkyBlackSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyWhitestoneSmall" filename="SkyWhitestoneSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyTealGreenSmall" filename="SkyTealGreenSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyRedPinkSmall" filename="SkyRedPinkSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDawnMedium" filename="SkyDawnMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDayMedium" filename="SkyDayMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDuskMedium" filename="SkyDuskMedium.png" packingFormat="default" dithering="none"/>
@@ -839,6 +843,10 @@
     <bitmap id="SkyFlameMedium" filename="SkyFlameMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkySakuraMedium" filename="SkySakuraMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyMonoMedium" filename="SkyMonoMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyBlackMedium" filename="SkyBlackMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyWhitestoneMedium" filename="SkyWhitestoneMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyTealGreenMedium" filename="SkyTealGreenMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyRedPinkMedium" filename="SkyRedPinkMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDawnLarge" filename="SkyDawnLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDayLarge" filename="SkyDayLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDuskLarge" filename="SkyDuskLarge.png" packingFormat="default" dithering="none"/>
@@ -849,6 +857,10 @@
     <bitmap id="SkyFlameLarge" filename="SkyFlameLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkySakuraLarge" filename="SkySakuraLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyMonoLarge" filename="SkyMonoLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyBlackLarge" filename="SkyBlackLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyWhitestoneLarge" filename="SkyWhitestoneLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyTealGreenLarge" filename="SkyTealGreenLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyRedPinkLarge" filename="SkyRedPinkLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft0" filename="RingDayLeft0.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft1" filename="RingDayLeft1.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft2" filename="RingDayLeft2.png" packingFormat="default" dithering="none"/>

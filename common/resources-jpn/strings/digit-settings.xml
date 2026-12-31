@@ -19,6 +19,11 @@
     <string id="PaletteFlame">フレイム</string>
     <string id="PaletteSakura">サクラ</string>
     <string id="PaletteMono">モノクロ</string>
+    <string id="PaletteBlack">ブラック</string>
+    <string id="PaletteWhitestone">ホワイトストーン</string>
+    <string id="PaletteTealGreen">ティールグリーン</string>
+    <string id="PaletteRedPink">レッドピンク</string>
+    <string id="PaletteWatch">時計の色</string>
     <string id="SizeTitle">数字の大きさ</string>
     <string id="SizeSmall">小</string>
     <string id="SizeMedium">中</string>

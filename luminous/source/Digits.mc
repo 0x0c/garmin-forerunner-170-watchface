@@ -140,8 +140,27 @@ module Digits {
             case 10:
                 return ([Rez.Drawables.GlowMono1x0, Rez.Drawables.GlowMono1x1, Rez.Drawables.GlowMono1x2, Rez.Drawables.GlowMono1x3, Rez.Drawables.GlowMono2x0,
                         Rez.Drawables.GlowMono2x1, Rez.Drawables.GlowMono2x2, Rez.Drawables.GlowMono2x3, Rez.Drawables.GlowMono3x0, Rez.Drawables.GlowMono3x1] as Array<ResourceId>)[i % 10];
+            case 11:
+                return ([Rez.Drawables.GlowMono3x2, Rez.Drawables.GlowMono3x3, Rez.Drawables.GlowBlack0x0, Rez.Drawables.GlowBlack0x1, Rez.Drawables.GlowBlack0x2,
+                        Rez.Drawables.GlowBlack0x3, Rez.Drawables.GlowBlack1x0, Rez.Drawables.GlowBlack1x1, Rez.Drawables.GlowBlack1x2, Rez.Drawables.GlowBlack1x3] as Array<ResourceId>)[i % 10];
+            case 12:
+                return ([Rez.Drawables.GlowBlack2x0, Rez.Drawables.GlowBlack2x1, Rez.Drawables.GlowBlack2x2, Rez.Drawables.GlowBlack2x3, Rez.Drawables.GlowBlack3x0,
+                        Rez.Drawables.GlowBlack3x1, Rez.Drawables.GlowBlack3x2, Rez.Drawables.GlowBlack3x3, Rez.Drawables.GlowWhitestone0x0, Rez.Drawables.GlowWhitestone0x1] as Array<ResourceId>)[i % 10];
+            case 13:
+                return ([Rez.Drawables.GlowWhitestone0x2, Rez.Drawables.GlowWhitestone0x3, Rez.Drawables.GlowWhitestone1x0, Rez.Drawables.GlowWhitestone1x1, Rez.Drawables.GlowWhitestone1x2,
+                        Rez.Drawables.GlowWhitestone1x3, Rez.Drawables.GlowWhitestone2x0, Rez.Drawables.GlowWhitestone2x1, Rez.Drawables.GlowWhitestone2x2, Rez.Drawables.GlowWhitestone2x3] as Array<ResourceId>)[i % 10];
+            case 14:
+                return ([Rez.Drawables.GlowWhitestone3x0, Rez.Drawables.GlowWhitestone3x1, Rez.Drawables.GlowWhitestone3x2, Rez.Drawables.GlowWhitestone3x3, Rez.Drawables.GlowTealGreen0x0,
+                        Rez.Drawables.GlowTealGreen0x1, Rez.Drawables.GlowTealGreen0x2, Rez.Drawables.GlowTealGreen0x3, Rez.Drawables.GlowTealGreen1x0, Rez.Drawables.GlowTealGreen1x1] as Array<ResourceId>)[i % 10];
+            case 15:
+                return ([Rez.Drawables.GlowTealGreen1x2, Rez.Drawables.GlowTealGreen1x3, Rez.Drawables.GlowTealGreen2x0, Rez.Drawables.GlowTealGreen2x1, Rez.Drawables.GlowTealGreen2x2,
+                        Rez.Drawables.GlowTealGreen2x3, Rez.Drawables.GlowTealGreen3x0, Rez.Drawables.GlowTealGreen3x1, Rez.Drawables.GlowTealGreen3x2, Rez.Drawables.GlowTealGreen3x3] as Array<ResourceId>)[i % 10];
+            case 16:
+                return ([Rez.Drawables.GlowRedPink0x0, Rez.Drawables.GlowRedPink0x1, Rez.Drawables.GlowRedPink0x2, Rez.Drawables.GlowRedPink0x3, Rez.Drawables.GlowRedPink1x0,
+                        Rez.Drawables.GlowRedPink1x1, Rez.Drawables.GlowRedPink1x2, Rez.Drawables.GlowRedPink1x3, Rez.Drawables.GlowRedPink2x0, Rez.Drawables.GlowRedPink2x1] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.GlowMono3x2, Rez.Drawables.GlowMono3x3] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.GlowRedPink2x2, Rez.Drawables.GlowRedPink2x3, Rez.Drawables.GlowRedPink3x0, Rez.Drawables.GlowRedPink3x1, Rez.Drawables.GlowRedPink3x2,
+                        Rez.Drawables.GlowRedPink3x3] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -169,7 +188,7 @@ module Digits {
     }
 
     // 選べる配色ごとの、分を示す弧の色
-    const PALETTE_LIGHTS = [0xA8F5E6, 0x8DFF9A, 0xF0F27A, 0xFFE04A, 0xFFE0E6, 0xFFFFFF] as Array<Number>;
+    const PALETTE_LIGHTS = [0xA8F5E6, 0x8DFF9A, 0xF0F27A, 0xFFE04A, 0xFFE0E6, 0xFFFFFF, 0xF7FD7C, 0xF4F6F8, 0xECF1BB, 0xF8C454] as Array<Number>;
 
     // 分を示す弧の左上。分の順
     const BEAM_AT = [
@@ -260,5 +279,5 @@ module Digits {
     }
 
     // 選べる配色ごとの、アイコンの色
-    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE5EC62, 0xB4D6E3, 0x66BDB0, 0xEE8A7C] as Array<Number>;
 }

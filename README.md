@@ -42,7 +42,7 @@ Select the face on the watch and choose the option to customize it. Each face st
 |---|---|---|
 | Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | `day` |
 | Digit slant | Slanted, Upright | `day` |
-| Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono | All |
+| Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
 | Heart rate | Shown, Hidden | All |
@@ -52,9 +52,13 @@ Select the face on the watch and choose the option to customize it. Each face st
 
 ### Color
 
-Standard is each face's own color. The other six are the same on every face. These examples also show all four values switched on. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
+Standard is each face's own color. The others are the same on every face. These examples also show all four values switched on. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
 
 ![Six faces, each in one of the six extra colors](docs/images/colors.png)
+
+The last four match the watch itself. The top and bottom of the gradient follow the body and the band of each color that Garmin sells, made bright enough to read on a black screen. Teal Green and Red Pink are only sold as the Forerunner 170 Music.
+
+![The four watch colors, each with the matching digits on four faces](docs/images/watch-colors.png)
 
 On `day`, `horizon` and `summit`, only Standard changes with the time of day. The other colors stay the same all day.
 
@@ -179,7 +183,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `make_faces.py` | Images for the other nine faces |
 | `make_data_icons.py` | Icons for heart rate, steps, weekday and battery |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
-| `palettes.py` | The six extra colors, used by every face |
+| `palettes.py` | The ten extra colors, used by every face |
 
 `make digits` does not redraw the picture at the top of this README. To change it, edit the list of screens in `tools/make_variations.py` and run the script.
 

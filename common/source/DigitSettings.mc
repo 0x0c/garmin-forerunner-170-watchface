@@ -44,7 +44,11 @@ module DigitSettings {
         FOREST,
         FLAME,
         SAKURA,
-        MONO
+        MONO,
+        BLACK, // ここから下は、Forerunner 170の本体の色
+        WHITESTONE,
+        TEAL_GREEN,
+        RED_PINK
     }
 
     const SHAPE_KEY = "digitShape";
@@ -75,7 +79,7 @@ module DigitSettings {
     }
 
     function palette() as Number {
-        return hasPalettes ? load(PALETTE_KEY, MONO, ORIGINAL) : ORIGINAL;
+        return hasPalettes ? load(PALETTE_KEY, RED_PINK, ORIGINAL) : ORIGINAL;
     }
 
     function size() as Number {
@@ -107,7 +111,8 @@ module DigitSettings {
     function paletteLabels() as Array<ResourceId> {
         return [Rez.Strings.PaletteOriginal, Rez.Strings.PaletteOcean, Rez.Strings.PaletteAurora,
                 Rez.Strings.PaletteForest, Rez.Strings.PaletteFlame, Rez.Strings.PaletteSakura,
-                Rez.Strings.PaletteMono];
+                Rez.Strings.PaletteMono, Rez.Strings.PaletteBlack, Rez.Strings.PaletteWhitestone,
+                Rez.Strings.PaletteTealGreen, Rez.Strings.PaletteRedPink];
     }
 
     function sizeLabels() as Array<ResourceId> {
@@ -187,7 +192,11 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
             labels = DigitSettings.sizeLabels();
             current = DigitSettings.size();
         }
-        WatchUi.pushView(new DigitChoiceMenu(title, labels, current),
+        var menu = new DigitChoiceMenu(title, labels, current);
+        if (key.equals(DigitSettings.PALETTE_KEY)) {
+            menu.markWatchColors(current);
+        }
+        WatchUi.pushView(menu,
                          new DigitChoiceDelegate(item, labels), WatchUi.SLIDE_LEFT);
     }
 }
@@ -202,6 +211,15 @@ class DigitChoiceMenu extends WatchUi.Menu2 {
                 labels[i], i == current ? Rez.Strings.Selected : null, i, null));
         }
         setFocus(current);
+    }
+
+    // 時計の本体に合わせた配色に、そう書き添える
+    function markWatchColors(current as Number) as Void {
+        for (var i = DigitSettings.BLACK as Number; i <= DigitSettings.RED_PINK; i++) {
+            if (i != current) {
+                (getItem(i) as MenuItem).setSubLabel(Rez.Strings.PaletteWatch);
+            }
+        }
     }
 }
 

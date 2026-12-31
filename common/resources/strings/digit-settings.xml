@@ -19,6 +19,11 @@
     <string id="PaletteFlame">Flame</string>
     <string id="PaletteSakura">Sakura</string>
     <string id="PaletteMono">Mono</string>
+    <string id="PaletteBlack">Black</string>
+    <string id="PaletteWhitestone">Whitestone</string>
+    <string id="PaletteTealGreen">Teal Green</string>
+    <string id="PaletteRedPink">Red Pink</string>
+    <string id="PaletteWatch">Watch color</string>
     <string id="SizeTitle">Digit size</string>
     <string id="SizeSmall">Small</string>
     <string id="SizeMedium">Medium</string>

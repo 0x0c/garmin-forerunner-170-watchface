@@ -277,6 +277,10 @@
     <bitmap id="ColorFlameSmall0" filename="ColorFlameSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorSakuraSmall0" filename="ColorSakuraSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMonoSmall0" filename="ColorMonoSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorBlackSmall0" filename="ColorBlackSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorWhitestoneSmall0" filename="ColorWhitestoneSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorTealGreenSmall0" filename="ColorTealGreenSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorRedPinkSmall0" filename="ColorRedPinkSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorOceanMedium0" filename="ColorOceanMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorAuroraMedium0" filename="ColorAuroraMedium0.png" packingFormat="default" dithering="none"/>
@@ -284,6 +288,10 @@
     <bitmap id="ColorFlameMedium0" filename="ColorFlameMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorSakuraMedium0" filename="ColorSakuraMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMonoMedium0" filename="ColorMonoMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorBlackMedium0" filename="ColorBlackMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorWhitestoneMedium0" filename="ColorWhitestoneMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorTealGreenMedium0" filename="ColorTealGreenMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorRedPinkMedium0" filename="ColorRedPinkMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorOceanLarge0" filename="ColorOceanLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorAuroraLarge0" filename="ColorAuroraLarge0.png" packingFormat="default" dithering="none"/>
@@ -291,6 +299,10 @@
     <bitmap id="ColorFlameLarge0" filename="ColorFlameLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorSakuraLarge0" filename="ColorSakuraLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMonoLarge0" filename="ColorMonoLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorBlackLarge0" filename="ColorBlackLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorWhitestoneLarge0" filename="ColorWhitestoneLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorTealGreenLarge0" filename="ColorTealGreenLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorRedPinkLarge0" filename="ColorRedPinkLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="Top0Small" filename="Top0Small.png" packingFormat="png"/>
     <bitmap id="Top1Small" filename="Top1Small.png" packingFormat="png"/>
     <bitmap id="Top2Small" filename="Top2Small.png" packingFormat="png"/>

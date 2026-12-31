@@ -120,7 +120,7 @@ module Digits {
     }
 
     // 1つの大きさの、色の画像の数
-    const COLORS = 7;
+    const COLORS = 11;
 
     // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
     const OWN_COLORS = 1;
@@ -140,12 +140,15 @@ module Digits {
         switch (i / 10) {
             case 0:
                 return ([Rez.Drawables.ColorSmall0, Rez.Drawables.ColorOceanSmall0, Rez.Drawables.ColorAuroraSmall0, Rez.Drawables.ColorForestSmall0, Rez.Drawables.ColorFlameSmall0,
-                        Rez.Drawables.ColorSakuraSmall0, Rez.Drawables.ColorMonoSmall0, Rez.Drawables.ColorMedium0, Rez.Drawables.ColorOceanMedium0, Rez.Drawables.ColorAuroraMedium0] as Array<ResourceId>)[i % 10];
+                        Rez.Drawables.ColorSakuraSmall0, Rez.Drawables.ColorMonoSmall0, Rez.Drawables.ColorBlackSmall0, Rez.Drawables.ColorWhitestoneSmall0, Rez.Drawables.ColorTealGreenSmall0] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.Drawables.ColorForestMedium0, Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0, Rez.Drawables.ColorLarge0,
-                        Rez.Drawables.ColorOceanLarge0, Rez.Drawables.ColorAuroraLarge0, Rez.Drawables.ColorForestLarge0, Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorRedPinkSmall0, Rez.Drawables.ColorMedium0, Rez.Drawables.ColorOceanMedium0, Rez.Drawables.ColorAuroraMedium0, Rez.Drawables.ColorForestMedium0,
+                        Rez.Drawables.ColorFlameMedium0, Rez.Drawables.ColorSakuraMedium0, Rez.Drawables.ColorMonoMedium0, Rez.Drawables.ColorBlackMedium0, Rez.Drawables.ColorWhitestoneMedium0] as Array<ResourceId>)[i % 10];
+            case 2:
+                return ([Rez.Drawables.ColorTealGreenMedium0, Rez.Drawables.ColorRedPinkMedium0, Rez.Drawables.ColorLarge0, Rez.Drawables.ColorOceanLarge0, Rez.Drawables.ColorAuroraLarge0,
+                        Rez.Drawables.ColorForestLarge0, Rez.Drawables.ColorFlameLarge0, Rez.Drawables.ColorSakuraLarge0, Rez.Drawables.ColorMonoLarge0, Rez.Drawables.ColorBlackLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.ColorMonoLarge0] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.ColorWhitestoneLarge0, Rez.Drawables.ColorTealGreenLarge0, Rez.Drawables.ColorRedPinkLarge0] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -362,12 +365,84 @@ module Digits {
             case 40:
                 return ([Rez.Drawables.WaveMono40, Rez.Drawables.WaveMono41, Rez.Drawables.WaveMono42, Rez.Drawables.WaveMono43, Rez.Drawables.WaveMono44,
                         Rez.Drawables.WaveMono45, Rez.Drawables.WaveMono46, Rez.Drawables.WaveMono47, Rez.Drawables.WaveMono48, Rez.Drawables.WaveMono49] as Array<ResourceId>)[i % 10];
-            default:
+            case 41:
                 return ([Rez.Drawables.WaveMono50, Rez.Drawables.WaveMono51, Rez.Drawables.WaveMono52, Rez.Drawables.WaveMono53, Rez.Drawables.WaveMono54,
                         Rez.Drawables.WaveMono55, Rez.Drawables.WaveMono56, Rez.Drawables.WaveMono57, Rez.Drawables.WaveMono58, Rez.Drawables.WaveMono59] as Array<ResourceId>)[i % 10];
+            case 42:
+                return ([Rez.Drawables.WaveBlack0, Rez.Drawables.WaveBlack1, Rez.Drawables.WaveBlack2, Rez.Drawables.WaveBlack3, Rez.Drawables.WaveBlack4,
+                        Rez.Drawables.WaveBlack5, Rez.Drawables.WaveBlack6, Rez.Drawables.WaveBlack7, Rez.Drawables.WaveBlack8, Rez.Drawables.WaveBlack9] as Array<ResourceId>)[i % 10];
+            case 43:
+                return ([Rez.Drawables.WaveBlack10, Rez.Drawables.WaveBlack11, Rez.Drawables.WaveBlack12, Rez.Drawables.WaveBlack13, Rez.Drawables.WaveBlack14,
+                        Rez.Drawables.WaveBlack15, Rez.Drawables.WaveBlack16, Rez.Drawables.WaveBlack17, Rez.Drawables.WaveBlack18, Rez.Drawables.WaveBlack19] as Array<ResourceId>)[i % 10];
+            case 44:
+                return ([Rez.Drawables.WaveBlack20, Rez.Drawables.WaveBlack21, Rez.Drawables.WaveBlack22, Rez.Drawables.WaveBlack23, Rez.Drawables.WaveBlack24,
+                        Rez.Drawables.WaveBlack25, Rez.Drawables.WaveBlack26, Rez.Drawables.WaveBlack27, Rez.Drawables.WaveBlack28, Rez.Drawables.WaveBlack29] as Array<ResourceId>)[i % 10];
+            case 45:
+                return ([Rez.Drawables.WaveBlack30, Rez.Drawables.WaveBlack31, Rez.Drawables.WaveBlack32, Rez.Drawables.WaveBlack33, Rez.Drawables.WaveBlack34,
+                        Rez.Drawables.WaveBlack35, Rez.Drawables.WaveBlack36, Rez.Drawables.WaveBlack37, Rez.Drawables.WaveBlack38, Rez.Drawables.WaveBlack39] as Array<ResourceId>)[i % 10];
+            case 46:
+                return ([Rez.Drawables.WaveBlack40, Rez.Drawables.WaveBlack41, Rez.Drawables.WaveBlack42, Rez.Drawables.WaveBlack43, Rez.Drawables.WaveBlack44,
+                        Rez.Drawables.WaveBlack45, Rez.Drawables.WaveBlack46, Rez.Drawables.WaveBlack47, Rez.Drawables.WaveBlack48, Rez.Drawables.WaveBlack49] as Array<ResourceId>)[i % 10];
+            case 47:
+                return ([Rez.Drawables.WaveBlack50, Rez.Drawables.WaveBlack51, Rez.Drawables.WaveBlack52, Rez.Drawables.WaveBlack53, Rez.Drawables.WaveBlack54,
+                        Rez.Drawables.WaveBlack55, Rez.Drawables.WaveBlack56, Rez.Drawables.WaveBlack57, Rez.Drawables.WaveBlack58, Rez.Drawables.WaveBlack59] as Array<ResourceId>)[i % 10];
+            case 48:
+                return ([Rez.Drawables.WaveWhitestone0, Rez.Drawables.WaveWhitestone1, Rez.Drawables.WaveWhitestone2, Rez.Drawables.WaveWhitestone3, Rez.Drawables.WaveWhitestone4,
+                        Rez.Drawables.WaveWhitestone5, Rez.Drawables.WaveWhitestone6, Rez.Drawables.WaveWhitestone7, Rez.Drawables.WaveWhitestone8, Rez.Drawables.WaveWhitestone9] as Array<ResourceId>)[i % 10];
+            case 49:
+                return ([Rez.Drawables.WaveWhitestone10, Rez.Drawables.WaveWhitestone11, Rez.Drawables.WaveWhitestone12, Rez.Drawables.WaveWhitestone13, Rez.Drawables.WaveWhitestone14,
+                        Rez.Drawables.WaveWhitestone15, Rez.Drawables.WaveWhitestone16, Rez.Drawables.WaveWhitestone17, Rez.Drawables.WaveWhitestone18, Rez.Drawables.WaveWhitestone19] as Array<ResourceId>)[i % 10];
+            case 50:
+                return ([Rez.Drawables.WaveWhitestone20, Rez.Drawables.WaveWhitestone21, Rez.Drawables.WaveWhitestone22, Rez.Drawables.WaveWhitestone23, Rez.Drawables.WaveWhitestone24,
+                        Rez.Drawables.WaveWhitestone25, Rez.Drawables.WaveWhitestone26, Rez.Drawables.WaveWhitestone27, Rez.Drawables.WaveWhitestone28, Rez.Drawables.WaveWhitestone29] as Array<ResourceId>)[i % 10];
+            case 51:
+                return ([Rez.Drawables.WaveWhitestone30, Rez.Drawables.WaveWhitestone31, Rez.Drawables.WaveWhitestone32, Rez.Drawables.WaveWhitestone33, Rez.Drawables.WaveWhitestone34,
+                        Rez.Drawables.WaveWhitestone35, Rez.Drawables.WaveWhitestone36, Rez.Drawables.WaveWhitestone37, Rez.Drawables.WaveWhitestone38, Rez.Drawables.WaveWhitestone39] as Array<ResourceId>)[i % 10];
+            case 52:
+                return ([Rez.Drawables.WaveWhitestone40, Rez.Drawables.WaveWhitestone41, Rez.Drawables.WaveWhitestone42, Rez.Drawables.WaveWhitestone43, Rez.Drawables.WaveWhitestone44,
+                        Rez.Drawables.WaveWhitestone45, Rez.Drawables.WaveWhitestone46, Rez.Drawables.WaveWhitestone47, Rez.Drawables.WaveWhitestone48, Rez.Drawables.WaveWhitestone49] as Array<ResourceId>)[i % 10];
+            case 53:
+                return ([Rez.Drawables.WaveWhitestone50, Rez.Drawables.WaveWhitestone51, Rez.Drawables.WaveWhitestone52, Rez.Drawables.WaveWhitestone53, Rez.Drawables.WaveWhitestone54,
+                        Rez.Drawables.WaveWhitestone55, Rez.Drawables.WaveWhitestone56, Rez.Drawables.WaveWhitestone57, Rez.Drawables.WaveWhitestone58, Rez.Drawables.WaveWhitestone59] as Array<ResourceId>)[i % 10];
+            case 54:
+                return ([Rez.Drawables.WaveTealGreen0, Rez.Drawables.WaveTealGreen1, Rez.Drawables.WaveTealGreen2, Rez.Drawables.WaveTealGreen3, Rez.Drawables.WaveTealGreen4,
+                        Rez.Drawables.WaveTealGreen5, Rez.Drawables.WaveTealGreen6, Rez.Drawables.WaveTealGreen7, Rez.Drawables.WaveTealGreen8, Rez.Drawables.WaveTealGreen9] as Array<ResourceId>)[i % 10];
+            case 55:
+                return ([Rez.Drawables.WaveTealGreen10, Rez.Drawables.WaveTealGreen11, Rez.Drawables.WaveTealGreen12, Rez.Drawables.WaveTealGreen13, Rez.Drawables.WaveTealGreen14,
+                        Rez.Drawables.WaveTealGreen15, Rez.Drawables.WaveTealGreen16, Rez.Drawables.WaveTealGreen17, Rez.Drawables.WaveTealGreen18, Rez.Drawables.WaveTealGreen19] as Array<ResourceId>)[i % 10];
+            case 56:
+                return ([Rez.Drawables.WaveTealGreen20, Rez.Drawables.WaveTealGreen21, Rez.Drawables.WaveTealGreen22, Rez.Drawables.WaveTealGreen23, Rez.Drawables.WaveTealGreen24,
+                        Rez.Drawables.WaveTealGreen25, Rez.Drawables.WaveTealGreen26, Rez.Drawables.WaveTealGreen27, Rez.Drawables.WaveTealGreen28, Rez.Drawables.WaveTealGreen29] as Array<ResourceId>)[i % 10];
+            case 57:
+                return ([Rez.Drawables.WaveTealGreen30, Rez.Drawables.WaveTealGreen31, Rez.Drawables.WaveTealGreen32, Rez.Drawables.WaveTealGreen33, Rez.Drawables.WaveTealGreen34,
+                        Rez.Drawables.WaveTealGreen35, Rez.Drawables.WaveTealGreen36, Rez.Drawables.WaveTealGreen37, Rez.Drawables.WaveTealGreen38, Rez.Drawables.WaveTealGreen39] as Array<ResourceId>)[i % 10];
+            case 58:
+                return ([Rez.Drawables.WaveTealGreen40, Rez.Drawables.WaveTealGreen41, Rez.Drawables.WaveTealGreen42, Rez.Drawables.WaveTealGreen43, Rez.Drawables.WaveTealGreen44,
+                        Rez.Drawables.WaveTealGreen45, Rez.Drawables.WaveTealGreen46, Rez.Drawables.WaveTealGreen47, Rez.Drawables.WaveTealGreen48, Rez.Drawables.WaveTealGreen49] as Array<ResourceId>)[i % 10];
+            case 59:
+                return ([Rez.Drawables.WaveTealGreen50, Rez.Drawables.WaveTealGreen51, Rez.Drawables.WaveTealGreen52, Rez.Drawables.WaveTealGreen53, Rez.Drawables.WaveTealGreen54,
+                        Rez.Drawables.WaveTealGreen55, Rez.Drawables.WaveTealGreen56, Rez.Drawables.WaveTealGreen57, Rez.Drawables.WaveTealGreen58, Rez.Drawables.WaveTealGreen59] as Array<ResourceId>)[i % 10];
+            case 60:
+                return ([Rez.Drawables.WaveRedPink0, Rez.Drawables.WaveRedPink1, Rez.Drawables.WaveRedPink2, Rez.Drawables.WaveRedPink3, Rez.Drawables.WaveRedPink4,
+                        Rez.Drawables.WaveRedPink5, Rez.Drawables.WaveRedPink6, Rez.Drawables.WaveRedPink7, Rez.Drawables.WaveRedPink8, Rez.Drawables.WaveRedPink9] as Array<ResourceId>)[i % 10];
+            case 61:
+                return ([Rez.Drawables.WaveRedPink10, Rez.Drawables.WaveRedPink11, Rez.Drawables.WaveRedPink12, Rez.Drawables.WaveRedPink13, Rez.Drawables.WaveRedPink14,
+                        Rez.Drawables.WaveRedPink15, Rez.Drawables.WaveRedPink16, Rez.Drawables.WaveRedPink17, Rez.Drawables.WaveRedPink18, Rez.Drawables.WaveRedPink19] as Array<ResourceId>)[i % 10];
+            case 62:
+                return ([Rez.Drawables.WaveRedPink20, Rez.Drawables.WaveRedPink21, Rez.Drawables.WaveRedPink22, Rez.Drawables.WaveRedPink23, Rez.Drawables.WaveRedPink24,
+                        Rez.Drawables.WaveRedPink25, Rez.Drawables.WaveRedPink26, Rez.Drawables.WaveRedPink27, Rez.Drawables.WaveRedPink28, Rez.Drawables.WaveRedPink29] as Array<ResourceId>)[i % 10];
+            case 63:
+                return ([Rez.Drawables.WaveRedPink30, Rez.Drawables.WaveRedPink31, Rez.Drawables.WaveRedPink32, Rez.Drawables.WaveRedPink33, Rez.Drawables.WaveRedPink34,
+                        Rez.Drawables.WaveRedPink35, Rez.Drawables.WaveRedPink36, Rez.Drawables.WaveRedPink37, Rez.Drawables.WaveRedPink38, Rez.Drawables.WaveRedPink39] as Array<ResourceId>)[i % 10];
+            case 64:
+                return ([Rez.Drawables.WaveRedPink40, Rez.Drawables.WaveRedPink41, Rez.Drawables.WaveRedPink42, Rez.Drawables.WaveRedPink43, Rez.Drawables.WaveRedPink44,
+                        Rez.Drawables.WaveRedPink45, Rez.Drawables.WaveRedPink46, Rez.Drawables.WaveRedPink47, Rez.Drawables.WaveRedPink48, Rez.Drawables.WaveRedPink49] as Array<ResourceId>)[i % 10];
+            default:
+                return ([Rez.Drawables.WaveRedPink50, Rez.Drawables.WaveRedPink51, Rez.Drawables.WaveRedPink52, Rez.Drawables.WaveRedPink53, Rez.Drawables.WaveRedPink54,
+                        Rez.Drawables.WaveRedPink55, Rez.Drawables.WaveRedPink56, Rez.Drawables.WaveRedPink57, Rez.Drawables.WaveRedPink58, Rez.Drawables.WaveRedPink59] as Array<ResourceId>)[i % 10];
         }
     }
 
     // 選べる配色ごとの、アイコンの色
-    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2] as Array<Number>;
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE5EC62, 0xB4D6E3, 0x66BDB0, 0xEE8A7C] as Array<Number>;
 }
