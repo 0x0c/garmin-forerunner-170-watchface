@@ -5,6 +5,7 @@ import Toybox.WatchUi;
 class DayApp extends Application.AppBase {
 
     function initialize() {
+        Timing.start();
         AppBase.initialize();
     }
 

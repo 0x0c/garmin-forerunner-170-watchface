@@ -40,10 +40,10 @@
     <bitmap id="MinuteLineSmall7" filename="MinuteLineSmall7.png" packingFormat="png"/>
     <bitmap id="MinuteLineSmall8" filename="MinuteLineSmall8.png" packingFormat="png"/>
     <bitmap id="MinuteLineSmall9" filename="MinuteLineSmall9.png" packingFormat="png"/>
-    <bitmap id="SkyDawnSmall" filename="SkyDawnSmall.png" packingFormat="png"/>
-    <bitmap id="SkyDaySmall" filename="SkyDaySmall.png" packingFormat="png"/>
-    <bitmap id="SkyDuskSmall" filename="SkyDuskSmall.png" packingFormat="png"/>
-    <bitmap id="SkyNightSmall" filename="SkyNightSmall.png" packingFormat="png"/>
+    <bitmap id="SkyDawnSmall" filename="SkyDawnSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDaySmall" filename="SkyDaySmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDuskSmall" filename="SkyDuskSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyNightSmall" filename="SkyNightSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="HourPlateMedium0" filename="HourPlateMedium0.png" packingFormat="png"/>
     <bitmap id="HourPlateMedium1" filename="HourPlateMedium1.png" packingFormat="png"/>
     <bitmap id="HourPlateMedium2" filename="HourPlateMedium2.png" packingFormat="png"/>
@@ -84,10 +84,10 @@
     <bitmap id="MinuteLineMedium7" filename="MinuteLineMedium7.png" packingFormat="png"/>
     <bitmap id="MinuteLineMedium8" filename="MinuteLineMedium8.png" packingFormat="png"/>
     <bitmap id="MinuteLineMedium9" filename="MinuteLineMedium9.png" packingFormat="png"/>
-    <bitmap id="SkyDawnMedium" filename="SkyDawnMedium.png" packingFormat="png"/>
-    <bitmap id="SkyDayMedium" filename="SkyDayMedium.png" packingFormat="png"/>
-    <bitmap id="SkyDuskMedium" filename="SkyDuskMedium.png" packingFormat="png"/>
-    <bitmap id="SkyNightMedium" filename="SkyNightMedium.png" packingFormat="png"/>
+    <bitmap id="SkyDawnMedium" filename="SkyDawnMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDayMedium" filename="SkyDayMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDuskMedium" filename="SkyDuskMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyNightMedium" filename="SkyNightMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="HourPlateLarge0" filename="HourPlateLarge0.png" packingFormat="png"/>
     <bitmap id="HourPlateLarge1" filename="HourPlateLarge1.png" packingFormat="png"/>
     <bitmap id="HourPlateLarge2" filename="HourPlateLarge2.png" packingFormat="png"/>
@@ -128,10 +128,30 @@
     <bitmap id="MinuteLineLarge7" filename="MinuteLineLarge7.png" packingFormat="png"/>
     <bitmap id="MinuteLineLarge8" filename="MinuteLineLarge8.png" packingFormat="png"/>
     <bitmap id="MinuteLineLarge9" filename="MinuteLineLarge9.png" packingFormat="png"/>
-    <bitmap id="SkyDawnLarge" filename="SkyDawnLarge.png" packingFormat="png"/>
-    <bitmap id="SkyDayLarge" filename="SkyDayLarge.png" packingFormat="png"/>
-    <bitmap id="SkyDuskLarge" filename="SkyDuskLarge.png" packingFormat="png"/>
-    <bitmap id="SkyNightLarge" filename="SkyNightLarge.png" packingFormat="png"/>
+    <bitmap id="SkyDawnLarge" filename="SkyDawnLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDayLarge" filename="SkyDayLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyDuskLarge" filename="SkyDuskLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkyNightLarge" filename="SkyNightLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayLeft0" filename="RingDayLeft0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayLeft1" filename="RingDayLeft1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayLeft2" filename="RingDayLeft2.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayLeft3" filename="RingDayLeft3.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayLeft4" filename="RingDayLeft4.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayRight0" filename="RingDayRight0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayRight1" filename="RingDayRight1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayRight2" filename="RingDayRight2.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayRight3" filename="RingDayRight3.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingDayRight4" filename="RingDayRight4.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightLeft0" filename="RingNightLeft0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightLeft1" filename="RingNightLeft1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightLeft2" filename="RingNightLeft2.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightLeft3" filename="RingNightLeft3.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightLeft4" filename="RingNightLeft4.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightRight0" filename="RingNightRight0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightRight1" filename="RingNightRight1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightRight2" filename="RingNightRight2.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightRight3" filename="RingNightRight3.png" packingFormat="default" dithering="none"/>
+    <bitmap id="RingNightRight4" filename="RingNightRight4.png" packingFormat="default" dithering="none"/>
     <bitmap id="Heart" filename="Heart.png" packingFormat="png"/>
     <bitmap id="Steps" filename="Steps.png" packingFormat="png"/>
 </drawables>

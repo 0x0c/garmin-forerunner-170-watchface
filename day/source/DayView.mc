@@ -7,7 +7,7 @@ import Toybox.System;
 import Toybox.WatchUi;
 
 // 画面の復帰と、ほかの画面からの戻りを待たせないように、onUpdateでは画像を置くだけにする。
-// 重い仕事は外周の目盛りだけで、一度描いたら日の出入りが変わるまで使い回す。
+// 時計は線の端を整数の座標に丸めるので、斜めの線が要る目盛りも画像で持つ。
 class DayView extends WatchUi.WatchFace {
 
     private const CENTER = 195;
@@ -23,8 +23,9 @@ class DayView extends WatchUi.WatchFace {
     private const HEART_X = [63, 63, 56];
     private const STEPS_X = [328, 328, 336];
 
-    private const TICKS = 96; // 15分ごと
-    private const TICK_OUTER = 191;
+    private const TICKS_PER_HOUR = 4;
+    private const TICK_MIDDLE = 185; // 目盛りの中ほどの半径
+    private const DATA_INTERVAL = 900; // 心拍数と歩数を調べ直す間隔(ミリ秒)
 
     private const HOUR = 0;
     private const MINUTE = 1;
@@ -44,10 +45,14 @@ class DayView extends WatchUi.WatchFace {
     private var _dotX as Number = 0;
     private var _dotY as Number = 0;
 
-    // 外周の目盛りの画像と、それを描いたときの日の出入り。画像を作れなければnullで、毎回描く
-    private var _ring as BufferedBitmapReference?;
+    // 外周の目盛り。[画像, x, y, 見せる範囲の上端, その高さ] の並び。全体を見せるなら高さは0
+    private var _ring as Array<[BitmapType, Number, Number, Number, Number]> = [];
     private var _sun as [Float, Float] = [-1.0, -1.0];
     private var _sunHour as Number = -1; // 日の出入りを最後に調べた時
+
+    private var _heartText as String = "";
+    private var _stepsText as String = "";
+    private var _dataTime as Number? = null; // 最後に調べた時刻
 
     function initialize() {
         WatchFace.initialize();
@@ -56,11 +61,6 @@ class DayView extends WatchUi.WatchFace {
     function onLayout(dc as Dc) as Void {
         _heart = WatchUi.loadResource(Rez.Drawables.Heart) as BitmapType;
         _steps = WatchUi.loadResource(Rez.Drawables.Steps) as BitmapType;
-        try {
-            _ring = Graphics.createBufferedBitmap({:width => 2 * CENTER, :height => 2 * CENTER});
-        } catch (e) {
-            _ring = null;
-        }
         var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 23});
         if (font != null) {
             _dataFont = font;
@@ -89,6 +89,7 @@ class DayView extends WatchUi.WatchFace {
 
     function onUpdate(dc as Dc) as Void {
         var clock = System.getClockTime();
+        Timing.begin();
         if (_asleep) {
             drawAsleep(dc, clock);
         }
@@ -96,6 +97,7 @@ class DayView extends WatchUi.WatchFace {
         prepare(clock);
         if (!_asleep) {
             drawAwake(dc);
+            Timing.end(dc);
         }
     }
 
@@ -111,10 +113,7 @@ class DayView extends WatchUi.WatchFace {
             var sun = Sun.times();
             if (sun[0] != _sun[0] || sun[1] != _sun[1]) {
                 _sun = sun;
-                var ring = _ring;
-                if (ring != null) {
-                    drawRing((ring.get() as BufferedBitmap).getDc());
-                }
+                loadRing();
             }
         }
         var now = minute / 60.0;
@@ -133,12 +132,9 @@ class DayView extends WatchUi.WatchFace {
     }
 
     private function drawAwake(dc as Dc) as Void {
-        var ring = _ring;
-        if (ring != null) {
-            dc.drawBitmap(0, 0, ring);
-        } else {
-            drawRing(dc);
-        }
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.clear();
+        drawRing(dc);
 
         // グラデーションを置き、数字の形に穴の開いた黒い板を重ねる
         var width = WIDTHS[_size] + 2 * PAD;
@@ -156,9 +152,10 @@ class DayView extends WatchUi.WatchFace {
         dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_dotX, _dotY, 7);
+        updateData();
         var color = Sun.SKY_COLORS[_sky];
-        drawData(dc, HEART_X[_size], _heart as BitmapType, heartRate(), color);
-        drawData(dc, STEPS_X[_size], _steps as BitmapType, steps(), color);
+        drawData(dc, HEART_X[_size], _heart as BitmapType, _heartText, color);
+        drawData(dc, STEPS_X[_size], _steps as BitmapType, _stepsText, color);
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
@@ -172,27 +169,52 @@ class DayView extends WatchUi.WatchFace {
         drawPair(dc, MINUTE, loadPair(MINUTE, true, clock.min), dx, dy);
     }
 
-    // 一日を1周で表す。正午が真上で、昼は長く明るい目盛り
-    private function drawRing(dc as Dc) as Void {
-        var day = [0xFF9F4A, 0xFFE08A, 0xFF6A5A];
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
-        dc.setAntiAlias(true);
-        dc.setPenWidth(3);
-        for (var i = 0; i < TICKS; i++) {
-            var hour = i * 24.0 / TICKS;
-            var length = 7;
-            var color = 0x4D55A8;
-            if (hour >= _sun[0] && hour < _sun[1]) {
-                length = 13;
-                color = Sun.mix(day, (hour - _sun[0]) / (_sun[1] - _sun[0]));
+    // 一日を1周で表す。正午が真上で、昼は長く明るい目盛り。
+    // 左右それぞれ、日の出(日の入り)の高さより上を昼の画像、下を夜の画像にする
+    private function loadRing() as Void {
+        // 昼の最初の目盛りと最後の目盛りの、半目盛り外側で分ける
+        var first = Math.ceil(_sun[0] * TICKS_PER_HOUR) - 0.5;
+        var last = Math.ceil(_sun[1] * TICKS_PER_HOUR) - 0.5;
+        var borders = [borderY((first / TICKS_PER_HOUR).toFloat()),
+                       borderY((last / TICKS_PER_HOUR).toFloat())];
+        _ring = [];
+        for (var side = 0; side < 2; side++) {
+            var border = borders[side];
+            for (var i = 0; i < Digits.RING_BANDS.size(); i++) {
+                var band = Digits.RING_BANDS[i];
+                var top = band[0];
+                var bottom = top + band[1];
+                var x = band[2 + side];
+                var split = top < border && border < bottom;
+                if (top < border) {
+                    _ring.add([ringImage(side, 0, i), x, top, top, split ? border - top : 0]);
+                }
+                if (border < bottom) {
+                    _ring.add([ringImage(side, 1, i), x, top, split ? border : top,
+                               split ? bottom - border : 0]);
+                }
             }
-            var angle = angleOf(hour);
-            var x = Math.sin(angle);
-            var y = -Math.cos(angle);
-            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-            dc.drawLine(CENTER + x * TICK_OUTER, CENTER + y * TICK_OUTER,
-                        CENTER + x * (TICK_OUTER - length), CENTER + y * (TICK_OUTER - length));
+        }
+    }
+
+    private function ringImage(side as Number, night as Number, band as Number) as BitmapType {
+        return WatchUi.loadResource(Digits.RINGS[side * 2 + night][band]) as BitmapType;
+    }
+
+    private function borderY(hour as Float) as Number {
+        return Math.round(CENTER - Math.cos(angleOf(hour)) * TICK_MIDDLE).toNumber();
+    }
+
+    private function drawRing(dc as Dc) as Void {
+        for (var i = 0; i < _ring.size(); i++) {
+            var part = _ring[i];
+            if (part[4] > 0) {
+                dc.setClip(0, part[3], 2 * CENTER, part[4]);
+                dc.drawBitmap(part[1], part[2], part[0]);
+                dc.clearClip();
+            } else {
+                dc.drawBitmap(part[1], part[2], part[0]);
+            }
         }
     }
 
@@ -243,6 +265,17 @@ class DayView extends WatchUi.WatchFace {
         dc.drawBitmap2(x - 12, 170, icon, {:tintColor => color});
         dc.drawText(x, 207, _dataFont, text,
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // 画面の切り替え中は続けて描かれることがあるので、毎回は調べない
+    private function updateData() as Void {
+        var now = System.getTimer();
+        var last = _dataTime;
+        if (last == null || now - last >= DATA_INTERVAL || now < last) {
+            _dataTime = now;
+            _heartText = heartRate();
+            _stepsText = steps();
+        }
     }
 
     private function heartRate() as String {

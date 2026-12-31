@@ -32,6 +32,7 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 #
 # make watch KEY=鍵の場所             ビルドして、USBでつないだ時計へ転送する
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
+# make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 #
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
@@ -41,13 +42,15 @@ DEVICE  ?= fr170
 KEY     ?= $(HERE)/developer_key
 SDK     ?= $(shell cat "$$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg" 2>/dev/null)
 DRY_RUN ?=
+TIMING  ?=
 
 OUT  := $(HERE)/bin
 PRG  := $(OUT)/watchface-$(FACE).prg
 COPY := $(OUT)/watch-copy
+JUNGLE := $(HERE)/$(FACE)/$(if $(filter-out 0,$(TIMING)),timing,monkey).jungle
 
 build: sdk ## 文字盤をビルドする
-	@"$(SDK)/bin/monkeyc" -f "$(HERE)/$(FACE)/monkey.jungle" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w
+	@"$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w
 
 watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送する
 	@id=$$(sed -n 's/.*<iq:application.* id="\([^"]*\)".*/\1/p' "$(HERE)/$(FACE)/manifest.xml"); \
@@ -55,7 +58,7 @@ watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送す�
 	"$(COPY)" $(if $(filter-out 0,$(DRY_RUN)),--dry-run) "$(PRG)" "$$id" "$$name" "ウォッチフェイスの一覧で選んでください。"
 
 sim: sdk ## 文字盤をシミュレーターで動かす
-	@"$(SDK)/bin/monkeyc" -f "$(HERE)/$(FACE)/monkey.jungle" -o "$(OUT)/sim.prg" -y "$(KEY)" -d $(DEVICE) -w
+	@"$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(OUT)/sim.prg" -y "$(KEY)" -d $(DEVICE) -w
 	@open "$(SDK)/bin/ConnectIQ.app"
 	@sleep 3
 	@"$(SDK)/bin/monkeydo" "$(OUT)/sim.prg" $(DEVICE)

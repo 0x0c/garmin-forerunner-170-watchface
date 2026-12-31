@@ -72,4 +72,21 @@ module Digits {
         [Rez.Drawables.SkyDawnMedium, Rez.Drawables.SkyDayMedium, Rez.Drawables.SkyDuskMedium, Rez.Drawables.SkyNightMedium],
         [Rez.Drawables.SkyDawnLarge, Rez.Drawables.SkyDayLarge, Rez.Drawables.SkyDuskLarge, Rez.Drawables.SkyNightLarge],
     ] as Array<Array<ResourceId>>;
+
+    // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる
+    const RINGS = [
+        [Rez.Drawables.RingDayLeft0, Rez.Drawables.RingDayLeft1, Rez.Drawables.RingDayLeft2, Rez.Drawables.RingDayLeft3, Rez.Drawables.RingDayLeft4],
+        [Rez.Drawables.RingNightLeft0, Rez.Drawables.RingNightLeft1, Rez.Drawables.RingNightLeft2, Rez.Drawables.RingNightLeft3, Rez.Drawables.RingNightLeft4],
+        [Rez.Drawables.RingDayRight0, Rez.Drawables.RingDayRight1, Rez.Drawables.RingDayRight2, Rez.Drawables.RingDayRight3, Rez.Drawables.RingDayRight4],
+        [Rez.Drawables.RingNightRight0, Rez.Drawables.RingNightRight1, Rez.Drawables.RingNightRight2, Rez.Drawables.RingNightRight3, Rez.Drawables.RingNightRight4],
+    ] as Array<Array<ResourceId>>;
+
+    // その長方形の上端、高さ、左半分での左端、右半分での左端
+    const RING_BANDS = [
+        [0, 42, 87, 195],
+        [42, 56, 30, 292],
+        [98, 194, 3, 348],
+        [292, 56, 35, 292],
+        [348, 42, 87, 195],
+    ] as Array<Array<Number>>;
 }

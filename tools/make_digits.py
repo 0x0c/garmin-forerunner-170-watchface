@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""文字盤「デイブレイク」(day/)の数字とアイコンの画像を書き出す。
+"""文字盤「デイブレイク」(day/)の数字、外周の目盛り、アイコンの画像を書き出す。
 
 使い方: python3 tools/make_digits.py   (Pillowが必要)
 
@@ -12,6 +12,10 @@ Connect IQのフォントは縁の濃淡が4段しかなく、ぎざぎざに見
 
 数字は横線2本の切れ込みで形を作り、12度傾ける。傾けると右の桁が上にずれるが、
 形は同じなので、画像は1文字につき1つで足りる。ずれは DayView.mc が足す。
+
+外周の目盛りは、時計の drawLine だと端の座標が整数に丸められ、1本ごとに角度が
+ばらつく。そこで、小数の座標のまま描いた画像にする。昼用と夜用の2種類を1周分ずつ
+作り、中が空いているので、左右それぞれ RING_BANDS 段の長方形に切り分ける。
 """
 import math
 import os
@@ -25,6 +29,9 @@ IMAGES = os.path.join(FACE, "resources", "digits")
 SS = 16  # 縁をなめらかにするため、16倍で描いて縮める
 SKEW = math.tan(math.radians(12))
 PAD = 1
+# 縁の濃さの補正。画面は濃さ50%の点を、半分よりずっと暗く光らせる。補正しないと、
+# 斜めの縁の中間の点が沈んで段に見える。画面どおりなら2.2だが、線が太るので控える
+EDGE_GAMMA = 1.8
 
 # 大きさごとの1文字の幅と高さ。DayView.mc の WIDTHS と HEIGHTS と同じにする
 SIZES = {"Small": (68, 81), "Medium": (84, 100), "Large": (96, 114)}
@@ -38,6 +45,16 @@ SKIES = {
 SKY_HEIGHT = 1.1  # グラデーションの高さ。数字の高さに対する比
 SKY_LEAD = 20  # その上に足す、上の色だけの行数。DayView.mc と同じにする
 OUTLINE = 1.5  # 常時表示の線の太さ
+
+SCREEN = 390
+TICKS = 96  # 15分ごと
+TICK_OUTER = 191
+TICK_WIDTH = 2.6
+TICK_LENGTHS = {"Day": 13, "Night": 7}
+NIGHT_TICK = "#4d55a8"
+DAY_TICKS = ("#ff9f4a", "#ffe08a", "#ff6a5a")  # 日の出、正午、日の入りの色
+DAY_TICK_HOURS = (5, 19)  # この間で色を変える。季節で少しずれても見た目は変わらない
+RING_BANDS = 5
 
 HEART = "M0 9C-12 1-10-8-4.5-8-2-8-.5-6.5 0-5 .5-6.5 2-8 4.5-8 10-8 12 1 0 9Z"
 STEPS = (
@@ -123,6 +140,12 @@ def digit(n, W, H, light):
     }[n]
 
 
+def smooth(image, size):
+    """縮めて縁をなめらかにする。2画素にまたがる重みで平均し、濃さを補正する。"""
+    small = image.resize(size, Image.BILINEAR)
+    return small.point([round(255 * (i / 255) ** (1 / EDGE_GAMMA)) for i in range(256)])
+
+
 def outline(mask):
     """形の内側に沿った線だけを残す。"""
     inner = mask
@@ -149,7 +172,7 @@ def draw_digit(n, W, H, light, line):
         )
     if line:
         image = outline(image)
-    image = image.resize(size, Image.BOX)
+    image = smooth(image, size)
     cut = margin - PAD
     return image.crop((cut, cut, size[0] - cut, size[1] - cut))
 
@@ -175,7 +198,7 @@ def icon(path):
         elif command == "Z":
             pen.polygon([((x + size / 2) * SS, (y + size / 2) * SS) for x, y in points], fill=255)
             points = []
-    return image.resize((size, size), Image.BOX)
+    return smooth(image, (size, size))
 
 
 BAYER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
@@ -198,6 +221,57 @@ def sky(colors, W, H):
                 round(int(c / 255 * top + threshold) * 255 / top)
                 for c, top in zip(color, (31, 63, 31))))
     return image
+
+
+def ring(kind):
+    """1周分の目盛り。正午が真上で、時計回りに進む。"""
+    image = Image.new("RGB", (SCREEN, SCREEN))
+    stops = [ImageColor.getrgb(c) for c in DAY_TICKS]
+    start, end = DAY_TICK_HOURS
+    box = 24
+    for i in range(TICKS):
+        hour = i * 24 / TICKS
+        angle = (hour - 12) * math.pi / 12
+        ux, uy = math.sin(angle), -math.cos(angle)
+        inner = TICK_OUTER - TICK_LENGTHS[kind]
+        middle = (TICK_OUTER + inner) / 2
+        # 目盛りの周りだけを大きく描いて縮める
+        left = round(SCREEN / 2 + ux * middle) - box // 2
+        top = round(SCREEN / 2 + uy * middle) - box // 2
+        points = []
+        for radius, side in ((TICK_OUTER, 1), (TICK_OUTER, -1), (inner, -1), (inner, 1)):
+            x = SCREEN / 2 + ux * radius - uy * side * TICK_WIDTH / 2 - left
+            y = SCREEN / 2 + uy * radius + ux * side * TICK_WIDTH / 2 - top
+            points.append((x * SS - 0.5, y * SS - 0.5))
+        mask = Image.new("L", (box * SS, box * SS))
+        ImageDraw.Draw(mask).polygon(points, fill=255)
+        color = ImageColor.getrgb(NIGHT_TICK)
+        if kind == "Day":
+            t = min(max((hour - start) / (end - start), 0), 1) * 2
+            k = min(int(t), 1)
+            color = tuple(round(a + (b - a) * (t - k)) for a, b in zip(stops[k], stops[k + 1]))
+        image.paste(Image.new("RGB", (box, box), color), (left, top), smooth(mask, (box, box)))
+    return image
+
+
+def ring_bands(image):
+    """左半分を横に切り分ける (上端, 下端, 左端, 右端) の並び。面積の和が最小になるように選ぶ。"""
+    half = SCREEN // 2
+    left = image.crop((0, 0, half, SCREEN)).convert("L").point(lambda v: 255 if v else 0)
+    spans = []
+    for y in range(SCREEN):
+        box = left.crop((0, y, half, y + 1)).getbbox()
+        spans.append((box[0], box[2]) if box else (half, 0))
+    best = [{0: (0, [])}] + [{} for _ in range(RING_BANDS)]
+    for n in range(RING_BANDS):
+        for start, (area, bands) in best[n].items():
+            x0, x1 = half, 0
+            for end in range(start + 1, SCREEN + 1):
+                x0, x1 = min(x0, spans[end - 1][0]), max(x1, spans[end - 1][1])
+                total = area + max(x1 - x0, 0) * (end - start)
+                if end not in best[n + 1] or total < best[n + 1][end][0]:
+                    best[n + 1][end] = (total, bands + [(start, end, x0, x1)])
+    return best[RING_BANDS][SCREEN][1]
 
 
 def save_image(name, alpha, color=255):
@@ -231,13 +305,27 @@ def main():
             sky(colors, W, H).save(os.path.join(IMAGES, sky_image + ".png"), optimize=True)
         names += skies
         sky_lists.append(skies)
+    rings = {kind: ring(kind) for kind in TICK_LENGTHS}
+    bands = ring_bands(ImageChops.lighter(*rings.values()))
+    ring_names = {}
+    for kind, image in rings.items():
+        for side in ("Left", "Right"):
+            ring_names[kind, side] = [f"Ring{kind}{side}{i}" for i in range(RING_BANDS)]
+            for name, (y0, y1, x0, x1) in zip(ring_names[kind, side], bands):
+                if side == "Right":
+                    x0, x1 = SCREEN - x1, SCREEN - x0
+                image.crop((x0, y0, x1, y1)).save(os.path.join(IMAGES, name + ".png"), optimize=True)
+            names += ring_names[kind, side]
     save_image("Heart", icon(HEART))
     save_image("Steps", icon(STEPS))
     names += ["Heart", "Steps"]
     with open(os.path.join(IMAGES, "digits.xml"), "w") as f:
         f.write("<!-- tools/make_digits.py が書き出す。直接は編集しない -->\n<drawables>\n")
         for name in names:
-            f.write(f'    <bitmap id="{name}" filename="{name}.png" packingFormat="png"/>\n')
+            # 透明度のない画像は、読み込みが最も速い形式にする。この形式は透明度を持てない
+            opaque = name.startswith(("Ring", "Sky"))
+            how = 'packingFormat="default" dithering="none"' if opaque else 'packingFormat="png"'
+            f.write(f'    <bitmap id="{name}" filename="{name}.png" {how}/>\n')
         f.write("</drawables>\n")
 
     with open(os.path.join(FACE, "source", "Digits.mc"), "w") as f:
@@ -252,7 +340,16 @@ def main():
                 "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順\n    const SKIES = [\n")
         for skies in sky_lists:
             f.write("        [" + ", ".join(f"Rez.Drawables.{s}" for s in skies) + "],\n")
-        f.write("    ] as Array<Array<ResourceId>>;\n}\n")
+        f.write("    ] as Array<Array<ResourceId>>;\n\n"
+                "    // 外周の目盛り。左の昼、左の夜、右の昼、右の夜の順に、上から並べる\n    const RINGS = [\n")
+        for side in ("Left", "Right"):
+            for kind in TICK_LENGTHS:
+                f.write("        [" + ", ".join(f"Rez.Drawables.{n}" for n in ring_names[kind, side]) + "],\n")
+        f.write("    ] as Array<Array<ResourceId>>;\n\n"
+                "    // その長方形の上端、高さ、左半分での左端、右半分での左端\n    const RING_BANDS = [\n")
+        for y0, y1, x0, x1 in bands:
+            f.write(f"        [{y0}, {y1 - y0}, {x0}, {SCREEN - x1}],\n")
+        f.write("    ] as Array<Array<Number>>;\n}\n")
 
     # 一覧に出るアイコン
     s = 54
