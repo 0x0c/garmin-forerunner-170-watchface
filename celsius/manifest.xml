@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="2d62bb02-34a2-44c5-a8ad-bcd291062ed1" type="watchface" name="@Strings.AppName" entry="WeatherApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="6.0.0">
+        <iq:products>
+            <iq:product id="fr170"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="ComplicationSubscriber"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>jpn</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

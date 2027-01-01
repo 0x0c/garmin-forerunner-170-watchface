@@ -1,0 +1,11 @@
+<strings>
+    <string id="PaletteTemperature">Temperature</string>
+    <string id="NowConditionTitle">Condition</string>
+    <string id="NowTempTitle">Temperature</string>
+    <string id="NowFeelsTitle">Feels like</string>
+    <string id="NowHumidityTitle">Humidity</string>
+    <string id="NowWindTitle">Wind</string>
+    <string id="NowRainTitle">Chance of rain</string>
+    <string id="NowPressureTitle">Pressure</string>
+    <string id="NowUvTitle">UV index</string>
+</strings>

@@ -1,0 +1,471 @@
+<!-- tools/make_faces.py が書き出す。直接は編集しない -->
+<drawables>
+    <bitmap id="PlateStandardSlantedLightSmall0" filename="PlateStandardSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedLightSmall5" filename="PlateStandardSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedLightSmall0" filename="LineStandardSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedLightSmall5" filename="LineStandardSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedRegularSmall0" filename="PlateStandardSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedRegularSmall5" filename="PlateStandardSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedRegularSmall0" filename="LineStandardSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedRegularSmall5" filename="LineStandardSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedBoldSmall0" filename="PlateStandardSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedBoldSmall5" filename="PlateStandardSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedBoldSmall0" filename="LineStandardSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedBoldSmall5" filename="LineStandardSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedLightMedium0" filename="PlateStandardSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedLightMedium5" filename="PlateStandardSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedLightMedium0" filename="LineStandardSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedLightMedium5" filename="LineStandardSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedRegularMedium0" filename="PlateStandardSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedRegularMedium5" filename="PlateStandardSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedRegularMedium0" filename="LineStandardSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedRegularMedium5" filename="LineStandardSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedBoldMedium0" filename="PlateStandardSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedBoldMedium5" filename="PlateStandardSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedBoldMedium0" filename="LineStandardSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedBoldMedium5" filename="LineStandardSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedLightLarge0" filename="PlateStandardSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedLightLarge5" filename="PlateStandardSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedLightLarge0" filename="LineStandardSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedLightLarge5" filename="LineStandardSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedRegularLarge0" filename="PlateStandardSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedRegularLarge5" filename="PlateStandardSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedRegularLarge0" filename="LineStandardSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedRegularLarge5" filename="LineStandardSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardSlantedBoldLarge0" filename="PlateStandardSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardSlantedBoldLarge5" filename="PlateStandardSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardSlantedBoldLarge0" filename="LineStandardSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardSlantedBoldLarge5" filename="LineStandardSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightLightSmall0" filename="PlateStandardUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightLightSmall5" filename="PlateStandardUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightLightSmall0" filename="LineStandardUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightLightSmall5" filename="LineStandardUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightRegularSmall0" filename="PlateStandardUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightRegularSmall5" filename="PlateStandardUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightRegularSmall0" filename="LineStandardUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightRegularSmall5" filename="LineStandardUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightBoldSmall0" filename="PlateStandardUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightBoldSmall5" filename="PlateStandardUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightBoldSmall0" filename="LineStandardUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightBoldSmall5" filename="LineStandardUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightLightMedium0" filename="PlateStandardUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightLightMedium5" filename="PlateStandardUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightLightMedium0" filename="LineStandardUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightLightMedium5" filename="LineStandardUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightRegularMedium0" filename="PlateStandardUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightRegularMedium5" filename="PlateStandardUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightRegularMedium0" filename="LineStandardUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightRegularMedium5" filename="LineStandardUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightBoldMedium0" filename="PlateStandardUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightBoldMedium5" filename="PlateStandardUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightBoldMedium0" filename="LineStandardUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightBoldMedium5" filename="LineStandardUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightLightLarge0" filename="PlateStandardUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightLightLarge5" filename="PlateStandardUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightLightLarge0" filename="LineStandardUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightLightLarge5" filename="LineStandardUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightRegularLarge0" filename="PlateStandardUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightRegularLarge5" filename="PlateStandardUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightRegularLarge0" filename="LineStandardUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightRegularLarge5" filename="LineStandardUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateStandardUprightBoldLarge0" filename="PlateStandardUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateStandardUprightBoldLarge5" filename="PlateStandardUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineStandardUprightBoldLarge0" filename="LineStandardUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineStandardUprightBoldLarge5" filename="LineStandardUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedLightSmall0" filename="PlateChamferSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedLightSmall5" filename="PlateChamferSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedLightSmall0" filename="LineChamferSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedLightSmall5" filename="LineChamferSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedRegularSmall0" filename="PlateChamferSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedRegularSmall5" filename="PlateChamferSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedRegularSmall0" filename="LineChamferSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedRegularSmall5" filename="LineChamferSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedBoldSmall0" filename="PlateChamferSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedBoldSmall5" filename="PlateChamferSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedBoldSmall0" filename="LineChamferSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedBoldSmall5" filename="LineChamferSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedLightMedium0" filename="PlateChamferSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedLightMedium5" filename="PlateChamferSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedLightMedium0" filename="LineChamferSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedLightMedium5" filename="LineChamferSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedRegularMedium0" filename="PlateChamferSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedRegularMedium5" filename="PlateChamferSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedRegularMedium0" filename="LineChamferSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedRegularMedium5" filename="LineChamferSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedBoldMedium0" filename="PlateChamferSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedBoldMedium5" filename="PlateChamferSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedBoldMedium0" filename="LineChamferSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedBoldMedium5" filename="LineChamferSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedLightLarge0" filename="PlateChamferSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedLightLarge5" filename="PlateChamferSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedLightLarge0" filename="LineChamferSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedLightLarge5" filename="LineChamferSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedRegularLarge0" filename="PlateChamferSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedRegularLarge5" filename="PlateChamferSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedRegularLarge0" filename="LineChamferSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedRegularLarge5" filename="LineChamferSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferSlantedBoldLarge0" filename="PlateChamferSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferSlantedBoldLarge5" filename="PlateChamferSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferSlantedBoldLarge0" filename="LineChamferSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferSlantedBoldLarge5" filename="LineChamferSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightLightSmall0" filename="PlateChamferUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightLightSmall5" filename="PlateChamferUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightLightSmall0" filename="LineChamferUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightLightSmall5" filename="LineChamferUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightRegularSmall0" filename="PlateChamferUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightRegularSmall5" filename="PlateChamferUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightRegularSmall0" filename="LineChamferUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightRegularSmall5" filename="LineChamferUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightBoldSmall0" filename="PlateChamferUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightBoldSmall5" filename="PlateChamferUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightBoldSmall0" filename="LineChamferUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightBoldSmall5" filename="LineChamferUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightLightMedium0" filename="PlateChamferUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightLightMedium5" filename="PlateChamferUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightLightMedium0" filename="LineChamferUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightLightMedium5" filename="LineChamferUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightRegularMedium0" filename="PlateChamferUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightRegularMedium5" filename="PlateChamferUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightRegularMedium0" filename="LineChamferUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightRegularMedium5" filename="LineChamferUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightBoldMedium0" filename="PlateChamferUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightBoldMedium5" filename="PlateChamferUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightBoldMedium0" filename="LineChamferUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightBoldMedium5" filename="LineChamferUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightLightLarge0" filename="PlateChamferUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightLightLarge5" filename="PlateChamferUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightLightLarge0" filename="LineChamferUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightLightLarge5" filename="LineChamferUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightRegularLarge0" filename="PlateChamferUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightRegularLarge5" filename="PlateChamferUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightRegularLarge0" filename="LineChamferUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightRegularLarge5" filename="LineChamferUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateChamferUprightBoldLarge0" filename="PlateChamferUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateChamferUprightBoldLarge5" filename="PlateChamferUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineChamferUprightBoldLarge0" filename="LineChamferUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineChamferUprightBoldLarge5" filename="LineChamferUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedLightSmall0" filename="PlatePixelSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedLightSmall5" filename="PlatePixelSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedLightSmall0" filename="LinePixelSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedLightSmall5" filename="LinePixelSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedRegularSmall0" filename="PlatePixelSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedRegularSmall5" filename="PlatePixelSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedRegularSmall0" filename="LinePixelSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedRegularSmall5" filename="LinePixelSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedBoldSmall0" filename="PlatePixelSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedBoldSmall5" filename="PlatePixelSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedBoldSmall0" filename="LinePixelSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedBoldSmall5" filename="LinePixelSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedLightMedium0" filename="PlatePixelSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedLightMedium5" filename="PlatePixelSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedLightMedium0" filename="LinePixelSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedLightMedium5" filename="LinePixelSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedRegularMedium0" filename="PlatePixelSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedRegularMedium5" filename="PlatePixelSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedRegularMedium0" filename="LinePixelSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedRegularMedium5" filename="LinePixelSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedBoldMedium0" filename="PlatePixelSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedBoldMedium5" filename="PlatePixelSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedBoldMedium0" filename="LinePixelSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedBoldMedium5" filename="LinePixelSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedLightLarge0" filename="PlatePixelSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedLightLarge5" filename="PlatePixelSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedLightLarge0" filename="LinePixelSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedLightLarge5" filename="LinePixelSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedRegularLarge0" filename="PlatePixelSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedRegularLarge5" filename="PlatePixelSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedRegularLarge0" filename="LinePixelSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedRegularLarge5" filename="LinePixelSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelSlantedBoldLarge0" filename="PlatePixelSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelSlantedBoldLarge5" filename="PlatePixelSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelSlantedBoldLarge0" filename="LinePixelSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelSlantedBoldLarge5" filename="LinePixelSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightLightSmall0" filename="PlatePixelUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightLightSmall5" filename="PlatePixelUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightLightSmall0" filename="LinePixelUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightLightSmall5" filename="LinePixelUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightRegularSmall0" filename="PlatePixelUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightRegularSmall5" filename="PlatePixelUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightRegularSmall0" filename="LinePixelUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightRegularSmall5" filename="LinePixelUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightBoldSmall0" filename="PlatePixelUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightBoldSmall5" filename="PlatePixelUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightBoldSmall0" filename="LinePixelUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightBoldSmall5" filename="LinePixelUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightLightMedium0" filename="PlatePixelUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightLightMedium5" filename="PlatePixelUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightLightMedium0" filename="LinePixelUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightLightMedium5" filename="LinePixelUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightRegularMedium0" filename="PlatePixelUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightRegularMedium5" filename="PlatePixelUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightRegularMedium0" filename="LinePixelUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightRegularMedium5" filename="LinePixelUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightBoldMedium0" filename="PlatePixelUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightBoldMedium5" filename="PlatePixelUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightBoldMedium0" filename="LinePixelUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightBoldMedium5" filename="LinePixelUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightLightLarge0" filename="PlatePixelUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightLightLarge5" filename="PlatePixelUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightLightLarge0" filename="LinePixelUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightLightLarge5" filename="LinePixelUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightRegularLarge0" filename="PlatePixelUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightRegularLarge5" filename="PlatePixelUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightRegularLarge0" filename="LinePixelUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightRegularLarge5" filename="LinePixelUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlatePixelUprightBoldLarge0" filename="PlatePixelUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlatePixelUprightBoldLarge5" filename="PlatePixelUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LinePixelUprightBoldLarge0" filename="LinePixelUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LinePixelUprightBoldLarge5" filename="LinePixelUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedLightSmall0" filename="PlateInlineSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedLightSmall5" filename="PlateInlineSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedLightSmall0" filename="LineInlineSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedLightSmall5" filename="LineInlineSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedRegularSmall0" filename="PlateInlineSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedRegularSmall5" filename="PlateInlineSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedRegularSmall0" filename="LineInlineSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedRegularSmall5" filename="LineInlineSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedBoldSmall0" filename="PlateInlineSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedBoldSmall5" filename="PlateInlineSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedBoldSmall0" filename="LineInlineSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedBoldSmall5" filename="LineInlineSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedLightMedium0" filename="PlateInlineSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedLightMedium5" filename="PlateInlineSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedLightMedium0" filename="LineInlineSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedLightMedium5" filename="LineInlineSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedRegularMedium0" filename="PlateInlineSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedRegularMedium5" filename="PlateInlineSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedRegularMedium0" filename="LineInlineSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedRegularMedium5" filename="LineInlineSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedBoldMedium0" filename="PlateInlineSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedBoldMedium5" filename="PlateInlineSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedBoldMedium0" filename="LineInlineSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedBoldMedium5" filename="LineInlineSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedLightLarge0" filename="PlateInlineSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedLightLarge5" filename="PlateInlineSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedLightLarge0" filename="LineInlineSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedLightLarge5" filename="LineInlineSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedRegularLarge0" filename="PlateInlineSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedRegularLarge5" filename="PlateInlineSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedRegularLarge0" filename="LineInlineSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedRegularLarge5" filename="LineInlineSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineSlantedBoldLarge0" filename="PlateInlineSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineSlantedBoldLarge5" filename="PlateInlineSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineSlantedBoldLarge0" filename="LineInlineSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineSlantedBoldLarge5" filename="LineInlineSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightLightSmall0" filename="PlateInlineUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightLightSmall5" filename="PlateInlineUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightLightSmall0" filename="LineInlineUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightLightSmall5" filename="LineInlineUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightRegularSmall0" filename="PlateInlineUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightRegularSmall5" filename="PlateInlineUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightRegularSmall0" filename="LineInlineUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightRegularSmall5" filename="LineInlineUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightBoldSmall0" filename="PlateInlineUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightBoldSmall5" filename="PlateInlineUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightBoldSmall0" filename="LineInlineUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightBoldSmall5" filename="LineInlineUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightLightMedium0" filename="PlateInlineUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightLightMedium5" filename="PlateInlineUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightLightMedium0" filename="LineInlineUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightLightMedium5" filename="LineInlineUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightRegularMedium0" filename="PlateInlineUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightRegularMedium5" filename="PlateInlineUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightRegularMedium0" filename="LineInlineUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightRegularMedium5" filename="LineInlineUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightBoldMedium0" filename="PlateInlineUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightBoldMedium5" filename="PlateInlineUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightBoldMedium0" filename="LineInlineUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightBoldMedium5" filename="LineInlineUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightLightLarge0" filename="PlateInlineUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightLightLarge5" filename="PlateInlineUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightLightLarge0" filename="LineInlineUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightLightLarge5" filename="LineInlineUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightRegularLarge0" filename="PlateInlineUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightRegularLarge5" filename="PlateInlineUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightRegularLarge0" filename="LineInlineUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightRegularLarge5" filename="LineInlineUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateInlineUprightBoldLarge0" filename="PlateInlineUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateInlineUprightBoldLarge5" filename="PlateInlineUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineInlineUprightBoldLarge0" filename="LineInlineUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineInlineUprightBoldLarge5" filename="LineInlineUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedLightSmall0" filename="PlateShadowSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedLightSmall5" filename="PlateShadowSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedLightSmall0" filename="LineShadowSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedLightSmall5" filename="LineShadowSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedRegularSmall0" filename="PlateShadowSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedRegularSmall5" filename="PlateShadowSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedRegularSmall0" filename="LineShadowSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedRegularSmall5" filename="LineShadowSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedBoldSmall0" filename="PlateShadowSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedBoldSmall5" filename="PlateShadowSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedBoldSmall0" filename="LineShadowSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedBoldSmall5" filename="LineShadowSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedLightMedium0" filename="PlateShadowSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedLightMedium5" filename="PlateShadowSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedLightMedium0" filename="LineShadowSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedLightMedium5" filename="LineShadowSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedRegularMedium0" filename="PlateShadowSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedRegularMedium5" filename="PlateShadowSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedRegularMedium0" filename="LineShadowSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedRegularMedium5" filename="LineShadowSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedBoldMedium0" filename="PlateShadowSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedBoldMedium5" filename="PlateShadowSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedBoldMedium0" filename="LineShadowSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedBoldMedium5" filename="LineShadowSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedLightLarge0" filename="PlateShadowSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedLightLarge5" filename="PlateShadowSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedLightLarge0" filename="LineShadowSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedLightLarge5" filename="LineShadowSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedRegularLarge0" filename="PlateShadowSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedRegularLarge5" filename="PlateShadowSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedRegularLarge0" filename="LineShadowSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedRegularLarge5" filename="LineShadowSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowSlantedBoldLarge0" filename="PlateShadowSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowSlantedBoldLarge5" filename="PlateShadowSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowSlantedBoldLarge0" filename="LineShadowSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowSlantedBoldLarge5" filename="LineShadowSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightLightSmall0" filename="PlateShadowUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightLightSmall5" filename="PlateShadowUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightLightSmall0" filename="LineShadowUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightLightSmall5" filename="LineShadowUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightRegularSmall0" filename="PlateShadowUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightRegularSmall5" filename="PlateShadowUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightRegularSmall0" filename="LineShadowUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightRegularSmall5" filename="LineShadowUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightBoldSmall0" filename="PlateShadowUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightBoldSmall5" filename="PlateShadowUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightBoldSmall0" filename="LineShadowUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightBoldSmall5" filename="LineShadowUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightLightMedium0" filename="PlateShadowUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightLightMedium5" filename="PlateShadowUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightLightMedium0" filename="LineShadowUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightLightMedium5" filename="LineShadowUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightRegularMedium0" filename="PlateShadowUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightRegularMedium5" filename="PlateShadowUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightRegularMedium0" filename="LineShadowUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightRegularMedium5" filename="LineShadowUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightBoldMedium0" filename="PlateShadowUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightBoldMedium5" filename="PlateShadowUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightBoldMedium0" filename="LineShadowUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightBoldMedium5" filename="LineShadowUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightLightLarge0" filename="PlateShadowUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightLightLarge5" filename="PlateShadowUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightLightLarge0" filename="LineShadowUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightLightLarge5" filename="LineShadowUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightRegularLarge0" filename="PlateShadowUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightRegularLarge5" filename="PlateShadowUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightRegularLarge0" filename="LineShadowUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightRegularLarge5" filename="LineShadowUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateShadowUprightBoldLarge0" filename="PlateShadowUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateShadowUprightBoldLarge5" filename="PlateShadowUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineShadowUprightBoldLarge0" filename="LineShadowUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineShadowUprightBoldLarge5" filename="LineShadowUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedLightSmall0" filename="PlateHalftoneSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedLightSmall5" filename="PlateHalftoneSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedLightSmall0" filename="LineHalftoneSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedLightSmall5" filename="LineHalftoneSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedRegularSmall0" filename="PlateHalftoneSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedRegularSmall5" filename="PlateHalftoneSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedRegularSmall0" filename="LineHalftoneSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedRegularSmall5" filename="LineHalftoneSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedBoldSmall0" filename="PlateHalftoneSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedBoldSmall5" filename="PlateHalftoneSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedBoldSmall0" filename="LineHalftoneSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedBoldSmall5" filename="LineHalftoneSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedLightMedium0" filename="PlateHalftoneSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedLightMedium5" filename="PlateHalftoneSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedLightMedium0" filename="LineHalftoneSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedLightMedium5" filename="LineHalftoneSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedRegularMedium0" filename="PlateHalftoneSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedRegularMedium5" filename="PlateHalftoneSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedRegularMedium0" filename="LineHalftoneSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedRegularMedium5" filename="LineHalftoneSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedBoldMedium0" filename="PlateHalftoneSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedBoldMedium5" filename="PlateHalftoneSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedBoldMedium0" filename="LineHalftoneSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedBoldMedium5" filename="LineHalftoneSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedLightLarge0" filename="PlateHalftoneSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedLightLarge5" filename="PlateHalftoneSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedLightLarge0" filename="LineHalftoneSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedLightLarge5" filename="LineHalftoneSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedRegularLarge0" filename="PlateHalftoneSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedRegularLarge5" filename="PlateHalftoneSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedRegularLarge0" filename="LineHalftoneSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedRegularLarge5" filename="LineHalftoneSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneSlantedBoldLarge0" filename="PlateHalftoneSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneSlantedBoldLarge5" filename="PlateHalftoneSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneSlantedBoldLarge0" filename="LineHalftoneSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneSlantedBoldLarge5" filename="LineHalftoneSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightLightSmall0" filename="PlateHalftoneUprightLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightLightSmall5" filename="PlateHalftoneUprightLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightLightSmall0" filename="LineHalftoneUprightLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightLightSmall5" filename="LineHalftoneUprightLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightRegularSmall0" filename="PlateHalftoneUprightRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightRegularSmall5" filename="PlateHalftoneUprightRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightRegularSmall0" filename="LineHalftoneUprightRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightRegularSmall5" filename="LineHalftoneUprightRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightBoldSmall0" filename="PlateHalftoneUprightBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightBoldSmall5" filename="PlateHalftoneUprightBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightBoldSmall0" filename="LineHalftoneUprightBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightBoldSmall5" filename="LineHalftoneUprightBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightLightMedium0" filename="PlateHalftoneUprightLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightLightMedium5" filename="PlateHalftoneUprightLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightLightMedium0" filename="LineHalftoneUprightLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightLightMedium5" filename="LineHalftoneUprightLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightRegularMedium0" filename="PlateHalftoneUprightRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightRegularMedium5" filename="PlateHalftoneUprightRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightRegularMedium0" filename="LineHalftoneUprightRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightRegularMedium5" filename="LineHalftoneUprightRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightBoldMedium0" filename="PlateHalftoneUprightBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightBoldMedium5" filename="PlateHalftoneUprightBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightBoldMedium0" filename="LineHalftoneUprightBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightBoldMedium5" filename="LineHalftoneUprightBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightLightLarge0" filename="PlateHalftoneUprightLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightLightLarge5" filename="PlateHalftoneUprightLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightLightLarge0" filename="LineHalftoneUprightLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightLightLarge5" filename="LineHalftoneUprightLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightRegularLarge0" filename="PlateHalftoneUprightRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightRegularLarge5" filename="PlateHalftoneUprightRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightRegularLarge0" filename="LineHalftoneUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightRegularLarge5" filename="LineHalftoneUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateHalftoneUprightBoldLarge0" filename="PlateHalftoneUprightBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateHalftoneUprightBoldLarge5" filename="PlateHalftoneUprightBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineHalftoneUprightBoldLarge0" filename="LineHalftoneUprightBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightBoldLarge5" filename="LineHalftoneUprightBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedLightSmall0" filename="PlateNagareSlantedLightSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedLightSmall5" filename="PlateNagareSlantedLightSmall5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedLightSmall0" filename="LineNagareSlantedLightSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedLightSmall5" filename="LineNagareSlantedLightSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedRegularSmall0" filename="PlateNagareSlantedRegularSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedRegularSmall5" filename="PlateNagareSlantedRegularSmall5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedRegularSmall0" filename="LineNagareSlantedRegularSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedRegularSmall5" filename="LineNagareSlantedRegularSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedBoldSmall0" filename="PlateNagareSlantedBoldSmall0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedBoldSmall5" filename="PlateNagareSlantedBoldSmall5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedBoldSmall0" filename="LineNagareSlantedBoldSmall0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedBoldSmall5" filename="LineNagareSlantedBoldSmall5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedLightMedium0" filename="PlateNagareSlantedLightMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedLightMedium5" filename="PlateNagareSlantedLightMedium5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedLightMedium0" filename="LineNagareSlantedLightMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedLightMedium5" filename="LineNagareSlantedLightMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedRegularMedium0" filename="PlateNagareSlantedRegularMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedRegularMedium5" filename="PlateNagareSlantedRegularMedium5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedRegularMedium0" filename="LineNagareSlantedRegularMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedRegularMedium5" filename="LineNagareSlantedRegularMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedBoldMedium0" filename="PlateNagareSlantedBoldMedium0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedBoldMedium5" filename="PlateNagareSlantedBoldMedium5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedBoldMedium0" filename="LineNagareSlantedBoldMedium0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedBoldMedium5" filename="LineNagareSlantedBoldMedium5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedLightLarge0" filename="PlateNagareSlantedLightLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedLightLarge5" filename="PlateNagareSlantedLightLarge5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedLightLarge0" filename="LineNagareSlantedLightLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedLightLarge5" filename="LineNagareSlantedLightLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedRegularLarge0" filename="PlateNagareSlantedRegularLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedRegularLarge5" filename="PlateNagareSlantedRegularLarge5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedRegularLarge0" filename="LineNagareSlantedRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedRegularLarge5" filename="LineNagareSlantedRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="PlateNagareSlantedBoldLarge0" filename="PlateNagareSlantedBoldLarge0.png" packingFormat="png"/>
+    <bitmap id="PlateNagareSlantedBoldLarge5" filename="PlateNagareSlantedBoldLarge5.png" packingFormat="png"/>
+    <bitmap id="LineNagareSlantedBoldLarge0" filename="LineNagareSlantedBoldLarge0.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineNagareSlantedBoldLarge5" filename="LineNagareSlantedBoldLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+</drawables>

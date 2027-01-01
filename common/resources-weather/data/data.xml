@@ -1,0 +1,18 @@
+<drawables>
+    <bitmap id="NowTemp" filename="NowTemp.png" packingFormat="png"/>
+    <bitmap id="NowFeels" filename="NowFeels.png" packingFormat="png"/>
+    <bitmap id="NowHumidity" filename="NowHumidity.png" packingFormat="png"/>
+    <bitmap id="NowRain" filename="NowRain.png" packingFormat="png"/>
+    <bitmap id="NowPressure" filename="NowPressure.png" packingFormat="png"/>
+    <bitmap id="BigSun" filename="BigSun.png" packingFormat="png"/>
+    <bitmap id="BigPartly" filename="BigPartly.png" packingFormat="png"/>
+    <bitmap id="BigCloud" filename="BigCloud.png" packingFormat="png"/>
+    <bitmap id="BigRain" filename="BigRain.png" packingFormat="png"/>
+    <bitmap id="BigSnow" filename="BigSnow.png" packingFormat="png"/>
+    <bitmap id="BigSleet" filename="BigSleet.png" packingFormat="png"/>
+    <bitmap id="BigThunder" filename="BigThunder.png" packingFormat="png"/>
+    <bitmap id="BigFog" filename="BigFog.png" packingFormat="png"/>
+    <bitmap id="BigWind" filename="BigWind.png" packingFormat="png"/>
+    <bitmap id="BigMoon" filename="BigMoon.png" packingFormat="png"/>
+    <bitmap id="BigPartlyNight" filename="BigPartlyNight.png" packingFormat="png"/>
+</drawables>

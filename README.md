@@ -1,8 +1,8 @@
 # Forerunner 170 Watch Faces
 
-Thirteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
+Sixteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Sixteen screens: all thirteen faces, in different colors, digit shapes, sizes and weights, some with the weather forecast](docs/images/variations.png)
+![Sixteen screens: thirteen of the faces, in different colors, digit shapes, sizes and weights, some with the weather forecast](docs/images/variations.png)
 
 ## Watch faces
 
@@ -23,12 +23,19 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/pulse.png" width="150" alt="Pulse"> | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
 | <img src="docs/images/faces/isoline.png" width="150" alt="Isoline"> | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
 | <img src="docs/images/faces/stride.png" width="150" alt="Stride"> | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
+| No picture yet | **Squall**<br>スコール | `squall` | The current weather moves into the hour digits, colored from today's high to today's low |
+| No picture yet | **Okta**<br>オクタ | `okta` | Eight gauges around the edge show the current weather, one value each |
+| No picture yet | **Celsius**<br>セルシウス | `celsius` | The current temperature, as large as the time |
 
-Every face follows the watch's 12-hour or 24-hour setting. On the always-on display, only gray outlines of the digits stay on, and they move a little every minute to prevent burn-in.
+Every face follows the watch's 12-hour or 24-hour setting. On the always-on display, only gray outlines of the digits stay on, and the three weather faces add the weather icon and the temperature. Everything moves a little every minute to prevent burn-in.
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of every face was run without a crash or running out of memory. How two things look has been checked only in drawings: the digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the twelve faces from Heartbeat to Stride have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of those faces was run without a crash or running out of memory. How two things look has been checked only in drawings: the digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch.
+
+`squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. A few positions were adjusted after that. They have not been tried with real weather data or on a watch.
+
+Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned to reach this. Every outline of the three faces has been drawn in the simulator since then, with every digit, without a failure.
 
 ### About the pictures
 
@@ -50,7 +57,8 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Steps | Shown, Hidden | All |
 | Date and weekday | Shown, Hidden | All |
 | Battery | Shown, Hidden | All |
-| Weather forecast | Shown, Hidden | All |
+| Weather forecast | Shown, Hidden | All except `squall`, `okta` and `celsius` |
+| Current weather, feels like, humidity, and so on | Shown, Hidden for each of eight values | `squall`, `okta` and `celsius` |
 
 ### Digit shape
 
@@ -64,17 +72,30 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 | `pulse` | All | Upright, and slanted for Nagare | The digits move away from the wave. Slanted, they would reach the ticks on the other side. |
 | `stride` | All | Leaning only | Every shape leans to the right at the angle of this face. |
 
-![Table of the twelve faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
+![Table of twelve faces in each of the seven digit shapes](docs/images/face-shapes.png)
 
 The seven shapes on Daybreak are under [Daybreak in detail](#shape-and-slant).
 
+### Current weather
+
+`squall`, `okta` and `celsius` show the weather now: the condition, temperature, feels-like temperature, humidity, wind, chance of rain, pressure and UV index. Each value can be hidden. The weather comes from the paired phone. A value the watch does not have, or weather more than three hours old, shows as `--`. Wind is in m/s, or in mph when the watch uses statute distances.
+
+These faces have no forecast setting, because they already show the weather. Heart rate, steps, the date and the battery have less room than on the other faces:
+
+| Folder | Where they appear |
+|---|---|
+| `squall`, `celsius` | Heart rate and battery take the places of hidden weather values. Anything else replaces today's high and low. |
+| `okta` | All four appear only in the places of hidden weather values, so hide one value for each. |
+
+On `celsius`, a three-digit temperature uses the small digits, and at the large size -10 and below uses the medium ones, so that it stays clear of the values beside it.
+
 ### Weather forecast
 
-The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
+This applies to the other thirteen faces. The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
 ### Color
 
-Standard is each face's own color. The others are the same on every face. These examples also show heart rate, steps, the date and the battery. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
+Standard is each face's own color. On `squall`, `okta` and `celsius` it is called Temperature, because it follows today's high and low. The others are the same on every face. These examples also show heart rate, steps, the date and the battery. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
 
 ![Six faces, each in one of the six extra colors](docs/images/colors.png)
 
@@ -103,6 +124,9 @@ Digit shape and color start as Standard, and the battery and weather forecast st
 | `pulse` | Large | Bold hour with light minute | Hidden |
 | `isoline` | Large | Bold | Hidden |
 | `stride` | Large | Bold | Hidden |
+| `squall` | Large | Bold | Hidden |
+| `okta` | Large | Bold hour with light minute | Hidden |
+| `celsius` | Large | Bold | Hidden |
 
 ## Daybreak in detail
 
@@ -197,6 +221,7 @@ To test the build and the connection without writing to the watch, add `DRY_RUN=
 | `KEY` | Path to the developer key | `developer_key` |
 | `SDK` | Path to the Connect IQ SDK | The SDK selected in SDK Manager |
 | `TIMING=1` | Show drawing times at the bottom of the screen | Off |
+| `SAMPLE=1` | On `squall`, `okta` and `celsius`, step through sample weather and settings instead of showing the real weather | Off |
 
 ### Images
 
@@ -205,7 +230,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | Script | Draws |
 |---|---|
 | `make_digits.py` | Daybreak's images |
-| `make_faces.py` | Images for the other twelve faces |
+| `make_faces.py` | Images for the other fifteen faces |
 | `make_data_icons.py` | Icons for heart rate, steps, weekday, battery and weather |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
@@ -222,7 +247,7 @@ python3 tools/make_face_shapes.py
 
 The Nagare digits come from the finished images in `tools/nagare/`.
 
-`make digits` overwrites every face's `resources/digits/` folder, `source/Digits.mc` and launcher icon, and the icons in `common/resources/data/` and `common/resources-jpn/data/`. Do not edit those by hand.
+`make digits` overwrites every face's `resources/digits/` folder, `source/Digits.mc` and launcher icon, and the icons in `common/resources/data/`, `common/resources-jpn/data/` and `common/resources-weather/data/`. Do not edit those by hand.
 
 ### Layout
 

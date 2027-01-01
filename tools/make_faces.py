@@ -111,6 +111,7 @@ class Cells:
         self.corner = [math.floor(min(p[k] for p in corners)) - 3 for k in (0, 1)]
         self.size = [math.ceil(max(p[k] for p in corners)) + 3 - self.corner[k] for k in (0, 1)]
         self.points = places
+        self.hour_only = False  # 真なら、分の範囲も黒く塗る。分は別の画像を重ねる
         self.places = [(x + self.corner[0], y + self.corner[1]) for x, y in places]
 
     def cross(self, a, b):
@@ -154,6 +155,8 @@ class Cells:
         if self.tilt:
             black.append(quad(level(top, -30), level(top, far), (far, -60), (-30, -60)))
             black.append(quad(level(bottom, -30), level(bottom, far), (far, far + 60), (-30, far + 60)))
+        if self.hour_only:
+            black.append(quad(level(middle, -30), level(middle, far), (far, far + 60), (-30, far + 60)))
         if self.lean:
             # 上下の端は延ばして重ねる。角で合わせるだけだと、点を整数に丸めたずれで隙間ができる
             for row, (b0, b1) in enumerate(((top - 8, middle), (middle, bottom + 8))):
@@ -404,12 +407,12 @@ def share_all(function, count):
     return share(work, count)
 
 
-def draw_sheets(face, draw, plate, style, numbered, weight, kind):
+def draw_sheets(face, draw, plate, style, numbered, weight, kind, counts=PER_IMAGE):
     """1組の数字を、決まった数ずつ横に並べた濃淡にする。"""
     (shape, slant), (i, _) = style, numbered
     brush = shape == "Nagare"
     cells = face.cells(i, "Brush" if brush else slant)
-    mask, count, line = cells.mask(), PER_IMAGE[kind], kind == "Line"
+    mask, count, line = cells.mask(), counts[kind], kind == "Line"
     sheets = []
     for first in range(0, 10, count):
         sheet = Image.new("L", (cells.size[0] * count, cells.size[1]))
@@ -427,29 +430,35 @@ def draw_sheets(face, draw, plate, style, numbered, weight, kind):
     return sheets
 
 
-def write_digits(out, face, draw, plate=True, colored=False, coarse=False):
-    """数字の画像と寸法。draw(n, 大きさの番号, 太さ, 輪郭か, 形, 傾き) は、周りに PAD の付いた濃淡を返す。
-
-    plate を偽にすると、板ではなく白い数字にする。colored は、分にも色を付けるか。
-    coarse を付けると、濃淡を16段に減らしてファイルを小さくする。
-    """
+def write_sheets(out, face, draw, plate=True, coarse=False, counts=PER_IMAGE, prefix=""):
+    """数字の画像だけを書き出し、名前を返す。"""
     sets = [(shape, slant) for shape in face.shapes if shape != "Nagare" for slant in face.slants]
     if "Nagare" in face.shapes:
         sets.append(("Nagare", "Slanted"))
-    jobs = list(itertools.product(sets, enumerate(SIZES), WEIGHTS, PER_IMAGE))
+    jobs = list(itertools.product(sets, enumerate(SIZES), WEIGHTS, counts))
     for i, mode in itertools.product(range(3), face.modes()):
         face.cells(i, mode)  # 分担する前に作っておく
 
     def work(part, parts, queue):
-        queue.put({k: draw_sheets(face, draw, plate, *jobs[k]) for k in range(part, len(jobs), parts)})
+        queue.put({k: draw_sheets(face, draw, plate, *jobs[k], counts) for k in range(part, len(jobs), parts)})
     names = []
     for (((shape, slant), (_, size), weight, kind), sheets) in zip(jobs, share(work, len(jobs))):
         color = 0 if plate else 255
         for k, sheet in enumerate(sheets):
             if coarse:
                 sheet = sheet.point(lambda v: round(v / 17) * 17)
-            name = f"{kind}{shape}{slant}{weight}{size}{k * PER_IMAGE[kind]}"
+            name = f"{prefix}{kind}{shape}{slant}{weight}{size}{k * counts[kind]}"
             names.append(out.line(name, sheet) if kind == "Line" else out.white(name, sheet, color))
+    return names
+
+
+def write_digits(out, face, draw, plate=True, colored=False, coarse=False, counts=PER_IMAGE):
+    """数字の画像と寸法。draw(n, 大きさの番号, 太さ, 輪郭か, 形, 傾き) は、周りに PAD の付いた濃淡を返す。
+
+    plate を偽にすると、板ではなく白い数字にする。colored は、分にも色を付けるか。
+    coarse を付けると、濃淡を16段に減らしてファイルを小さくする。
+    """
+    names = write_sheets(out, face, draw, plate, coarse, counts)
     layouts = [face.cells(i, mode) for mode in face.modes() for i in range(3)]
     numbers = " as Array<Number>"
     out.const("LAST_SHAPE", len(face.shapes) - 1, "", "選べる最後の数字の形。DigitSettings.Shape の番号")
@@ -457,10 +466,10 @@ def write_digits(out, face, draw, plate=True, colored=False, coarse=False):
     slant = "SLANTED" if face.skew else "UPRIGHT"
     out.const("SLANT", f"DigitSettings.{slant}", "", "選ぶ前の傾き")
     out.const("MINUTE_COLORED", "true" if colored else "false", "", "分にも色を付けるか")
-    out.const("PLATES", PER_IMAGE["Plate"], "", "1つの画像に並ぶ、板の数")
-    out.const("LINES", PER_IMAGE["Line"], "", "1つの画像に並ぶ、常時表示の輪郭の数")
-    out.picker("digit", names, "((((形 * 傾きの数 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 7 + 板なら 数字 / 2、輪郭なら 5 + 数字 / 5。"
-                               "ナガレは傾き0だけ")
+    out.const("PLATES", counts["Plate"], "", "1つの画像に並ぶ、板の数")
+    out.const("LINES", counts["Line"], "", "1つの画像に並ぶ、常時表示の輪郭の数")
+    out.picker("digit", names, f"((((形 * 傾きの数 + 傾き) * 3 + 大きさ) * 3 + 太さ) * {10 // counts['Plate'] + 10 // counts['Line']} "
+                               f"+ 板なら 数字 / {counts['Plate']}、輪郭なら {10 // counts['Plate']} + 数字 / 5。ナガレは傾き0だけ")
     note = "並べ方(傾きの順、続けてナガレ) * 3 + 大きさ"
     out.chooser("cells", [[*c.size, *itertools.chain(*c.places)] for c in layouts], numbers,
                 f"1文字の幅と高さ、続けて、時の十の位、一の位、分の十の位、一の位の左上。{note}")
@@ -1496,8 +1505,223 @@ def stride(folder):
     write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), ("#c8f31d", "#c8f31d"), "#c8f31d")
 
 
+# ---- 今の天気を見せる文字盤。模様、値、グラデーションは時計が描く。共通のコードは common/weather にある ----
+
+FIVES = {"Plate": 5, "Line": 5}  # 画像の数を抑える。数字は1分に1度しか読まない
+# 常時表示で光る画素を画面の1割未満に抑えるため、輪郭の線が多い形は、線を細くして縁の薄い画素を捨てる。
+# 値は、捨てる濃さの上限
+THIN_LINE = 1.0
+THIN_SHAPES = {"Pixel": 70, "Inline": 70, "Shadow": 70, "Halftone": 100}
+WEATHER_LAUNCHER = ("#ff8a2b", "#8be85a", "#38b2ff")
+
+
+def thin_lines(draw):
+    """draw と同じ数字。ただし THIN_SHAPES の輪郭は細くする。"""
+    def thin(n, i, weight, line, shape, skew):
+        if not line or shape not in THIN_SHAPES:
+            return draw(n, i, weight, line, shape, skew)
+        usual, base.OUTLINE = base.OUTLINE, THIN_LINE
+        try:
+            image = draw(n, i, weight, line, shape, skew)
+        finally:
+            base.OUTLINE = usual
+        return image.point(lambda v: v if v >= THIN_SHAPES[shape] else 0)
+    return thin
+
+
+def write_stops(out):
+    out.table("PALETTE_STOPS", [["0x" + c[1:].upper() for c in stops] for stops, _ in PALETTES.values()],
+              "選べる配色ごとの、グラデーションの上、中、下の色")
+
+
+def moved(cells, dx, dy):
+    """並べ方はそのままで、全体をずらす。"""
+    return Cells([(x + dx, y + dy) for x, y in cells.points], cells.lean, cells.tilt, cells.columns, cells.rows,
+                 cells.reach, [[x + dx, y + dy, w, h] for x, y, w, h in cells.blits], cells.distance)
+
+
+def write_zones(out, face):
+    """時の数字が占める高さ。模様とグラデーションを合わせるのに使う。"""
+    rows = []
+    for mode in face.modes():
+        for i in range(3):
+            cells = face.cells(i, mode)
+            inset = 1.5 if mode == "Brush" else face.row_gap[i] / 2
+            top, _, _ = cells.borders()
+            hour = [y + x * cells.tilt for x, y in cells.points[:2]]
+            bottom = min(hour) + cells.rows[1]
+            rows.append([round(top + inset - C * cells.tilt), round(bottom - inset - C * cells.tilt),
+                         round(cells.tilt * 1000)])
+    out.table("HOUR_ZONES", rows, "時の数字の、画面の中央での上端と下端、右へ1画素進むごとに上がる量の1000倍。"
+                                  "並べ方 * 3 + 大きさ")
+
+
+class SquallFace(Face):
+    """時の方が分より高い。row が0なら時、1なら分の数字を作る。4つの置き場所は、どちらも同じ位置を返す。"""
+
+    HEIGHTS = ((86, 75), (102, 88), (120, 104))
+    MIDDLE = 188  # 数字全体の中央の高さ
+
+    def __init__(self, row):
+        sizes = [(W, h[row]) for W, h in zip((68, 80, 94), self.HEIGHTS)]
+        super().__init__(sizes, (94, 120), (0.105, 0.37), gap=(6, 7, 8), brush=0.92)
+        self.row = row
+
+    def cells(self, i, mode):
+        if (i, mode) in self.known:
+            return self.known[i, mode]
+        if mode == "Brush":
+            cells = moved(brush_cells(self, i), 0, self.MIDDLE - SCREEN // 2)
+        else:
+            skew = base.SLANTS[mode]
+            W, H = self.sizes[i]
+            gap, heights = self.gap[i], self.HEIGHTS[i]
+            top = self.MIDDLE - (sum(heights) + gap) // 2
+            places = []
+            for y in (top, top + heights[0] + gap):
+                places += [(self.left(i, column), math.floor(y - (self.left(i, column) + W - C) * skew + 0.5))
+                           for column in (0, 1)]
+            bottom = heights[1] + math.ceil(W * skew) + 1
+            x0, x1 = places[0][0] - 1, places[1][0] + W + 1
+            blits = [[a, places[k][1] - 1, b - a, places[k + 2][1] + bottom - places[k][1] + 1]
+                     for k, (a, b) in enumerate(((x0, SCREEN // 2), (SCREEN // 2, x1)))]
+            cells = Cells(places, 0, skew, (-gap / 2, W + gap / 2),
+                          (W * skew - gap / 2, W * skew + H + gap / 2), (2, 2), blits, 0)
+        cells.hour_only = True
+        self.known[i, mode] = cells
+        return cells
+
+
+def scatter(count):
+    """雪の粒の中心と半径。前から順に使えば、いくつでも散らばって見える。"""
+    r, found = random.Random(5), []
+    while len(found) < count:
+        for _ in range(4000):
+            p, size = (r.uniform(100, 290), r.uniform(80, 158)), r.choice((2.2, 3, 3.9))
+            if all(math.dist(p, q) > 13 for q, _ in found):
+                found.append((p, size))
+                break
+        else:
+            break
+    return found
+
+
+def squall(folder):
+    """時の数字の中に、今の天気が見える。"""
+    hour, minute = SquallFace(0), SquallFace(1)
+    out = Output(folder)
+    write_digits(out, hour, thin_lines(block_digit(hour)), colored=True, counts=FIVES)
+    names = write_sheets(out, minute, thin_lines(block_digit(minute)), plate=False, coarse=True, counts=FIVES, prefix="Minute")
+    out.picker("minuteDigit", names, "分の数字。白い字と、常時表示の輪郭。digit と同じ並び")
+    layouts = [minute.cells(i, mode) for mode in minute.modes() for i in range(3)]
+    out.chooser("minuteCells", [[*c.size, *itertools.chain(*c.places)] for c in layouts], " as Array<Number>",
+                "cells と同じ並びで、分の数字の分。時の置き場所は使わない")
+    write_zones(out, hour)
+    flakes = scatter(62)
+    out.const("FLAKES", '"' + "".join(f"{x:03.0f}{y:03.0f}{size * 10:02.0f}" for (x, y), size in flakes) + '"', "",
+              "雪の粒。中心のx、yを3桁ずつ、半径の10倍を2桁で並べる")
+    write_stops(out)
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), WEATHER_LAUNCHER, "#4db4ff")
+
+
+def okta(folder):
+    """縁に8つの目盛りを並べ、値を1つずつ見せる。"""
+    face = Face(((52, 66), (62, 78), (72, 91)), (72, 91), (0.105, 0.37), gap=(6, 7, 8), brush=0.7)
+    out = Output(folder)
+    write_digits(out, face, thin_lines(block_digit(face)), counts=FIVES)
+    write_zones(out, face)
+    write_stops(out)
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), WEATHER_LAUNCHER, "#ffd53a")
+
+
+class RowFace(Face):
+    """数字を1段に並べる。傾けるときは横に倒す。lefts は大きさごとの、それぞれの字の左端。"""
+
+    def __init__(self, sizes, tops, lefts, brush, brush_step):
+        super().__init__(sizes, sizes[2], (0.105, 0.37), brush=brush)
+        self.tops, self.lefts, self.brush_step = tops, lefts, brush_step
+
+    def cells(self, i, mode):
+        if (i, mode) in self.known:
+            return self.known[i, mode]
+        W, H = self.sizes[i]
+        side = shear_pad(H, SLANT) if mode == "Slanted" else 0
+        columns, rows = (-side, W + side), (0, H)
+        places = [(x - side, self.tops[i]) for x in self.lefts[i]]
+        if mode == "Slanted":
+            columns = (0, W + 2 * side)
+        if mode == "Brush":
+            ink = np.any([np.asarray(brush_ink(self, n, i, weight)) > 40 for n in range(10) for weight in WEIGHTS], 0)
+            y, x = np.nonzero(ink)
+            columns, rows = (x.min(), x.max() + 1), (y.min(), y.max() + 1)
+            # 字の枠は隣と重なるほど広いので、字の中央を、標準の字の中央に合わせる
+            middle = (columns[0] + columns[1]) / 2
+            places = [(round(C + (a + W / 2 - C) * self.brush_step - middle),
+                       round(self.tops[i] + H / 2 - (rows[0] + rows[1]) / 2)) for a in self.lefts[i]]
+        cells = Cells(places, 0, 0, columns, rows, (2, 2), [], 0)
+        cells.blits = [[0, 0, 1, 1]]  # 使わない
+        self.known[i, mode] = cells
+        return cells
+
+
+def row_digit(face):
+    """横に倒した数字。両側に shear_pad ずつ広い画像を返す。"""
+    upright = block_digit(face)
+
+    def draw(n, i, weight, line, shape, skew):
+        if not skew:
+            return upright(n, i, weight, line, shape, 0)
+        W, H = face.sizes[i]
+        base.WEIGHTS = face.weights
+        margin, side = 4, shear_pad(H, SLANT)
+        solid = base.solid_digit(n, W, H, weight, shape, 0, margin)
+        size = (W + 2 * (margin + side), solid.height // SS)
+        image = Image.new("L", (size[0] * SS, solid.height))
+        image.paste(solid, (side * SS, 0))
+        image = lean(image, SLANT)
+        image = base.smooth(base.outline(image) if line else image, size, shape in base.CRISP)
+        cut = margin - PAD
+        return image.crop((cut, cut, size[0] - cut, size[1] - cut))
+    return draw
+
+
+def celsius(folder):
+    """時刻を1段に並べ、その下に気温を同じくらい大きく置く。"""
+    middle = 181  # 時刻と気温を合わせた中央の高さ。小さくするときの軸
+    sizes, tops, lefts = ((45, 61), (53, 72), (62, 84)), [], []
+    for (W, H), f in zip(sizes, (0.73, 0.86, 1)):
+        gap, half = round(7 * f), round(12 * f)
+        tops.append(round(middle - 65 * f - H / 2))
+        lefts.append([195 - half - gap // 2 - gap % 2 - 2 * W + (W + gap) * k if k < 2
+                      else 195 + half + gap // 2 + (W + gap) * (k - 2) for k in range(4)])
+    time = RowFace(sizes, tops, lefts, 0.7, 1.0)
+    out = Output(folder)
+    write_digits(out, time, thin_lines(row_digit(time)), plate=False, coarse=True, counts=FIVES)
+    out.table("COLONS", [[round(middle - 65 * f - 84 * f / 2 + y * f) for y in (22, 53)] + [round(8 * f), round(9 * f)]
+                         for f in (0.73, 0.86, 1)], "時と分の間の点の、上の2つの端と、幅、高さ。大きさの順")
+    sizes = ((54, 82), (64, 96), (74, 112))
+    temp = RowFace(sizes, (0, 0, 0), [[0]] * 3, 0.9, 1.0)
+    names = write_sheets(out, temp, row_digit(temp), plate=False, coarse=True, counts={"Plate": 5}, prefix="Temp")
+    out.picker("tempDigit", names, "気温の数字。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 2 + 数字 / 5。ナガレは傾き0だけ")
+    rows = []
+    for mode in temp.modes():
+        for i, (W, H) in enumerate(sizes):
+            cells = temp.cells(i, mode)
+            x, y = cells.places[0]
+            rows.append([*cells.size, x, y, W, H])
+    out.table("TEMP_CELLS", rows, "気温の1文字の画像の幅と高さ、字の左上から見た画像の左上、字の幅と高さ。"
+                                  "並べ方 * 3 + 大きさ")
+    out.const("TEMP_MIDDLES", [round(middle + 51 * f) for f in (0.73, 0.86, 1)], " as Array<Number>",
+              "気温の中央の高さ。大きさの順")
+    write_stops(out)
+    out.close()
+    write_launcher(folder, Face(BIG, (84, 100), (0.105, 31 / 84)), WEATHER_LAUNCHER, "#ff8a2b")
+
+
 FACES = (heartbeat, afterglow, luminous, contour, tracklane, ridgeline, horizon, summit, solstice,
-         pulse, isoline, stride)
+         pulse, isoline, stride, squall, okta, celsius)
 
 if __name__ == "__main__":
     for make in FACES:

@@ -1,0 +1,11 @@
+<strings>
+    <string id="PaletteTemperature">気温</string>
+    <string id="NowConditionTitle">天気</string>
+    <string id="NowTempTitle">気温</string>
+    <string id="NowFeelsTitle">体感温度</string>
+    <string id="NowHumidityTitle">湿度</string>
+    <string id="NowWindTitle">風</string>
+    <string id="NowRainTitle">降水確率</string>
+    <string id="NowPressureTitle">気圧</string>
+    <string id="NowUvTitle">紫外線指数</string>
+</strings>
