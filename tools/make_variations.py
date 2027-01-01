@@ -10,6 +10,7 @@ Pillow が要る。値の文字は、時計の Roboto Condensed Bold の代わ�
 """
 
 import ast
+import json
 import math
 import re
 from functools import lru_cache
@@ -31,7 +32,8 @@ ALL = ("heart", "steps", "date", "battery")
 SIDES = ("heart", "steps")
 
 # 見せる文字盤。段ごとに、(フォルダー, 時刻, 配色, 大きさ, 太さ, 出す値, 形, 傾き)。
-# 配色の None は、その文字盤の元の色。形と傾きを選べるのは day だけ
+# 配色の None は、その文字盤の元の色。
+# 形と傾きは省ける。省くと、標準の形と、その文字盤の元の傾きになる
 ROWS = [
     [
         ("afterglow", "18:42", None, "Large", "Regular", SIDES),
@@ -141,10 +143,17 @@ class Digits:
             value = re.sub(r"Rez\.Drawables\.(\w+)", r"'\1'", value)
         return ast.literal_eval({"true": "True", "false": "False"}.get(value, value))
 
+    def body(self, function):
+        return re.search(rf"function {function}\(.*?\n    }}\n", self.text, re.S).group(0)
+
     @lru_cache(maxsize=None)
     def names(self, function):
-        body = re.search(rf"function {function}\(.*?\n    }}\n", self.text, re.S).group(0)
-        return re.findall(r"Rez\.Drawables\.(\w+)", body)
+        return re.findall(r"Rez\.Drawables\.(\w+)", self.body(function))
+
+    @lru_cache(maxsize=None)
+    def rows(self, function):
+        """番号から1行を選ぶ関数の、全部の行。"""
+        return [ast.literal_eval(row) for row in re.findall(r"return (\[.*\]) as", self.body(function))]
 
     def image(self, function, i):
         return self.load(self.names(function)[i])
@@ -155,7 +164,7 @@ class Digits:
 
 def source_number(path, name):
     """Face.mc などにある、色の定数。"""
-    return ast.literal_eval(re.search(rf"const {name} = (\[.*?\]|\w+)", path.read_text()).group(1))
+    return ast.literal_eval(re.search(rf"const {name} = (\[.*?\]|[\w.]+)", path.read_text()).group(1))
 
 
 SKY_COLORS = source_number(ROOT / "common/sun/Sun.mc", "SKY_COLORS")
@@ -208,7 +217,7 @@ def data_inline(canvas, item, x, y, color):
 class Face:
     """FaceView と ColorFaceView。違うところは、下の各文字盤が上書きする。"""
 
-    def __init__(self, folder, time, palette, size, weight, shown):
+    def __init__(self, folder, time, palette, size, weight, shown, shape="Standard", slant=None):
         self.digits = Digits(folder)
         self.source = ROOT / folder / "source/Face.mc"
         self.hour, self.minute = (int(part) for part in time.split(":"))
@@ -219,6 +228,19 @@ class Face:
         self.shown = shown
         self.dx = self.dy = 0
         self.canvas = Canvas()
+        d = self.digits
+        self.shape = SHAPES.index(shape)
+        assert self.shape <= d.LAST_SHAPE, f"{folder} に {shape} は無い"
+        own = "Slanted" if "SLANT = DigitSettings.SLANTED" in d.text else "Upright"
+        assert slant in (None, own) or d.HAS_SLANTS, f"{folder} の傾きは選べない"
+        self.slants = 2 if d.HAS_SLANTS else 1
+        self.slant = int((slant or own) == "Upright") if d.HAS_SLANTS else 0
+        if shape == "Nagare":
+            self.slant = 0
+        mode = self.slants if shape == "Nagare" else self.slant
+        self.layout = mode * 3 + self.size
+        self.cells = d.rows("cells")[self.layout]
+        self.block = d.rows("block")[self.layout]
 
     def draw(self):
         self.back()
@@ -244,50 +266,35 @@ class Face:
 
     # 数字
 
-    def left(self, column):
-        half = self.digits.GAPS[self.size] // 2
-        return CENTER + half if column else CENTER - half - self.digits.WIDTHS[self.size]
-
-    def top(self, row, column):
-        half = self.digits.ROW_GAPS[self.size] // 2
-        top = CENTER + half if row else CENTER - half - self.digits.HEIGHTS[self.size]
-        right = self.left(column) + self.digits.WIDTHS[self.size]
-        return round(top - (right - CENTER) * self.digits.SKEW) - PAD
-
-    def cell_height(self):
-        d = self.digits
-        return d.HEIGHTS[self.size] + math.ceil(d.WIDTHS[self.size] * d.SKEW) + 2 * PAD
-
-    def digit(self, row, column):
-        d = self.digits
-        kind = d.MINUTE_KIND if row else d.HOUR_KIND
-        value = (self.minute if row else self.hour) // (1 if column else 10) % 10
-        return d.image("digit", ((self.size * 3 + self.weight[row]) * d.KINDS + kind) * 10 + value)
-
     def draw_digits(self):
-        canvas, colored = self.canvas, self.digits.MINUTE_COLORED
-        width = self.digits.WIDTHS[self.size] + 2 * PAD
-        for column in range(2):
-            x = self.left(column) - PAD + self.dx
-            top = self.top(0, column) + self.dy
-            lower = self.top(int(colored), column) + self.dy
-            canvas.clip = (x, top, width, lower + self.cell_height() - top)
-            self.color()
-            canvas.put(self.digit(0, column), x, top)
-            if colored:
-                canvas.put(self.digit(1, column), x, lower)
-                bottom = top + self.cell_height()
-                if bottom < lower:
-                    canvas.put(Image.new("RGBA", (width, lower - bottom), "black"), x, bottom)
-        canvas.clip = None
-        if not colored:
-            self.plain(canvas, [1])
+        """数字の範囲を1枚の絵に作り、数字のある所だけを写す。"""
+        d = self.digits
+        x0, y0, width, height = self.block
+        digits = Canvas(size=(width, height))
+        self.color(digits, -x0, -y0)
+        areas = [(area, BLACK) for area in d.rows("outside")[self.layout]]
+        if not d.MINUTE_COLORED:
+            areas.insert(0, (d.rows("minuteArea")[self.layout], WHITE))
+        pen = ImageDraw.Draw(digits.image)
+        for area, color in areas:
+            pen.polygon(list(zip(area[::2], area[1::2])), fill=rgb(color) + (255,))
+        self.plain(digits, -x0, -y0)
+        for x, y, w, h in d.rows("blits")[self.layout]:
+            self.canvas.clip = (x + self.dx, y + self.dy, w, h)
+            self.canvas.put(digits.image, x0 + self.dx, y0 + self.dy)
+        self.canvas.clip = None
 
-    def plain(self, canvas, rows, tint=None):
+    def plain(self, canvas, dx=0, dy=0, tint=None, rows=(0, 1)):
+        d = self.digits
+        width, height = self.cells[:2]
         for row in rows:
-            for column in range(2):
-                canvas.put(self.digit(row, column), self.left(column) - PAD + self.dx,
-                           self.top(row, column) + self.dy, tint)
+            value = self.minute if row else self.hour
+            for column, n in enumerate((value // 10, value % 10)):
+                x, y = self.cells[2 + (row * 2 + column) * 2:][:2]
+                i = (((self.shape * self.slants + self.slant) * 3 + self.size) * 3 + self.weight[row]) * 7
+                left = n % d.PLATES * width
+                canvas.put(d.image("digit", i + n // d.PLATES).crop((left, 0, left + width, height)),
+                           x + dx, y + dy, tint)
 
     # 色の画像
 
@@ -297,12 +304,19 @@ class Face:
     def palette_variant(self):
         return 0
 
-    def color(self):
+    def color(self, canvas, dx, dy):
         d = self.digits
         variant = (d.OWN_COLORS + (self.palette - 1) * d.PALETTE_VARIANTS + self.palette_variant()
                    if self.palette else self.color_variant())
-        x, y = d.COLOR_AT[self.size]
-        self.canvas.put(d.image("color", self.size * d.COLORS + variant), x + self.dx, y + self.dy)
+        x, y, count = d.COLOR_AT[self.size]
+        for i in range(count):
+            canvas.put(d.image("color", self.size * d.COLORS + variant),
+                       x + dx + i * d.STRIP, y + dy - i * d.STRIP_LEAN)
+
+    def over(self, canvas, dx, dy, function, places, variant=0, variants=1, tint=None):
+        """色に重ねる絵。"""
+        x, y = places[self.size]
+        canvas.put(self.digits.image(function, self.size * variants + variant), x + dx, y + dy, tint)
 
     def ring(self):
         for i, (x, y) in enumerate(self.digits.RING_AT):
@@ -317,8 +331,7 @@ class Face:
         self.date_and_battery(color)
 
     def date_and_battery(self, color):
-        d = self.digits
-        space = d.ROW_GAPS[self.size] // 2 + d.HEIGHTS[self.size] + 20 + round(40 * d.SKEW)
+        space = self.digits.DATA_DISTANCES[self.layout]
         for item, side in (("date", -1), ("battery", 1)):
             if item in self.shown:
                 data_inline(self.canvas, item, CENTER + self.dx, CENTER + self.dy + side * space,
@@ -333,8 +346,11 @@ class Heartbeat(Face):
         self.dy = round(12 * math.cos(angle))
         self.data_x = CENTER + self.dx + side * 127
         self.ring()
-        self.canvas.put(self.digits.image("wave", self.palette * 60 + self.minute),
-                        *self.digits.WAVE_AT[self.minute])
+        d = self.digits
+        for i, color in enumerate(d.WAVE_COLORS[self.palette]):
+            k = self.minute * 3 + i
+            at = d.WAVE_AT[k * 6:k * 6 + 6]
+            self.canvas.put(d.image("wave", k), int(at[:3]), int(at[3:]), color)
 
     def front(self):
         both = "heart" in self.shown and "steps" in self.shown
@@ -349,7 +365,13 @@ class Afterglow(Face):
     def back(self):
         for i, (x, y) in enumerate(self.digits.SECTOR_AT):
             filled = min(max(self.minute - i * 5, 0), 5)
-            self.canvas.put(self.digits.image("sector", (self.palette * 12 + i) * 6 + filled), x, y)
+            self.canvas.put(self.digits.image("sector", self.palette * 12 + i), x, y)
+            if filled < 5:
+                self.canvas.put(self.digits.image("track", i * 5 + filled), x, y)
+
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        self.over(canvas, dx, dy, "cuts", self.digits.CUTS_AT)
 
 
 class Luminous(Face):
@@ -358,7 +380,7 @@ class Luminous(Face):
         self.canvas.put(self.digits.image("beam", self.minute), *self.digits.BEAM_AT[self.minute],
                         self.pick(self.digits.PALETTE_LIGHTS, self.original("BEAM_COLOR")))
 
-    def color(self):
+    def color(self, canvas, dx, dy):
         d = self.digits
         angle = math.radians(self.minute * 6)
         radius = self.original("LIGHT_RADIUS")
@@ -367,14 +389,15 @@ class Luminous(Face):
         for row in range(d.GLOW_ROWS):
             for column in range(d.GLOW_COLUMNS):
                 i = (self.palette * d.GLOW_ROWS + row) * d.GLOW_COLUMNS + column
-                self.canvas.put(d.image("glow", i), x + column * d.GLOW_TILE[0],
-                                y + row * d.GLOW_TILE[1])
+                canvas.put(d.image("glow", i), x + dx + column * d.GLOW_TILE[0],
+                           y + dy + row * d.GLOW_TILE[1])
 
 
 class Contour(Face):
-    def color(self):
-        super().color()
-        self.canvas.put(self.digits.image("terrain", self.hour), *self.digits.TERRAIN_AT)
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        x, y = self.digits.TERRAIN_AT
+        canvas.put(self.digits.image("terrain", self.hour), x + dx, y + dy)
 
 
 class Ridgeline(Face):
@@ -400,6 +423,10 @@ class Horizon(Face):
     def palette_variant(self):
         return self.thin()
 
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        self.over(canvas, dx, dy, "ground", self.digits.GROUND_AT, self.thin(), 2)
+
     def front(self):
         d, sky = self.digits, sky_at(self.now)
         level = d.LEVELS[self.size][self.thin()]
@@ -413,6 +440,13 @@ class Summit(Face):
     def color_variant(self):
         return sky_at(self.now)
 
+    def color(self, canvas, dx, dy):
+        super().color(canvas, dx, dy)
+        d = self.digits
+        i = len(SKY_COLORS) + self.palette - 1 if self.palette else sky_at(self.now)
+        self.over(canvas, dx, dy, "hills", d.HILLS_AT, 0, 2, d.HILL_COLORS[i])
+        self.over(canvas, dx, dy, "hills", d.HILLS_AT, 1, 2)
+
     def front(self):
         self.data(CENTER, self.pick(self.digits.PALETTE_COLORS, SKY_COLORS[sky_at(self.now)]))
 
@@ -422,8 +456,8 @@ class Solstice(Face):
         """昼と夜を、それぞれ全体に描いてから、線で切り替える。"""
         color = self.accent("DAY_COLOR")
         night, day = Canvas(), Canvas(color)
-        self.plain(night, [0, 1])
-        self.plain(day, [0, 1], BLACK)
+        self.plain(night)
+        self.plain(day, tint=BLACK)
         for canvas, icon, text in ((night, color, WHITE), (day, BLACK, BLACK)):
             for item, x, y in (("heart", 47, 238), ("steps", 342, 238), ("date", 47, 179),
                                ("battery", 342, 179)):
@@ -441,6 +475,123 @@ class Solstice(Face):
         night.circle(CENTER + 183 * math.sin(angle), CENTER - 183 * math.cos(angle), 8,
                      BLACK if SUNRISE <= self.now <= SUNSET else WHITE)
         return night.image
+
+
+class Pulse(Face):
+    LAYERS = 5
+
+    def back(self):
+        angle = math.radians(self.minute * 6)
+        shift = self.original("SHIFT")
+        self.dx, self.dy = round(-shift * math.sin(angle)), round(shift * math.cos(angle))
+        self.ring()
+        d = self.digits
+        for layer in range(self.LAYERS) if self.palette else (0, self.LAYERS - 1):
+            k = self.minute * self.LAYERS + layer
+            self.canvas.put(d.image("wave", k), int(d.WAVE_AT[k * 6:k * 6 + 3]), int(d.WAVE_AT[k * 6 + 3:k * 6 + 6]),
+                            d.WAVE_COLORS[self.palette][layer])
+
+    def draw_digits(self):
+        self.plain(self.canvas, self.dx, self.dy)
+
+    def front(self):
+        # 日付だけを、波の反対側に置く。ほかの値を見せるときは足す
+        assert set(self.shown) <= {"date"}
+        if self.shown:
+            side = -1 if 0 < self.minute < 30 else 1
+            data_below(self.canvas, "date", CENTER + side * 146, CENTER, self.accent())
+
+
+class Isoline(Face):
+    def unpack(self, digit, line):
+        """Isolines.unpack と同じ。線の近い側と遠い側の多角形。"""
+        codes = list(line.encode())
+        solid = codes[0] == ord("!")
+        codes = codes[1:] if solid else codes
+        left, top = (v - 128 for v in self.cells[2 + 2 * digit:4 + 2 * digit])
+        near, far = [], []
+        for i in range(0, len(codes), 4):
+            value = 0
+            for code in codes[i:i + 4]:
+                value = value * 90 + code - 35
+            x, y = left + value // 101250, top + value // 225 % 450
+            near.append((x, y))
+            far.append((x + value // 15 % 15 - 7, y + value % 15 - 7))
+        return (near,) if solid else (near, far)
+
+    def back(self):
+        names = re.findall(r"Rez\.JsonData\.(\w+)", self.digits.body("isolines"))
+        colors = self.digits.LINE_COLORS[self.palette]
+        lines = []
+        for k, value in enumerate((self.hour // 10, self.hour % 10, self.minute // 10, self.minute % 10)):
+            i = (((self.shape * 2 + self.slant) * 3 + self.size) * 3 + self.weight[k // 2]) * 2 + value // 5
+            lines.append(json.loads((self.digits.folder / "digits" / f"{names[i]}.json").read_text())[value % 5])
+        for level in reversed(range(len(colors))):
+            sides = [self.unpack(k, line[0][level]) for k, line in enumerate(lines)]
+            for side, color in ((1, colors[level]), (0, BLACK)):
+                for polygons in sides:
+                    self.canvas.polygon(polygons[side], color)
+        for k, line in enumerate(lines):
+            for holes, color in zip(line[1], colors):
+                for hole in holes:
+                    for polygon, paint in zip(self.unpack(k, hole), (color, BLACK)):
+                        self.canvas.polygon(polygon, paint)
+
+    def draw_digits(self):
+        self.plain(self.canvas)
+
+    def front(self):
+        # 日付の下の線を隠す。ほかの値を見せるときは足す
+        assert set(self.shown) <= {"date"}
+        if self.shown:
+            y = CENTER - self.digits.DATA_DISTANCES[self.layout]
+            self.canvas.draw(lambda d, k: d.rounded_rectangle(
+                [(CENTER - 44) * k, (y - 15) * k, (CENTER + 44) * k, (y + 15) * k], 6 * k, fill=255), BLACK)
+        super().front()
+
+
+class Stride(Face):
+    STREAKS = (0.78, 0.35, 0.3, 0.6, 0.85, 0.7, 0.64)  # 見本の値。上の筋から順
+    BODY = "64"
+
+    def streak(self, right, middle, thick, length, color):
+        top = middle - thick // 2
+        self.canvas.polygon([(right - length, top), (right, top), (right - self.original("SLANT") * thick, top + thick),
+                             (right - length, top + thick)], color)
+
+    def back(self):
+        d = self.digits
+        scale = d.SCALES[self.size]
+        slant, full = self.original("SLANT"), self.original("LENGTH") * scale
+        darkest = self.original("DARKEST")
+        for i, value in enumerate(self.STREAKS):
+            middle = 66 + 18.6 * i
+            y = round(CENTER + (middle - CENTER) * scale)
+            right = CENTER + (124 - slant * (middle - 125) - CENTER) * scale
+            thick = round((4 + 0.75 * i) * scale)
+            self.streak(right, y, thick, full, self.original("TRACK_COLOR"))
+            k = darkest + (1 - darkest) * value
+            r, g, b = (round(v * k) for v in rgb(self.accent("COLOR")))
+            self.streak(right, y, thick, full * value, r << 16 | g << 8 | b)
+            icon = d.image("streakIcon", self.size * len(self.STREAKS) + i)
+            self.canvas.put(icon, round(right - self.original("ICON_DISTANCE") * scale) - icon.width // 2,
+                            y - icon.height // 2)
+
+    def draw_digits(self):
+        kind = {"Standard": 0, "Nagare": 2}.get(SHAPES[self.shape], 1)
+        shifts = self.digits.ROW_SHIFTS[kind * 3 + self.size]
+        for row, color in enumerate((self.accent("COLOR"), WHITE)):
+            self.plain(self.canvas, shifts[row], 0, color, (row,))
+
+    def front(self):
+        # 分の右はボディバッテリー。心拍数か歩数を見せるときは足す
+        assert set(self.shown) <= {"date", "battery"}
+        x, y = self.original("SIDE_X"), self.original("SIDE_Y")
+        for dy, size, text, color in ((-28, 19, "BODY", 0x8D9190), (-3, 34, self.BODY, WHITE),
+                                      (22, 19, "BATTERY", 0x8D9190)):
+            font = ImageFont.truetype(FONT, size * 4)
+            self.canvas.draw(lambda d, k: d.text((x * k, (y + dy) * k), text, font=font, fill=255, anchor="mm"), color)
+        self.date_and_battery(self.accent("COLOR"))
 
 
 # ---- デイブレイク ----
@@ -552,7 +703,7 @@ class Day:
 FACES = {
     "day": Day, "heartbeat": Heartbeat, "afterglow": Afterglow, "luminous": Luminous,
     "contour": Contour, "tracklane": Face, "ridgeline": Ridgeline, "horizon": Horizon,
-    "summit": Summit, "solstice": Solstice,
+    "summit": Summit, "solstice": Solstice, "pulse": Pulse, "isoline": Isoline, "stride": Stride,
 }
 
 

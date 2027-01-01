@@ -2,137 +2,212 @@
 import Toybox.Lang;
 
 module Digits {
-    // 数字の幅。大きさ(小、中、大)の順
-    const WIDTHS = [66, 78, 88] as Array<Number>;
+    // 選べる最後の数字の形。DigitSettings.Shape の番号
+    const LAST_SHAPE = 5;
 
-    // 数字の高さ
-    const HEIGHTS = [80, 94, 106] as Array<Number>;
+    // 数字の傾きを選べるか
+    const HAS_SLANTS = false;
 
-    // 左右の数字の間
-    const GAPS = [6, 8, 8] as Array<Number>;
+    // 選ぶ前の傾き
+    const SLANT = DigitSettings.SLANTED;
 
-    // 時と分の間
-    const ROW_GAPS = [6, 8, 8] as Array<Number>;
-
-    // 傾き。右へ1画素進むと上がる量
-    const SKEW = 0.21256;
-
-    // 画像の種類の数
-    const KINDS = 3;
-
-    // 時に使う種類
-    const HOUR_KIND = 0;
-
-    // 分に使う種類
-    const MINUTE_KIND = 1;
-
-    // 分にも色の画像を使うか
+    // 分にも色を付けるか
     const MINUTE_COLORED = false;
 
-    // 常時表示の輪郭の種類
-    const LINE_KIND = 2;
+    // 1つの画像に並ぶ、板の数
+    const PLATES = 2;
 
-    // ((大きさ * 3 + 太さ) * KINDS + 種類) * 10 + 数字
+    // 1つの画像に並ぶ、常時表示の輪郭の数
+    const LINES = 5;
+
+    // ((((形 * 傾きの数 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 7 + 板なら 数字 / 2、輪郭なら 5 + 数字 / 5。ナガレは傾き0だけ
     function digit(i as Number) as ResourceId {
         switch (i / 10) {
             case 0:
-                return ([Rez.Drawables.PlateLightSmall0, Rez.Drawables.PlateLightSmall1, Rez.Drawables.PlateLightSmall2, Rez.Drawables.PlateLightSmall3, Rez.Drawables.PlateLightSmall4,
-                        Rez.Drawables.PlateLightSmall5, Rez.Drawables.PlateLightSmall6, Rez.Drawables.PlateLightSmall7, Rez.Drawables.PlateLightSmall8, Rez.Drawables.PlateLightSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateStandardSlantedLightSmall0, Rez.Drawables.PlateStandardSlantedLightSmall2, Rez.Drawables.PlateStandardSlantedLightSmall4, Rez.Drawables.PlateStandardSlantedLightSmall6, Rez.Drawables.PlateStandardSlantedLightSmall8,
+                        Rez.Drawables.LineStandardSlantedLightSmall0, Rez.Drawables.LineStandardSlantedLightSmall5, Rez.Drawables.PlateStandardSlantedRegularSmall0, Rez.Drawables.PlateStandardSlantedRegularSmall2, Rez.Drawables.PlateStandardSlantedRegularSmall4] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.Drawables.FillLightSmall0, Rez.Drawables.FillLightSmall1, Rez.Drawables.FillLightSmall2, Rez.Drawables.FillLightSmall3, Rez.Drawables.FillLightSmall4,
-                        Rez.Drawables.FillLightSmall5, Rez.Drawables.FillLightSmall6, Rez.Drawables.FillLightSmall7, Rez.Drawables.FillLightSmall8, Rez.Drawables.FillLightSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateStandardSlantedRegularSmall6, Rez.Drawables.PlateStandardSlantedRegularSmall8, Rez.Drawables.LineStandardSlantedRegularSmall0, Rez.Drawables.LineStandardSlantedRegularSmall5, Rez.Drawables.PlateStandardSlantedBoldSmall0,
+                        Rez.Drawables.PlateStandardSlantedBoldSmall2, Rez.Drawables.PlateStandardSlantedBoldSmall4, Rez.Drawables.PlateStandardSlantedBoldSmall6, Rez.Drawables.PlateStandardSlantedBoldSmall8, Rez.Drawables.LineStandardSlantedBoldSmall0] as Array<ResourceId>)[i % 10];
             case 2:
-                return ([Rez.Drawables.LineLightSmall0, Rez.Drawables.LineLightSmall1, Rez.Drawables.LineLightSmall2, Rez.Drawables.LineLightSmall3, Rez.Drawables.LineLightSmall4,
-                        Rez.Drawables.LineLightSmall5, Rez.Drawables.LineLightSmall6, Rez.Drawables.LineLightSmall7, Rez.Drawables.LineLightSmall8, Rez.Drawables.LineLightSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineStandardSlantedBoldSmall5, Rez.Drawables.PlateStandardSlantedLightMedium0, Rez.Drawables.PlateStandardSlantedLightMedium2, Rez.Drawables.PlateStandardSlantedLightMedium4, Rez.Drawables.PlateStandardSlantedLightMedium6,
+                        Rez.Drawables.PlateStandardSlantedLightMedium8, Rez.Drawables.LineStandardSlantedLightMedium0, Rez.Drawables.LineStandardSlantedLightMedium5, Rez.Drawables.PlateStandardSlantedRegularMedium0, Rez.Drawables.PlateStandardSlantedRegularMedium2] as Array<ResourceId>)[i % 10];
             case 3:
-                return ([Rez.Drawables.PlateRegularSmall0, Rez.Drawables.PlateRegularSmall1, Rez.Drawables.PlateRegularSmall2, Rez.Drawables.PlateRegularSmall3, Rez.Drawables.PlateRegularSmall4,
-                        Rez.Drawables.PlateRegularSmall5, Rez.Drawables.PlateRegularSmall6, Rez.Drawables.PlateRegularSmall7, Rez.Drawables.PlateRegularSmall8, Rez.Drawables.PlateRegularSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateStandardSlantedRegularMedium4, Rez.Drawables.PlateStandardSlantedRegularMedium6, Rez.Drawables.PlateStandardSlantedRegularMedium8, Rez.Drawables.LineStandardSlantedRegularMedium0, Rez.Drawables.LineStandardSlantedRegularMedium5,
+                        Rez.Drawables.PlateStandardSlantedBoldMedium0, Rez.Drawables.PlateStandardSlantedBoldMedium2, Rez.Drawables.PlateStandardSlantedBoldMedium4, Rez.Drawables.PlateStandardSlantedBoldMedium6, Rez.Drawables.PlateStandardSlantedBoldMedium8] as Array<ResourceId>)[i % 10];
             case 4:
-                return ([Rez.Drawables.FillRegularSmall0, Rez.Drawables.FillRegularSmall1, Rez.Drawables.FillRegularSmall2, Rez.Drawables.FillRegularSmall3, Rez.Drawables.FillRegularSmall4,
-                        Rez.Drawables.FillRegularSmall5, Rez.Drawables.FillRegularSmall6, Rez.Drawables.FillRegularSmall7, Rez.Drawables.FillRegularSmall8, Rez.Drawables.FillRegularSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineStandardSlantedBoldMedium0, Rez.Drawables.LineStandardSlantedBoldMedium5, Rez.Drawables.PlateStandardSlantedLightLarge0, Rez.Drawables.PlateStandardSlantedLightLarge2, Rez.Drawables.PlateStandardSlantedLightLarge4,
+                        Rez.Drawables.PlateStandardSlantedLightLarge6, Rez.Drawables.PlateStandardSlantedLightLarge8, Rez.Drawables.LineStandardSlantedLightLarge0, Rez.Drawables.LineStandardSlantedLightLarge5, Rez.Drawables.PlateStandardSlantedRegularLarge0] as Array<ResourceId>)[i % 10];
             case 5:
-                return ([Rez.Drawables.LineRegularSmall0, Rez.Drawables.LineRegularSmall1, Rez.Drawables.LineRegularSmall2, Rez.Drawables.LineRegularSmall3, Rez.Drawables.LineRegularSmall4,
-                        Rez.Drawables.LineRegularSmall5, Rez.Drawables.LineRegularSmall6, Rez.Drawables.LineRegularSmall7, Rez.Drawables.LineRegularSmall8, Rez.Drawables.LineRegularSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateStandardSlantedRegularLarge2, Rez.Drawables.PlateStandardSlantedRegularLarge4, Rez.Drawables.PlateStandardSlantedRegularLarge6, Rez.Drawables.PlateStandardSlantedRegularLarge8, Rez.Drawables.LineStandardSlantedRegularLarge0,
+                        Rez.Drawables.LineStandardSlantedRegularLarge5, Rez.Drawables.PlateStandardSlantedBoldLarge0, Rez.Drawables.PlateStandardSlantedBoldLarge2, Rez.Drawables.PlateStandardSlantedBoldLarge4, Rez.Drawables.PlateStandardSlantedBoldLarge6] as Array<ResourceId>)[i % 10];
             case 6:
-                return ([Rez.Drawables.PlateBoldSmall0, Rez.Drawables.PlateBoldSmall1, Rez.Drawables.PlateBoldSmall2, Rez.Drawables.PlateBoldSmall3, Rez.Drawables.PlateBoldSmall4,
-                        Rez.Drawables.PlateBoldSmall5, Rez.Drawables.PlateBoldSmall6, Rez.Drawables.PlateBoldSmall7, Rez.Drawables.PlateBoldSmall8, Rez.Drawables.PlateBoldSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateStandardSlantedBoldLarge8, Rez.Drawables.LineStandardSlantedBoldLarge0, Rez.Drawables.LineStandardSlantedBoldLarge5, Rez.Drawables.PlateChamferSlantedLightSmall0, Rez.Drawables.PlateChamferSlantedLightSmall2,
+                        Rez.Drawables.PlateChamferSlantedLightSmall4, Rez.Drawables.PlateChamferSlantedLightSmall6, Rez.Drawables.PlateChamferSlantedLightSmall8, Rez.Drawables.LineChamferSlantedLightSmall0, Rez.Drawables.LineChamferSlantedLightSmall5] as Array<ResourceId>)[i % 10];
             case 7:
-                return ([Rez.Drawables.FillBoldSmall0, Rez.Drawables.FillBoldSmall1, Rez.Drawables.FillBoldSmall2, Rez.Drawables.FillBoldSmall3, Rez.Drawables.FillBoldSmall4,
-                        Rez.Drawables.FillBoldSmall5, Rez.Drawables.FillBoldSmall6, Rez.Drawables.FillBoldSmall7, Rez.Drawables.FillBoldSmall8, Rez.Drawables.FillBoldSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateChamferSlantedRegularSmall0, Rez.Drawables.PlateChamferSlantedRegularSmall2, Rez.Drawables.PlateChamferSlantedRegularSmall4, Rez.Drawables.PlateChamferSlantedRegularSmall6, Rez.Drawables.PlateChamferSlantedRegularSmall8,
+                        Rez.Drawables.LineChamferSlantedRegularSmall0, Rez.Drawables.LineChamferSlantedRegularSmall5, Rez.Drawables.PlateChamferSlantedBoldSmall0, Rez.Drawables.PlateChamferSlantedBoldSmall2, Rez.Drawables.PlateChamferSlantedBoldSmall4] as Array<ResourceId>)[i % 10];
             case 8:
-                return ([Rez.Drawables.LineBoldSmall0, Rez.Drawables.LineBoldSmall1, Rez.Drawables.LineBoldSmall2, Rez.Drawables.LineBoldSmall3, Rez.Drawables.LineBoldSmall4,
-                        Rez.Drawables.LineBoldSmall5, Rez.Drawables.LineBoldSmall6, Rez.Drawables.LineBoldSmall7, Rez.Drawables.LineBoldSmall8, Rez.Drawables.LineBoldSmall9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateChamferSlantedBoldSmall6, Rez.Drawables.PlateChamferSlantedBoldSmall8, Rez.Drawables.LineChamferSlantedBoldSmall0, Rez.Drawables.LineChamferSlantedBoldSmall5, Rez.Drawables.PlateChamferSlantedLightMedium0,
+                        Rez.Drawables.PlateChamferSlantedLightMedium2, Rez.Drawables.PlateChamferSlantedLightMedium4, Rez.Drawables.PlateChamferSlantedLightMedium6, Rez.Drawables.PlateChamferSlantedLightMedium8, Rez.Drawables.LineChamferSlantedLightMedium0] as Array<ResourceId>)[i % 10];
             case 9:
-                return ([Rez.Drawables.PlateLightMedium0, Rez.Drawables.PlateLightMedium1, Rez.Drawables.PlateLightMedium2, Rez.Drawables.PlateLightMedium3, Rez.Drawables.PlateLightMedium4,
-                        Rez.Drawables.PlateLightMedium5, Rez.Drawables.PlateLightMedium6, Rez.Drawables.PlateLightMedium7, Rez.Drawables.PlateLightMedium8, Rez.Drawables.PlateLightMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineChamferSlantedLightMedium5, Rez.Drawables.PlateChamferSlantedRegularMedium0, Rez.Drawables.PlateChamferSlantedRegularMedium2, Rez.Drawables.PlateChamferSlantedRegularMedium4, Rez.Drawables.PlateChamferSlantedRegularMedium6,
+                        Rez.Drawables.PlateChamferSlantedRegularMedium8, Rez.Drawables.LineChamferSlantedRegularMedium0, Rez.Drawables.LineChamferSlantedRegularMedium5, Rez.Drawables.PlateChamferSlantedBoldMedium0, Rez.Drawables.PlateChamferSlantedBoldMedium2] as Array<ResourceId>)[i % 10];
             case 10:
-                return ([Rez.Drawables.FillLightMedium0, Rez.Drawables.FillLightMedium1, Rez.Drawables.FillLightMedium2, Rez.Drawables.FillLightMedium3, Rez.Drawables.FillLightMedium4,
-                        Rez.Drawables.FillLightMedium5, Rez.Drawables.FillLightMedium6, Rez.Drawables.FillLightMedium7, Rez.Drawables.FillLightMedium8, Rez.Drawables.FillLightMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateChamferSlantedBoldMedium4, Rez.Drawables.PlateChamferSlantedBoldMedium6, Rez.Drawables.PlateChamferSlantedBoldMedium8, Rez.Drawables.LineChamferSlantedBoldMedium0, Rez.Drawables.LineChamferSlantedBoldMedium5,
+                        Rez.Drawables.PlateChamferSlantedLightLarge0, Rez.Drawables.PlateChamferSlantedLightLarge2, Rez.Drawables.PlateChamferSlantedLightLarge4, Rez.Drawables.PlateChamferSlantedLightLarge6, Rez.Drawables.PlateChamferSlantedLightLarge8] as Array<ResourceId>)[i % 10];
             case 11:
-                return ([Rez.Drawables.LineLightMedium0, Rez.Drawables.LineLightMedium1, Rez.Drawables.LineLightMedium2, Rez.Drawables.LineLightMedium3, Rez.Drawables.LineLightMedium4,
-                        Rez.Drawables.LineLightMedium5, Rez.Drawables.LineLightMedium6, Rez.Drawables.LineLightMedium7, Rez.Drawables.LineLightMedium8, Rez.Drawables.LineLightMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineChamferSlantedLightLarge0, Rez.Drawables.LineChamferSlantedLightLarge5, Rez.Drawables.PlateChamferSlantedRegularLarge0, Rez.Drawables.PlateChamferSlantedRegularLarge2, Rez.Drawables.PlateChamferSlantedRegularLarge4,
+                        Rez.Drawables.PlateChamferSlantedRegularLarge6, Rez.Drawables.PlateChamferSlantedRegularLarge8, Rez.Drawables.LineChamferSlantedRegularLarge0, Rez.Drawables.LineChamferSlantedRegularLarge5, Rez.Drawables.PlateChamferSlantedBoldLarge0] as Array<ResourceId>)[i % 10];
             case 12:
-                return ([Rez.Drawables.PlateRegularMedium0, Rez.Drawables.PlateRegularMedium1, Rez.Drawables.PlateRegularMedium2, Rez.Drawables.PlateRegularMedium3, Rez.Drawables.PlateRegularMedium4,
-                        Rez.Drawables.PlateRegularMedium5, Rez.Drawables.PlateRegularMedium6, Rez.Drawables.PlateRegularMedium7, Rez.Drawables.PlateRegularMedium8, Rez.Drawables.PlateRegularMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateChamferSlantedBoldLarge2, Rez.Drawables.PlateChamferSlantedBoldLarge4, Rez.Drawables.PlateChamferSlantedBoldLarge6, Rez.Drawables.PlateChamferSlantedBoldLarge8, Rez.Drawables.LineChamferSlantedBoldLarge0,
+                        Rez.Drawables.LineChamferSlantedBoldLarge5, Rez.Drawables.PlatePixelSlantedLightSmall0, Rez.Drawables.PlatePixelSlantedLightSmall2, Rez.Drawables.PlatePixelSlantedLightSmall4, Rez.Drawables.PlatePixelSlantedLightSmall6] as Array<ResourceId>)[i % 10];
             case 13:
-                return ([Rez.Drawables.FillRegularMedium0, Rez.Drawables.FillRegularMedium1, Rez.Drawables.FillRegularMedium2, Rez.Drawables.FillRegularMedium3, Rez.Drawables.FillRegularMedium4,
-                        Rez.Drawables.FillRegularMedium5, Rez.Drawables.FillRegularMedium6, Rez.Drawables.FillRegularMedium7, Rez.Drawables.FillRegularMedium8, Rez.Drawables.FillRegularMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlatePixelSlantedLightSmall8, Rez.Drawables.LinePixelSlantedLightSmall0, Rez.Drawables.LinePixelSlantedLightSmall5, Rez.Drawables.PlatePixelSlantedRegularSmall0, Rez.Drawables.PlatePixelSlantedRegularSmall2,
+                        Rez.Drawables.PlatePixelSlantedRegularSmall4, Rez.Drawables.PlatePixelSlantedRegularSmall6, Rez.Drawables.PlatePixelSlantedRegularSmall8, Rez.Drawables.LinePixelSlantedRegularSmall0, Rez.Drawables.LinePixelSlantedRegularSmall5] as Array<ResourceId>)[i % 10];
             case 14:
-                return ([Rez.Drawables.LineRegularMedium0, Rez.Drawables.LineRegularMedium1, Rez.Drawables.LineRegularMedium2, Rez.Drawables.LineRegularMedium3, Rez.Drawables.LineRegularMedium4,
-                        Rez.Drawables.LineRegularMedium5, Rez.Drawables.LineRegularMedium6, Rez.Drawables.LineRegularMedium7, Rez.Drawables.LineRegularMedium8, Rez.Drawables.LineRegularMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlatePixelSlantedBoldSmall0, Rez.Drawables.PlatePixelSlantedBoldSmall2, Rez.Drawables.PlatePixelSlantedBoldSmall4, Rez.Drawables.PlatePixelSlantedBoldSmall6, Rez.Drawables.PlatePixelSlantedBoldSmall8,
+                        Rez.Drawables.LinePixelSlantedBoldSmall0, Rez.Drawables.LinePixelSlantedBoldSmall5, Rez.Drawables.PlatePixelSlantedLightMedium0, Rez.Drawables.PlatePixelSlantedLightMedium2, Rez.Drawables.PlatePixelSlantedLightMedium4] as Array<ResourceId>)[i % 10];
             case 15:
-                return ([Rez.Drawables.PlateBoldMedium0, Rez.Drawables.PlateBoldMedium1, Rez.Drawables.PlateBoldMedium2, Rez.Drawables.PlateBoldMedium3, Rez.Drawables.PlateBoldMedium4,
-                        Rez.Drawables.PlateBoldMedium5, Rez.Drawables.PlateBoldMedium6, Rez.Drawables.PlateBoldMedium7, Rez.Drawables.PlateBoldMedium8, Rez.Drawables.PlateBoldMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlatePixelSlantedLightMedium6, Rez.Drawables.PlatePixelSlantedLightMedium8, Rez.Drawables.LinePixelSlantedLightMedium0, Rez.Drawables.LinePixelSlantedLightMedium5, Rez.Drawables.PlatePixelSlantedRegularMedium0,
+                        Rez.Drawables.PlatePixelSlantedRegularMedium2, Rez.Drawables.PlatePixelSlantedRegularMedium4, Rez.Drawables.PlatePixelSlantedRegularMedium6, Rez.Drawables.PlatePixelSlantedRegularMedium8, Rez.Drawables.LinePixelSlantedRegularMedium0] as Array<ResourceId>)[i % 10];
             case 16:
-                return ([Rez.Drawables.FillBoldMedium0, Rez.Drawables.FillBoldMedium1, Rez.Drawables.FillBoldMedium2, Rez.Drawables.FillBoldMedium3, Rez.Drawables.FillBoldMedium4,
-                        Rez.Drawables.FillBoldMedium5, Rez.Drawables.FillBoldMedium6, Rez.Drawables.FillBoldMedium7, Rez.Drawables.FillBoldMedium8, Rez.Drawables.FillBoldMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LinePixelSlantedRegularMedium5, Rez.Drawables.PlatePixelSlantedBoldMedium0, Rez.Drawables.PlatePixelSlantedBoldMedium2, Rez.Drawables.PlatePixelSlantedBoldMedium4, Rez.Drawables.PlatePixelSlantedBoldMedium6,
+                        Rez.Drawables.PlatePixelSlantedBoldMedium8, Rez.Drawables.LinePixelSlantedBoldMedium0, Rez.Drawables.LinePixelSlantedBoldMedium5, Rez.Drawables.PlatePixelSlantedLightLarge0, Rez.Drawables.PlatePixelSlantedLightLarge2] as Array<ResourceId>)[i % 10];
             case 17:
-                return ([Rez.Drawables.LineBoldMedium0, Rez.Drawables.LineBoldMedium1, Rez.Drawables.LineBoldMedium2, Rez.Drawables.LineBoldMedium3, Rez.Drawables.LineBoldMedium4,
-                        Rez.Drawables.LineBoldMedium5, Rez.Drawables.LineBoldMedium6, Rez.Drawables.LineBoldMedium7, Rez.Drawables.LineBoldMedium8, Rez.Drawables.LineBoldMedium9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlatePixelSlantedLightLarge4, Rez.Drawables.PlatePixelSlantedLightLarge6, Rez.Drawables.PlatePixelSlantedLightLarge8, Rez.Drawables.LinePixelSlantedLightLarge0, Rez.Drawables.LinePixelSlantedLightLarge5,
+                        Rez.Drawables.PlatePixelSlantedRegularLarge0, Rez.Drawables.PlatePixelSlantedRegularLarge2, Rez.Drawables.PlatePixelSlantedRegularLarge4, Rez.Drawables.PlatePixelSlantedRegularLarge6, Rez.Drawables.PlatePixelSlantedRegularLarge8] as Array<ResourceId>)[i % 10];
             case 18:
-                return ([Rez.Drawables.PlateLightLarge0, Rez.Drawables.PlateLightLarge1, Rez.Drawables.PlateLightLarge2, Rez.Drawables.PlateLightLarge3, Rez.Drawables.PlateLightLarge4,
-                        Rez.Drawables.PlateLightLarge5, Rez.Drawables.PlateLightLarge6, Rez.Drawables.PlateLightLarge7, Rez.Drawables.PlateLightLarge8, Rez.Drawables.PlateLightLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LinePixelSlantedRegularLarge0, Rez.Drawables.LinePixelSlantedRegularLarge5, Rez.Drawables.PlatePixelSlantedBoldLarge0, Rez.Drawables.PlatePixelSlantedBoldLarge2, Rez.Drawables.PlatePixelSlantedBoldLarge4,
+                        Rez.Drawables.PlatePixelSlantedBoldLarge6, Rez.Drawables.PlatePixelSlantedBoldLarge8, Rez.Drawables.LinePixelSlantedBoldLarge0, Rez.Drawables.LinePixelSlantedBoldLarge5, Rez.Drawables.PlateInlineSlantedLightSmall0] as Array<ResourceId>)[i % 10];
             case 19:
-                return ([Rez.Drawables.FillLightLarge0, Rez.Drawables.FillLightLarge1, Rez.Drawables.FillLightLarge2, Rez.Drawables.FillLightLarge3, Rez.Drawables.FillLightLarge4,
-                        Rez.Drawables.FillLightLarge5, Rez.Drawables.FillLightLarge6, Rez.Drawables.FillLightLarge7, Rez.Drawables.FillLightLarge8, Rez.Drawables.FillLightLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateInlineSlantedLightSmall2, Rez.Drawables.PlateInlineSlantedLightSmall4, Rez.Drawables.PlateInlineSlantedLightSmall6, Rez.Drawables.PlateInlineSlantedLightSmall8, Rez.Drawables.LineInlineSlantedLightSmall0,
+                        Rez.Drawables.LineInlineSlantedLightSmall5, Rez.Drawables.PlateInlineSlantedRegularSmall0, Rez.Drawables.PlateInlineSlantedRegularSmall2, Rez.Drawables.PlateInlineSlantedRegularSmall4, Rez.Drawables.PlateInlineSlantedRegularSmall6] as Array<ResourceId>)[i % 10];
             case 20:
-                return ([Rez.Drawables.LineLightLarge0, Rez.Drawables.LineLightLarge1, Rez.Drawables.LineLightLarge2, Rez.Drawables.LineLightLarge3, Rez.Drawables.LineLightLarge4,
-                        Rez.Drawables.LineLightLarge5, Rez.Drawables.LineLightLarge6, Rez.Drawables.LineLightLarge7, Rez.Drawables.LineLightLarge8, Rez.Drawables.LineLightLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateInlineSlantedRegularSmall8, Rez.Drawables.LineInlineSlantedRegularSmall0, Rez.Drawables.LineInlineSlantedRegularSmall5, Rez.Drawables.PlateInlineSlantedBoldSmall0, Rez.Drawables.PlateInlineSlantedBoldSmall2,
+                        Rez.Drawables.PlateInlineSlantedBoldSmall4, Rez.Drawables.PlateInlineSlantedBoldSmall6, Rez.Drawables.PlateInlineSlantedBoldSmall8, Rez.Drawables.LineInlineSlantedBoldSmall0, Rez.Drawables.LineInlineSlantedBoldSmall5] as Array<ResourceId>)[i % 10];
             case 21:
-                return ([Rez.Drawables.PlateRegularLarge0, Rez.Drawables.PlateRegularLarge1, Rez.Drawables.PlateRegularLarge2, Rez.Drawables.PlateRegularLarge3, Rez.Drawables.PlateRegularLarge4,
-                        Rez.Drawables.PlateRegularLarge5, Rez.Drawables.PlateRegularLarge6, Rez.Drawables.PlateRegularLarge7, Rez.Drawables.PlateRegularLarge8, Rez.Drawables.PlateRegularLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateInlineSlantedLightMedium0, Rez.Drawables.PlateInlineSlantedLightMedium2, Rez.Drawables.PlateInlineSlantedLightMedium4, Rez.Drawables.PlateInlineSlantedLightMedium6, Rez.Drawables.PlateInlineSlantedLightMedium8,
+                        Rez.Drawables.LineInlineSlantedLightMedium0, Rez.Drawables.LineInlineSlantedLightMedium5, Rez.Drawables.PlateInlineSlantedRegularMedium0, Rez.Drawables.PlateInlineSlantedRegularMedium2, Rez.Drawables.PlateInlineSlantedRegularMedium4] as Array<ResourceId>)[i % 10];
             case 22:
-                return ([Rez.Drawables.FillRegularLarge0, Rez.Drawables.FillRegularLarge1, Rez.Drawables.FillRegularLarge2, Rez.Drawables.FillRegularLarge3, Rez.Drawables.FillRegularLarge4,
-                        Rez.Drawables.FillRegularLarge5, Rez.Drawables.FillRegularLarge6, Rez.Drawables.FillRegularLarge7, Rez.Drawables.FillRegularLarge8, Rez.Drawables.FillRegularLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateInlineSlantedRegularMedium6, Rez.Drawables.PlateInlineSlantedRegularMedium8, Rez.Drawables.LineInlineSlantedRegularMedium0, Rez.Drawables.LineInlineSlantedRegularMedium5, Rez.Drawables.PlateInlineSlantedBoldMedium0,
+                        Rez.Drawables.PlateInlineSlantedBoldMedium2, Rez.Drawables.PlateInlineSlantedBoldMedium4, Rez.Drawables.PlateInlineSlantedBoldMedium6, Rez.Drawables.PlateInlineSlantedBoldMedium8, Rez.Drawables.LineInlineSlantedBoldMedium0] as Array<ResourceId>)[i % 10];
             case 23:
-                return ([Rez.Drawables.LineRegularLarge0, Rez.Drawables.LineRegularLarge1, Rez.Drawables.LineRegularLarge2, Rez.Drawables.LineRegularLarge3, Rez.Drawables.LineRegularLarge4,
-                        Rez.Drawables.LineRegularLarge5, Rez.Drawables.LineRegularLarge6, Rez.Drawables.LineRegularLarge7, Rez.Drawables.LineRegularLarge8, Rez.Drawables.LineRegularLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineInlineSlantedBoldMedium5, Rez.Drawables.PlateInlineSlantedLightLarge0, Rez.Drawables.PlateInlineSlantedLightLarge2, Rez.Drawables.PlateInlineSlantedLightLarge4, Rez.Drawables.PlateInlineSlantedLightLarge6,
+                        Rez.Drawables.PlateInlineSlantedLightLarge8, Rez.Drawables.LineInlineSlantedLightLarge0, Rez.Drawables.LineInlineSlantedLightLarge5, Rez.Drawables.PlateInlineSlantedRegularLarge0, Rez.Drawables.PlateInlineSlantedRegularLarge2] as Array<ResourceId>)[i % 10];
             case 24:
-                return ([Rez.Drawables.PlateBoldLarge0, Rez.Drawables.PlateBoldLarge1, Rez.Drawables.PlateBoldLarge2, Rez.Drawables.PlateBoldLarge3, Rez.Drawables.PlateBoldLarge4,
-                        Rez.Drawables.PlateBoldLarge5, Rez.Drawables.PlateBoldLarge6, Rez.Drawables.PlateBoldLarge7, Rez.Drawables.PlateBoldLarge8, Rez.Drawables.PlateBoldLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.PlateInlineSlantedRegularLarge4, Rez.Drawables.PlateInlineSlantedRegularLarge6, Rez.Drawables.PlateInlineSlantedRegularLarge8, Rez.Drawables.LineInlineSlantedRegularLarge0, Rez.Drawables.LineInlineSlantedRegularLarge5,
+                        Rez.Drawables.PlateInlineSlantedBoldLarge0, Rez.Drawables.PlateInlineSlantedBoldLarge2, Rez.Drawables.PlateInlineSlantedBoldLarge4, Rez.Drawables.PlateInlineSlantedBoldLarge6, Rez.Drawables.PlateInlineSlantedBoldLarge8] as Array<ResourceId>)[i % 10];
             case 25:
-                return ([Rez.Drawables.FillBoldLarge0, Rez.Drawables.FillBoldLarge1, Rez.Drawables.FillBoldLarge2, Rez.Drawables.FillBoldLarge3, Rez.Drawables.FillBoldLarge4,
-                        Rez.Drawables.FillBoldLarge5, Rez.Drawables.FillBoldLarge6, Rez.Drawables.FillBoldLarge7, Rez.Drawables.FillBoldLarge8, Rez.Drawables.FillBoldLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineInlineSlantedBoldLarge0, Rez.Drawables.LineInlineSlantedBoldLarge5, Rez.Drawables.PlateShadowSlantedLightSmall0, Rez.Drawables.PlateShadowSlantedLightSmall2, Rez.Drawables.PlateShadowSlantedLightSmall4,
+                        Rez.Drawables.PlateShadowSlantedLightSmall6, Rez.Drawables.PlateShadowSlantedLightSmall8, Rez.Drawables.LineShadowSlantedLightSmall0, Rez.Drawables.LineShadowSlantedLightSmall5, Rez.Drawables.PlateShadowSlantedRegularSmall0] as Array<ResourceId>)[i % 10];
+            case 26:
+                return ([Rez.Drawables.PlateShadowSlantedRegularSmall2, Rez.Drawables.PlateShadowSlantedRegularSmall4, Rez.Drawables.PlateShadowSlantedRegularSmall6, Rez.Drawables.PlateShadowSlantedRegularSmall8, Rez.Drawables.LineShadowSlantedRegularSmall0,
+                        Rez.Drawables.LineShadowSlantedRegularSmall5, Rez.Drawables.PlateShadowSlantedBoldSmall0, Rez.Drawables.PlateShadowSlantedBoldSmall2, Rez.Drawables.PlateShadowSlantedBoldSmall4, Rez.Drawables.PlateShadowSlantedBoldSmall6] as Array<ResourceId>)[i % 10];
+            case 27:
+                return ([Rez.Drawables.PlateShadowSlantedBoldSmall8, Rez.Drawables.LineShadowSlantedBoldSmall0, Rez.Drawables.LineShadowSlantedBoldSmall5, Rez.Drawables.PlateShadowSlantedLightMedium0, Rez.Drawables.PlateShadowSlantedLightMedium2,
+                        Rez.Drawables.PlateShadowSlantedLightMedium4, Rez.Drawables.PlateShadowSlantedLightMedium6, Rez.Drawables.PlateShadowSlantedLightMedium8, Rez.Drawables.LineShadowSlantedLightMedium0, Rez.Drawables.LineShadowSlantedLightMedium5] as Array<ResourceId>)[i % 10];
+            case 28:
+                return ([Rez.Drawables.PlateShadowSlantedRegularMedium0, Rez.Drawables.PlateShadowSlantedRegularMedium2, Rez.Drawables.PlateShadowSlantedRegularMedium4, Rez.Drawables.PlateShadowSlantedRegularMedium6, Rez.Drawables.PlateShadowSlantedRegularMedium8,
+                        Rez.Drawables.LineShadowSlantedRegularMedium0, Rez.Drawables.LineShadowSlantedRegularMedium5, Rez.Drawables.PlateShadowSlantedBoldMedium0, Rez.Drawables.PlateShadowSlantedBoldMedium2, Rez.Drawables.PlateShadowSlantedBoldMedium4] as Array<ResourceId>)[i % 10];
+            case 29:
+                return ([Rez.Drawables.PlateShadowSlantedBoldMedium6, Rez.Drawables.PlateShadowSlantedBoldMedium8, Rez.Drawables.LineShadowSlantedBoldMedium0, Rez.Drawables.LineShadowSlantedBoldMedium5, Rez.Drawables.PlateShadowSlantedLightLarge0,
+                        Rez.Drawables.PlateShadowSlantedLightLarge2, Rez.Drawables.PlateShadowSlantedLightLarge4, Rez.Drawables.PlateShadowSlantedLightLarge6, Rez.Drawables.PlateShadowSlantedLightLarge8, Rez.Drawables.LineShadowSlantedLightLarge0] as Array<ResourceId>)[i % 10];
+            case 30:
+                return ([Rez.Drawables.LineShadowSlantedLightLarge5, Rez.Drawables.PlateShadowSlantedRegularLarge0, Rez.Drawables.PlateShadowSlantedRegularLarge2, Rez.Drawables.PlateShadowSlantedRegularLarge4, Rez.Drawables.PlateShadowSlantedRegularLarge6,
+                        Rez.Drawables.PlateShadowSlantedRegularLarge8, Rez.Drawables.LineShadowSlantedRegularLarge0, Rez.Drawables.LineShadowSlantedRegularLarge5, Rez.Drawables.PlateShadowSlantedBoldLarge0, Rez.Drawables.PlateShadowSlantedBoldLarge2] as Array<ResourceId>)[i % 10];
+            case 31:
+                return ([Rez.Drawables.PlateShadowSlantedBoldLarge4, Rez.Drawables.PlateShadowSlantedBoldLarge6, Rez.Drawables.PlateShadowSlantedBoldLarge8, Rez.Drawables.LineShadowSlantedBoldLarge0, Rez.Drawables.LineShadowSlantedBoldLarge5,
+                        Rez.Drawables.PlateHalftoneSlantedLightSmall0, Rez.Drawables.PlateHalftoneSlantedLightSmall2, Rez.Drawables.PlateHalftoneSlantedLightSmall4, Rez.Drawables.PlateHalftoneSlantedLightSmall6, Rez.Drawables.PlateHalftoneSlantedLightSmall8] as Array<ResourceId>)[i % 10];
+            case 32:
+                return ([Rez.Drawables.LineHalftoneSlantedLightSmall0, Rez.Drawables.LineHalftoneSlantedLightSmall5, Rez.Drawables.PlateHalftoneSlantedRegularSmall0, Rez.Drawables.PlateHalftoneSlantedRegularSmall2, Rez.Drawables.PlateHalftoneSlantedRegularSmall4,
+                        Rez.Drawables.PlateHalftoneSlantedRegularSmall6, Rez.Drawables.PlateHalftoneSlantedRegularSmall8, Rez.Drawables.LineHalftoneSlantedRegularSmall0, Rez.Drawables.LineHalftoneSlantedRegularSmall5, Rez.Drawables.PlateHalftoneSlantedBoldSmall0] as Array<ResourceId>)[i % 10];
+            case 33:
+                return ([Rez.Drawables.PlateHalftoneSlantedBoldSmall2, Rez.Drawables.PlateHalftoneSlantedBoldSmall4, Rez.Drawables.PlateHalftoneSlantedBoldSmall6, Rez.Drawables.PlateHalftoneSlantedBoldSmall8, Rez.Drawables.LineHalftoneSlantedBoldSmall0,
+                        Rez.Drawables.LineHalftoneSlantedBoldSmall5, Rez.Drawables.PlateHalftoneSlantedLightMedium0, Rez.Drawables.PlateHalftoneSlantedLightMedium2, Rez.Drawables.PlateHalftoneSlantedLightMedium4, Rez.Drawables.PlateHalftoneSlantedLightMedium6] as Array<ResourceId>)[i % 10];
+            case 34:
+                return ([Rez.Drawables.PlateHalftoneSlantedLightMedium8, Rez.Drawables.LineHalftoneSlantedLightMedium0, Rez.Drawables.LineHalftoneSlantedLightMedium5, Rez.Drawables.PlateHalftoneSlantedRegularMedium0, Rez.Drawables.PlateHalftoneSlantedRegularMedium2,
+                        Rez.Drawables.PlateHalftoneSlantedRegularMedium4, Rez.Drawables.PlateHalftoneSlantedRegularMedium6, Rez.Drawables.PlateHalftoneSlantedRegularMedium8, Rez.Drawables.LineHalftoneSlantedRegularMedium0, Rez.Drawables.LineHalftoneSlantedRegularMedium5] as Array<ResourceId>)[i % 10];
+            case 35:
+                return ([Rez.Drawables.PlateHalftoneSlantedBoldMedium0, Rez.Drawables.PlateHalftoneSlantedBoldMedium2, Rez.Drawables.PlateHalftoneSlantedBoldMedium4, Rez.Drawables.PlateHalftoneSlantedBoldMedium6, Rez.Drawables.PlateHalftoneSlantedBoldMedium8,
+                        Rez.Drawables.LineHalftoneSlantedBoldMedium0, Rez.Drawables.LineHalftoneSlantedBoldMedium5, Rez.Drawables.PlateHalftoneSlantedLightLarge0, Rez.Drawables.PlateHalftoneSlantedLightLarge2, Rez.Drawables.PlateHalftoneSlantedLightLarge4] as Array<ResourceId>)[i % 10];
+            case 36:
+                return ([Rez.Drawables.PlateHalftoneSlantedLightLarge6, Rez.Drawables.PlateHalftoneSlantedLightLarge8, Rez.Drawables.LineHalftoneSlantedLightLarge0, Rez.Drawables.LineHalftoneSlantedLightLarge5, Rez.Drawables.PlateHalftoneSlantedRegularLarge0,
+                        Rez.Drawables.PlateHalftoneSlantedRegularLarge2, Rez.Drawables.PlateHalftoneSlantedRegularLarge4, Rez.Drawables.PlateHalftoneSlantedRegularLarge6, Rez.Drawables.PlateHalftoneSlantedRegularLarge8, Rez.Drawables.LineHalftoneSlantedRegularLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.LineBoldLarge0, Rez.Drawables.LineBoldLarge1, Rez.Drawables.LineBoldLarge2, Rez.Drawables.LineBoldLarge3, Rez.Drawables.LineBoldLarge4,
-                        Rez.Drawables.LineBoldLarge5, Rez.Drawables.LineBoldLarge6, Rez.Drawables.LineBoldLarge7, Rez.Drawables.LineBoldLarge8, Rez.Drawables.LineBoldLarge9] as Array<ResourceId>)[i % 10];
+                return ([Rez.Drawables.LineHalftoneSlantedRegularLarge5, Rez.Drawables.PlateHalftoneSlantedBoldLarge0, Rez.Drawables.PlateHalftoneSlantedBoldLarge2, Rez.Drawables.PlateHalftoneSlantedBoldLarge4, Rez.Drawables.PlateHalftoneSlantedBoldLarge6,
+                        Rez.Drawables.PlateHalftoneSlantedBoldLarge8, Rez.Drawables.LineHalftoneSlantedBoldLarge0, Rez.Drawables.LineHalftoneSlantedBoldLarge5] as Array<ResourceId>)[i % 10];
         }
     }
 
-    // 1つの大きさの、色の画像の数
+    // 1文字の幅と高さ、続けて、時の十の位、一の位、分の十の位、一の位の左上。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    function cells(i as Number) as Array<Number> {
+        switch (i) {
+            case 0: return [78, 108, 120, 106, 192, 90, 120, 192, 192, 176] as Array<Number>;
+            case 1: return [92, 127, 106, 90, 192, 72, 106, 192, 192, 174] as Array<Number>;
+            default: return [102, 141, 96, 78, 192, 57, 96, 192, 192, 171] as Array<Number>;
+        }
+    }
+
+    // 4つの数字を覆う長方形の、左上と大きさ。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    function block(i as Number) as Array<Number> {
+        switch (i) {
+            case 0: return [120, 90, 150, 210] as Array<Number>;
+            case 1: return [106, 72, 178, 247] as Array<Number>;
+            default: return [96, 57, 198, 276] as Array<Number>;
+        }
+    }
+
+    // 画面に写す長方形。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    function blits(i as Number) as Array<Array<Number>> {
+        switch (i) {
+            case 0: return [[125, 112, 70, 183], [195, 96, 70, 183]] as Array<Array<Number>>;
+            case 1: return [[112, 97, 83, 215], [195, 79, 83, 215]] as Array<Array<Number>>;
+            default: return [[102, 85, 93, 241], [195, 64, 93, 241]] as Array<Array<Number>>;
+        }
+    }
+
+    // 分の範囲。block の左上からの座標で、xとyを並べる。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    function minuteArea(i as Number) as Array<Number> {
+        switch (i) {
+            case 0: return [-150, 153, 300, 57, 300, 330, -150, 330] as Array<Number>;
+            case 1: return [-136, 171, 314, 75, 314, 348, -136, 348] as Array<Number>;
+            default: return [-126, 186, 324, 90, 324, 363, -126, 363] as Array<Number>;
+        }
+    }
+
+    // どの板も覆わない、黒くする範囲。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    function outside(i as Number) as Array<Array<Number>> {
+        switch (i) {
+            case 0: return [[-150, 67, 300, -29, 300, -150, -150, -150], [-150, 239, 300, 143, 300, 390, -150, 390]] as Array<Array<Number>>;
+            case 1: return [[-136, 69, 314, -27, 314, -132, -136, -132], [-136, 273, 314, 177, 314, 408, -136, 408]] as Array<Array<Number>>;
+            default: return [[-126, 72, 324, -24, 324, -117, -126, -117], [-126, 300, 324, 204, 324, 423, -126, 423]] as Array<Array<Number>>;
+        }
+    }
+
+    // 画面の中央から、日付と電池の中心まで。並べ方(傾きの順、続けてナガレ) * 3 + 大きさ
+    const DATA_DISTANCES = [112, 127, 139] as Array<Number>;
+
+    // 1つの大きさの、色の帯の数
     const COLORS = 11;
 
     // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
     const OWN_COLORS = 1;
 
-    // 選べる配色1つの、色の画像の数
+    // 選べる配色1つの、色の帯の数
     const PALETTE_VARIANTS = 1;
 
-    // 色の画像の左上。大きさの順
+    // 色の帯の幅
+    const STRIP = 16;
+
+    // 右へ1つ進むごとに、帯を上にずらす量
+    const STRIP_LEAN = 0;
+
+    // 色の帯を並べ始める左上と、並べる数。大きさの順
     const COLOR_AT = [
-        [125, 96],
-        [112, 79],
-        [102, 64],
+        [120, 90, 10],
+        [106, 72, 12],
+        [96, 57, 13],
     ] as Array<Array<Number>>;
 
     // 大きさ * COLORS + 種類
@@ -348,7 +423,7 @@ module Digits {
     }
 
     // 輪郭線の左上。xとyを3桁ずつ並べる
-    const ECHO_AT = "065038065039065038065038065035065035065035065035065038065038067038067039067038067038067035067035067035067035067038067038065038065039065038065038063229063229063229063229063229063229063229063229063229063229067229067229067229067229067229067229067229067229067229067229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063129063129063129063129063129063129063129067129063129063129063129063129063129063129063129063129063129063129265129252129265129265129268129268129268129264129265129265129252129252129252129252129252129252129252129252129252129252129268129252129268129268129270129270129270129264129268129268129265129252129265129265129268129268129268129264129265129265129268129252129268129268129270129270129270129264129268129268129265129252129265129265129268129268129268129264129265129265129265129252129265129265129268129268129268129264129265129265129253129249129253129253129256129256129256129256129253129253129265129252129265129265129268129268129268129264129265129265129265129252129265129265129268129268129268129264129265129265129053022053023053022053022053018053018053018053018053022053022055022055023055022055022055018055018055018055018055022055022053022053023053022053022051235051235051235051235051235051235051235051235051235051235055235055235055235055235055235055235055235055235055235055235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051117051117051117051117051117051117051117055117051117051117051117051117051117051117051117051117051117051117276117261117276117276117280117280117280117277117276117276117261117261117261117261117261117261117261117261117261117261117279117261117279117279117283117283117283117277117279117279117276117261117276117276117280117280117280117277117276117276117279117261117279117279117283117283117283117277117279117279117276117261117276117276117280117280117280117277117276117276117276117261117276117276117280117280117280117277117276117276117262117257117262117262117265117265117265117265117262117262117276117261117276117276117280117280117280117277117276117276117276117261117276117276117280117280117280117277117276117276117043000043000043000043000043000043000043000043000043000043000046000046000046000046000046000046000046000046000046000046000043000043000043000043000041240041240041240041240041240041240041240041240041240041240046240046240046240046240046240046240046240046240046240046240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041107041107041107041107041107041107041107046107041107041107041107041107041107041107041107041107041107041107285107268107285107285107289107289107289107285107285107285107268107268107268107268107268107268107268107268107268107268107289107268107289107289107293107293107293107285107289107289107285107268107285107285107289107289107289107285107285107285107289107268107289107289107293107293107293107285107289107289107285107268107285107285107289107289107289107285107285107285107285107268107285107285107289107289107289107285107285107285107269107264107269107269107272107272107272107272107269107269107285107268107285107285107289107289107289107285107285107285107285107268107285107285107289107289107289107285107285107285107";
+    const ECHO_AT = "063035063038063035063035063035063035063035063035063035063035065035065038065035065035065035065035065035065035065035065035063035063038063035063035063229063229063229063229063229063229063229063229063229063229064229064229064229064229064229064229064229064229064229064229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063229063129063129063129063129063129063129063129064129063129063129063129063129063129063129063129063129063129063129270129256129270129270129270129270129270129267129270129270129256129256129256129256129256129256129256129256129256129256129271129256129271129271129271129271129271129267129271129271129270129256129270129270129270129270129270129267129270129270129271129256129271129271129271129271129271129267129271129271129270129256129270129270129270129270129270129267129270129270129270129256129270129270129270129270129270129267129270129270129262129256129262129262129262129262129262129262129262129262129270129256129270129270129270129270129270129267129270129270129270129256129270129270129270129270129270129267129270129270129051018051022051018051018051018051018051018051018051018051018053018053022053018053018053018053018053018053018053018053018051018051022051018051018051235051235051235051235051235051235051235051235051235051235052235052235052235052235052235052235052235052235052235052235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051235051117051117051117051117051117051117051117052117051117051117051117051117051117051117051117051117051117051117282117265117282117282117282117282117282117280117282117282117265117265117265117265117265117265117265117265117265117265117283117265117283117283117284117284117284117280117283117283117282117265117282117282117282117282117282117280117282117282117283117265117283117283117284117284117284117280117283117283117282117265117282117282117282117282117282117280117282117282117282117265117282117282117282117282117282117280117282117282117273117265117273117273117273117273117273117273117273117273117282117265117282117282117282117282117282117280117282117282117282117265117282117282117282117282117282117280117282117282117041000041000041000041000041000041000041000041000041000041000043000043000043000043000043000043000043000043000043000043000041000041000041000041000041240041240041240041240041240041240041240041240041240041240042240042240042240042240042240042240042240042240042240042240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041240041107041107041107041107041107041107041107042107041107041107041107041107041107041107041107041107041107041107292107272107292107292107292107292107292107288107292107292107272107272107272107272107272107272107272107272107272107272107293107272107293107293107293107293107293107288107293107293107292107272107292107292107292107292107292107288107292107292107294107272107294107294107294107294107294107288107294107294107292107272107292107292107292107292107292107288107292107292107292107272107292107292107292107292107292107288107292107292107281107272107281107281107282107282107282107281107281107281107292107272107292107292107292107292107292107288107292107292107292107272107292107292107292107292107292107288107292107292107";
 
     // 選べる配色ごとの、アイコンの色
     const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE5EC62, 0xB4D6E3, 0x66BDB0, 0xEE8A7C] as Array<Number>;

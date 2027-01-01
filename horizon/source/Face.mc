@@ -4,10 +4,10 @@ import Toybox.WatchUi;
 
 // ホライズン。地平線が時の数字を横切る。空の色は日の出と日の入りに合わせて変わる
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
-    const DATA = [true, true, false, false] as Array<Boolean>;
+    const DATA = [true, true, false, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
         // 地平線の色。空のグラデーションの一番下の色
@@ -39,6 +39,13 @@ module Face {
 
         protected function paletteVariant() as Number {
             return isHourBold() ? 0 : 1;
+        }
+
+        // 地平線の黒い帯と、その下の白
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            drawOver(dc, Digits.ground(_size * 2 + (isHourBold() ? 0 : 1)), Digits.GROUND_AT[_size], dx, dy,
+                     Graphics.COLOR_WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {

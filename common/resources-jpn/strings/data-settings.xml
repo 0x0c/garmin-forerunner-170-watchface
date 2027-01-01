@@ -3,6 +3,7 @@
     <string id="DataStepsTitle">歩数</string>
     <string id="DataDateTitle">日付と曜日</string>
     <string id="DataBatteryTitle">電池</string>
+    <string id="DataWeatherTitle">天気予報</string>
     <string id="DataShown">表示</string>
     <string id="DataHidden">非表示</string>
 </strings>

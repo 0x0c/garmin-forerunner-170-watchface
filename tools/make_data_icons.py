@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""全部の文字盤で使う、心拍数、歩数、電池、曜日のアイコンを書き出す。
+"""全部の文字盤で使う、心拍数、歩数、電池、曜日、天気のアイコンを書き出す。
 
 使い方: python3 tools/make_data_icons.py   (Pillowと、macOSのフォントが必要)
 
+天気のアイコンは tools/weather に置いた画像をそのまま使う。
 曜日は、時計の書体に頼ると日本語だけ細くなるので、画像にする。
 日本語は common/resources-jpn/data、ほかの言語は common/resources/data に置く。
 """
@@ -16,6 +17,7 @@ from make_digits import SS
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common")
 DAYS = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 HEIGHT = 24
+WEATHER = ("Sun", "Partly", "Cloud", "Rain", "Snow", "Sleet", "Thunder", "Fog", "Wind", "Drop")
 STYLES = {
     # フォルダー: 文字、書体、文字の大きさ、画像の幅
     "resources": (("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"),
@@ -69,6 +71,8 @@ def main():
         if folder == "resources":
             images = [("DataHeart", base.icon(base.HEART)), ("DataSteps", base.icon(base.STEPS)),
                       ("DataBattery", battery())] + images
+            images += [("Weather" + w, Image.open(os.path.join(os.path.dirname(__file__), "weather", f"Weather{w}.png"))
+                        .getchannel("A")) for w in WEATHER]
         save(folder, images)
 
 

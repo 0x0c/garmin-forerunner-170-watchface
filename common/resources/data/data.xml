@@ -9,4 +9,14 @@
     <bitmap id="DataThursday" filename="DataThursday.png" packingFormat="png"/>
     <bitmap id="DataFriday" filename="DataFriday.png" packingFormat="png"/>
     <bitmap id="DataSaturday" filename="DataSaturday.png" packingFormat="png"/>
+    <bitmap id="WeatherSun" filename="WeatherSun.png" packingFormat="png"/>
+    <bitmap id="WeatherPartly" filename="WeatherPartly.png" packingFormat="png"/>
+    <bitmap id="WeatherCloud" filename="WeatherCloud.png" packingFormat="png"/>
+    <bitmap id="WeatherRain" filename="WeatherRain.png" packingFormat="png"/>
+    <bitmap id="WeatherSnow" filename="WeatherSnow.png" packingFormat="png"/>
+    <bitmap id="WeatherSleet" filename="WeatherSleet.png" packingFormat="png"/>
+    <bitmap id="WeatherThunder" filename="WeatherThunder.png" packingFormat="png"/>
+    <bitmap id="WeatherFog" filename="WeatherFog.png" packingFormat="png"/>
+    <bitmap id="WeatherWind" filename="WeatherWind.png" packingFormat="png"/>
+    <bitmap id="WeatherDrop" filename="WeatherDrop.png" packingFormat="png"/>
 </drawables>

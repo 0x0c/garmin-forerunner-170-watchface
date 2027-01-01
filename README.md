@@ -1,8 +1,8 @@
 # Forerunner 170 Watch Faces
 
-Ten Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
+Thirteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Fourteen screens: all ten faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
+![Fourteen screens: ten of the faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
 
 ## Watch faces
 
@@ -20,6 +20,9 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/horizon.png" width="150" alt="Horizon"> | **Horizon**<br>ホライズン | `horizon` | A horizon crosses the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/summit.png" width="150" alt="Summit"> | **Summit**<br>サミット | `summit` | Mountains inside the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/solstice.png" width="150" alt="Solstice"> | **Solstice**<br>ソルスティス | `solstice` | A line from sunrise to sunset splits day from night, and colors swap where they cross it |
+| <img src="docs/images/faces/pulse.png" width="150" alt="Pulse"> | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
+| <img src="docs/images/faces/isoline.png" width="150" alt="Isoline"> | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
+| <img src="docs/images/faces/stride.png" width="150" alt="Stride"> | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
 
 All names except Daybreak are provisional.
 
@@ -27,12 +30,12 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other nine faces have been checked only in the Connect IQ simulator.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. Three things have only been built and checked as drawings: the digit shapes and slants of the faces other than Daybreak, the four colors that match the watch, and the latest way Isoline stores its lines.
 
 ### About the pictures
 
-- **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
-- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
+- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings).
+- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
 
 ## Settings
 
@@ -40,8 +43,8 @@ Select the face on the watch and choose the option to customize it. Each face st
 
 | Setting | Options | Faces |
 |---|---|---|
-| Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | `day` |
-| Digit slant | Slanted, Upright | `day` |
+| Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | All, with the limits below |
+| Digit slant | Slanted, Upright | All except `ridgeline`, `solstice`, `pulse` and `stride` |
 | Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
@@ -49,14 +52,25 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Steps | Shown, Hidden | All |
 | Date and weekday | Shown, Hidden | All |
 | Battery | Shown, Hidden | All |
+| Weather forecast | Shown, Hidden | All |
 
 ### Digit shape
 
-Nagare is a brush script, so it is always slanted.
+Nagare is a brush script, so it is always slanted. Five faces cannot take every option:
 
-On the nine faces below, the digit shapes are still in development on the [`feature/face-shapes`](https://github.com/0x0c/garmin-forerunner-170-watchface/tree/feature/face-shapes) branch. In this version, only `day` has the setting.
+| Folder | Shapes | Slant | Reason |
+|---|---|---|---|
+| `tracklane` | Standard and Chamfer | Both | The lanes follow the edge of each digit. The other shapes are too thin for lanes or have lines of their own inside. |
+| `ridgeline` | All except Nagare | Slanted only | The surrounding lines are drawn in advance to fit these shapes. |
+| `solstice` | All | Upright, and slanted for Nagare | Its digits are so tall that slanting them pushes them off the round screen. |
+| `pulse` | All | Upright, and slanted for Nagare | The digits move away from the wave. Slanted, they would reach the ticks on the other side. |
+| `stride` | All | Leaning only | Every shape leans to the right at the angle of this face. |
 
-![Table of the nine faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
+### Weather forecast
+
+The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
+
+![Table of the twelve faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
 
 ### Color
 
@@ -72,7 +86,7 @@ On `day`, `horizon` and `summit`, only Standard changes with the time of day. Th
 
 ### Defaults
 
-Digit color starts as Standard, and the date and battery start hidden. The rest depends on the face.
+Digit shape and color start as Standard, and the battery and weather forecast start hidden. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
 
 | Folder | Digit size | Digit weight | Heart rate and steps |
 |---|---|---|---|
@@ -86,6 +100,9 @@ Digit color starts as Standard, and the date and battery start hidden. The rest 
 | `horizon` | Large | Bold hour with light minute | Shown |
 | `summit` | Large | Bold | Hidden |
 | `solstice` | Large | Bold | Shown |
+| `pulse` | Large | Bold hour with light minute | Hidden |
+| `isoline` | Large | Bold | Hidden |
+| `stride` | Large | Bold | Hidden |
 
 ## Daybreak in detail
 
@@ -188,15 +205,19 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | Script | Draws |
 |---|---|
 | `make_digits.py` | Daybreak's images |
-| `make_faces.py` | Images for the other nine faces |
-| `make_data_icons.py` | Icons for heart rate, steps, weekday and battery |
+| `make_faces.py` | Images for the other twelve faces |
+| `make_data_icons.py` | Icons for heart rate, steps, weekday, battery and weather |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 
-`make digits` does not redraw the picture at the top of this README. To change it, edit the list of screens in `tools/make_variations.py` and run the script.
+`make digits` does not redraw the pictures in this README. Two of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, and the table of digit shapes. Run these after you change a face.
 
 ```bash
 python3 tools/make_variations.py
+```
+
+```bash
+python3 tools/make_face_shapes.py
 ```
 
 The Nagare digits come from the finished images in `tools/nagare/`.

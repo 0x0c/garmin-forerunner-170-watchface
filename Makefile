@@ -34,7 +34,7 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 #
-# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice
+# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice pulse isoline stride
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
 HERE    := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
@@ -51,7 +51,9 @@ COPY := $(OUT)/watch-copy
 JUNGLE := $(HERE)/$(FACE)/$(if $(filter-out 0,$(TIMING)),timing,monkey).jungle
 
 build: sdk ## 文字盤をビルドする
-	@"$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w
+	@# アイソラインの線は数字5つずつにまとめてあり、8kBを超える。番号を減らす方がメモリーの節約になるので、警告は出さない
+	@set -o pipefail; "$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w 2>&1 \
+		| grep -v 'serialized form of the <jsonData> record'
 
 watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送する
 	@id=$$(sed -n 's/.*<iq:application.* id="\([^"]*\)".*/\1/p' "$(HERE)/$(FACE)/manifest.xml"); \

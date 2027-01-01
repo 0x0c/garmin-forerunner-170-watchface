@@ -4,10 +4,10 @@ import Toybox.WatchUi;
 
 // サミット。時の数字の中に空と山並みが見える。空の色は日の出と日の入りに合わせて変わる
 module Face {
-    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池の順)
+    // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
-    const DATA = [false, false, false, false] as Array<Boolean>;
+    const DATA = [false, false, false, false, false] as Array<Boolean>;
 
     class View extends ColorFaceView {
         private var _sun as [Float, Float] = [Sun.DEFAULT_RISE, Sun.DEFAULT_SET];
@@ -27,6 +27,15 @@ module Face {
 
         protected function colorVariant() as Number {
             return _sky;
+        }
+
+        // 山並み全体を空の一番上の色で置き、手前の山を白で薄める
+        protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
+            ColorFaceView.drawColor(dc, dx, dy);
+            var color = Digits.HILL_COLORS[_palette == DigitSettings.ORIGINAL ? _sky
+                                                                              : Sun.SKY_COLORS.size() + _palette - 1];
+            drawOver(dc, Digits.hills(_size * 2), Digits.HILLS_AT[_size], dx, dy, color);
+            drawOver(dc, Digits.hills(_size * 2 + 1), Digits.HILLS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {
