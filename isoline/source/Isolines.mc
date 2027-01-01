@@ -147,11 +147,13 @@ class Isolines {
             // 4文字とも35からずれているので、まとめて引く
             var value = ((codes[at] * 90 + codes[at + 1]) * 90 + codes[at + 2]) * 90 + codes[at + 3] - 25801685;
             at += 4;
-            var x = left + value / 101250;
-            var y = top + value / 225 % 450;
+            var place = value / 225;
+            var x = left + place / 450;
+            var y = top + place % 450;
             near[i] = [x, y];
             if (isLine) {
-                far[i] = [x + value / 15 % 15 - 7, y + value % 15 - 7];
+                value %= 225;
+                far[i] = [x + value / 15 - 7, y + value % 15 - 7];
             }
         }
         return isLine ? [near, far] : [near];

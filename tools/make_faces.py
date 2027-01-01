@@ -1327,8 +1327,8 @@ def iso_loops(alpha, margin, gap=0):
     field = spread(solid, margin * fine) / fine
 
     def pack(loop, width, solid=False):
-        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], 0.45)
-        tolerance = 0.45
+        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], ISO_TOLERANCE)
+        tolerance = ISO_TOLERANCE
         while len(points) > 64:
             tolerance += 0.1
             points = simplify(points, tolerance)
@@ -1367,6 +1367,8 @@ def join_digits(values):
 
 
 ISO_GAPS = {"Standard": 0, "Nagare": 4}  # ほかの形は6
+# 点を減らすときに許すずれ。小さくすると点が増え、1分の絵を1度に描くときに時計の制限を超えて止まる
+ISO_TOLERANCE = 0.75
 
 
 def isoline(folder):
