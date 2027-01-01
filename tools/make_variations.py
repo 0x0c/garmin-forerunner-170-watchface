@@ -595,14 +595,15 @@ class Stride(Face):
         for i, value in enumerate(self.STREAKS):
             middle = 66 + 18.6 * i
             y = round(CENTER + (middle - CENTER) * scale)
-            right = CENTER + (124 - slant * (middle - 125) - CENTER) * scale
+            edge = CENTER + (124 - slant * (middle - 125) - CENTER) * scale
+            right = edge - self.original("START") * scale
             thick = round((4 + 0.75 * i) * scale)
             self.streak(right, y, thick, full, self.original("TRACK_COLOR"))
             k = darkest + (1 - darkest) * value
             r, g, b = (round(v * k) for v in rgb(self.accent("COLOR")))
             self.streak(right, y, thick, full * value, r << 16 | g << 8 | b)
             icon = d.image("streakIcon", self.size * len(self.STREAKS) + i)
-            self.canvas.put(icon, round(right - self.original("ICON_DISTANCE") * scale) - icon.width // 2,
+            self.canvas.put(icon, round(edge - self.original("ICON_DISTANCE") * scale) - icon.width // 2,
                             y - icon.height // 2)
 
     def draw_digits(self):

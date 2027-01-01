@@ -4,7 +4,7 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// ストライド。横に倒した数字の左に、1本ごとに違う値を示す筋が伸びる
+// ストライド。横に倒した数字の左に、1本ごとに違う値を示すアイコンと筋が並ぶ
 module Face {
     // 選ぶ前の大きさ、太さ、出す項目(心拍数、歩数、日付、電池、天気の順)
     const SIZE = DigitSettings.LARGE;
@@ -21,7 +21,8 @@ module Face {
         private const SLANT = 0.2126; // 数字の倒れ方。1画素下がると左へ進む量
         private const LENGTH = 59.8; // いっぱいに伸びた筋の長さ
         private const SHORTEST = 6;
-        private const ICON_DISTANCE = 71.4; // 筋の右の端から、アイコンの中心まで
+        private const ICON_DISTANCE = 6.6; // 数字の側の端から、アイコンの中心まで
+        private const START = 18.2; // 同じ端から、筋の始まりまで
 
         private const SIDE_X = 330; // 分の右に出す値の位置
         private const SIDE_Y = 254;
@@ -79,7 +80,8 @@ module Face {
             for (var i = 0; i < _values.size(); i++) {
                 var middle = 66 + 18.6 * i;
                 var y = Math.round(CENTER + (middle - CENTER) * scale).toNumber();
-                var right = CENTER + (124 - SLANT * (middle - 125) - CENTER) * scale;
+                var edge = CENTER + (124 - SLANT * (middle - 125) - CENTER) * scale; // 数字の側の端
+                var right = edge - START * scale;
                 var thick = Math.round((4 + 0.75 * i) * scale).toNumber();
                 var value = _values[i];
                 if (value == null) {
@@ -93,7 +95,7 @@ module Face {
                     }
                 }
                 var icon = _icons[i];
-                var x = Math.round(right - ICON_DISTANCE * scale).toNumber();
+                var x = Math.round(edge - ICON_DISTANCE * scale).toNumber();
                 dc.drawBitmap2(x - icon.getWidth() / 2, y - icon.getHeight() / 2, icon,
                                {:tintColor => value == null ? NONE_COLOR : Graphics.COLOR_WHITE});
             }
