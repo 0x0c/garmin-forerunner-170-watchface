@@ -37,6 +37,8 @@ An earlier version of Daybreak has been checked on a real Forerunner 170. The cu
 
 Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned to reach this. Every outline of the three faces has been drawn in the simulator since then, with every digit, without a failure.
 
+The settings screens and the choice of position came after those checks. On all sixteen faces, every option of every setting was then shown in turn in the simulator, followed by several rounds of random combinations, without a crash and without running out of memory. That run drew the screens without opening the menu. The menu, the buttons and the icons were tried by hand on Isoline only. Values in changed positions were looked at on Horizon, Pulse, Solstice, Heartbeat, Daybreak and Stride, in one or two arrangements each, and nothing overlapped. None of this has been tried on a watch.
+
 ### About the pictures
 
 - **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings). The screens of `squall`, `okta` and `celsius` show sample weather.
