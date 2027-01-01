@@ -23,9 +23,9 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/pulse.png" width="150" alt="Pulse"> | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
 | <img src="docs/images/faces/isoline.png" width="150" alt="Isoline"> | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
 | <img src="docs/images/faces/stride.png" width="150" alt="Stride"> | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
-| No picture yet | **Squall**<br>スコール | `squall` | The current weather moves into the hour digits, colored from today's high to today's low |
-| No picture yet | **Okta**<br>オクタ | `okta` | Eight gauges around the edge show the current weather, one value each |
-| No picture yet | **Celsius**<br>セルシウス | `celsius` | The current temperature, as large as the time |
+| <img src="docs/images/faces/squall.png" width="150" alt="Squall"> | **Squall**<br>スコール | `squall` | The current weather moves into the hour digits, colored from today's high to today's low |
+| <img src="docs/images/faces/okta.png" width="150" alt="Okta"> | **Okta**<br>オクタ | `okta` | Eight gauges around the edge show the current weather, one value each |
+| <img src="docs/images/faces/celsius.png" width="150" alt="Celsius"> | **Celsius**<br>セルシウス | `celsius` | The current temperature, as large as the time |
 
 Every face follows the watch's 12-hour or 24-hour setting. On the always-on display, only gray outlines of the digits stay on, and the three weather faces add the weather icon and the temperature. Everything moves a little every minute to prevent burn-in.
 
@@ -33,13 +33,13 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the twelve faces from Heartbeat to Stride have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of those faces was run without a crash or running out of memory. How two things look has been checked only in drawings: the digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch.
 
-`squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. A few positions were adjusted after that. They have not been tried with real weather data or on a watch.
+`squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. Nothing overlapped or was cut off in those screens. They have not been tried with real weather data or on a watch.
 
 Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned to reach this. Every outline of the three faces has been drawn in the simulator since then, with every digit, without a failure.
 
 ### About the pictures
 
-- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings).
+- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings). The screens of `squall`, `okta` and `celsius` show sample weather.
 - **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
 
 ## Settings
