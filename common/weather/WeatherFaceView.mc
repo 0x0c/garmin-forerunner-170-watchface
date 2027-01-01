@@ -73,7 +73,16 @@ class WeatherFaceView extends FaceView {
 
     function onUpdate(dc as Dc) as Void {
         Sample.begin(self);
+        if (_asleep) {
+            // 常時表示の輪郭の画像は大きい。画像用のメモリーを空けるため、起きている間の絵は手放し、
+            // 復帰したときに描き直す
+            _back = null;
+            _digits = null;
+        }
         FaceView.onUpdate(dc);
+        if (_asleep) {
+            invalidate();
+        }
         Sample.end();
     }
 
@@ -86,6 +95,9 @@ class WeatherFaceView extends FaceView {
     }
 
     protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
+        if (_asleep) {
+            return;
+        }
         _now.refresh(hour, minute);
         if (_back == null) {
             _back = Graphics.createBufferedBitmap({:width => 2 * CENTER, :height => 2 * CENTER}).get()
@@ -103,6 +115,17 @@ class WeatherFaceView extends FaceView {
     // 1段ずつ読んで描き、すぐに手放す
     protected function loadDigits(hour as Number, minute as Number, newHour as Boolean) as Void {
         _shownTime = [hour, minute];
+    }
+
+    protected function paintDigits() as Void {
+        if (!_asleep) {
+            paintAwake();
+        }
+    }
+
+    // 起きている間の数字を描く
+    protected function paintAwake() as Void {
+        FaceView.paintDigits();
     }
 
     protected function drawPlain(dc as Dc, dx as Number, dy as Number, tint as Number?) as Void {

@@ -53,8 +53,8 @@ module Face {
         }
 
         // 稲妻は数字の間にもかかるので、板より後に描く
-        protected function paintDigits() as Void {
-            FaceView.paintDigits();
+        protected function paintAwake() as Void {
+            WeatherFaceView.paintAwake();
             if (_now.icon == Pattern.THUNDER) {
                 var dc = (_digits as Graphics.BufferedBitmap).getDc();
                 new Pattern(dc, Digits.HOUR_ZONES[_layout], -_block[0], -_block[1]).drawBolt();
