@@ -194,9 +194,11 @@ Keep the key secret. Git ignores both files, and the commit checks reject privat
 
 4. Unplug the watch. From the current watch face, hold the middle-left button, select Watch Face, and pick the new face.
 
-Each command copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you copy the next one.
+To build every face and copy them all over one connection, run `make watch-all` instead. If the watch runs out of room, the command names the faces that did not fit and still copies the ones that do.
 
-If the connection fails or drops, the command waits 10 seconds and tries again, up to 5 times in all. It ends with an error that names the face if no try succeeds.
+`make watch` copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you run another copy.
+
+If the connection fails or drops, the command waits 10 seconds and tries again, up to 5 times in all. `make watch-all` continues with the faces that are still missing, and starts counting again whenever a face gets through. The command ends with an error that names the missing faces if the tries run out.
 
 To test the build and the connection without writing to the watch, add `DRY_RUN=1`.
 
@@ -208,12 +210,14 @@ To test the build and the connection without writing to the watch, add `DRY_RUN=
 |---|---|
 | `make help` | List the commands |
 | `make build` | Build a face as `bin/watchface-<folder>.prg` |
+| `make build-all` | Build every face |
 | `make watch` | Build a face and copy it to the watch |
+| `make watch-all` | Build every face and copy them to the watch |
 | `make sim` | Run a face in the Connect IQ simulator |
 | `make digits` | Regenerate the images for all faces |
 | `make check` | Look for secrets in the commit history and staged changes |
 
-`make build`, `make watch` and `make sim` accept these variables:
+`make build`, `make watch` and `make sim` accept these variables. `make build-all` and `make watch-all` accept them too, except `FACE` and `SAMPLE`:
 
 | Variable | Meaning | Default |
 |---|---|---|

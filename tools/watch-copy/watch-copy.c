@@ -6,7 +6,8 @@
  * same name only if it contains the same app id. Touches no other file.
  *
  * The USB connection can drop in the middle. Then it connects again and copies
- * the apps that are not on the watch yet, TRIES times in all. */
+ * the apps that are not on the watch yet. It gives up at the TRIES-th try; a try
+ * that copies something counts as the first again, so a long list can go on. */
 #include <ctype.h>
 #include <fcntl.h>
 #include <libmtp.h>
@@ -103,9 +104,11 @@ static LIBMTP_mtpdevice_t *open_watch(int *seen) {
     return d;
 }
 
+enum sent { SENT, FAILED, FULL };
+
 /* Copy the file into the folder, and check what the watch then lists. */
-static int send(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps,
-                const char *path, const char *name, uint64_t bytes) {
+static enum sent send(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps,
+                      const char *path, const char *name, uint64_t bytes) {
     LIBMTP_file_t *f = LIBMTP_new_file_t();
     f->filesize = bytes;
     f->filename = strdup(name);
@@ -115,12 +118,15 @@ static int send(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps,
     int failed = LIBMTP_Send_File_From_File(d, path, f, NULL, NULL);
     LIBMTP_destroy_file_t(f);
     if (failed) {
-        LIBMTP_Dump_Errorstack(d);
+        int full = 0;
+        for (LIBMTP_error_t *e = LIBMTP_Get_Errorstack(d); e; e = e->next)
+            if (e->errornumber == LIBMTP_ERROR_STORAGE_FULL) full = 1;
+        if (!full) LIBMTP_Dump_Errorstack(d);
         LIBMTP_Clear_Errorstack(d);
-        return 1;
+        return full ? FULL : FAILED;
     }
     uint64_t size = 0;
-    return !find(d, storage, apps, name, 0, &size) || size != bytes;
+    return find(d, storage, apps, name, 0, &size) && size == bytes ? SENT : FAILED;
 }
 
 /* One app: file, app id, name, hint. Returns its new state; PENDING and WRITING mean try again. */
@@ -161,7 +167,12 @@ static enum state copy(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps, c
         printf("%s: 時計にある前の版を置き換えられませんでした。\n", app[2]);
         return WRITING;
     }
-    if (send(d, storage, apps, app[0], name, st.st_size)) {
+    enum sent sent = send(d, storage, apps, app[0], name, st.st_size);
+    if (sent == FULL) {
+        printf("%s: 失敗。時計の空き容量が足りません。%s\n", app[2], old ? "前の版は消えました。" : "");
+        return REFUSED;
+    }
+    if (sent == FAILED) {
         printf("%s: 最後まで書き込めませんでした。\n", app[2]);
         return WRITING;
     }
@@ -231,7 +242,9 @@ int main(int argc, char **argv) {
             fflush(stdout);
             sleep(WAIT);
         }
+        int before = left;
         left = try_copy(count, argv + 1, states, dry);
+        if (left < before) try = 1; /* some were copied: count the tries afresh */
         fflush(stdout);
     }
     for (int i = 0; i < count; i++) done += states[i] == DONE;

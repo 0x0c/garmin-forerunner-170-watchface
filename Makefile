@@ -1,10 +1,10 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup tools hooks check build watch sim digits sdk
+.PHONY: help setup tools hooks check build build-all watch watch-all sim digits sdk
 
 TOOLS := lefthook gitleaks
 
 help: ## コマンドの一覧を表示する
-	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  make %-8s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  make %-9s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 setup: hooks ## clone 後に一度実行する (ツールの導入と Git フックの有効化)
 	@echo "セットアップが完了しました。"
@@ -32,14 +32,15 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 #
 # make watch KEY=鍵の場所             ビルドして、USBでつないだ時計へ転送する
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
+# make watch-all                      全部の文字盤をビルドして、続けて転送する(KEY、DRY_RUN、TIMINGも使える)
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 # make sim FACE=squall SAMPLE=1       見本の天気と設定を順に見せる(squall、okta、celsiusだけ。時計には入れない)
 #
-# 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice pulse isoline stride
-#         squall okta celsius
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
 HERE    := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+FACES   := day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice pulse isoline stride \
+           squall okta celsius
 FACE    ?= day
 DEVICE  ?= fr170
 KEY     ?= $(HERE)/developer_key
@@ -58,10 +59,28 @@ build: sdk ## 文字盤をビルドする
 	@set -o pipefail; "$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w 2>&1 \
 		| grep -v "String id 'Lines.*' undefined for language"
 
+build-all: sdk ## 全部の文字盤をビルドする
+	@for face in $(FACES); do \
+		echo "$$face をビルドしています。"; \
+		$(MAKE) --no-print-directory build FACE=$$face || exit 1; \
+	done
+
+# $(1)の文字盤を、1回の接続で続けて転送する
+define copy-faces
+	@set --; \
+	for face in $(1); do \
+		id=$$(sed -n 's/.*<iq:application.* id="\([^"]*\)".*/\1/p' "$(HERE)/$$face/manifest.xml"); \
+		name=$$(sed -n 's/.*<string id="AppName">\([^<]*\)<.*/\1/p' "$(HERE)/$$face/resources/strings/strings.xml"); \
+		set -- "$$@" "$(OUT)/watchface-$$face.prg" "$$id" "$$name" "ウォッチフェイスの一覧で選んでください。"; \
+	done; \
+	"$(COPY)" $(if $(filter-out 0,$(DRY_RUN)),--dry-run) "$$@"
+endef
+
 watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送する
-	@id=$$(sed -n 's/.*<iq:application.* id="\([^"]*\)".*/\1/p' "$(HERE)/$(FACE)/manifest.xml"); \
-	name=$$(sed -n 's/.*<string id="AppName">\([^<]*\)<.*/\1/p' "$(HERE)/$(FACE)/resources/strings/strings.xml"); \
-	"$(COPY)" $(if $(filter-out 0,$(DRY_RUN)),--dry-run) "$(PRG)" "$$id" "$$name" "ウォッチフェイスの一覧で選んでください。"
+	$(call copy-faces,$(FACE))
+
+watch-all: build-all $(COPY) ## 全部の文字盤をビルドして、USBでつないだ時計へ転送する
+	$(call copy-faces,$(FACES))
 
 sim: sdk ## 文字盤をシミュレーターで動かす
 	@"$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(OUT)/sim.prg" -y "$(KEY)" -d $(DEVICE) -w
