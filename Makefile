@@ -33,8 +33,10 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 # make watch KEY=鍵の場所             ビルドして、USBでつないだ時計へ転送する
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
+# make sim FACE=squall SAMPLE=1       見本の天気と設定を順に見せる(squall、okta、celsiusだけ。時計には入れない)
 #
 # 文字盤: day heartbeat afterglow luminous contour tracklane ridgeline horizon summit solstice pulse isoline stride
+#         squall okta celsius
 # 変更できる値: FACE（文字盤のフォルダー）、DEVICE、KEY（署名の鍵）、SDK
 
 HERE    := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
@@ -44,11 +46,12 @@ KEY     ?= $(HERE)/developer_key
 SDK     ?= $(shell cat "$$HOME/Library/Application Support/Garmin/ConnectIQ/current-sdk.cfg" 2>/dev/null)
 DRY_RUN ?=
 TIMING  ?=
+SAMPLE  ?=
 
 OUT  := $(HERE)/bin
 PRG  := $(OUT)/watchface-$(FACE).prg
 COPY := $(OUT)/watch-copy
-JUNGLE := $(HERE)/$(FACE)/$(if $(filter-out 0,$(TIMING)),timing,monkey).jungle
+JUNGLE := $(HERE)/$(FACE)/$(if $(filter-out 0,$(SAMPLE)),sample,$(if $(filter-out 0,$(TIMING)),timing,monkey)).jungle
 
 build: sdk ## 文字盤をビルドする
 	@# アイソラインの線は数字5つずつにまとめてあり、8kBを超える。番号を減らす方がメモリーの節約になるので、警告は出さない
