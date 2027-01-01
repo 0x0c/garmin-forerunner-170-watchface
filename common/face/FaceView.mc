@@ -64,6 +64,30 @@ class FaceView extends WatchUi.WatchFace {
     protected function drawFront(dc as Dc) as Void {
     }
 
+    // 常時表示で、数字の輪郭に足すもの。焼き付きを防ぐため、(dx, dy) だけずらして描く
+    protected function drawAsleepMore(dc as Dc, dx as Number, dy as Number) as Void {
+    }
+
+    // 今の時刻。試し用のビルドだけが差し替える
+    protected function clockTime() as ClockTime {
+        return System.getClockTime();
+    }
+
+    // 段ごとの、数字の画像。段によって数字の大きさが違う文字盤だけが上書きする
+    protected function imageOf(row as Number, index as Number) as ResourceId {
+        return Digits.digit(index);
+    }
+
+    // 段ごとの、1文字の幅と高さ、続けて4つの数字の左上
+    protected function cellsOf(row as Number) as Array<Number> {
+        return _cells;
+    }
+
+    // 分が変わるのを待たずに、次の更新で用意し直す
+    protected function invalidate() as Void {
+        _minute = -1;
+    }
+
     // ---- 画面の流れ ----
 
     // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
@@ -101,7 +125,7 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc as Dc) as Void {
-        var clock = System.getClockTime();
+        var clock = clockTime();
         Timing.begin();
         if (_asleep) {
             drawAsleep(dc, clock);
@@ -126,12 +150,17 @@ class FaceView extends WatchUi.WatchFace {
         _data.onMinute();
         var newHour = _minute < 0 || minute / 60 != _minute / 60;
         _minute = minute;
-        if (newHour) {
-            _hourPair = loadPair(HOUR, false, shownHour(clock.hour));
-        }
-        _minutePair = loadPair(MINUTE, false, clock.min);
+        loadDigits(shownHour(clock.hour), clock.min, newHour);
         onMinute(clock.hour, clock.min, newHour);
         paintDigits();
+    }
+
+    // 今の分の数字の画像を読む
+    protected function loadDigits(hour as Number, minute as Number, newHour as Boolean) as Void {
+        if (newHour) {
+            _hourPair = loadPair(HOUR, false, hour);
+        }
+        _minutePair = loadPair(MINUTE, false, minute);
     }
 
     // 今の分の数字を _digits に作る
@@ -196,6 +225,7 @@ class FaceView extends WatchUi.WatchFace {
         var dy = Math.round(4 * Math.cos(angle)).toNumber();
         drawPair(dc, HOUR, loadPair(HOUR, true, shownHour(clock.hour)), dx, dy, null);
         drawPair(dc, MINUTE, loadPair(MINUTE, true, clock.min), dx, dy, null);
+        drawAsleepMore(dc, dx, dy);
     }
 
     // ---- 数字 ----
@@ -240,24 +270,27 @@ class FaceView extends WatchUi.WatchFace {
     protected function loadPair(row as Number, line as Boolean,
                                 value as Number) as Array<[BitmapType, Number]> {
         var slant = Digits.HAS_SLANTS && _shape != DigitSettings.NAGARE ? _slant : 0;
-        var first = (((_shape * slants() + slant) * 3 + _size) * 3 + weightOf(row)) * 7;
-        return [loadDigit(first, line, value / 10), loadDigit(first, line, value % 10)];
+        var first = (((_shape * slants() + slant) * 3 + _size) * 3 + weightOf(row))
+            * (10 / Digits.PLATES + 10 / Digits.LINES);
+        return [loadDigit(row, first, line, value / 10), loadDigit(row, first, line, value % 10)];
     }
 
-    private function loadDigit(first as Number, line as Boolean, digit as Number) as [BitmapType, Number] {
+    private function loadDigit(row as Number, first as Number, line as Boolean,
+                               digit as Number) as [BitmapType, Number] {
         var count = line ? Digits.LINES : Digits.PLATES;
         var index = first + (line ? 10 / Digits.PLATES : 0) + digit / count;
-        return [WatchUi.loadResource(Digits.digit(index)) as BitmapType, digit % count * _cells[0]];
+        return [WatchUi.loadResource(imageOf(row, index)) as BitmapType, digit % count * cellsOf(row)[0]];
     }
 
     // 1つの画像に数字が並んでいるので、1文字分だけを見せる
     protected function drawPair(dc as Dc, row as Number, pair as Array<[BitmapType, Number]>,
                                 dx as Number, dy as Number, tint as Number?) as Void {
+        var cells = cellsOf(row);
         for (var column = 0; column < 2; column++) {
             var at = 2 + (row * 2 + column) * 2;
-            var x = _cells[at] + dx + rowShift(row);
-            var y = _cells[at + 1] + dy;
-            dc.setClip(x, y, _cells[0], _cells[1]);
+            var x = cells[at] + dx + rowShift(row);
+            var y = cells[at + 1] + dy;
+            dc.setClip(x, y, cells[0], cells[1]);
             if (tint == null) {
                 dc.drawBitmap(x - pair[column][1], y, pair[column][0]);
             } else {

@@ -66,6 +66,7 @@ module DigitSettings {
     var lastShape as Number = NAGARE; // 選べる形は、STANDARD からここまで
     var hasSlants as Boolean = false;
     var hasPalettes as Boolean = false;
+    var originalLabel as ResourceId = Rez.Strings.PaletteOriginal; // 元の色の呼び名
 
     function shape() as Number {
         return hasShapes ? load(SHAPE_KEY, lastShape, STANDARD) : STANDARD;
@@ -111,7 +112,7 @@ module DigitSettings {
     }
 
     function paletteLabels() as Array<ResourceId> {
-        return [Rez.Strings.PaletteOriginal, Rez.Strings.PaletteOcean, Rez.Strings.PaletteAurora,
+        return [originalLabel, Rez.Strings.PaletteOcean, Rez.Strings.PaletteAurora,
                 Rez.Strings.PaletteForest, Rez.Strings.PaletteFlame, Rez.Strings.PaletteSakura,
                 Rez.Strings.PaletteMono, Rez.Strings.PaletteBlack, Rez.Strings.PaletteWhitestone,
                 Rez.Strings.PaletteTealGreen, Rez.Strings.PaletteRedPink];

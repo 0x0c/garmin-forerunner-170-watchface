@@ -1,10 +1,8 @@
 import Toybox.Graphics;
 import Toybox.Lang;
-import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
-import Toybox.Weather;
 import Toybox.WatchUi;
 
 // 今日の天気予報。アイコン、最高気温、最低気温、降水確率。
@@ -14,12 +12,6 @@ import Toybox.WatchUi;
 class Forecast {
     const LOW_COLOR = 0xB4B8BF; // 最低気温
     const NONE_COLOR = 0x8D9190; // 予報がないとき
-
-    // 天気の番号ごとの、アイコンの番号。Weather.CONDITION_ の順。-は、アイコンなし
-    private const ICONS = "01234865775363334455251033336773875788770884534545541-";
-    private const CLOUD = 2;
-    private const NO_ICON = -1;
-    private const DROP_NUMBER = 9;
 
     private const INTERVAL = 15 * 60; // 予報を読み直す間隔(秒)
     private const ICON_GAP = 5;
@@ -32,7 +24,7 @@ class Forecast {
     private var _isMetric as Boolean = true;
 
     private var _icon as BitmapType? = null;
-    private var _iconNumber as Number = NO_ICON;
+    private var _iconNumber as Number = WeatherSource.NO_ICON;
     private var _drop as BitmapType? = null;
     private var _exists as Boolean = false;
     private var _high as String = "--";
@@ -47,7 +39,7 @@ class Forecast {
     function clear() as Void {
         _readAt = null;
         _icon = null;
-        _iconNumber = NO_ICON;
+        _iconNumber = WeatherSource.NO_ICON;
         _drop = null;
     }
 
@@ -69,36 +61,16 @@ class Forecast {
     }
 
     private function read(today as Gregorian.Info) as Void {
-        var days = Weather.getDailyForecast();
-        if (days != null) {
-            // 先頭が昨日のことがあるので、日付で探す
-            for (var i = 0; i < days.size(); i++) {
-                var day = days[i];
-                if (isToday(day.forecastTime, today)) {
-                    set(day.condition, day.highTemperature, day.lowTemperature, day.precipitationChance);
-                    return;
-                }
-            }
-        }
-        var current = Weather.getCurrentConditions();
-        if (current != null && isToday(current.observationTime, today)) {
-            set(current.condition, current.highTemperature, current.lowTemperature,
-                current.precipitationChance);
+        var found = WeatherSource.today(today);
+        if (found != null) {
+            set(found[0], found[1], found[2], found[3]);
             return;
         }
         _exists = false;
         _high = "--";
         _low = "";
         _rain = "";
-        loadIcon(CLOUD);
-    }
-
-    private function isToday(time as Time.Moment?, today as Gregorian.Info) as Boolean {
-        if (time == null) {
-            return false;
-        }
-        var info = Gregorian.info(time, Time.FORMAT_SHORT);
-        return info.day == today.day && info.month == today.month && info.year == today.year;
+        loadIcon(WeatherSource.CLOUD);
     }
 
     private function set(condition as Number?, high as Numeric?, low as Numeric?, rain as Number?) as Void {
@@ -111,48 +83,20 @@ class Forecast {
             _low += low == null ? "" : "°";
         }
         _rain = rain == null ? "" : rain.toString() + "%";
-        var number = NO_ICON;
-        if (condition != null && condition >= 0 && condition < ICONS.length()) {
-            var digit = (ICONS.substring(condition, condition + 1) as String).toNumber();
-            number = digit == null ? NO_ICON : digit;
-        }
-        loadIcon(number);
+        loadIcon(WeatherSource.iconNumber(condition));
         if (_drop == null) {
-            _drop = WatchUi.loadResource(iconOf(DROP_NUMBER)) as BitmapType;
+            _drop = WatchUi.loadResource(WeatherSource.iconOf(WeatherSource.DROP)) as BitmapType;
         }
     }
 
-    // 気温は整数のことも小数のこともある
     private function degrees(celsius as Numeric?) as String {
-        if (celsius == null) {
-            return "--";
-        }
-        var value = celsius.toFloat();
-        if (!_isMetric) {
-            value = value * 9 / 5 + 32;
-        }
-        return Math.round(value).toNumber().toString();
+        return celsius == null ? "--" : WeatherSource.degrees(celsius, _isMetric).toString();
     }
 
     private function loadIcon(number as Number) as Void {
         if (number != _iconNumber) {
             _iconNumber = number;
-            _icon = number == NO_ICON ? null : WatchUi.loadResource(iconOf(number)) as BitmapType;
-        }
-    }
-
-    private function iconOf(number as Number) as ResourceId {
-        switch (number) {
-            case 0: return Rez.Drawables.WeatherSun;
-            case 1: return Rez.Drawables.WeatherPartly;
-            case 2: return Rez.Drawables.WeatherCloud;
-            case 3: return Rez.Drawables.WeatherRain;
-            case 4: return Rez.Drawables.WeatherSnow;
-            case 5: return Rez.Drawables.WeatherSleet;
-            case 6: return Rez.Drawables.WeatherThunder;
-            case 7: return Rez.Drawables.WeatherFog;
-            case 8: return Rez.Drawables.WeatherWind;
-            default: return Rez.Drawables.WeatherDrop;
+            _icon = number == WeatherSource.NO_ICON ? null : WatchUi.loadResource(WeatherSource.iconOf(number)) as BitmapType;
         }
     }
 
