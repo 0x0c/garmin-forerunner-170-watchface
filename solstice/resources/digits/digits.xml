@@ -370,7 +370,7 @@
     <bitmap id="PlateHalftoneUprightRegularLarge6" filename="PlateHalftoneUprightRegularLarge6.png" packingFormat="png"/>
     <bitmap id="PlateHalftoneUprightRegularLarge8" filename="PlateHalftoneUprightRegularLarge8.png" packingFormat="png"/>
     <bitmap id="LineHalftoneUprightRegularLarge0" filename="LineHalftoneUprightRegularLarge0.png" packingFormat="default" dithering="none" compress="true"/>
-    <bitmap id="LineHalftoneUprightRegularLarge5" filename="LineHalftoneUprightRegularLarge5.png" packingFormat="default" dithering="none" compress="true"/>
+    <bitmap id="LineHalftoneUprightRegularLarge5" filename="LineHalftoneUprightRegularLarge5.png" packingFormat="default" dithering="none"/>
     <bitmap id="PlateHalftoneUprightBoldLarge0" filename="PlateHalftoneUprightBoldLarge0.png" packingFormat="png"/>
     <bitmap id="PlateHalftoneUprightBoldLarge2" filename="PlateHalftoneUprightBoldLarge2.png" packingFormat="png"/>
     <bitmap id="PlateHalftoneUprightBoldLarge4" filename="PlateHalftoneUprightBoldLarge4.png" packingFormat="png"/>
