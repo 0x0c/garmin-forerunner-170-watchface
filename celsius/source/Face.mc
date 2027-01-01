@@ -9,6 +9,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
     const DATA = [false, false, false, false, false] as Array<Boolean>;
+    const ROOMS = [0, 0, 0, 0] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends WeatherFaceView {
         private const BAND = 4; // 気温の色を変える高さの刻み

@@ -16,6 +16,7 @@ class FaceApp extends Application.AppBase {
         DigitSettings.hasSlants = Digits.HAS_SLANTS;
         DigitSettings.hasPalettes = true;
         DataSettings.preset = Face.DATA;
+        DataSettings.rooms = Face.ROOMS;
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {

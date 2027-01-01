@@ -8,6 +8,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
     const DATA = [false, false, true, false, false] as Array<Boolean>;
+    const ROOMS = [2, 2, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends FaceView {
         private const ICON_COLOR = 0xFF8A1F;
@@ -93,7 +94,7 @@ module Face {
 
         // 線が描けていなくても、数字は先に出す。続きは次の画面の更新で1段ずつ描く
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, accent(ICON_COLOR));
+            drawData(dc, CENTER, CENTER, accent(ICON_COLOR));
             var isWaiting = !_now.isDone();
             work();
             if (isWaiting) {

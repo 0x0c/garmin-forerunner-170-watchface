@@ -10,6 +10,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
     const DATA = [false, false, true, false, false] as Array<Boolean>;
+    const ROOMS = [0, 2, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends FaceView {
         private const COLOR = 0xC8F31D;
@@ -131,18 +132,14 @@ module Face {
         protected function drawFront(dc as Dc) as Void {
             var color = accent(COLOR);
             var white = Graphics.COLOR_WHITE;
-            var hasHeart = _data.isShown(DataSettings.HEART);
-            var hasSteps = _data.isShown(DataSettings.STEPS);
-            var space = hasHeart && hasSteps ? 30 : 0;
-            _data.draw(dc, DataSettings.HEART, SIDE_X, SIDE_Y - space, color, white);
-            _data.draw(dc, DataSettings.STEPS, SIDE_X, SIDE_Y + space, color, white);
-            if (!hasHeart && !hasSteps) {
+            _data.drawSide(dc, DataSettings.RIGHT, SIDE_X, SIDE_Y, SIDE_Y, color, white);
+            if (_data.itemsAt(DataSettings.RIGHT).size() == 0) {
                 var body = _body;
                 drawText(dc, SIDE_Y - 28, _labelFont, "BODY", NONE_COLOR);
                 drawText(dc, SIDE_Y - 3, _valueFont, body == null ? "--" : body.toString(), white);
                 drawText(dc, SIDE_Y + 22, _labelFont, "BATTERY", NONE_COLOR);
             }
-            drawDateAndBattery(dc, color);
+            drawDataRows(dc, color);
         }
 
         private function drawText(dc as Dc, y as Number, font as FontType, text as String,

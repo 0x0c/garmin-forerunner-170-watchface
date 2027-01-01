@@ -9,6 +9,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
     const DATA = [false, false, true, false, false] as Array<Boolean>;
+    const ROOMS = [4, 0, 0, 1] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends FaceView {
         private const ICON_COLOR = 0xFF5A32;
@@ -65,36 +66,26 @@ module Face {
             drawPlain(dc, _dx, _dy, null);
         }
 
-        // 心拍数、歩数、日付は波の反対側に縦に並べ、電池は数字の上か下の、波のない方に置く。
-        // 天気を出すときは、そこに天気を置き、電池は縦の並びに移す
+        // 横の項目は波の反対側に縦に並べる。行は数字の上か下の、波のない方に1つだけ置く
         protected function drawFront(dc as Dc) as Void {
             var color = accent(ICON_COLOR);
             var white = Graphics.COLOR_WHITE;
-            var hasWeather = _data.isShown(DataSettings.WEATHER);
             // 数字が大きいと、天気の行が外周の目盛りに届く。降水確率だけを縦の並びに移す
-            var splitsRain = hasWeather && _size == DigitSettings.LARGE;
-            var hasHeart = _data.isShown(DataSettings.HEART);
+            var splitsRain = _data.isShown(DataSettings.WEATHER) && _size == DigitSettings.LARGE;
 
             // 縦の並び。上下の端は狭いので、幅の狭い項目が来る順にする
             var shown = [] as Array<Number>;
-            if (hasHeart) {
-                shown.add(DataSettings.HEART);
+            shown.addAll(_data.itemsAt(DataSettings.LEFT));
+            if (splitsRain && shown.indexOf(DataSettings.HEART) < 0) {
+                shown = ([RAIN] as Array<Number>).addAll(shown);
             } else if (splitsRain) {
                 shown.add(RAIN);
             }
-            if (_data.isShown(DataSettings.STEPS)) {
-                shown.add(DataSettings.STEPS);
+            // 5つは入らないので、降水確率を省く
+            if (shown.size() > 4) {
+                shown.remove(RAIN);
             }
-            if (_data.isShown(DataSettings.DATE)) {
-                shown.add(DataSettings.DATE);
-            }
-            if (hasWeather && _data.isShown(DataSettings.BATTERY)) {
-                shown.add(DataSettings.BATTERY);
-            }
-            // 5つは入らない。全部の項目を大きい数字で出すときだけ、降水確率を省く
-            if (hasHeart && splitsRain && shown.size() < 4) {
-                shown.add(RAIN);
-            }
+            Preview.setFrame(DataSettings.LEFT, CENTER + _side * 137, CENTER, 70, 200);
             drawColumn(dc, shown, color);
 
             var x = CENTER + _dx;
@@ -103,7 +94,7 @@ module Face {
             if (splitsRain) {
                 _data.drawShortForecast(dc, x, y, color, white);
             } else {
-                _data.drawLower(dc, x, y, color, white);
+                _data.drawRow(dc, DataSettings.LOWER, x, y, color, white, 2 * CENTER);
             }
         }
 

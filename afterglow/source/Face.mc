@@ -8,6 +8,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.REGULAR;
     const DATA = [true, true, false, false, false] as Array<Boolean>;
+    const ROOMS = [2, 2, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends ColorFaceView {
         private const ICON_COLOR = 0xFF8A4C;
@@ -58,7 +59,7 @@ module Face {
         }
 
         protected function drawFront(dc as Dc) as Void {
-            drawData(dc, CENTER, accent(ICON_COLOR));
+            drawData(dc, CENTER, CENTER, accent(ICON_COLOR));
         }
     }
 }

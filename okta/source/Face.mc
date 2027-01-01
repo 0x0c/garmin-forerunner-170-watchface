@@ -8,6 +8,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
     const DATA = [false, false, false, false, false] as Array<Boolean>;
+    const ROOMS = [0, 0, 0, 0] as Array<Number>; // 左、右、上、下に置ける数
 
     // 真上から時計回り
     const ORDER = [NowSettings.CONDITION, NowSettings.TEMP, NowSettings.FEELS, NowSettings.UV,

@@ -8,6 +8,7 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
     const DATA = [true, true, false, false, false] as Array<Boolean>;
+    const ROOMS = [2, 2, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends ColorFaceView {
         // 地平線の色。空のグラデーションの一番下の色
@@ -48,12 +49,26 @@ module Face {
                      Graphics.COLOR_WHITE);
         }
 
+        // 地平線は左ほど低い。右の2つは線の下に収まるが、左の2つは収まらないので、線の上と下に分ける
+        protected function drawSideData(dc as Dc, place as Number, x as Number, pairX as Number, y as Number,
+                                        pairY as Number, color as Number) as Void {
+            var items = _data.itemsAt(place);
+            if (place != DataSettings.LEFT || items.size() < 2) {
+                ColorFaceView.drawSideData(dc, place, x, pairX, y, pairY, color);
+                return;
+            }
+            var line = _level + 15; // 左の値の所での、線の高さ
+            Preview.setFrame(place, pairX, line, 66, 122);
+            _data.draw(dc, items[0], pairX, line - 33, color, Graphics.COLOR_WHITE);
+            _data.draw(dc, items[1], pairX, line + 31, color, Graphics.COLOR_WHITE);
+        }
+
         protected function drawFront(dc as Dc) as Void {
             for (var i = 0; i < 2; i++) {
                 var at = Digits.EDGE_AT[_size * 2 + i];
                 dc.drawBitmap2(at[0], at[1] + _level, _edges[i], {:tintColor => pick(Digits.PALETTE_LINES, LINE_COLORS[_sky])});
             }
-            drawData(dc, _level + 65, accent(Sun.SKY_COLORS[_sky]));
+            drawData(dc, _level + 65, _level + 58, accent(Sun.SKY_COLORS[_sky]));
         }
     }
 }

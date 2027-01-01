@@ -9,6 +9,7 @@ module Face {
     const SIZE = DigitSettings.MEDIUM;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
     const DATA = [true, true, false, false, false] as Array<Boolean>;
+    const ROOMS = [2, 0, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends ColorFaceView {
         private const ICON_COLOR = 0xFF6A45;
@@ -28,7 +29,7 @@ module Face {
             _ring = new Ring();
         }
 
-        // 数字は波から少し離し、心拍数と歩数は波の反対側に置く
+        // 数字は波から少し離し、横の項目は波の反対側に置く
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
             var side = minute > 0 && minute < 30 ? -1 : 1;
             _side = side;
@@ -47,17 +48,17 @@ module Face {
 
         // 日付と電池、天気の行は幅が広く、波の長い目盛りに当たるので、近い間だけ離す
         protected function upperShift(dc as Dc) as Number {
-            if (_near < 3 || _near > 8 || _data.upperWidth(dc) < 100) {
+            if (_near < 3 || _near > 8 || _data.rowWidth(dc, DataSettings.UPPER) < 100) {
                 return 0;
             }
             return _side * ([0, 12, 28] as Array<Number>)[_size];
         }
 
         protected function lowerShift(dc as Dc) as Number {
-            if (_near < 21 || _near > 27 || !_data.isShown(DataSettings.WEATHER)) {
+            if (_near < 21 || _near > 27 || _data.rowWidth(dc, DataSettings.LOWER) < 100) {
                 return 0;
             }
-            var isWide = _data.lowerWidth(dc) > 165;
+            var isWide = _data.rowWidth(dc, DataSettings.LOWER) > 165;
             return _side * (isWide ? [0, 14, 28] as Array<Number> : [0, 0, 16] as Array<Number>)[_size];
         }
 
@@ -75,13 +76,10 @@ module Face {
 
         protected function drawFront(dc as Dc) as Void {
             var color = accent(ICON_COLOR);
-            // 片方だけのときは、縦の中央に置く
-            var both = _data.isShown(DataSettings.HEART) && _data.isShown(DataSettings.STEPS);
-            _data.draw(dc, DataSettings.HEART, _dataX, CENTER + _dy - (both ? 28 : 0), color,
-                       Graphics.COLOR_WHITE);
-            _data.draw(dc, DataSettings.STEPS, _dataX, CENTER + _dy + (both ? 30 : 0), color,
-                       Graphics.COLOR_WHITE);
-            drawDateAndBattery(dc, color);
+            // 横の場所は1つで、波の反対側へ分ごとに移る
+            _data.drawSide(dc, DataSettings.LEFT, _dataX, CENTER + _dy, CENTER + _dy, color,
+                           Graphics.COLOR_WHITE);
+            drawDataRows(dc, color);
         }
     }
 }

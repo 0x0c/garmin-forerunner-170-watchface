@@ -8,6 +8,7 @@ module Face {
     const SIZE = DigitSettings.MEDIUM;
     const WEIGHT = DigitSettings.BOLD_LIGHT;
     const DATA = [false, false, false, false, false] as Array<Boolean>;
+    const ROOMS = [2, 2, 2, 2] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends ColorFaceView {
         private const LINE_COLOR = 0x4CC9FF;
@@ -45,7 +46,7 @@ module Face {
             for (var i = 0; i < _echoes.size(); i++) {
                 dc.drawBitmap2(_places[i][0], _places[i][1], _echoes[i], tint);
             }
-            drawData(dc, CENTER, accent(ICON_COLOR));
+            drawData(dc, CENTER, CENTER, accent(ICON_COLOR));
         }
     }
 }

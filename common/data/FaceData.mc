@@ -22,6 +22,7 @@ class FaceData {
     var isBacked as Boolean = false;
 
     private var _shown as Array<Boolean> = [false, false, false, false, false];
+    private var _lists as Array<Array<Number>> = [[], [], [], [], []]; // 場所ごとの項目
     private var _icons as Array<BitmapType?> = [null, null, null, null, null];
     private var _texts as Array<String> = ["", "", "", "", ""];
     private var _font as FontType = Graphics.FONT_XTINY;
@@ -38,6 +39,7 @@ class FaceData {
 
     // 設定を読み直す。変わった項目の画像だけを読む
     function reload() as Void {
+        _lists = DataSettings.arrange(null);
         for (var i = 0; i < DataSettings.COUNT; i++) {
             var shown = DataSettings.isShown(i);
             if (shown != _shown[i]) {
@@ -93,53 +95,63 @@ class FaceData {
         drawText(dc, x, y + 12, _texts[item], textColor, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // 数字の上の行。日付を出す。天気が下の行を使うときは、電池もその隣に置く。
-    // 幅がlimitを超えるときは、電池のアイコンを省く
-    function drawUpper(dc as Dc, x as Number, y as Number, color as Number, textColor as Number,
-                       limit as Number) as Void {
-        var width = upperWidth(dc);
-        if (width == 0) {
-            return;
-        }
-        var hasIcon = width <= limit;
-        if (!hasIcon) {
-            width -= batteryIconWidth();
-        }
-        var left = x - width / 2;
-        hideRow(dc, left, y, width);
-        if (icon(DataSettings.DATE) != null) {
-            left += drawItem(dc, DataSettings.DATE, left, y, color, textColor, true) + ITEM_GAP;
-        }
-        if (_shown[DataSettings.WEATHER] && icon(DataSettings.BATTERY) != null) {
-            drawItem(dc, DataSettings.BATTERY, left, y, color, textColor, hasIcon);
+    // その場所に置く項目。上から、または左からの順
+    function itemsAt(place as Number) as Array<Number> {
+        return _lists[place];
+    }
+
+    // 左か右の項目を縦に並べる。1つなら (x, y)、2つなら (x, pairY) を中心にする
+    function drawSide(dc as Dc, place as Number, x as Number, y as Number, pairY as Number, color as Number,
+                      textColor as Number) as Void {
+        var items = _lists[place];
+        Preview.setFrame(place, x, pairY, 66, 114);
+        if (items.size() == 1) {
+            draw(dc, items[0], x, y, color, textColor);
+        } else if (items.size() > 1) {
+            draw(dc, items[0], x, pairY - 28, color, textColor);
+            draw(dc, items[1], x, pairY + 30, color, textColor);
         }
     }
 
-    // 上の行の幅。何も出さないなら0
-    function upperWidth(dc as Dc) as Number {
-        var date = itemWidth(dc, DataSettings.DATE);
-        var battery = _shown[DataSettings.WEATHER] ? itemWidth(dc, DataSettings.BATTERY) : 0;
-        return date + battery + (date > 0 && battery > 0 ? ITEM_GAP : 0);
-    }
-
-    // 数字の下の行。天気を出す。出さない設定なら電池を置く
-    function drawLower(dc as Dc, x as Number, y as Number, color as Number, textColor as Number) as Void {
-        var width = lowerWidth(dc);
+    // 上か下の項目を横に並べる。幅がlimitを超えるときは、2つめの項目のアイコンを省く
+    function drawRow(dc as Dc, place as Number, x as Number, y as Number, color as Number, textColor as Number,
+                     limit as Number) as Void {
+        Preview.setFrame(place, x, y, limit < 188 ? limit : 188, 32);
+        var items = _lists[place];
+        var width = rowWidth(dc, place);
         if (width == 0) {
             return;
         }
+        var last = items.size() - 1;
+        var hasIcons = width <= limit || last == 0;
+        if (!hasIcons) {
+            width -= (icon(items[last]) as BitmapType).getWidth() + GAP;
+        }
         var left = x - width / 2;
         hideRow(dc, left, y, width);
-        if (_shown[DataSettings.WEATHER]) {
+        if (items[0] == DataSettings.WEATHER) {
             _forecast.draw(dc, _font, left, y, color, textColor, true);
-        } else {
-            drawItem(dc, DataSettings.BATTERY, left, y, color, textColor, true);
+            return;
+        }
+        for (var i = 0; i <= last; i++) {
+            left += drawItem(dc, items[i], left, y, color, textColor, hasIcons || i < last) + ITEM_GAP;
         }
     }
 
-    function lowerWidth(dc as Dc) as Number {
-        return _shown[DataSettings.WEATHER] ? _forecast.width(dc, _font, true)
-                                            : itemWidth(dc, DataSettings.BATTERY);
+    // 何も置かないなら0
+    function rowWidth(dc as Dc, place as Number) as Number {
+        var items = _lists[place];
+        if (items.size() == 0) {
+            return 0;
+        }
+        if (items[0] == DataSettings.WEATHER) {
+            return _forecast.width(dc, _font, true);
+        }
+        var width = -ITEM_GAP;
+        for (var i = 0; i < items.size(); i++) {
+            width += ITEM_GAP + itemWidth(dc, items[i]);
+        }
+        return width;
     }
 
     // 天気を、アイコンの下に値を置く形で2つに分けて描く。x, yはそれぞれの中心
@@ -160,24 +172,9 @@ class FaceData {
         _forecast.drawRain(dc, _font, x, y, color, textColor);
     }
 
-    // アイコンと値を横に並べる。x, yは全体の中心
-    function drawInline(dc as Dc, item as Number, x as Number, y as Number, color as Number,
-                        textColor as Number) as Void {
-        var width = itemWidth(dc, item);
-        if (width > 0) {
-            hideRow(dc, x - width / 2, y, width);
-            drawItem(dc, item, x - width / 2, y, color, textColor, true);
-        }
-    }
-
     private function itemWidth(dc as Dc, item as Number) as Number {
         var image = icon(item);
         return image == null ? 0 : image.getWidth() + GAP + dc.getTextWidthInPixels(_texts[item], _font);
-    }
-
-    private function batteryIconWidth() as Number {
-        var image = icon(DataSettings.BATTERY);
-        return image == null || !_shown[DataSettings.WEATHER] ? 0 : image.getWidth() + GAP;
     }
 
     // 1つの項目を左の端から描いて、使った幅を返す。日付は「1/1 金」のように、値が先

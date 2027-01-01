@@ -335,28 +335,41 @@ class FaceView extends WatchUi.WatchFace {
 
     // ---- 心拍数、歩数、日付、電池、天気 ----
 
-    // 数字の上と下の行を、左右へずらす量
+    // 数字の上と下の行を、左右へずらす量。傾いた数字では、上の行は右の端、下の行は左の端が
+    // 数字に触れるので、長い行は反対側へ寄せる
     protected function upperShift(dc as Dc) as Number {
-        return 0;
+        return -rowShiftAt(dc, DataSettings.UPPER);
     }
 
-    // 傾いた数字では、天気のアイコンが左下の数字に触れるので、右へ寄せる
     protected function lowerShift(dc as Dc) as Number {
-        return skew() > 0 && _data.isShown(DataSettings.WEATHER) && _data.lowerWidth(dc) <= 172 ? 8 : 0;
+        return rowShiftAt(dc, DataSettings.LOWER);
     }
 
-    // 心拍数は左、歩数は右、日付は数字の上、電池は数字の下に置く。出さない設定のものは描かれない
-    protected function drawData(dc as Dc, sideY as Number, color as Number) as Void {
-        _data.draw(dc, DataSettings.HEART, 46, sideY, color, Graphics.COLOR_WHITE);
-        _data.draw(dc, DataSettings.STEPS, 344, sideY, color, Graphics.COLOR_WHITE);
-        drawDateAndBattery(dc, color);
+    private function rowShiftAt(dc as Dc, place as Number) as Number {
+        var items = _data.itemsAt(place);
+        var isLong = items.size() > 0 && items[0] == DataSettings.WEATHER;
+        return skew() > 0 && isLong && _data.rowWidth(dc, place) <= 172 ? 8 : 0;
     }
 
-    protected function drawDateAndBattery(dc as Dc, color as Number) as Void {
+    // 左右の項目は高さsideYに、2つ並べるときはpairYを中心に置く。出さない設定のものは描かれない
+    protected function drawData(dc as Dc, sideY as Number, pairY as Number, color as Number) as Void {
+        drawSideData(dc, DataSettings.LEFT, 46, 50, sideY, pairY, color);
+        drawSideData(dc, DataSettings.RIGHT, 344, 340, sideY, pairY, color);
+        drawDataRows(dc, color);
+    }
+
+    // 2つ並べるときは、外周に届かないよう内側に寄せる
+    protected function drawSideData(dc as Dc, place as Number, x as Number, pairX as Number, y as Number,
+                                  pairY as Number, color as Number) as Void {
+        _data.drawSide(dc, place, _data.itemsAt(place).size() > 1 ? pairX : x, y, pairY, color,
+                       Graphics.COLOR_WHITE);
+    }
+
+    protected function drawDataRows(dc as Dc, color as Number) as Void {
         var space = Digits.DATA_DISTANCES[_layout];
-        _data.drawUpper(dc, CENTER + _dx + upperShift(dc), CENTER + _dy - space, color,
-                        Graphics.COLOR_WHITE, 2 * CENTER);
-        _data.drawLower(dc, CENTER + _dx + lowerShift(dc), CENTER + _dy + space, color,
-                        Graphics.COLOR_WHITE);
+        _data.drawRow(dc, DataSettings.UPPER, CENTER + _dx + upperShift(dc), CENTER + _dy - space, color,
+                      Graphics.COLOR_WHITE, 2 * CENTER);
+        _data.drawRow(dc, DataSettings.LOWER, CENTER + _dx + lowerShift(dc), CENTER + _dy + space, color,
+                      Graphics.COLOR_WHITE, 2 * CENTER);
     }
 }

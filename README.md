@@ -54,7 +54,7 @@ Opening a setting shows the face itself, drawn with the option you are on. Its n
 | Start button, or tap | Keep this option |
 | Back button | Leave without changing anything |
 
-A setting that only shows or hides a value opens on the opposite of its current state, so one press of the start button switches it.
+A setting that only shows or hides something opens on the opposite of its current state, so one press of the start button switches it.
 
 | Setting | Options | Faces |
 |---|---|---|
@@ -63,11 +63,11 @@ A setting that only shows or hides a value opens on the opposite of its current 
 | Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
-| Heart rate | Shown, Hidden | All |
-| Steps | Shown, Hidden | All |
-| Date and weekday | Shown, Hidden | All |
-| Battery | Shown, Hidden | All |
-| Weather forecast | Shown, Hidden | All except `squall`, `okta` and `celsius` |
+| Heart rate | Left, Right, Above, Below, Hidden | All, with the [limits below](#position) |
+| Steps | Left, Right, Above, Below, Hidden | All, with the [limits below](#position) |
+| Date and weekday | Left, Right, Above, Below, Hidden | All, with the [limits below](#position) |
+| Battery | Left, Right, Above, Below, Hidden | All, with the [limits below](#position) |
+| Weather forecast | Above, Below, Hidden | All except `squall`, `okta` and `celsius` |
 | Current weather, feels like, humidity, and so on | Shown, Hidden for each of eight values | `squall`, `okta` and `celsius` |
 
 ### Digit shape
@@ -86,6 +86,18 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 
 The seven shapes on Daybreak are under [Daybreak in detail](#shape-and-slant).
 
+### Position
+
+Heart rate, steps, the date, the battery and the forecast each have their own place beside, above or below the digits. While you choose one, frames mark the places it can go, without any text, and the frame of the current place is white. Each place holds two values. They share it evenly, so there is nothing to line up. Places that are already full are skipped. The forecast is wide, so it takes a whole row to itself, and a value that was there moves to a place with room.
+
+| Folder | Places |
+|---|---|
+| `heartbeat` | One side, above and below. The side is the one away from the wave, and changes with the minute. |
+| `pulse` | One side for up to four values, and one row for a single value. Both stay away from the wave. The forecast always uses the row. |
+| `stride` | Right, above and below. The bars are on the left, and the right shows Body Battery while nothing else is there. |
+| `solstice` | Left and right, because the digits reach the top and bottom of the screen. The forecast has places of its own. |
+| `squall`, `okta`, `celsius` | No choice of place, only shown or hidden. See [Current weather](#current-weather). |
+
 ### Current weather
 
 `squall`, `okta` and `celsius` show the weather now: the condition, temperature, feels-like temperature, humidity, wind, chance of rain, pressure and UV index. Each value can be hidden. The weather comes from the paired phone. A value the watch does not have, or weather more than three hours old, shows as `--`. Wind is in m/s, or in mph when the watch uses statute distances.
@@ -101,7 +113,7 @@ On `celsius`, a three-digit temperature uses the small digits, and at the large 
 
 ### Weather forecast
 
-This applies to the other thirteen faces. The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
+This applies to the other thirteen faces. The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast below the digits, the battery moves up beside the date unless you give it another place. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
 ### Color
 

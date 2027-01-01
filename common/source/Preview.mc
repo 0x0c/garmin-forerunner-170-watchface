@@ -37,6 +37,15 @@ module Preview {
         return face;
     }
 
+    // 置ける場所の枠。左上と大きさ。DataSettings.Place の順で、場所を選ぶ間だけ、文字盤が描くたびに入れる
+    var frames as Array<Array<Number>?> = [null, null, null, null, null];
+
+    function setFrame(place as Number, x as Number, y as Number, width as Number, height as Number) as Void {
+        if (Trial._key != null) {
+            frames[place] = [x - width / 2, y - height / 2, width, height];
+        }
+    }
+
     // 設定だけが起動されたときは、文字盤がまだないので作る
     function face() as WatchFace {
         if (_face == null) {
@@ -53,6 +62,7 @@ class Choices {
     var labels as Array<ResourceId>;
     var values as Array<Number or Boolean>;
     var index as Number;
+    var places as Array<Number>? = null; // 場所を選ぶときの、選べる場所。名前の札の代わりに枠を出す
 
     function initialize(key as String, title as String or ResourceId, labels as Array<ResourceId>,
                         index as Number) {
@@ -122,8 +132,28 @@ class PreviewView extends WatchUi.View {
         _face.onUpdate(dc);
         if (_hasLabel) {
             dc.clearClip();
-            drawLabel(dc);
+            dc.setAntiAlias(true);
+            var places = _choices.places;
+            if (places == null) {
+                drawLabel(dc);
+            } else {
+                drawFrames(dc, places);
+            }
         }
+    }
+
+    // 置ける場所の枠。選んでいる場所は白く太く、ほかは灰色で細く描く
+    private function drawFrames(dc as Dc, places as Array<Number>) as Void {
+        for (var i = 0; i < places.size(); i++) {
+            var frame = Preview.frames[places[i]];
+            if (frame != null) {
+                var isChosen = i == _choices.index;
+                dc.setColor(isChosen ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(isChosen ? 3 : 1);
+                dc.drawRoundedRectangle(frame[0], frame[1], frame[2], frame[3], 8);
+            }
+        }
+        dc.setPenWidth(1);
     }
 
     private function drawLabel(dc as Dc) as Void {
@@ -138,7 +168,6 @@ class PreviewView extends WatchUi.View {
         var titleWidth = dc.getTextWidthInPixels(title, font);
         var width = (nameWidth > titleWidth ? nameWidth : titleWidth) + 44;
         var height = 2 * line + 8;
-        dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(CENTER - width / 2, LABEL_Y - height / 2, width, height, 24);
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);

@@ -25,7 +25,7 @@ class DayView extends WatchUi.WatchFace {
     private const STEPS_X = [328, 328, 336];
     private const DATA_DISTANCES = [130, 140, 148]; // 画面の中央から、日付と電池の中心まで
     private const BRUSH_DATA_DISTANCES = [130, 140, 152];
-    private const UPPER_LIMITS = [390, 390, 164]; // 上の行が外周の目盛りに届かない幅
+    private const ROW_LIMITS = [390, 390, 164]; // 上と下の行が外周の目盛りに届かない幅
     private const BRUSH_STRIP = 4; // ナガレの時の数字に色を付ける帯の高さ
 
     private const TICKS_PER_HOUR = 4;
@@ -196,13 +196,21 @@ class DayView extends WatchUi.WatchFace {
         var color = _palette == DigitSettings.ORIGINAL ? Sun.SKY_COLORS[_sky]
                                                        : Digits.PALETTE_COLORS[_palette - 1];
         var white = Graphics.COLOR_WHITE;
-        _data.draw(dc, DataSettings.HEART, HEART_X[_size], CENTER, color, white);
-        _data.draw(dc, DataSettings.STEPS, STEPS_X[_size], CENTER, color, white);
+        _data.drawSide(dc, DataSettings.LEFT, HEART_X[_size], CENTER, CENTER, color, white);
+        _data.drawSide(dc, DataSettings.RIGHT, STEPS_X[_size], CENTER, CENTER, color, white);
         var distance = (isBrush() ? BRUSH_DATA_DISTANCES : DATA_DISTANCES)[_size];
-        _data.drawUpper(dc, CENTER, CENTER - distance, color, white, UPPER_LIMITS[_size]);
-        // 傾いた数字では、天気のアイコンが左下の数字に触れるので、右へ寄せる
-        var shift = _skew > 0 && _data.isShown(DataSettings.WEATHER) && _data.lowerWidth(dc) <= 172 ? 8 : 0;
-        _data.drawLower(dc, CENTER + shift, CENTER + distance, color, white);
+        var limit = ROW_LIMITS[_size];
+        _data.drawRow(dc, DataSettings.UPPER, CENTER - rowShift(dc, DataSettings.UPPER), CENTER - distance, color,
+                      white, limit);
+        _data.drawRow(dc, DataSettings.LOWER, CENTER + rowShift(dc, DataSettings.LOWER), CENTER + distance, color,
+                      white, limit);
+    }
+
+    // 傾いた数字では、天気の行の端が数字に触れるので、反対側へ寄せる
+    private function rowShift(dc as Dc, place as Number) as Number {
+        var items = _data.itemsAt(place);
+        var isLong = items.size() > 0 && items[0] == DataSettings.WEATHER;
+        return _skew > 0 && isLong && _data.rowWidth(dc, place) <= 172 ? 8 : 0;
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く

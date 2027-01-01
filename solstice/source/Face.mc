@@ -9,13 +9,14 @@ module Face {
     const SIZE = DigitSettings.LARGE;
     const WEIGHT = DigitSettings.BOLD;
     const DATA = [true, true, false, false, false] as Array<Boolean>;
+    const ROOMS = [2, 2, 0, 0] as Array<Number>; // 左、右、上、下に置ける数
 
     class View extends FaceView {
         private const DAY_COLOR = 0xFFB000;
-        private const HEART_X = 47;
-        private const STEPS_X = 342;
+        private const LEFT_X = 47;
+        private const RIGHT_X = 342;
         private const DATA_Y = 238;
-        private const UPPER_Y = 179; // 日付と電池の高さ
+        private const UPPER_Y = 179; // 上の段の高さ
         private const WEATHER_Y = 120;
         private const TEMPERATURE_X = 50;
         private const RAIN_X = 340;
@@ -103,12 +104,20 @@ module Face {
             dc.setColor(_isDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(_dotX, _dotY, 8);
             // 数字が画面の上下まで届くので、全部を左右に置く
-            drawSplit(dc, DataSettings.HEART, HEART_X, DATA_Y);
-            drawSplit(dc, DataSettings.STEPS, STEPS_X, DATA_Y);
-            drawSplit(dc, DataSettings.DATE, HEART_X, UPPER_Y);
-            drawSplit(dc, DataSettings.BATTERY, STEPS_X, UPPER_Y);
+            drawSide(dc, DataSettings.LEFT, LEFT_X);
+            drawSide(dc, DataSettings.RIGHT, RIGHT_X);
             drawSplit(dc, DataSettings.WEATHER, TEMPERATURE_X, WEATHER_Y);
             drawSplit(dc, RAIN, RAIN_X, WEATHER_Y);
+        }
+
+        // 左か右の項目。2つなら、1つめを下、2つめを上に置く。1つのときは、日付と電池だけを上に置く
+        private function drawSide(dc as Dc, place as Number, x as Number) as Void {
+            var items = _data.itemsAt(place);
+            Preview.setFrame(place, x, (UPPER_Y + DATA_Y) / 2, 68, 120);
+            for (var i = 0; i < items.size(); i++) {
+                var isUpper = items.size() == 1 ? items[i] >= DataSettings.DATE : i == 1;
+                drawSplit(dc, items[i], x, isUpper ? UPPER_Y : DATA_Y);
+            }
         }
 
         // 値も、線より上は黒、下は昼の色と白にする。線をまたぐときは、細い帯に分けて両方で描く
@@ -120,11 +129,11 @@ module Face {
             var bottom = middle + 28;
             var y = lineY(x);
             if (y <= top - 4) {
-                drawSide(dc, item, x, middle, false);
+                drawItem(dc, item, x, middle, false);
                 return;
             }
             if (y >= bottom + 4) {
-                drawSide(dc, item, x, middle, true);
+                drawItem(dc, item, x, middle, true);
                 return;
             }
             for (var left = x - DATA_HALF; left < x + DATA_HALF; left += STRIP) {
@@ -132,17 +141,17 @@ module Face {
                 border = border < top ? top : border > bottom ? bottom : border;
                 if (border > top) {
                     dc.setClip(left, top, STRIP, border - top);
-                    drawSide(dc, item, x, middle, true);
+                    drawItem(dc, item, x, middle, true);
                 }
                 if (border < bottom) {
                     dc.setClip(left, border, STRIP, bottom - border);
-                    drawSide(dc, item, x, middle, false);
+                    drawItem(dc, item, x, middle, false);
                 }
             }
             dc.clearClip();
         }
 
-        private function drawSide(dc as Dc, item as Number, x as Number, y as Number,
+        private function drawItem(dc as Dc, item as Number, x as Number, y as Number,
                                   inDay as Boolean) as Void {
             var color = inDay ? Graphics.COLOR_BLACK : accent(DAY_COLOR);
             var textColor = inDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE;
