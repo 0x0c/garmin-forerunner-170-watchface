@@ -31,7 +31,7 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the twelve faces from Heartbeat to Stride have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of those faces was run without a crash or running out of memory. How two things look has been checked only in drawings: the digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the twelve faces from Heartbeat to Stride have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of those faces was run without a crash or running out of memory. The digit shapes have also been looked at on the simulator's screen, and nothing was broken. The four colors that match the watch were made more vivid after that, and the new colors have been checked only in drawings.
 
 `squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. Nothing overlapped or was cut off in those screens. They have not been tried with real weather data or on a watch.
 
@@ -40,7 +40,7 @@ Garmin's documents give two limits for the always-on display: less than 10% of t
 ### About the pictures
 
 - **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings). The screens of `squall`, `okta` and `celsius` show sample weather.
-- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
+- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape), the picture of the watch colors and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first three are put together from the images that go on the watch.
 
 ## Settings
 
@@ -99,7 +99,7 @@ Standard is each face's own color. On `squall`, `okta` and `celsius` it is calle
 
 ![Six faces, each in one of the six extra colors](docs/images/colors.png)
 
-The last four match the watch itself. The top and bottom of the gradient follow the body and the band of each color that Garmin sells, made bright enough to read on a black screen. Teal Green and Red Pink are only sold as the Forerunner 170 Music.
+The last four match the watch itself. The top and bottom of the gradient take their hues from the body and the band of each color that Garmin sells, made much more vivid. For Black, the black screen stands for the body, and the digits follow the yellow of the band. Teal Green and Red Pink are only sold as the Forerunner 170 Music.
 
 ![The four watch colors, each with the matching digits on four faces](docs/images/watch-colors.png)
 
@@ -239,7 +239,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 
-`make digits` does not redraw the pictures in this README. Two of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, and the table of digit shapes. Run these after you change a face.
+`make digits` does not redraw the pictures in this README. Three of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the table of digit shapes, and the picture of the watch colors. Run these after you change a face.
 
 ```bash
 python3 tools/make_variations.py
@@ -247,6 +247,10 @@ python3 tools/make_variations.py
 
 ```bash
 python3 tools/make_face_shapes.py
+```
+
+```bash
+python3 tools/make_watch_colors.py
 ```
 
 The Nagare digits come from the finished images in `tools/nagare/`.
