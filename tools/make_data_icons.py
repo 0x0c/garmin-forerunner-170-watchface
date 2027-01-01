@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """全部の文字盤で使う、心拍数、歩数、電池、曜日、天気のアイコンを書き出す。
 
-使い方: python3 tools/make_data_icons.py   (Pillowと、macOSのフォントが必要)
+使い方: python3 tools/make_data_icons.py   (Pillowが必要)
 
 天気のアイコンは tools/weather に置いた画像をそのまま使う。
 曜日は、時計の書体に頼ると日本語だけ細くなるので、画像にする。
+書体は、アプリに入れて配れるものを tools/fonts に置いて使う(どちらも SIL Open Font License)。
+日本語の書体は、曜日の7文字だけを抜き出してある。
 日本語は common/resources-jpn/data、ほかの言語は common/resources/data に置く。
 
 今の天気を見せる文字盤(squall、okta、celsius)だけが使うアイコンは、common/resources-weather/data に置く。
@@ -18,6 +20,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 import make_digits as base
 from make_digits import SS
 
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "common")
 DAYS = ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
 HEIGHT = 24
@@ -25,21 +28,21 @@ WEATHER = ("Sun", "Partly", "Cloud", "Rain", "Snow", "Sleet", "Thunder", "Fog", 
 STYLES = {
     # フォルダー: 文字、書体、文字の大きさ、画像の幅
     "resources": (("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"),
-                  "/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf", 23, 34),
+                  "BebasNeue-Regular.ttf", 24, 34),
     "resources-jpn": (tuple("日月火水木金土"),
-                      "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 20, 24),
+                      "NotoSansJP-Bold-weekdays.ttf", 20, 24),
 }
 
 
 def weekday(text, path, points, width):
     image = Image.new("L", (width * SS, HEIGHT * SS))
-    font = ImageFont.truetype(path, points * SS)
+    font = ImageFont.truetype(os.path.join(FONTS, path), points * SS)
     x0, y0, x1, y1 = font.getbbox(text)
     if len(text) > 1:
         origin = ((width * SS - x0 - x1) / 2, (HEIGHT * SS - y0 - y1) / 2)
         ImageDraw.Draw(image).text(origin, text, font=font, fill=255)
-    else:  # 漢字は字ごとに枠いっぱいではないので、字の枠で中央に置く
-        ImageDraw.Draw(image).text((width * SS / 2, HEIGHT * SS / 2), text, font=font, fill=255, anchor="mm")
+    else:  # 漢字は字ごとに枠いっぱいではないので、字の枠で中央に置く。この書体は1画素下がるので、上げる
+        ImageDraw.Draw(image).text((width * SS / 2, (HEIGHT / 2 - 1) * SS), text, font=font, fill=255, anchor="mm")
     return base.smooth(image, (width, HEIGHT))
 
 

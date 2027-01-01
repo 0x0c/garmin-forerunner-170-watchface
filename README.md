@@ -265,7 +265,7 @@ To test the build and the connection without writing to the watch, add `DRY_RUN=
 
 ### Images
 
-Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or color, edit the script and run `make digits`. It needs Python with Pillow and NumPy, and uses fonts that come with macOS.
+Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or color, edit the script and run `make digits`. It needs Python with Pillow and NumPy. The weekday images use Bebas Neue and Noto Sans JP from `tools/fonts/`, both under the SIL Open Font License.
 
 | Script | Draws |
 |---|---|
@@ -275,7 +275,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 
-`make digits` does not redraw the pictures in this README. Four of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the settings screens, the table of digit shapes, and the picture of the watch colors. Run these after you change a face or the settings screens.
+`make digits` does not redraw the pictures in this README. Four of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the settings screens, the table of digit shapes, and the picture of the watch colors. They use fonts that come with macOS. Run these after you change a face or the settings screens.
 
 ```bash
 python3 tools/make_variations.py
