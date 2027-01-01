@@ -2,7 +2,7 @@
 
 Thirteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Fourteen screens: ten of the faces, in different colors, digit shapes, sizes and weights](docs/images/variations.png)
+![Sixteen screens: all thirteen faces, in different colors, digit shapes, sizes and weights, some with the weather forecast](docs/images/variations.png)
 
 ## Watch faces
 
@@ -23,8 +23,6 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/pulse.png" width="150" alt="Pulse"> | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
 | <img src="docs/images/faces/isoline.png" width="150" alt="Isoline"> | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
 | <img src="docs/images/faces/stride.png" width="150" alt="Stride"> | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
-
-All names except Daybreak are provisional.
 
 Every face follows the watch's 12-hour or 24-hour setting. On the always-on display, only gray outlines of the digits stay on, and they move a little every minute to prevent burn-in.
 
@@ -66,15 +64,17 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 | `pulse` | All | Upright, and slanted for Nagare | The digits move away from the wave. Slanted, they would reach the ticks on the other side. |
 | `stride` | All | Leaning only | Every shape leans to the right at the angle of this face. |
 
+![Table of the twelve faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
+
+The seven shapes on Daybreak are under [Daybreak in detail](#shape-and-slant).
+
 ### Weather forecast
 
 The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
-![Table of the twelve faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
-
 ### Color
 
-Standard is each face's own color. The others are the same on every face. These examples also show all four values switched on. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
+Standard is each face's own color. The others are the same on every face. These examples also show heart rate, steps, the date and the battery. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
 
 ![Six faces, each in one of the six extra colors](docs/images/colors.png)
 
@@ -233,5 +233,3 @@ The Nagare digits come from the finished images in `tools/nagare/`.
 | `tools/` | The image scripts and the program that copies files to the watch |
 | `scripts/` | The commit check for private keys |
 | `docs/images/` | Pictures for this README |
-
-To rename a face, change `AppName` in both `strings.xml` files in its folder, under `resources/` and `resources-jpn/`. Then update the watch face table in this README.

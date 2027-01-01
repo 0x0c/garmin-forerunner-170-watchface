@@ -28,7 +28,7 @@ SHAPES = ["Standard", "Chamfer", "Pixel", "Inline", "Shadow", "Halftone", "Nagar
 SIZES = ["Small", "Medium", "Large"]
 WEIGHTS = {"Light": (0, 0), "Regular": (1, 1), "Bold": (2, 2), "Bold hour": (2, 0)}
 WEIGHT_NAMES = ["Light", "Regular", "Bold"]
-ALL = ("heart", "steps", "date", "battery")
+ALL = ("heart", "steps", "date", "battery", "weather")
 SIDES = ("heart", "steps")
 
 # 見せる文字盤。段ごとに、(フォルダー, 時刻, 配色, 大きさ, 太さ, 出す値, 形, 傾き)。
@@ -40,23 +40,26 @@ ROWS = [
         ("day", "10:08", "Sakura", "Large", "Bold", (), "Nagare"),
         ("contour", "07:36", "Forest", "Large", "Bold", ()),
         ("day", "05:52", None, "Medium", "Bold hour", ALL),
-        ("luminous", "23:19", "Aurora", "Large", "Bold", ()),
+        ("luminous", "23:19", "Aurora", "Large", "Bold", (), "Inline"),
     ],
     [
-        ("day", "20:26", "Flame", "Large", "Bold", (), "Shadow"),
+        ("stride", "20:26", None, "Large", "Bold", ("date",)),
         ("summit", "17:45", None, "Large", "Bold", ()),
-        ("ridgeline", "09:24", "Ocean", "Medium", "Bold hour", ()),
+        ("isoline", "13:07", "TealGreen", "Large", "Bold", ("date",)),
         ("solstice", "14:30", None, "Large", "Bold", SIDES),
+        ("ridgeline", "09:24", "Ocean", "Medium", "Bold hour", ()),
+        ("pulse", "11:48", None, "Large", "Bold hour", ("date",)),
     ],
     [
-        ("tracklane", "06:58", "Mono", "Large", "Regular", ()),
-        ("heartbeat", "12:40", None, "Small", "Bold hour", ALL),
+        ("tracklane", "06:58", "RedPink", "Large", "Regular", (), "Chamfer"),
+        ("heartbeat", "12:40", "Black", "Medium", "Bold", ALL, "Shadow"),
         ("day", "16:03", "Ocean", "Large", "Bold", (), "Halftone", "Upright"),
         ("horizon", "21:57", None, "Large", "Light", SIDES),
-        ("day", "08:15", "Aurora", "Medium", "Bold", ("date", "battery"), "Pixel", "Upright"),
+        ("day", "08:15", "Flame", "Medium", "Bold", ("date", "weather"), "Pixel", "Upright"),
     ],
 ]
 VALUES = {"heart": "62", "steps": "8,214", "date": "5/24", "battery": "78%"}
+FORECAST = ("Partly", "24°", "15°", "30%")  # アイコン、最高気温、最低気温、降水確率
 WEEKDAY = "Monday"
 SUNRISE, SUNSET = 6.0, 18.0
 
@@ -183,7 +186,7 @@ def day_angle(hour):
     return (hour - 12) * math.pi / 12
 
 
-# ---- 心拍数、歩数、日付、電池 ----
+# ---- 心拍数、歩数、日付、電池、天気 ----
 
 
 def data_icon(item):
@@ -202,13 +205,37 @@ def data_below(canvas, item, x, y, color, text_color=WHITE):
     data_text(canvas, x, y + 12, VALUES[item], text_color, "mm")
 
 
-def data_inline(canvas, item, x, y, color):
-    icon = data_icon(item)
-    text_width = round(ImageFont.truetype(FONT, 22).getlength(VALUES[item]))
-    left = x - (icon.width + 5 + text_width) // 2
-    is_date = item == "date"
-    canvas.put(icon, left + text_width + 5 if is_date else left, y - icon.height // 2, color)
-    data_text(canvas, left if is_date else left + icon.width + 5, y, VALUES[item], WHITE, "lm")
+def data_row(canvas, parts, x, y):
+    """parts を横に並べ、全体の中心を x に置く。(画像か文字, 前の空き, 色) の並び。"""
+    font = ImageFont.truetype(FONT, 22)
+    widths = [round(font.getlength(part)) if isinstance(part, str) else part.width for part, _, _ in parts]
+    left = x - (sum(widths) + sum(gap for _, gap, _ in parts)) // 2
+    for (part, gap, color), width in zip(parts, widths):
+        left += gap
+        if isinstance(part, str):
+            data_text(canvas, left, y, part, color, "lm")
+        else:
+            canvas.put(part, left, y - part.height // 2, color)
+        left += width
+
+
+def data_rows(canvas, shown, x, y, distance, color, is_slanted):
+    """FaceData の drawUpper と drawLower。天気を出すときは、電池を日付の隣に移す。"""
+    battery = [(data_icon("battery"), 0, color), (VALUES["battery"], 5, WHITE)] if "battery" in shown else []
+    upper = [(VALUES["date"], 0, WHITE), (data_icon("date"), 5, color)] if "date" in shown else []
+    lower = battery
+    shift = 0
+    if "weather" in shown:
+        if battery:
+            upper += [(battery[0][0], 12 if upper else 0, color), battery[1]]
+        icon, high, low, rain = FORECAST
+        folder = ROOT / "common/resources/data"
+        low_color = source_number(ROOT / "common/data/Forecast.mc", "LOW_COLOR")
+        lower = [(picture(folder / f"Weather{icon}.png"), 0, color), (high, 5, WHITE), (low, 6, low_color),
+                 (picture(folder / "WeatherDrop.png"), 10, color), (rain, 4, WHITE)]
+        shift = 8 if is_slanted else 0
+    data_row(canvas, upper, x, y - distance)
+    data_row(canvas, lower, x + shift, y + distance)
 
 
 # ---- 2段の文字盤 ----
@@ -237,6 +264,7 @@ class Face:
         self.slant = int((slant or own) == "Upright") if d.HAS_SLANTS else 0
         if shape == "Nagare":
             self.slant = 0
+        self.is_slanted = shape != "Nagare" and (slant or own) == "Slanted"
         mode = self.slants if shape == "Nagare" else self.slant
         self.layout = mode * 3 + self.size
         self.cells = d.rows("cells")[self.layout]
@@ -331,11 +359,8 @@ class Face:
         self.date_and_battery(color)
 
     def date_and_battery(self, color):
-        space = self.digits.DATA_DISTANCES[self.layout]
-        for item, side in (("date", -1), ("battery", 1)):
-            if item in self.shown:
-                data_inline(self.canvas, item, CENTER + self.dx, CENTER + self.dy + side * space,
-                            color)
+        data_rows(self.canvas, self.shown, CENTER + self.dx, CENTER + self.dy,
+                  self.digits.DATA_DISTANCES[self.layout], color, self.is_slanted)
 
 
 class Heartbeat(Face):
@@ -694,9 +719,7 @@ class Day:
             if item in self.shown:
                 data_below(canvas, item, x[self.size], CENTER, self.color)
         distance = (self.BRUSH_DISTANCES if self.brush else self.DISTANCES)[self.size]
-        for item, side in (("date", -1), ("battery", 1)):
-            if item in self.shown:
-                data_inline(canvas, item, CENTER, CENTER + side * distance, self.color)
+        data_rows(canvas, self.shown, CENTER, CENTER, distance, self.color, self.skew > 0)
         return canvas.image
 
 
