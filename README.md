@@ -32,7 +32,7 @@ An earlier version of Daybreak has been checked on a real Forerunner 170. The cu
 ### About the pictures
 
 - **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
-- **Drawings**: the picture at the top and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The picture at the top is put together from the images that go on the watch.
+- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
 
 ## Settings
 
@@ -49,6 +49,14 @@ Select the face on the watch and choose the option to customize it. Each face st
 | Steps | Shown, Hidden | All |
 | Date and weekday | Shown, Hidden | All |
 | Battery | Shown, Hidden | All |
+
+### Digit shape
+
+Nagare is a brush script, so it is always slanted.
+
+On the nine faces below, the digit shapes are still in development on the [`feature/face-shapes`](https://github.com/0x0c/garmin-forerunner-170-watchface/tree/feature/face-shapes) branch. In this version, only `day` has the setting.
+
+![Table of the nine faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
 
 ### Color
 
