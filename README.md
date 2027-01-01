@@ -20,9 +20,9 @@ Each face is a separate app. The folder name is what you pass to `make`. The wat
 | <img src="docs/images/faces/horizon.png" width="150" alt="Horizon"> | **Horizon**<br>ホライズン | `horizon` | A horizon crosses the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/summit.png" width="150" alt="Summit"> | **Summit**<br>サミット | `summit` | Mountains inside the hour, under a sky that follows sunrise and sunset |
 | <img src="docs/images/faces/solstice.png" width="150" alt="Solstice"> | **Solstice**<br>ソルスティス | `solstice` | A line from sunrise to sunset splits day from night, and colors swap where they cross it |
-| | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
-| | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
-| | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
+| <img src="docs/images/faces/pulse.png" width="150" alt="Pulse"> | **Pulse**<br>パルス | `pulse` | Sixty ticks swell into a tall wave at the current minute, which alone has its own color |
+| <img src="docs/images/faces/isoline.png" width="150" alt="Isoline"> | **Isoline**<br>アイソライン | `isoline` | Contour lines spread from the digits across the whole screen |
+| <img src="docs/images/faces/stride.png" width="150" alt="Stride"> | **Stride**<br>ストライド | `stride` | Leaning digits beside seven bars that show battery, stress, heart rate, floors, active minutes, steps and Body Battery |
 
 All names except Daybreak are provisional.
 
@@ -30,12 +30,12 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. The digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch, have only been built and checked as drawings.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. Three things have only been built and checked as drawings: the digit shapes and slants of the faces other than Daybreak, the four colors that match the watch, and the latest way Isoline stores its lines.
 
 ### About the pictures
 
-- **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
-- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
+- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings).
+- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
 
 ## Settings
 
@@ -70,7 +70,7 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 
 The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
-![Table of the nine faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
+![Table of the twelve faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
 
 ### Color
 
@@ -205,7 +205,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | Script | Draws |
 |---|---|
 | `make_digits.py` | Daybreak's images |
-| `make_faces.py` | Images for the other nine faces |
+| `make_faces.py` | Images for the other twelve faces |
 | `make_data_icons.py` | Icons for heart rate, steps, weekday, battery and weather |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |

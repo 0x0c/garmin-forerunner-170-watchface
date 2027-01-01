@@ -10,6 +10,7 @@ Pillow が要る。値の文字は、時計の Roboto Condensed Bold の代わ�
 """
 
 import ast
+import json
 import math
 import re
 from functools import lru_cache
@@ -163,7 +164,7 @@ class Digits:
 
 def source_number(path, name):
     """Face.mc などにある、色の定数。"""
-    return ast.literal_eval(re.search(rf"const {name} = (\[.*?\]|\w+)", path.read_text()).group(1))
+    return ast.literal_eval(re.search(rf"const {name} = (\[.*?\]|[\w.]+)", path.read_text()).group(1))
 
 
 SKY_COLORS = source_number(ROOT / "common/sun/Sun.mc", "SKY_COLORS")
@@ -283,10 +284,11 @@ class Face:
             self.canvas.put(digits.image, x0 + self.dx, y0 + self.dy)
         self.canvas.clip = None
 
-    def plain(self, canvas, dx=0, dy=0, tint=None):
+    def plain(self, canvas, dx=0, dy=0, tint=None, rows=(0, 1)):
         d = self.digits
         width, height = self.cells[:2]
-        for row, value in enumerate((self.hour, self.minute)):
+        for row in rows:
+            value = self.minute if row else self.hour
             for column, n in enumerate((value // 10, value % 10)):
                 x, y = self.cells[2 + (row * 2 + column) * 2:][:2]
                 i = (((self.shape * self.slants + self.slant) * 3 + self.size) * 3 + self.weight[row]) * 7
@@ -475,6 +477,123 @@ class Solstice(Face):
         return night.image
 
 
+class Pulse(Face):
+    LAYERS = 5
+
+    def back(self):
+        angle = math.radians(self.minute * 6)
+        shift = self.original("SHIFT")
+        self.dx, self.dy = round(-shift * math.sin(angle)), round(shift * math.cos(angle))
+        self.ring()
+        d = self.digits
+        for layer in range(self.LAYERS) if self.palette else (0, self.LAYERS - 1):
+            k = self.minute * self.LAYERS + layer
+            self.canvas.put(d.image("wave", k), int(d.WAVE_AT[k * 6:k * 6 + 3]), int(d.WAVE_AT[k * 6 + 3:k * 6 + 6]),
+                            d.WAVE_COLORS[self.palette][layer])
+
+    def draw_digits(self):
+        self.plain(self.canvas, self.dx, self.dy)
+
+    def front(self):
+        # 日付だけを、波の反対側に置く。ほかの値を見せるときは足す
+        assert set(self.shown) <= {"date"}
+        if self.shown:
+            side = -1 if 0 < self.minute < 30 else 1
+            data_below(self.canvas, "date", CENTER + side * 146, CENTER, self.accent())
+
+
+class Isoline(Face):
+    def unpack(self, digit, line):
+        """Isolines.unpack と同じ。線の近い側と遠い側の多角形。"""
+        codes = list(line.encode())
+        solid = codes[0] == ord("!")
+        codes = codes[1:] if solid else codes
+        left, top = (v - 128 for v in self.cells[2 + 2 * digit:4 + 2 * digit])
+        near, far = [], []
+        for i in range(0, len(codes), 4):
+            value = 0
+            for code in codes[i:i + 4]:
+                value = value * 90 + code - 35
+            x, y = left + value // 101250, top + value // 225 % 450
+            near.append((x, y))
+            far.append((x + value // 15 % 15 - 7, y + value % 15 - 7))
+        return (near,) if solid else (near, far)
+
+    def back(self):
+        names = re.findall(r"Rez\.JsonData\.(\w+)", self.digits.body("isolines"))
+        colors = self.digits.LINE_COLORS[self.palette]
+        lines = []
+        for k, value in enumerate((self.hour // 10, self.hour % 10, self.minute // 10, self.minute % 10)):
+            i = (((self.shape * 2 + self.slant) * 3 + self.size) * 3 + self.weight[k // 2]) * 2 + value // 5
+            lines.append(json.loads((self.digits.folder / "digits" / f"{names[i]}.json").read_text())[value % 5])
+        for level in reversed(range(len(colors))):
+            sides = [self.unpack(k, line[0][level]) for k, line in enumerate(lines)]
+            for side, color in ((1, colors[level]), (0, BLACK)):
+                for polygons in sides:
+                    self.canvas.polygon(polygons[side], color)
+        for k, line in enumerate(lines):
+            for holes, color in zip(line[1], colors):
+                for hole in holes:
+                    for polygon, paint in zip(self.unpack(k, hole), (color, BLACK)):
+                        self.canvas.polygon(polygon, paint)
+
+    def draw_digits(self):
+        self.plain(self.canvas)
+
+    def front(self):
+        # 日付の下の線を隠す。ほかの値を見せるときは足す
+        assert set(self.shown) <= {"date"}
+        if self.shown:
+            y = CENTER - self.digits.DATA_DISTANCES[self.layout]
+            self.canvas.draw(lambda d, k: d.rounded_rectangle(
+                [(CENTER - 44) * k, (y - 15) * k, (CENTER + 44) * k, (y + 15) * k], 6 * k, fill=255), BLACK)
+        super().front()
+
+
+class Stride(Face):
+    STREAKS = (0.78, 0.35, 0.3, 0.6, 0.85, 0.7, 0.64)  # 見本の値。上の筋から順
+    BODY = "64"
+
+    def streak(self, right, middle, thick, length, color):
+        top = middle - thick // 2
+        self.canvas.polygon([(right - length, top), (right, top), (right - self.original("SLANT") * thick, top + thick),
+                             (right - length, top + thick)], color)
+
+    def back(self):
+        d = self.digits
+        scale = d.SCALES[self.size]
+        slant, full = self.original("SLANT"), self.original("LENGTH") * scale
+        darkest = self.original("DARKEST")
+        for i, value in enumerate(self.STREAKS):
+            middle = 66 + 18.6 * i
+            y = round(CENTER + (middle - CENTER) * scale)
+            right = CENTER + (124 - slant * (middle - 125) - CENTER) * scale
+            thick = round((4 + 0.75 * i) * scale)
+            self.streak(right, y, thick, full, self.original("TRACK_COLOR"))
+            k = darkest + (1 - darkest) * value
+            r, g, b = (round(v * k) for v in rgb(self.accent("COLOR")))
+            self.streak(right, y, thick, full * value, r << 16 | g << 8 | b)
+            icon = d.image("streakIcon", self.size * len(self.STREAKS) + i)
+            self.canvas.put(icon, round(right - self.original("ICON_DISTANCE") * scale) - icon.width // 2,
+                            y - icon.height // 2)
+
+    def draw_digits(self):
+        kind = {"Standard": 0, "Nagare": 2}.get(SHAPES[self.shape], 1)
+        shifts = self.digits.ROW_SHIFTS[kind * 3 + self.size]
+        for row, color in enumerate((self.accent("COLOR"), WHITE)):
+            self.plain(self.canvas, shifts[row], 0, color, (row,))
+
+    def front(self):
+        # 分の右はボディバッテリー。心拍数か歩数を見せるときは足す
+        assert set(self.shown) <= {"date", "battery"}
+        x, y = self.original("SIDE_X"), self.original("SIDE_Y")
+        for dy, size, text, color in ((-28, 19, "BODY", 0x8D9190), (-3, 34, self.BODY, WHITE),
+                                      (22, 19, "BATTERY", 0x8D9190)):
+            font = ImageFont.truetype(FONT, size * 4)
+            self.canvas.draw(lambda d, k: d.text((x * k, (y + dy) * k), text, font=font, fill=255, anchor="mm"), color)
+        self.date_and_battery(self.accent("COLOR"))
+
+
 # ---- デイブレイク ----
 
 
@@ -584,7 +703,7 @@ class Day:
 FACES = {
     "day": Day, "heartbeat": Heartbeat, "afterglow": Afterglow, "luminous": Luminous,
     "contour": Contour, "tracklane": Face, "ridgeline": Ridgeline, "horizon": Horizon,
-    "summit": Summit, "solstice": Solstice,
+    "summit": Summit, "solstice": Solstice, "pulse": Pulse, "isoline": Isoline, "stride": Stride,
 }
 
 

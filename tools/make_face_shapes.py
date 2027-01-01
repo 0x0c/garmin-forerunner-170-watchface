@@ -20,6 +20,7 @@ TIME = "10:26"
 FACES = {
     "heartbeat": "Heartbeat", "afterglow": "Afterglow", "luminous": "Luminous",
     "contour": "Contour", "horizon": "Horizon", "summit": "Summit", "solstice": "Solstice",
+    "pulse": "Pulse", "isoline": "Isoline", "stride": "Stride",
     "ridgeline": "Ridgeline", "tracklane": "Track Lane",
 }
 
