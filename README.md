@@ -35,7 +35,7 @@ An earlier version of Daybreak has been checked on a real Forerunner 170. The cu
 
 `squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. A few positions were adjusted after that. They have not been tried with real weather data or on a watch.
 
-Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned after the simulator runs to reach this, so those images have only been built.
+Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned to reach this. Every outline of the three faces has been drawn in the simulator since then, with every digit, without a failure.
 
 ### About the pictures
 
