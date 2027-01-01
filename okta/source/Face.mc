@@ -29,6 +29,10 @@ module Face {
                 var angle = Math.toRadians(i * 45 + 22.5);
                 var x = Math.round(CENTER + TEXT_RADIUS * Math.sin(angle)).toNumber();
                 var y = Math.round(CENTER - TEXT_RADIUS * Math.cos(angle)).toNumber();
+                // 傾いた大きい数字は左下の角が下がるので、その下の値を少し離す
+                if (value == NowSettings.PRESSURE && skew() > 0 && _size == DigitSettings.LARGE) {
+                    y += 5;
+                }
                 if (!isShown(value)) {
                     _free.add([x, y]);
                     continue;

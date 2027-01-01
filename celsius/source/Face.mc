@@ -101,13 +101,16 @@ module Face {
             var height = cell[5];
             var step = width + DIGIT_GAP;
             var whole = text.length() * step - DIGIT_GAP;
-            var isLeaning = _slant == DigitSettings.SLANTED || _shape == DigitSettings.NAGARE;
-            var x = CENTER - whole / 2 + (isNegative ? 8 : -4) - (isLeaning ? 4 : 0);
+            var isBrush = _shape == DigitSettings.NAGARE;
+            var isLeaning = _slant == DigitSettings.SLANTED || isBrush;
+            // 度の丸が右の風の矢印に触れないよう、幅を取る字は左へ寄せる
+            var x = CENTER - whole / 2 + (isNegative ? 8 : -4) - (isBrush ? 11 : isLeaning ? 9 : 0)
+                - (text.length() > 2 ? 5 : 0);
             var top = middle - height / 2;
             var colors = gradientColors();
 
             // ナガレは傾き0の所にだけ入っている
-            var slant = _shape == DigitSettings.NAGARE ? 0 : _slant;
+            var slant = isBrush ? 0 : _slant;
             var first = (((_shape * 2 + slant) * 3 + size) * 3 + weightOf(HOUR)) * 2;
             for (var i = 0; i < text.length(); i++) {
                 var digit = (text.substring(i, i + 1) as String).toNumber() as Number;
@@ -118,8 +121,8 @@ module Face {
             var shift = isLeaning ? (height / 2 * LEAN).toNumber() : 0;
             var right = x + whole + shift;
             dc.setColor(Sun.mix(colors, 0.1), Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(6);
-            dc.drawCircle(right + 15, top + 11, 8);
+            dc.setPenWidth(5);
+            dc.drawCircle(right + (isBrush ? 21 : 15), top + 11, 7); // ナガレの字は、幅より右へはみ出す
             if (isNegative) {
                 dc.setColor(Sun.mix(colors, 0.5), Graphics.COLOR_TRANSPARENT);
                 dc.fillRectangle(x - 28, middle - 7, 22, 14);
