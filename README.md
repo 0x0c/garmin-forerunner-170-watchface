@@ -218,11 +218,13 @@ Keep the key secret. Git ignores both files, and the commit checks reject privat
 
 4. Unplug the watch. From the current watch face, hold the middle-left button, select Watch Face, and pick the new face.
 
-To build every face and copy them all over one connection, run `make watch-all` instead. If the watch runs out of room, the command names the faces that did not fit and still copies the ones that do.
+To pick faces from a list, run `make watch-select` instead. Move with the up and down arrow keys, press Space to check a face and Enter to build and copy the checked ones. With nothing checked, Enter copies the face at the cursor. Press `a` to check or clear all, and `q` to quit without copying.
+
+To build every face and copy them all over one connection, run `make watch-all`. If the watch runs out of room, the command names the faces that did not fit and still copies the ones that do.
 
 `make watch` copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you run another copy.
 
-If the connection fails or drops, the command waits 10 seconds and tries again, up to 5 times in all. `make watch-all` continues with the faces that are still missing, and starts counting again whenever a face gets through. The command ends with an error that names the missing faces if the tries run out.
+If the connection fails or drops, the command waits 10 seconds and tries again, up to 5 times in all. `make watch-all` and `make watch-select` continue with the faces that are still missing, and start counting again whenever a face gets through. The command ends with an error that names the missing faces if the tries run out.
 
 To test the build and the connection without writing to the watch, add `DRY_RUN=1`.
 
@@ -237,11 +239,12 @@ To test the build and the connection without writing to the watch, add `DRY_RUN=
 | `make build-all` | Build every face |
 | `make watch` | Build a face and copy it to the watch |
 | `make watch-all` | Build every face and copy them to the watch |
+| `make watch-select` | Pick faces from a list, then build and copy them |
 | `make sim` | Run a face in the Connect IQ simulator |
 | `make digits` | Regenerate the images for all faces |
 | `make check` | Look for secrets in the commit history and staged changes |
 
-`make build`, `make watch` and `make sim` accept these variables. `make build-all` and `make watch-all` accept them too, except `FACE` and `SAMPLE`:
+`make build`, `make watch` and `make sim` accept these variables. `make build-all`, `make watch-all` and `make watch-select` accept them too, except `FACE` and `SAMPLE`:
 
 | Variable | Meaning | Default |
 |---|---|---|
@@ -287,6 +290,6 @@ The Nagare digits come from the finished images in `tools/nagare/`.
 |---|---|
 | `day/`, `heartbeat/` and the other face folders | Code, images and app name for one face |
 | `common/` | Code and images that faces share, such as settings, values and sunrise times |
-| `tools/` | The image scripts and the program that copies files to the watch |
+| `tools/` | The image scripts, the list for picking faces and the program that copies files to the watch |
 | `scripts/` | The commit check for private keys |
 | `docs/images/` | Pictures for this README |

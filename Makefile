@@ -1,10 +1,10 @@
 .DEFAULT_GOAL := help
-.PHONY: help setup tools hooks check build build-all watch watch-all sim digits sdk
+.PHONY: help setup tools hooks check build build-all watch watch-all watch-select sim digits sdk
 
 TOOLS := lefthook gitleaks
 
 help: ## コマンドの一覧を表示する
-	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  make %-9s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@awk -F ':.*## ' '/^[a-z-]+:.*## / { printf "  make %-12s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
 setup: hooks ## clone 後に一度実行する (ツールの導入と Git フックの有効化)
 	@echo "セットアップが完了しました。"
@@ -33,6 +33,7 @@ check: ## コミット履歴とステージ済みの変更に秘匿情報がな�
 # make watch KEY=鍵の場所             ビルドして、USBでつないだ時計へ転送する
 # make watch KEY=鍵の場所 DRY_RUN=1   時計への書き込みだけを省いて、すべて試す
 # make watch-all                      全部の文字盤をビルドして、続けて転送する(KEY、DRY_RUN、TIMINGも使える)
+# make watch-select                   一覧から文字盤を選び、選んだものだけをビルドして転送する(同上)
 # make watch TIMING=1                 描くのにかかった時間を画面の下に出す(計測用)
 # make sim FACE=squall SAMPLE=1       見本の天気と設定を順に見せる(squall、okta、celsiusだけ。時計には入れない)
 #
@@ -81,6 +82,11 @@ watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送す�
 
 watch-all: build-all $(COPY) ## 全部の文字盤をビルドして、USBでつないだ時計へ転送する
 	$(call copy-faces,$(FACES))
+
+watch-select: sdk ## 一覧から選んだ文字盤をビルドして、USBでつないだ時計へ転送する
+	@faces=$$(python3 "$(HERE)/tools/choose_faces.py" $(FACES)) || exit 1; \
+	if [ -z "$$faces" ]; then echo "やめました。時計には何も書いていません。"; exit 0; fi; \
+	$(MAKE) --no-print-directory watch-all FACES="$$faces"
 
 sim: sdk ## 文字盤をシミュレーターで動かす
 	@"$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(OUT)/sim.prg" -y "$(KEY)" -d $(DEVICE) -w
