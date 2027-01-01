@@ -21,6 +21,7 @@ class FaceView extends WatchUi.WatchFace {
     // 太さの設定ごとの、時と分の太さ。DigitSettings.Weight の順。0が細字、1が中字、2が太字
     private const WEIGHTS = [[0, 0], [1, 1], [2, 2], [2, 0]] as Array<Array<Number>>;
 
+    private const LAYOUTS = 9; // 数字の並べ方の数の上限。Digits.block は、ない番号には最後の並べ方を返す
     private const SKEW = 0.21256; // 12度。tools/make_digits.py と同じ
     protected var _shape as Number = DigitSettings.STANDARD;
     protected var _slant as Number = DigitSettings.SLANTED;
@@ -31,6 +32,7 @@ class FaceView extends WatchUi.WatchFace {
     protected var _dy as Number = 0;
     protected var _asleep as Boolean = false;
 
+    private var _isRetrying as Boolean = false;
     private var _minute as Number = -1; // 用意が済んでいる時刻。0時からの分
     // 2桁の数字の、画像とその中での左端のずれ
     protected var _hourPair as Array<[BitmapType, Number]> = [];
@@ -84,7 +86,6 @@ class FaceView extends WatchUi.WatchFace {
             _cells = Digits.cells(_layout);
             _blits = Digits.blits(_layout);
             _block = Digits.block(_layout);
-            _digits = null;
             _minute = -1;
         }
         _data.reload();
@@ -101,7 +102,26 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc as Dc) as Void {
-        var clock = System.getClockTime();
+        try {
+            drawScreen(dc, System.getClockTime());
+            _isRetrying = false;
+        } catch (e) {
+            if (!(e instanceof Graphics.OutOfGraphicsMemoryException)) {
+                throw e;
+            }
+            // 画像用のメモリーに空きがない。持っている画像を手放して、1度だけやり直す
+            dc.clearClip();
+            _hourPair = [];
+            _minutePair = [];
+            _minute = -1;
+            if (!_isRetrying) {
+                _isRetrying = true;
+                WatchUi.requestUpdate();
+            }
+        }
+    }
+
+    private function drawScreen(dc as Dc, clock as ClockTime) as Void {
         Timing.begin();
         if (_asleep) {
             drawAsleep(dc, clock);
@@ -157,9 +177,17 @@ class FaceView extends WatchUi.WatchFace {
         drawPlain(dc, dx, dy, null);
     }
 
+    // どの大きさや形の数字でも入る絵。設定のたびに大きさを変えて作り直すと、
+    // 画像用のメモリーが細切れになり、やがて足りなくなる
     protected function newBlock() as BufferedBitmap {
-        return Graphics.createBufferedBitmap({:width => _block[2], :height => _block[3]}).get()
-            as BufferedBitmap;
+        var width = 0;
+        var height = 0;
+        for (var i = 0; i < LAYOUTS; i++) {
+            var block = Digits.block(i);
+            width = block[2] > width ? block[2] : width;
+            height = block[3] > height ? block[3] : height;
+        }
+        return Graphics.createBufferedBitmap({:width => width, :height => height}).get() as BufferedBitmap;
     }
 
     // xとyを交互に並べた多角形を塗る

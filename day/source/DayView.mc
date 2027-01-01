@@ -47,6 +47,7 @@ class DayView extends WatchUi.WatchFace {
     private var _size as Number = DigitSettings.MEDIUM;
     private var _weight as Number = DigitSettings.BOLD_LIGHT;
     private var _asleep as Boolean = false;
+    private var _isRetrying as Boolean = false;
     private var _data as FaceData = new FaceData();
 
     // 今の分の表示に使うもの。分が変わったときに作る
@@ -85,7 +86,6 @@ class DayView extends WatchUi.WatchFace {
             _weight = weight;
             _minute = -1;
             _sky = -1;
-            _brushHour = null;
             _skyImage = null;
             _hourPair = [];
         }
@@ -102,7 +102,28 @@ class DayView extends WatchUi.WatchFace {
     }
 
     function onUpdate(dc as Dc) as Void {
-        var clock = System.getClockTime();
+        try {
+            drawScreen(dc, System.getClockTime());
+            _isRetrying = false;
+        } catch (e) {
+            if (!(e instanceof Graphics.OutOfGraphicsMemoryException)) {
+                throw e;
+            }
+            // 画像用のメモリーに空きがない。持っている画像を手放して、1度だけやり直す
+            dc.clearClip();
+            _hourPair = [];
+            _minutePair = [];
+            _skyImage = null;
+            _sky = -1;
+            _minute = -1;
+            if (!_isRetrying) {
+                _isRetrying = true;
+                WatchUi.requestUpdate();
+            }
+        }
+    }
+
+    private function drawScreen(dc as Dc, clock as ClockTime) as Void {
         Timing.begin();
         if (_asleep) {
             drawAsleep(dc, clock);
@@ -276,11 +297,13 @@ class DayView extends WatchUi.WatchFace {
     private function paintBrushHour(hour as Number) as Void {
         var left = cellLeft(HOUR, 0);
         var top = cellTop(HOUR, 1);
-        var width = cellLeft(HOUR, 1) + cellWidth() - left;
         var height = cellTop(HOUR, 0) + cellHeight() - top;
         if (_brushHour == null) {
-            _brushHour = Graphics.createBufferedBitmap({:width => width, :height => height}).get()
-                as BufferedBitmap;
+            // いちばん大きい数字に合わせる。大きさを変えて作り直すと、画像用のメモリーが細切れになり、やがて足りなくなる
+            var at = Digits.BRUSH[DigitSettings.LARGE];
+            _brushHour = Graphics.createBufferedBitmap({
+                :width => at[4] + at[0] - at[2], :height => at[3] + at[1] - at[5]
+            }).get() as BufferedBitmap;
         }
         var dc = (_brushHour as BufferedBitmap).getDc();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);

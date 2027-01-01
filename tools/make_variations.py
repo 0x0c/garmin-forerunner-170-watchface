@@ -10,11 +10,11 @@ Pillow が要る。値の文字は、時計の Roboto Condensed Bold の代わ�
 """
 
 import ast
-import json
 import math
 import re
 from functools import lru_cache
 from pathlib import Path
+from xml.etree import ElementTree
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -545,22 +545,25 @@ class Isoline(Face):
         return (near,) if solid else (near, far)
 
     def back(self):
-        names = re.findall(r"Rez\.JsonData\.(\w+)", self.digits.body("isolines"))
+        names = re.findall(r"Rez\.Strings\.(\w+)", self.digits.body("isolines"))
         colors = self.digits.LINE_COLORS[self.palette]
+        packed = {text.get("id"): text.text for text in ElementTree.parse(self.digits.folder / "digits/data.xml").iter("string")}
         lines = []
         for k, value in enumerate((self.hour // 10, self.hour % 10, self.minute // 10, self.minute % 10)):
             i = (((self.shape * 2 + self.slant) * 3 + self.size) * 3 + self.weight[k // 2]) * 2 + value // 5
-            lines.append(json.loads((self.digits.folder / "digits" / f"{names[i]}.json").read_text())[value % 5])
+            five = packed[names[i]].replace("\\\\", "\\")
+            lengths = [int(five[at:at + 4]) for at in range(0, 20, 4)]
+            start = 20 + sum(lengths[:value % 5])
+            lines.append(five[start:start + lengths[value % 5] - 1].split("~"))
         for level in reversed(range(len(colors))):
-            sides = [self.unpack(k, line[0][level]) for k, line in enumerate(lines)]
+            sides = [self.unpack(k, line[level]) for k, line in enumerate(lines)]
             for side, color in ((1, colors[level]), (0, BLACK)):
                 for polygons in sides:
                     self.canvas.polygon(polygons[side], color)
         for k, line in enumerate(lines):
-            for holes, color in zip(line[1], colors):
-                for hole in holes:
-                    for polygon, paint in zip(self.unpack(k, hole), (color, BLACK)):
-                        self.canvas.polygon(polygon, paint)
+            for hole in line[len(colors):]:
+                for polygon, paint in zip(self.unpack(k, hole[1:]), (colors[int(hole[0])], BLACK)):
+                    self.canvas.polygon(polygon, paint)
 
     def draw_digits(self):
         self.plain(self.canvas)

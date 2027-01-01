@@ -15,12 +15,20 @@ class Isolines {
     private const SOLID = 33; // 線ではなく塗りつぶす多角形の、頭の文字
 
     private var _key as Array<Number> = [];
-    private var _bitmap as BufferedBitmap?;
+    private var _bitmap as BufferedBitmap;
     private var _left as Number = 0; // 残りの回数
     private var _outer as Array<Array<String>> = []; // 4つの数字の、周りの線
-    private var _inner as Array<Array<Array<String>>> = []; // 囲みの中の線
+    private var _inner as Array<Array<String>> = []; // 囲みの中の線。頭の1文字は、何本目の線か
     private var _xs as Array<Number> = [];
     private var _ys as Array<Number> = [];
+
+    // 絵は、ほかの画像を読む前に作る。あとから作ると画像用のメモリーが細切れになり、大きな画像が入らなくなる。
+    // 2枚持つので、透明度を省いてメモリーを減らす
+    function initialize() {
+        _bitmap = Graphics.createBufferedBitmap({
+            :width => SIDE, :height => SIDE, :alphaBlending => Graphics.ALPHA_BLENDING_PARTIAL
+        }).get() as BufferedBitmap;
+    }
 
     function key() as Array<Number> {
         return _key;
@@ -28,6 +36,14 @@ class Isolines {
 
     function isDone() as Boolean {
         return _left == 0;
+    }
+
+    // 描きかけをやめて、線のデータを手放す
+    function cancel() as Void {
+        _key = [];
+        _outer = [];
+        _inner = [];
+        _left = 0;
     }
 
     // keyは時、分、配色と、数字の形を決める設定。cellsは Digits.cells の並び。
@@ -40,22 +56,41 @@ class Isolines {
         _xs = [];
         _ys = [];
         for (var i = 0; i < 4; i++) {
-            var five = WatchUi.loadResource(Digits.isolines(sets[i / 2] * 2 + digits[i] / 5)) as Array;
-            var lines = five[digits[i] % 5] as Array;
-            _outer.add(lines[0] as Array<String>);
-            _inner.add(lines[1] as Array<Array<String>>);
+            var lines = linesOf(sets[i / 2] * 2 + digits[i] / 5, digits[i] % 5);
+            _outer.add(lines.slice(0, Digits.ISOLINES));
+            _inner.add(lines.slice(Digits.ISOLINES, null));
             _xs.add(cells[2 + 2 * i]);
             _ys.add(cells[3 + 2 * i]);
         }
         _left = STEPS;
     }
 
+    // ひとつの数字の線。setは5つの数字の組の番号で、indexはその中の何番目か。
+    // 組の文字列は、頭に数字ごとの長さが4桁ずつあり、どの線も ~ で終わる。
+    // 組は大きいので、使う数字だけを切り出してすぐ手放す
+    private function linesOf(set as Number, index as Number) as Array<String> {
+        var five = WatchUi.loadResource(Digits.isolines(set)) as String;
+        var from = 20;
+        for (var i = 0; i < index; i++) {
+            from += lengthAt(five, i);
+        }
+        var rest = five.substring(from, from + lengthAt(five, index)) as String;
+        five = null;
+        var lines = [] as Array<String>;
+        for (var end = rest.find("~"); end != null; end = rest.find("~")) {
+            lines.add(rest.substring(0, end) as String);
+            rest = rest.substring(end + 1, rest.length()) as String;
+        }
+        return lines;
+    }
+
+    private function lengthAt(five as String, i as Number) as Number {
+        return (five.substring(i * 4, i * 4 + 4) as String).toNumber() as Number;
+    }
+
     // 残りのうち、いちばん外側の線を描く
     function step() as Void {
-        if (_bitmap == null) {
-            _bitmap = Graphics.createBufferedBitmap({:width => SIDE, :height => SIDE}).get() as BufferedBitmap;
-        }
-        var dc = (_bitmap as BufferedBitmap).getDc();
+        var dc = _bitmap.getDc();
         if (_left == STEPS) {
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
             dc.clear();
@@ -67,7 +102,7 @@ class Isolines {
             var near = new Array<Array<Graphics.Point2D>>[4];
             dc.setColor(Digits.LINE_COLORS[_key[2]][line], Graphics.COLOR_TRANSPARENT);
             for (var i = 0; i < 4; i++) {
-                var sides = unpack(i, _outer[i][line]);
+                var sides = unpack(i, _outer[i][line], 0);
                 near[i] = sides[0];
                 dc.fillPolygon(sides[1]);
             }
@@ -78,16 +113,15 @@ class Isolines {
             return;
         }
         for (var i = 0; i < 4; i++) {
-            for (var line = 0; line < Digits.ISOLINES; line++) {
-                var holes = _inner[i][line];
-                for (var k = 0; k < holes.size(); k++) {
-                    var sides = unpack(i, holes[k]);
-                    dc.setColor(Digits.LINE_COLORS[_key[2]][line], Graphics.COLOR_TRANSPARENT);
-                    dc.fillPolygon(sides[0]);
-                    if (sides.size() > 1) {
-                        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-                        dc.fillPolygon(sides[1]);
-                    }
+            var holes = _inner[i];
+            for (var k = 0; k < holes.size(); k++) {
+                var line = (holes[k].substring(0, 1) as String).toNumber() as Number;
+                var sides = unpack(i, holes[k], 1);
+                dc.setColor(Digits.LINE_COLORS[_key[2]][line], Graphics.COLOR_TRANSPARENT);
+                dc.fillPolygon(sides[0]);
+                if (sides.size() > 1) {
+                    dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+                    dc.fillPolygon(sides[1]);
                 }
             }
         }
@@ -97,13 +131,15 @@ class Isolines {
     }
 
     // 線の、数字に近い側と遠い側の縁の多角形。塗りつぶすものは、遠い側を返さない。
-    // 点の詰め方は tools/make_faces.py の pack_point にある
-    private function unpack(digit as Number, line as String) as Array<Array<Graphics.Point2D>> {
+    // atは読み始める文字の番号。点の詰め方は tools/make_faces.py の pack_point にある
+    private function unpack(digit as Number, line as String, at as Number) as Array<Array<Graphics.Point2D>> {
         var codes = line.toUtf8Array() as Array<Number>;
         var left = _xs[digit] - 128;
         var top = _ys[digit] - 128;
-        var at = codes[0] == SOLID ? 1 : 0;
-        var isLine = at == 0;
+        var isLine = codes[at] != SOLID;
+        if (!isLine) {
+            at++;
+        }
         var count = codes.size() / 4;
         var near = new Array<Graphics.Point2D>[count];
         var far = new Array<Graphics.Point2D>[isLine ? count : 0];
@@ -111,17 +147,19 @@ class Isolines {
             // 4文字とも35からずれているので、まとめて引く
             var value = ((codes[at] * 90 + codes[at + 1]) * 90 + codes[at + 2]) * 90 + codes[at + 3] - 25801685;
             at += 4;
-            var x = left + value / 101250;
-            var y = top + value / 225 % 450;
+            var place = value / 225;
+            var x = left + place / 450;
+            var y = top + place % 450;
             near[i] = [x, y];
             if (isLine) {
-                far[i] = [x + value / 15 % 15 - 7, y + value % 15 - 7];
+                value %= 225;
+                far[i] = [x + value / 15 - 7, y + value % 15 - 7];
             }
         }
         return isLine ? [near, far] : [near];
     }
 
     function draw(dc as Dc) as Void {
-        dc.drawBitmap(0, 0, _bitmap as BufferedBitmap);
+        dc.drawBitmap(0, 0, _bitmap);
     }
 }

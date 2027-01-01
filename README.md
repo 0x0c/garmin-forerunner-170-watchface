@@ -28,7 +28,7 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. Three things have only been built and checked as drawings: the digit shapes and slants of the faces other than Daybreak, the four colors that match the watch, and the latest way Isoline stores its lines.
+An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the other twelve faces have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of every face was run without a crash or running out of memory. How two things look has been checked only in drawings: the digit shapes and slants of the faces other than Daybreak, and the four colors that match the watch.
 
 ### About the pictures
 

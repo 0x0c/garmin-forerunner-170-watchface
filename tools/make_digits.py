@@ -286,7 +286,7 @@ def draw_set(job):
         elif kind == "Plate":
             save_image(names[-1], ImageChops.invert(image), 0)
         else:
-            save_image(names[-1], image, 0x9A)
+            line_image(image).save(os.path.join(IMAGES, names[-1] + ".png"), optimize=True)
     return names
 
 
@@ -394,6 +394,17 @@ def save_image(name, alpha, color=255):
     image.save(os.path.join(IMAGES, name + ".png"), optimize=True)
 
 
+# 常時表示の輪郭の形式。画面が黒いので、濃淡は透明度ではなく灰色で持てる。
+# この形式は、透明度のある画像のおよそ10分の1しか、時計の画像用のメモリーを使わない
+LINE_FORMAT = 'packingFormat="default" dithering="none" compress="true"'
+
+
+def line_image(alpha, color=0x9A):
+    """輪郭の絵。16段の灰色にし、真っ黒な所だけを透明にする。"""
+    gray = alpha.point(lambda v: round(v / 17) * 17 * color // 255)
+    return Image.merge("RGBA", (gray, gray, gray, gray.point(lambda v: 255 if v else 0)))
+
+
 def main():
     os.makedirs(IMAGES, exist_ok=True)
     for old in os.listdir(IMAGES):
@@ -422,12 +433,15 @@ def main():
                     x0, x1 = SCREEN - x1, SCREEN - x0
                 image.crop((x0, y0, x1, y1)).save(os.path.join(IMAGES, name + ".png"), optimize=True)
             names += ring_names[kind, side]
+    lines = {name for job, digits in lists if job[-1] == "Line" for name in digits}
     with open(os.path.join(IMAGES, "digits.xml"), "w") as f:
         f.write("<!-- tools/make_digits.py が書き出す。直接は編集しない -->\n<drawables>\n")
         for name in names:
             # 透明度のない画像は、読み込みが最も速い形式にする。この形式は透明度を持てない
             opaque = name.startswith(("Ring", "Sky"))
             how = 'packingFormat="default" dithering="none"' if opaque else 'packingFormat="png"'
+            if name in lines:
+                how = LINE_FORMAT
             f.write(f'    <bitmap id="{name}" filename="{name}.png" {how}/>\n')
         f.write("</drawables>\n")
 

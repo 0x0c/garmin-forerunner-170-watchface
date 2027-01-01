@@ -51,9 +51,9 @@ COPY := $(OUT)/watch-copy
 JUNGLE := $(HERE)/$(FACE)/$(if $(filter-out 0,$(TIMING)),timing,monkey).jungle
 
 build: sdk ## 文字盤をビルドする
-	@# アイソラインの線は数字5つずつにまとめてあり、8kBを超える。番号を減らす方がメモリーの節約になるので、警告は出さない
+	@# アイソラインの線のデータは文字列で持つが、言語によらないので、日本語の分がないという警告は出さない
 	@set -o pipefail; "$(SDK)/bin/monkeyc" -f "$(JUNGLE)" -o "$(PRG)" -y "$(KEY)" -d $(DEVICE) -r -w 2>&1 \
-		| grep -v 'serialized form of the <jsonData> record'
+		| grep -v "String id 'Lines.*' undefined for language"
 
 watch: build $(COPY) ## ビルドして、USBでつないだ時計へ転送する
 	@id=$$(sed -n 's/.*<iq:application.* id="\([^"]*\)".*/\1/p' "$(HERE)/$(FACE)/manifest.xml"); \
