@@ -1,7 +1,8 @@
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
-import Toybox.Timer;
+import Toybox.Math;
+import Toybox.System;
 import Toybox.WatchUi;
 
 // 設定の1つの項目を、文字盤そのものを見ながら選ぶ画面。
@@ -55,24 +56,21 @@ module Preview {
     }
 }
 
-// 1つの項目の選択肢。titlesは選択肢ごとの、名前の下に出す言葉
+// 1つの項目の選択肢
 class Choices {
     var key as String;
-    var titles as Array<String or ResourceId>;
     var labels as Array<ResourceId>;
     var values as Array<Number or Boolean>;
     var index as Number;
-    var places as Array<Number>? = null; // 場所を選ぶときの、選べる場所。名前の札の代わりに枠を出す
+    var colors as Array<Number>? = null; // 配色を選ぶときの、点の色。最初の選択肢は元の色なので含まない
+    var places as Array<Number>? = null; // 場所を選ぶときの、選べる場所。名前の代わりに枠を出す
 
-    function initialize(key as String, title as String or ResourceId, labels as Array<ResourceId>,
-                        index as Number) {
+    function initialize(key as String, labels as Array<ResourceId>, index as Number) {
         self.key = key;
         self.labels = labels;
         self.index = index;
-        titles = [];
         values = [];
         for (var i = 0; i < labels.size(); i++) {
-            titles.add(title);
             values.add(i);
         }
     }
@@ -86,15 +84,26 @@ class Choices {
     }
 }
 
+// 文字盤を縮めて中央に置き、まわりに案内を出す。ボタンの横に働きの印、上に選択肢の数と今の位置を
+// 示す点、下に選択肢の名前を置く。文字盤には何も重ならない
 class PreviewView extends WatchUi.View {
+    enum Button {
+        UP,
+        DOWN,
+        START,
+        BACK
+    }
+
     private const CENTER = 195;
-    private const LABEL_Y = 325; // 名前の札の中心
-    private const LABEL_TIME = 1500; // 札を出しておく時間(ミリ秒)。下に隠れる所も見えるように、そのあと消す
+    private const SCALE = 0.7; // 文字盤を縮める割合
+    private const ANGLES = [180, 209, 29, 331] as Array<Number>; // ボタンのある向き。Buttonの順で、右が0の反時計回り
+    private const GUIDE_RADIUS = 165; // 印、点、名前を置く円
+    private const START_COLOR = 0x4BE07A;
+    private const DOT_STEP = 6.3; // 点の間隔(度)
 
     private var _choices as Choices;
     private var _face as WatchFace;
-    private var _timer as Timer.Timer = new Timer.Timer();
-    private var _hasLabel as Boolean = true;
+    private var _picture as BufferedBitmap?; // 縮める前の文字盤
 
     function initialize(choices as Choices) {
         View.initialize();
@@ -109,78 +118,168 @@ class PreviewView extends WatchUi.View {
 
     // 戻るときのほか、通知などで隠れるときも通る。文字盤には、いつも保存した値を見せる
     function onHide() as Void {
-        _timer.stop();
         Trial.clear();
+        _picture = null;
     }
 
     // 今の選択肢で文字盤を描き直す
     function refresh() as Void {
         Trial.set(_choices.key, _choices.value());
         _face.onShow();
-        _hasLabel = true;
-        _timer.stop();
-        _timer.start(method(:hideLabel), LABEL_TIME, false);
         WatchUi.requestUpdate();
     }
 
-    function hideLabel() as Void {
-        _hasLabel = false;
-        WatchUi.requestUpdate();
+    // タップした所にある印のボタン。印から離れていれば null
+    function buttonAt(x as Number, y as Number) as Button? {
+        for (var i = 0; i < ANGLES.size(); i++) {
+            var at = pointAt(ANGLES[i], GUIDE_RADIUS);
+            var dx = x - at[0];
+            var dy = y - at[1];
+            if (dx * dx + dy * dy < 45 * 45) {
+                return i as Button;
+            }
+        }
+        return null;
     }
 
     function onUpdate(dc as Dc) as Void {
-        _face.onUpdate(dc);
-        if (_hasLabel) {
-            dc.clearClip();
-            dc.setAntiAlias(true);
-            var places = _choices.places;
-            if (places == null) {
-                drawLabel(dc);
-            } else {
-                drawFrames(dc, places);
+        if (_picture == null) {
+            _picture = Graphics.createBufferedBitmap({:width => 2 * CENTER, :height => 2 * CENTER}).get()
+                as BufferedBitmap;
+        }
+        var picture = _picture as BufferedBitmap;
+        _face.onUpdate(picture.getDc());
+
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        var shrink = new Graphics.AffineTransform();
+        shrink.scale(SCALE, SCALE);
+        dc.drawBitmap2(CENTER * (1 - SCALE), CENTER * (1 - SCALE), picture,
+                       {:transform => shrink, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+        // 丸い画面の外になる四隅を隠す
+        dc.setAntiAlias(true);
+        var edge = CENTER * SCALE;
+        dc.setPenWidth(60);
+        dc.drawCircle(CENTER, CENTER, edge + 30);
+        dc.setPenWidth(1);
+        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(CENTER, CENTER, edge + 3);
+
+        var places = _choices.places;
+        if (places == null) {
+            drawName(dc);
+        } else {
+            drawFrames(dc, places);
+        }
+        drawDots(dc);
+        for (var i = 0; i < ANGLES.size(); i++) {
+            drawButton(dc, i as Button);
+        }
+        dc.setPenWidth(1);
+    }
+
+    private function pointAt(degrees as Numeric, radius as Number) as [Float, Float] {
+        var angle = Math.toRadians(degrees);
+        return [(CENTER + radius * Math.cos(angle)).toFloat(), (CENTER - radius * Math.sin(angle)).toFloat()];
+    }
+
+    // ボタンに沿う弧と、その内側の印。上と下は矢印、決定はチェック、戻るは曲がった矢印
+    private function drawButton(dc as Dc, button as Button) as Void {
+        var angle = ANGLES[button];
+        dc.setColor(button == START ? START_COLOR : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(5);
+        dc.drawArc(CENTER, CENTER, 191, Graphics.ARC_COUNTER_CLOCKWISE, angle - 11, angle + 11);
+        var at = pointAt(angle, GUIDE_RADIUS);
+        var x = at[0];
+        var y = at[1];
+        dc.setPenWidth(4);
+        if (button == UP) {
+            drawLines(dc, x, y, [-11, 6, 0, -6, 11, 6]);
+        } else if (button == DOWN) {
+            drawLines(dc, x, y, [-11, -6, 0, 6, 11, -6]);
+        } else if (button == START) {
+            drawLines(dc, x, y, [-11, 1, -3, 9, 12, -8]);
+        } else {
+            drawLines(dc, x, y, [-4, -11, -11, -4, -4, 3]);
+            drawLines(dc, x, y, [-11, -4, 5, -4]);
+            dc.drawArc(x + 5, y + 2.5, 6.5, Graphics.ARC_CLOCKWISE, 90, 270);
+            drawLines(dc, x, y, [5, 9, -3, 9]);
+        }
+    }
+
+    // (x, y) からの位置を交互に並べた点を、角と端を丸くしてつなぐ
+    private function drawLines(dc as Dc, x as Float, y as Float, flat as Array<Number>) as Void {
+        for (var i = 0; i < flat.size(); i += 2) {
+            dc.fillCircle(x + flat[i], y + flat[i + 1], 1.5);
+            if (i > 0) {
+                dc.drawLine(x + flat[i - 2], y + flat[i - 1], x + flat[i], y + flat[i + 1]);
             }
         }
     }
 
-    // 置ける場所の枠。選んでいる場所は白く太く、ほかは灰色で細く描く
+    // 選択肢の数だけ並べた点。今の選択肢を大きくする。配色なら、その色で塗る
+    private function drawDots(dc as Dc) as Void {
+        var count = _choices.labels.size();
+        var colors = _choices.colors;
+        for (var i = 0; i < count; i++) {
+            var at = pointAt(90 + ((count - 1) / 2.0 - i) * DOT_STEP, GUIDE_RADIUS + 2);
+            var isChosen = i == _choices.index;
+            if (colors == null) {
+                dc.setColor(isChosen ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(at[0], at[1], isChosen ? 7 : 5);
+                continue;
+            }
+            if (isChosen) {
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(at[0], at[1], 11);
+                dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(at[0], at[1], 9);
+            }
+            var radius = isChosen ? 7 : 6;
+            dc.setColor(i == 0 ? Graphics.COLOR_LT_GRAY : colors[i - 1], Graphics.COLOR_TRANSPARENT);
+            if (i == 0) { // 元の色は文字盤ごとに違うので、輪にする
+                dc.setPenWidth(2);
+                dc.drawCircle(at[0], at[1], radius - 1);
+            } else {
+                dc.fillCircle(at[0], at[1], radius);
+            }
+        }
+    }
+
+    // 選択肢の名前を、下の縁に沿って置く
+    private function drawName(dc as Dc) as Void {
+        var name = WatchUi.loadResource(_choices.labels[_choices.index]) as String;
+        var isJapanese = System.getDeviceSettings().systemLanguage == System.LANGUAGE_JPN;
+        var font = Graphics.getVectorFont({:face => isJapanese ? "KosugiRegular" : "RobotoRegular", :size => 26});
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        if (font == null) {
+            dc.drawText(CENTER, CENTER + GUIDE_RADIUS, Graphics.FONT_XTINY, name,
+                        Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        } else {
+            dc.drawRadialText(CENTER, CENTER, font, name,
+                              Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER, 270, GUIDE_RADIUS,
+                              Graphics.RADIAL_TEXT_DIRECTION_COUNTER_CLOCKWISE);
+        }
+    }
+
+    // 置ける場所の枠を、縮めた文字盤に合わせて描く。選んでいる場所は白く太く、ほかは灰色で細くする
     private function drawFrames(dc as Dc, places as Array<Number>) as Void {
         for (var i = 0; i < places.size(); i++) {
             var frame = Preview.frames[places[i]];
             if (frame != null) {
                 var isChosen = i == _choices.index;
-                dc.setColor(isChosen ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(isChosen ? 3 : 1);
-                dc.drawRoundedRectangle(frame[0], frame[1], frame[2], frame[3], 8);
+                dc.setColor(isChosen ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(isChosen ? 4 : 1);
+                dc.drawRoundedRectangle(CENTER + (frame[0] - CENTER) * SCALE, CENTER + (frame[1] - CENTER) * SCALE,
+                                        frame[2] * SCALE, frame[3] * SCALE, 6);
             }
         }
-        dc.setPenWidth(1);
-    }
-
-    private function drawLabel(dc as Dc) as Void {
-        var font = Graphics.FONT_XTINY;
-        var index = _choices.index;
-        var name = WatchUi.loadResource(_choices.labels[index]) as String;
-        var title = _choices.titles[index];
-        title = Lang.format("$1$ $2$/$3$", [title instanceof String ? title : WatchUi.loadResource(title),
-                                            index + 1, _choices.labels.size()]);
-        var line = dc.getFontHeight(font);
-        var nameWidth = dc.getTextWidthInPixels(name, font);
-        var titleWidth = dc.getTextWidthInPixels(title, font);
-        var width = (nameWidth > titleWidth ? nameWidth : titleWidth) + 44;
-        var height = 2 * line + 8;
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(CENTER - width / 2, LABEL_Y - height / 2, width, height, 24);
-        dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawRoundedRectangle(CENTER - width / 2, LABEL_Y - height / 2, width, height, 24);
-        var justify = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(CENTER, LABEL_Y - line / 2, font, name, justify);
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(CENTER, LABEL_Y + line / 2, font, title, justify);
     }
 }
 
-// 上下のボタンか上下のスワイプで選び、右上のボタンかタップで決める。戻るボタンなら変えない
+// 上下のボタンか上下のスワイプで選び、右上のボタンで決める。戻るボタンなら変えない。
+// 印をタップしたら、そのボタンと同じ働きをする。ほかの所のタップでは何もしない。
+// onSelectはボタンとタップのどちらでも先に呼ばれて区別できないので、使わない
 class PreviewDelegate extends WatchUi.BehaviorDelegate {
     private var _choices as Choices;
     private var _view as PreviewView;
@@ -205,7 +304,24 @@ class PreviewDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    function onSelect() as Boolean {
+    function onTap(event as ClickEvent) as Boolean {
+        var at = event.getCoordinates();
+        var button = _view.buttonAt(at[0], at[1]);
+        if (button == PreviewView.UP) {
+            return onPreviousPage();
+        } else if (button == PreviewView.DOWN) {
+            return onNextPage();
+        } else if (button == PreviewView.BACK) {
+            return onBack();
+        }
+        return button == null || choose();
+    }
+
+    function onKey(event as KeyEvent) as Boolean {
+        return event.getKey() == WatchUi.KEY_ENTER && choose();
+    }
+
+    private function choose() as Boolean {
         Application.Storage.setValue(_choices.key, _choices.value());
         _item.setSubLabel(_choices.labels[_choices.index]);
         return onBack();

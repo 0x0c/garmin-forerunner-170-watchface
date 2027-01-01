@@ -46,13 +46,15 @@ Garmin's documents give two limits for the always-on display: less than 10% of t
 
 Select the face on the watch and choose the option to customize it. Each face stores its own settings on the watch.
 
-Opening a setting shows the face itself, drawn with the option you are on. Its name appears near the bottom for a moment, then clears so that you can see the whole face.
+Opening a setting shows the face itself, slightly smaller, drawn with the option you are on. An icon beside each button shows what it does. The dots at the top show how many options there are and which one you are on, and for digit color they have the colors themselves. The name of the option is at the bottom.
 
-| Control | What it does |
-|---|---|
-| Up and down buttons, or swipe up and down | Show the next or previous option |
-| Start button, or tap | Keep this option |
-| Back button | Leave without changing anything |
+| Control | Icon | What it does |
+|---|---|---|
+| Up and down buttons, or swipe up and down | Arrows | Show the previous or next option |
+| Start button | Green check mark | Keep this option |
+| Back button | Curved arrow | Leave without changing anything |
+
+You can also tap the icons. Tapping anywhere else does nothing.
 
 A setting that only shows or hides something opens on the opposite of its current state, so one press of the start button switches it.
 

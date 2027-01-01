@@ -186,21 +186,17 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
     // 数字の見た目の項目でなければ null
     private function choicesOf(key as String) as Choices? {
         if (key.equals(DigitSettings.SHAPE_KEY)) {
-            return new Choices(key, Rez.Strings.ShapeTitle, DigitSettings.shapeLabels(), DigitSettings.shape());
+            return new Choices(key, DigitSettings.shapeLabels(), DigitSettings.shape());
         } else if (key.equals(DigitSettings.SLANT_KEY)) {
-            return new Choices(key, Rez.Strings.SlantTitle, DigitSettings.slantLabels(), DigitSettings.slant());
+            return new Choices(key, DigitSettings.slantLabels(), DigitSettings.slant());
         } else if (key.equals(DigitSettings.PALETTE_KEY)) {
-            var choices = new Choices(key, Rez.Strings.PaletteTitle, DigitSettings.paletteLabels(),
-                                      DigitSettings.palette());
-            // 時計の本体に合わせた配色に、そう書き添える
-            for (var i = DigitSettings.BLACK as Number; i <= DigitSettings.RED_PINK; i++) {
-                choices.titles[i] = Rez.Strings.PaletteWatch;
-            }
+            var choices = new Choices(key, DigitSettings.paletteLabels(), DigitSettings.palette());
+            choices.colors = Digits.PALETTE_COLORS;
             return choices;
         } else if (key.equals(DigitSettings.SIZE_KEY)) {
-            return new Choices(key, Rez.Strings.SizeTitle, DigitSettings.sizeLabels(), DigitSettings.size());
+            return new Choices(key, DigitSettings.sizeLabels(), DigitSettings.size());
         } else if (key.equals(DigitSettings.WEIGHT_KEY)) {
-            return new Choices(key, Rez.Strings.WeightTitle, DigitSettings.weightLabels(), DigitSettings.weight());
+            return new Choices(key, DigitSettings.weightLabels(), DigitSettings.weight());
         }
         return null;
     }

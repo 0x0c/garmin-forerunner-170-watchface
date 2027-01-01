@@ -120,7 +120,7 @@ module DataSettings {
             // 出している項目は今の場所から、隠している項目は最初の場所から見せる
             var now = wasShown ? placeOf(index) : home(index);
             var at = places.indexOf(now);
-            var choices = new Choices(key, item.getLabel(), labels, at < 0 ? 0 : at);
+            var choices = new Choices(key, labels, at < 0 ? 0 : at);
             choices.places = places;
             choices.values = [] as Array<Number or Boolean>;
             choices.values.addAll(places);
@@ -128,7 +128,7 @@ module DataSettings {
             return choices;
         }
         // 切り替えるために開くので、今とは逆の方から見せる
-        var choices = new Choices(key, item.getLabel(), [Rez.Strings.DataShown, Rez.Strings.DataHidden],
+        var choices = new Choices(key, [Rez.Strings.DataShown, Rez.Strings.DataHidden],
                                   wasShown ? 1 : 0);
         choices.values = [true, false];
         return choices;
