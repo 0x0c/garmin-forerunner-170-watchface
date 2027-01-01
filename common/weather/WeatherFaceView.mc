@@ -185,7 +185,7 @@ class WeatherFaceView extends FaceView {
     private function conditionImage() as ResourceId {
         switch (_now.icon) {
             case 0: return _now.isNight ? Rez.Drawables.BigMoon : Rez.Drawables.BigSun;
-            case 1: return Rez.Drawables.BigPartly;
+            case 1: return _now.isNight ? Rez.Drawables.BigPartlyNight : Rez.Drawables.BigPartly;
             case 2: return Rez.Drawables.BigCloud;
             case 3: return Rez.Drawables.BigRain;
             case 4: return Rez.Drawables.BigSnow;

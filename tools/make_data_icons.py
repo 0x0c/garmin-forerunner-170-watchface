@@ -13,7 +13,7 @@
 import math
 import os
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 import make_digits as base
 from make_digits import SS
@@ -59,6 +59,7 @@ def battery():
 NOW_SIZE = 22  # 値のアイコンの一辺
 NOW_SCALE = 0.95
 BIG = 1.3  # 天気のアイコンを大きくする割合
+CLOUD_GAP = 1.9  # 雲と三日月の間。元の絵の、雲と太陽の間に合わせる
 
 
 def arc(x, y, r, start, end, ry=None):
@@ -106,13 +107,37 @@ def now_icon(name):
     return base.smooth(image, (NOW_SIZE, NOW_SIZE))
 
 
-def big_weather(name):
-    """28x26の画像の縁を引き直して、大きくする。"""
+def enlarge(name):
+    """28x26の画像の縁を引き直して大きくした、SS倍の白黒と、縮めたあとの大きさ。"""
     small = Image.open(os.path.join(os.path.dirname(__file__), "weather", f"Weather{name}.png")).getchannel("A")
     small = small.point([round(255 * (i / 255) ** base.EDGE_GAMMA) for i in range(256)])
     size = (round(small.width * BIG), round(small.height * BIG))
     large = small.resize((size[0] * SS, size[1] * SS), Image.BICUBIC)
-    return base.smooth(large.point(lambda v: 255 if v > 127 else 0), size)
+    return large.point(lambda v: 255 if v > 127 else 0), size
+
+
+def big_weather(name):
+    return base.smooth(*enlarge(name))
+
+
+def partly_night():
+    """晴れ時々曇りの夜。元の絵の雲はそのままで、太陽の代わりに三日月を置く。"""
+    image, size = enlarge("Partly")
+    at = (round(10 * BIG * SS), round(18 * BIG * SS))  # 雲の中
+    assert image.getpixel(at) == 255
+    ImageDraw.floodfill(image, at, 128)
+    cloud = image.point(lambda v: 255 if v == 128 else 0)
+    unit = BIG * SS
+    night = Image.new("L", image.size)
+    pen = ImageDraw.Draw(night)
+    for x, y, r, fill in ((20, 8.2, 7.6, 255), (23.8, 4.8, 6, 0)):
+        pen.ellipse([v * unit for v in (x - r, y - r, x + r, y + r)], fill=fill)
+    gap = Image.new("L", image.size)
+    for k in range(48):  # 雲の周りを空ける
+        a = math.tau * k / 48
+        gap = ImageChops.lighter(gap, ImageChops.offset(cloud, round(CLOUD_GAP * unit * math.cos(a)),
+                                                        round(CLOUD_GAP * unit * math.sin(a))))
+    return base.smooth(ImageChops.lighter(ImageChops.subtract(night, gap), cloud), size)
 
 
 def moon():
@@ -147,7 +172,7 @@ def main():
                         .getchannel("A")) for w in WEATHER]
         save(folder, images)
     save("resources-weather", [("Now" + n, now_icon(n)) for n in ("Temp", "Feels", "Humidity", "Rain", "Pressure")]
-         + [("Big" + w, big_weather(w)) for w in WEATHER if w != "Drop"] + [("BigMoon", moon())])
+         + [("Big" + w, big_weather(w)) for w in WEATHER if w != "Drop"] + [("BigMoon", moon()), ("BigPartlyNight", partly_night())])
 
 
 if __name__ == "__main__":
