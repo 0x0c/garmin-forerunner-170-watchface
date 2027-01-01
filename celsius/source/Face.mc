@@ -37,7 +37,7 @@ module Face {
         }
 
         // 時刻も動かないので、ほかの絵と一緒に描いておく
-        protected function paintAwake() as Void {
+        protected function paintDigits() as Void {
             var dc = backDc();
             drawPlain(dc, 0, 0, null);
             drawColon(dc, 0, 0, WHITE);

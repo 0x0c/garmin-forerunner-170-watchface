@@ -24,6 +24,8 @@ module Sample {
 
 (:sample)
 module Sample {
+    const SETTINGS = 7 * 2 * 3 * 4 * 2; // 形、傾き、大きさ、太さ、常時表示かどうかの組み合わせ
+    const ROUNDS = 4; // 全部の組み合わせを回す回数。2回目からは、離れた組み合わせへ飛ぶ
     const HOLD = 5000; // 場面ごとに見せる時間(ミリ秒)
 
     // 時、分、アイコン、気温、体感、最高、最低、湿度、風速、風向き、降水確率、気圧、紫外線、雲。
@@ -93,7 +95,7 @@ module Sample {
         view.restart(step[6] == 1);
     }
 
-    // 見せる場面が終わったら、形、傾き、大きさ、太さの全部を1回ずつ描く
+    // 見せる場面が終わったら、形、傾き、大きさ、太さの全部の組み合わせを続けて描く
     function begin(view as WeatherFaceView) as Void {
         var now = System.getTimer();
         if (_step < STEPS.size()) {
@@ -108,9 +110,10 @@ module Sample {
         if (_step >= STEPS.size()) {
             var k = _step - STEPS.size();
             _step++;
-            if (k < 7 * 2 * 3 * 4 * 2) {
+            if (k < SETTINGS * ROUNDS) {
+                k = k < SETTINGS ? k : k * 97 % SETTINGS;
                 apply(view, [k % 13, k / 48, k / 24 % 2, k / 8 % 3, k / 2 % 4, k % 11, k % 2, 0, 15]);
-            } else if (k == 7 * 2 * 3 * 4 * 2) {
+            } else if (k == SETTINGS * ROUNDS) {
                 System.println("sweep done");
             }
         }
