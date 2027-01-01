@@ -304,6 +304,11 @@ def tint(alpha, color):
 
 # ---- 書き出し ----
 
+# 圧縮すると、表示するときに時計のアプリが止まる輪郭。SDK 9.3.1 のシミュレーターで、全部の輪郭を1枚ずつ表示して見つけた。
+# 輪郭の形や大きさを変えたときは、確かめ直す
+RAW_LINES = {("solstice", "LineHalftoneUprightRegularLarge5")}
+
+
 class Output:
     def __init__(self, folder):
         self.folder = os.path.join(ROOT, folder)
@@ -330,7 +335,8 @@ class Output:
     def line(self, name, alpha):
         """常時表示の輪郭。"""
         base.line_image(alpha).save(os.path.join(self.images, name + ".png"), optimize=True)
-        self.names.append((name, base.LINE_FORMAT))
+        raw = (os.path.basename(self.folder), name) in RAW_LINES
+        self.names.append((name, base.LINE_FORMAT.replace(' compress="true"', "") if raw else base.LINE_FORMAT))
         return name
 
     def white(self, name, alpha, color=255):
@@ -1336,8 +1342,8 @@ def iso_loops(alpha, margin, gap=0):
     field = spread(solid, margin * fine) / fine
 
     def pack(loop, width, solid=False):
-        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], 0.45)
-        tolerance = 0.45
+        points = simplify([((x + 0.5) / fine - margin, (y + 0.5) / fine - margin) for x, y in loop], ISO_TOLERANCE)
+        tolerance = ISO_TOLERANCE
         while len(points) > 64:
             tolerance += 0.1
             points = simplify(points, tolerance)
@@ -1376,6 +1382,8 @@ def join_digits(values):
 
 
 ISO_GAPS = {"Standard": 0, "Nagare": 4}  # ほかの形は6
+# 点を減らすときに許すずれ。小さくすると点が増え、1分の絵を1度に描くときに時計の制限を超えて止まる
+ISO_TOLERANCE = 0.75
 
 
 def isoline(folder):
