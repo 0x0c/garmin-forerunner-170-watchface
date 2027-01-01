@@ -35,7 +35,7 @@ An earlier version of Daybreak has been checked on a real Forerunner 170. The cu
 ### About the pictures
 
 - **Simulator screens**: the nine faces other than Daybreak in the table above, and the color examples under [Settings](#settings).
-- **Drawings**: the picture at the top and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The picture at the top is put together from the images that go on the watch.
+- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape) and every picture of Daybreak. They use the same shapes and colors as the faces, with sample values. The first two are put together from the images that go on the watch.
 
 ## Settings
 
@@ -70,7 +70,7 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 
 The forecast is for today: the high, the low and the chance of rain. It comes from the paired phone, so without the phone the watch keeps the last forecast it received. With the forecast shown, the battery moves up beside the date. On `pulse` the battery joins the other values at the side, and at the large size the chance of rain is left out while all five values are shown.
 
-![Every digit shape on the nine faces other than Daybreak](docs/images/face-shapes.png)
+![Table of the nine faces other than Daybreak in each of the seven digit shapes](docs/images/face-shapes.png)
 
 ### Color
 
@@ -210,10 +210,14 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 
-`make digits` does not redraw the picture at the top of this README. To change it, edit the list of screens in `tools/make_variations.py` and run the script.
+`make digits` does not redraw the pictures in this README. Two of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, and the table of digit shapes. Run these after you change a face.
 
 ```bash
 python3 tools/make_variations.py
+```
+
+```bash
+python3 tools/make_face_shapes.py
 ```
 
 The Nagare digits come from the finished images in `tools/nagare/`.
