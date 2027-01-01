@@ -1500,7 +1500,25 @@ def stride(folder):
 # ---- 今の天気を見せる文字盤。模様、値、グラデーションは時計が描く。共通のコードは common/weather にある ----
 
 FIVES = {"Plate": 5, "Line": 5}  # 画像の数を抑える。数字は1分に1度しか読まない
+# 常時表示で光る画素を画面の1割未満に抑えるため、輪郭の線が多い形は、線を細くして縁の薄い画素を捨てる。
+# 値は、捨てる濃さの上限
+THIN_LINE = 1.0
+THIN_SHAPES = {"Pixel": 70, "Inline": 70, "Shadow": 70, "Halftone": 100}
 WEATHER_LAUNCHER = ("#ff8a2b", "#8be85a", "#38b2ff")
+
+
+def thin_lines(draw):
+    """draw と同じ数字。ただし THIN_SHAPES の輪郭は細くする。"""
+    def thin(n, i, weight, line, shape, skew):
+        if not line or shape not in THIN_SHAPES:
+            return draw(n, i, weight, line, shape, skew)
+        usual, base.OUTLINE = base.OUTLINE, THIN_LINE
+        try:
+            image = draw(n, i, weight, line, shape, skew)
+        finally:
+            base.OUTLINE = usual
+        return image.point(lambda v: v if v >= THIN_SHAPES[shape] else 0)
+    return thin
 
 
 def write_stops(out):
@@ -1584,8 +1602,8 @@ def squall(folder):
     """時の数字の中に、今の天気が見える。"""
     hour, minute = SquallFace(0), SquallFace(1)
     out = Output(folder)
-    write_digits(out, hour, block_digit(hour), colored=True, counts=FIVES)
-    names = write_sheets(out, minute, block_digit(minute), plate=False, coarse=True, counts=FIVES, prefix="Minute")
+    write_digits(out, hour, thin_lines(block_digit(hour)), colored=True, counts=FIVES)
+    names = write_sheets(out, minute, thin_lines(block_digit(minute)), plate=False, coarse=True, counts=FIVES, prefix="Minute")
     out.picker("minuteDigit", names, "分の数字。白い字と、常時表示の輪郭。digit と同じ並び")
     layouts = [minute.cells(i, mode) for mode in minute.modes() for i in range(3)]
     out.chooser("minuteCells", [[*c.size, *itertools.chain(*c.places)] for c in layouts], " as Array<Number>",
@@ -1603,7 +1621,7 @@ def okta(folder):
     """縁に8つの目盛りを並べ、値を1つずつ見せる。"""
     face = Face(((52, 66), (62, 78), (72, 91)), (72, 91), (0.105, 0.37), gap=(6, 7, 8), brush=0.7)
     out = Output(folder)
-    write_digits(out, face, block_digit(face), counts=FIVES)
+    write_digits(out, face, thin_lines(block_digit(face)), counts=FIVES)
     write_zones(out, face)
     write_stops(out)
     out.close()
@@ -1672,7 +1690,7 @@ def celsius(folder):
                       else 195 + half + gap // 2 + (W + gap) * (k - 2) for k in range(4)])
     time = RowFace(sizes, tops, lefts, 0.7, 1.0)
     out = Output(folder)
-    write_digits(out, time, row_digit(time), plate=False, coarse=True, counts=FIVES)
+    write_digits(out, time, thin_lines(row_digit(time)), plate=False, coarse=True, counts=FIVES)
     out.table("COLONS", [[round(middle - 65 * f - 84 * f / 2 + y * f) for y in (22, 53)] + [round(8 * f), round(9 * f)]
                          for f in (0.73, 0.86, 1)], "時と分の間の点の、上の2つの端と、幅、高さ。大きさの順")
     sizes = ((54, 82), (64, 96), (74, 112))
