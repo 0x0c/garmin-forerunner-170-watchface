@@ -24,6 +24,8 @@ import re
 import shutil
 import sys
 
+from xml.sax.saxutils import escape
+
 import numpy as np
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter
 
@@ -320,10 +322,15 @@ class Output:
         self.names.append((name, how))
         return name
 
-    def json(self, name, value):
-        with open(os.path.join(self.images, name + ".json"), "w") as f:
-            json.dump(value, f, separators=(",", ":"))
-        self.data.append(name)
+    def text(self, name, value):
+        """文字のデータ。JSONと違い、読み込みの途中で余分なメモリーを使わない。"""
+        self.data.append((name, value))
+        return name
+
+    def line(self, name, alpha):
+        """常時表示の輪郭。"""
+        base.line_image(alpha).save(os.path.join(self.images, name + ".png"), optimize=True)
+        self.names.append((name, base.LINE_FORMAT))
         return name
 
     def white(self, name, alpha, color=255):
@@ -362,10 +369,11 @@ class Output:
             f.write("</drawables>\n")
         if self.data:
             with open(os.path.join(self.images, "data.xml"), "w") as f:
-                f.write("<!-- tools/make_faces.py が書き出す。直接は編集しない -->\n<resources>\n")
-                for name in self.data:
-                    f.write(f'    <jsonData id="{name}" filename="{name}.json"/>\n')
-                f.write("</resources>\n")
+                f.write("<!-- tools/make_faces.py が書き出す。直接は編集しない -->\n<strings>\n")
+                for name, value in self.data:
+                    value = escape(value.replace("\\", "\\\\"))
+                    f.write(f'    <string id="{name}">{value}</string>\n')
+                f.write("</strings>\n")
         with open(os.path.join(self.folder, "source", "Digits.mc"), "w") as f:
             f.write("// tools/make_faces.py が書き出す。直接は編集しない\nimport Toybox.Lang;\n\nmodule Digits {\n")
             f.write("\n".join(self.code) + "}\n")
@@ -429,11 +437,12 @@ def write_sheets(out, face, draw, plate=True, coarse=False, counts=PER_IMAGE, pr
         queue.put({k: draw_sheets(face, draw, plate, *jobs[k], counts) for k in range(part, len(jobs), parts)})
     names = []
     for (((shape, slant), (_, size), weight, kind), sheets) in zip(jobs, share(work, len(jobs))):
-        color = 0x9A if kind == "Line" else 0 if plate else 255
+        color = 0 if plate else 255
         for k, sheet in enumerate(sheets):
             if coarse:
                 sheet = sheet.point(lambda v: round(v / 17) * 17)
-            names.append(out.white(f"{prefix}{kind}{shape}{slant}{weight}{size}{k * counts[kind]}", sheet, color))
+            name = f"{prefix}{kind}{shape}{slant}{weight}{size}{k * counts[kind]}"
+            names.append(out.line(name, sheet) if kind == "Line" else out.white(name, sheet, color))
     return names
 
 
@@ -1306,7 +1315,10 @@ def pack_point(x, y, dx, dy):
 
 
 def iso_loops(alpha, margin, gap=0):
-    """数字の絵から、等高線を多角形で取り出す。[外側の線, 囲みの中の線] の順に、内側の線から並べる。
+    """数字の絵から、等高線を多角形で取り出して、1つの文字列にする。
+
+    内側から順に外側の線を並べ、そのあとに囲みの中の線を並べる。どの線も ~ で終わる。
+    囲みの中の線は、頭の1文字が何本目の線かを表す。0が内側。
 
     gap は、線を引く前に塞ぐ隙間の幅の半分。点の並びや中の線を無視して、外側の形に沿わせる。
     1本は文字列で、4文字が1つの点。線の数字に近い側の位置と、遠い側までのずれを pack_point で詰める。
@@ -1341,7 +1353,7 @@ def iso_loops(alpha, margin, gap=0):
         return ("!" if solid else "") + "".join(packed)
 
     outer, inner = [], []
-    for distance, width in ISOLINES:
+    for level, (distance, width) in enumerate(ISOLINES):
         loops = trace(field, distance + width / 2)
 
         def area(loop):
@@ -1350,12 +1362,17 @@ def iso_loops(alpha, margin, gap=0):
         loops.sort(key=area, reverse=True)
         outer.append(pack(loops[0], width))
         # 線の内側に隙間が残らない狭い所は、ずれを0にして、塗りつぶす印にする
-        inner.append([])
         for loop in loops[1:]:
             x0, y0 = (int(v) for v in np.min(loop, 0))
             x1, y1 = (int(v) + 2 for v in np.max(loop, 0))
-            inner[-1].append(pack(loop, width, field[y0:y1, x0:x1].max() < distance + width + 0.75))
-    return [outer, inner]
+            inner.append(str(level) + pack(loop, width, field[y0:y1, x0:x1].max() < distance + width + 0.75))
+    return "".join(line + "~" for line in outer + inner)
+
+
+def join_digits(values):
+    """5つの数字の等高線を1つにする。頭に、数字ごとの長さを4桁ずつ並べる。"""
+    assert len(values) == 5 and max(map(len, values)) < 10000
+    return "".join(f"{len(v):04}" for v in values) + "".join(values)
 
 
 ISO_GAPS = {"Standard": 0, "Nagare": 4}  # ほかの形は6
@@ -1386,10 +1403,10 @@ def isoline(folder):
         return iso_loops(sheet.crop((left, 0, left + width, sheet.height)), ISO_MARGIN, ISO_GAPS.get(shape, 6))
     values = share_all(loops, len(jobs))
     # 番号の一覧がメモリーを使うので、数字5つずつを1つのファイルにする
-    names = [out.json(f"Lines{shape}{slant}{SIZES[i]}{weight}{n}", values[k:k + 5])
+    names = [out.text(f"Lines{shape}{slant}{SIZES[i]}{weight}{n}", join_digits(values[k:k + 5]))
              for k, ((shape, slant), i, weight, n) in enumerate(jobs) if n % 5 == 0]
     out.picker("isolines", names, "等高線の多角形。数字5つずつ。(((形 * 2 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 2 + 数字 / 5。"
-                                  "ナガレは傾き0だけ", "JsonData")
+                                  "ナガレは傾き0だけ", "Strings")
     out.const("ISOLINES", len(ISOLINES), "", "等高線の数")
     rows = [["0xFF8A1F"] * len(ISOLINES)]
     for stops, _ in PALETTES.values():
