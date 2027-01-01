@@ -46,6 +46,16 @@ Garmin's documents give two limits for the always-on display: less than 10% of t
 
 Select the face on the watch and choose the option to customize it. Each face stores its own settings on the watch.
 
+Opening a setting shows the face itself, drawn with the option you are on. Its name appears near the bottom for a moment, then clears so that you can see the whole face.
+
+| Control | What it does |
+|---|---|
+| Up and down buttons, or swipe up and down | Show the next or previous option |
+| Start button, or tap | Keep this option |
+| Back button | Leave without changing anything |
+
+A setting that only shows or hides a value opens on the opposite of its current state, so one press of the start button switches it.
+
 | Setting | Options | Faces |
 |---|---|---|
 | Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | All, with the limits below |

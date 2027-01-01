@@ -23,7 +23,7 @@ module DataSettings {
     var hasForecast as Boolean = true;
 
     function isShown(item as Number) as Boolean {
-        var value = Application.Storage.getValue(KEYS[item]);
+        var value = Trial.read(KEYS[item]);
         return value instanceof Boolean ? value : preset[item];
     }
 
@@ -35,18 +35,26 @@ module DataSettings {
             if (i == WEATHER && !hasForecast) {
                 continue;
             }
-            menu.addItem(new WatchUi.ToggleMenuItem(titles[i],
-                {:enabled => Rez.Strings.DataShown, :disabled => Rez.Strings.DataHidden},
-                KEYS[i], isShown(i), null));
+            addItem(menu, titles[i], KEYS[i], isShown(i));
         }
     }
 
-    // 選ばれたのがこの設定の項目なら保存して、真を返す
-    function onSelect(item as MenuItem) as Boolean {
-        if (!(item instanceof WatchUi.ToggleMenuItem)) {
-            return false;
-        }
-        Application.Storage.setValue(item.getId() as String, item.isEnabled());
-        return true;
+    // 出すか隠すかを選ぶ項目
+    function addItem(menu as Menu2, title as ResourceId, key as String, shown as Boolean) as Void {
+        menu.addItem(new WatchUi.MenuItem(title, shown ? Rez.Strings.DataShown : Rez.Strings.DataHidden,
+                                          key, null));
+    }
+
+    // 選ばれた項目の選択肢。切り替えるために開くので、今とは逆の方から見せる
+    function choices(item as MenuItem) as Choices {
+        var key = item.getId() as String;
+        var index = KEYS.indexOf(key);
+        // ここにない項目は NowSettings のもので、選ぶ前は出す
+        var stored = Application.Storage.getValue(key);
+        var wasShown = index >= 0 ? isShown(index) : !(stored instanceof Boolean) || stored;
+        var choices = new Choices(key, item.getLabel(), [Rez.Strings.DataShown, Rez.Strings.DataHidden],
+                                  wasShown ? 1 : 0);
+        choices.values = [true, false];
+        return choices;
     }
 }

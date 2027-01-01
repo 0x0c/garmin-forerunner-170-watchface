@@ -13,7 +13,7 @@ class DayApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new DayView()];
+        return [Preview.keep(new DayView())];
     }
 
     // 時計で文字盤を選び、「カスタマイズ」を押すと開く

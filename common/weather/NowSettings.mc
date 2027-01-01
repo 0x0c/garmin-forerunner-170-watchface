@@ -20,19 +20,17 @@ module NowSettings {
                   "showNowRain", "showNowPressure", "showNowUv"] as Array<String>;
 
     function isShown(value as Number) as Boolean {
-        var stored = Application.Storage.getValue(KEYS[value]);
+        var stored = Trial.read(KEYS[value]);
         return stored instanceof Boolean ? stored : true;
     }
 
-    // 選ばれたときの保存は、DataSettings.onSelect がほかの項目と同じように済ませる
+    // 選ばれたときの選択肢は、DataSettings.choices がほかの項目と同じように用意する
     function addItems(menu as Menu2) as Void {
         var titles = [Rez.Strings.NowConditionTitle, Rez.Strings.NowTempTitle, Rez.Strings.NowFeelsTitle,
                       Rez.Strings.NowHumidityTitle, Rez.Strings.NowWindTitle, Rez.Strings.NowRainTitle,
                       Rez.Strings.NowPressureTitle, Rez.Strings.NowUvTitle];
         for (var i = 0; i < COUNT; i++) {
-            menu.addItem(new WatchUi.ToggleMenuItem(titles[i],
-                {:enabled => Rez.Strings.DataShown, :disabled => Rez.Strings.DataHidden},
-                KEYS[i], isShown(i), null));
+            DataSettings.addItem(menu, titles[i], KEYS[i], isShown(i));
         }
     }
 }

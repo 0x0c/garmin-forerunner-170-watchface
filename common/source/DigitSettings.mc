@@ -94,7 +94,7 @@ module DigitSettings {
     }
 
     function load(key as String, last as Number, preset as Number) as Number {
-        var value = Application.Storage.getValue(key);
+        var value = Trial.read(key);
         if (value instanceof Number && value >= 0 && value <= last) {
             return value;
         }
@@ -163,6 +163,7 @@ class DigitSettingsMenu extends WatchUi.Menu2 {
     }
 }
 
+// 項目を選んだら、文字盤を見ながら値を選ぶ画面を開く
 class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
 
     function initialize() {
@@ -170,78 +171,37 @@ class DigitSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item as MenuItem) as Void {
-        if (DataSettings.onSelect(item)) { return; }
         var key = item.getId() as String;
-        var title = Rez.Strings.WeightTitle;
-        var labels = DigitSettings.weightLabels();
-        var current = DigitSettings.weight();
+        if (key.equals(DigitSettings.SLANT_KEY) && !DigitSettings.canSlant()) {
+            return;
+        }
+        var choices = choicesOf(key);
+        if (choices == null) {
+            choices = DataSettings.choices(item);
+        }
+        var view = new PreviewView(choices);
+        WatchUi.pushView(view, new PreviewDelegate(choices, view, item), WatchUi.SLIDE_LEFT);
+    }
+
+    // 数字の見た目の項目でなければ null
+    private function choicesOf(key as String) as Choices? {
         if (key.equals(DigitSettings.SHAPE_KEY)) {
-            title = Rez.Strings.ShapeTitle;
-            labels = DigitSettings.shapeLabels();
-            current = DigitSettings.shape();
+            return new Choices(key, Rez.Strings.ShapeTitle, DigitSettings.shapeLabels(), DigitSettings.shape());
         } else if (key.equals(DigitSettings.SLANT_KEY)) {
-            if (!DigitSettings.canSlant()) {
-                return;
-            }
-            title = Rez.Strings.SlantTitle;
-            labels = DigitSettings.slantLabels();
-            current = DigitSettings.slant();
+            return new Choices(key, Rez.Strings.SlantTitle, DigitSettings.slantLabels(), DigitSettings.slant());
         } else if (key.equals(DigitSettings.PALETTE_KEY)) {
-            title = Rez.Strings.PaletteTitle;
-            labels = DigitSettings.paletteLabels();
-            current = DigitSettings.palette();
-        } else if (key.equals(DigitSettings.SIZE_KEY)) {
-            title = Rez.Strings.SizeTitle;
-            labels = DigitSettings.sizeLabels();
-            current = DigitSettings.size();
-        }
-        var menu = new DigitChoiceMenu(title, labels, current);
-        if (key.equals(DigitSettings.PALETTE_KEY)) {
-            menu.markWatchColors(current);
-        }
-        WatchUi.pushView(menu,
-                         new DigitChoiceDelegate(item, labels), WatchUi.SLIDE_LEFT);
-    }
-}
-
-// 1つの項目の選択肢
-class DigitChoiceMenu extends WatchUi.Menu2 {
-
-    function initialize(title as ResourceId, labels as Array<ResourceId>, current as Number) {
-        Menu2.initialize({:title => title});
-        for (var i = 0; i < labels.size(); i++) {
-            addItem(new WatchUi.MenuItem(
-                labels[i], i == current ? Rez.Strings.Selected : null, i, null));
-        }
-        setFocus(current);
-    }
-
-    // 時計の本体に合わせた配色に、そう書き添える
-    function markWatchColors(current as Number) as Void {
-        for (var i = DigitSettings.BLACK as Number; i <= DigitSettings.RED_PINK; i++) {
-            if (i != current) {
-                (getItem(i) as MenuItem).setSubLabel(Rez.Strings.PaletteWatch);
+            var choices = new Choices(key, Rez.Strings.PaletteTitle, DigitSettings.paletteLabels(),
+                                      DigitSettings.palette());
+            // 時計の本体に合わせた配色に、そう書き添える
+            for (var i = DigitSettings.BLACK as Number; i <= DigitSettings.RED_PINK; i++) {
+                choices.titles[i] = Rez.Strings.PaletteWatch;
             }
+            return choices;
+        } else if (key.equals(DigitSettings.SIZE_KEY)) {
+            return new Choices(key, Rez.Strings.SizeTitle, DigitSettings.sizeLabels(), DigitSettings.size());
+        } else if (key.equals(DigitSettings.WEIGHT_KEY)) {
+            return new Choices(key, Rez.Strings.WeightTitle, DigitSettings.weightLabels(), DigitSettings.weight());
         }
-    }
-}
-
-class DigitChoiceDelegate extends WatchUi.Menu2InputDelegate {
-
-    private var _parent as MenuItem;
-    private var _labels as Array<ResourceId>;
-
-    function initialize(parent as MenuItem, labels as Array<ResourceId>) {
-        Menu2InputDelegate.initialize();
-        _parent = parent;
-        _labels = labels;
-    }
-
-    // 選んだら保存し、入口の画面に戻って新しい値を見せる
-    function onSelect(item as MenuItem) as Void {
-        var value = item.getId() as Number;
-        Application.Storage.setValue(_parent.getId() as String, value);
-        _parent.setSubLabel(_labels[value]);
-        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+        return null;
     }
 }

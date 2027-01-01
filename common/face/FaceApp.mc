@@ -19,7 +19,7 @@ class FaceApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new Face.View()];
+        return [Preview.keep(new Face.View())];
     }
 
     // 時計で文字盤を選び、「カスタマイズ」を押すと開く
