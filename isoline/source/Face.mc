@@ -30,6 +30,10 @@ module Face {
                 var other = _now;
                 _now = _next;
                 _next = other;
+                // 2枚分の線のデータは、メモリーに入りきらない
+                if (!_next.isDone()) {
+                    _next.cancel();
+                }
                 if (!wanted.equals(_now.key())) {
                     start(_now, hour, minute);
                 }
