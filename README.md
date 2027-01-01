@@ -2,7 +2,7 @@
 
 Sixteen Connect IQ watch faces for the Garmin Forerunner 170. You build them on a Mac and copy them to the watch over USB.
 
-![Sixteen screens: thirteen of the faces, in different colors, digit shapes, sizes and weights, some with the weather forecast](docs/images/variations.png)
+![Nineteen screens that show all sixteen faces, in different colors, digit shapes, sizes and weights, some with the weather](docs/images/variations.png)
 
 ## Watch faces
 
@@ -31,24 +31,29 @@ Every face follows the watch's 12-hour or 24-hour setting. On the always-on disp
 
 ### What has been tested
 
-An earlier version of Daybreak has been checked on a real Forerunner 170. The current version of Daybreak and the twelve faces from Heartbeat to Stride have been checked only in the Connect IQ simulator. There, every digit shape, slant, size and weight of those faces was run without a crash or running out of memory. The digit shapes have also been looked at on the simulator's screen, and nothing was broken. The four colors that match the watch were made more vivid after that, and the new colors have been checked only in drawings.
+The current faces and settings screens have run only in the Connect IQ simulator. On a real Forerunner 170, only an earlier version of Daybreak has been tried.
 
-`squall`, `okta` and `celsius` have run in the simulator with sample weather. Each went through every weather icon, missing data, temperatures of two digits below zero and of three digits, and every combination of digit shape, slant, size and weight, without a crash and without running out of memory. Their layout has been looked at in simulator screens of the sample weather and of some sizes, slants, shapes and added values, not of every combination. Nothing overlapped or was cut off in those screens. They have not been tried with real weather data or on a watch.
-
-Garmin's documents give two limits for the always-on display: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. This counts every pixel that is not black, including the soft edges of the lines. Some always-on outlines were thinned to reach this. Every outline of the three faces has been drawn in the simulator since then, with every digit, without a failure.
-
-The settings screens and the choice of position came after those checks. On all sixteen faces, every option of every setting was then shown in turn in the simulator, followed by several rounds of random combinations, without a crash and without running out of memory. That run drew the screens without opening the menu. The menu, the buttons and the icons were tried by hand on Isoline only. Values in changed positions were looked at on Horizon, Pulse, Solstice, Heartbeat, Daybreak and Stride, in one or two arrangements each, and nothing overlapped. None of this has been tried on a watch.
+- **Settings**: On all sixteen faces, every option of every setting was shown in turn, followed by several rounds of random combinations. Nothing crashed or ran out of memory. This run drew the screens without opening the menu. The menu, the buttons and the icons were tried by hand on Isoline only.
+- **Digits**: Every shape, slant, size and weight that a face offers was run on every face, and on the three weather faces in every combination. The shapes of the faces from Daybreak to Stride were also looked at on the simulator's screen, and nothing was broken.
+- **Positions**: Values in changed places were looked at on Horizon, Pulse, Solstice, Heartbeat, Daybreak and Stride, in one or two arrangements each. Nothing overlapped.
+- **Weather faces**: `squall`, `okta` and `celsius` went through sample weather with every icon, missing data, temperatures of two digits below zero and temperatures of three digits. Nothing overlapped or was cut off in the screens that were looked at, which were not every combination. They have not been tried with real weather data.
+- **Always-on display**: Garmin's documents give two limits: less than 10% of the screen's luminance, or no more than 10% of its pixels lit. The three weather faces stay under both in every setting, calculated from their images: at most 4.5% luminance and 9.8% lit pixels, both on `squall`. The other thirteen stay under the luminance limit, at 2.9% or less.
+- **Copying to the watch**: `make watch-all` has built all the faces and connected to a real watch with `DRY_RUN=1`, which writes nothing. Copying several faces in one go has been tried only with a stand-in program.
 
 ### About the pictures
 
-- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings). The screens of `squall`, `okta` and `celsius` show sample weather.
-- **Drawings**: the picture at the top, the table of [digit shapes](#digit-shape), the picture of the watch colors and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first three are put together from the images that go on the watch.
+- **Simulator screens**: the faces in the table above except Daybreak, Pulse, Isoline and Stride, and the color examples under [Settings](#settings). The screens of `squall`, `okta` and `celsius` show sample weather, and the picture at the top uses the same three screens.
+- **Drawings**: the rest of the picture at the top, the [settings screens](#settings), the table of [digit shapes](#digit-shape), the picture of the watch colors and every picture of Daybreak, Pulse, Isoline and Stride. They use the same shapes and colors as the faces, with sample values. The first four are put together from the images that go on the watch.
 
 ## Settings
 
 Select the face on the watch and choose the option to customize it. Each face stores its own settings on the watch.
 
 Opening a setting shows the face itself, slightly smaller, drawn with the option you are on. An icon beside each button shows what it does. The dots at the top show how many options there are and which one you are on, and for digit color they have the colors themselves. The name of the option is at the bottom.
+
+![Three settings screens: choosing a color, a digit shape, and a place for the date](docs/images/settings.png)
+
+From left to right: choosing the digit color, the digit shape, and the place for the date.
 
 | Control | Icon | What it does |
 |---|---|---|
@@ -76,7 +81,7 @@ A setting that only shows or hides something opens on the opposite of its curren
 
 ### Digit shape
 
-Nagare is a brush script, so it is always slanted. Five faces cannot take every option:
+Nagare is a brush script, so it is always slanted. Five faces cannot take every option, and the other eleven take all seven shapes, slanted or upright:
 
 | Folder | Shapes | Slant | Reason |
 |---|---|---|---|
@@ -85,6 +90,8 @@ Nagare is a brush script, so it is always slanted. Five faces cannot take every 
 | `solstice` | All | Upright, and slanted for Nagare | Its digits are so tall that slanting them pushes them off the round screen. |
 | `pulse` | All | Upright, and slanted for Nagare | The digits move away from the wave. Slanted, they would reach the ticks on the other side. |
 | `stride` | All | Leaning only | Every shape leans to the right at the angle of this face. |
+
+The table shows twelve of the faces. `squall`, `okta` and `celsius` are not in it.
 
 ![Table of twelve faces in each of the seven digit shapes](docs/images/face-shapes.png)
 
@@ -133,7 +140,7 @@ On `day`, `horizon` and `summit`, only Standard changes with the time of day. Th
 
 ### Defaults
 
-Digit shape and color start as Standard, and the battery and weather forecast start hidden. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
+Digit shape and color start as Standard. The digits start slanted on `day`, `afterglow`, `tracklane`, `ridgeline` and `stride`, and upright on the others. Every value starts in its own place: heart rate on the left, steps on the right, the date above, and the battery and the forecast below. Where a face has no such place, the value uses another one. The the battery and weather forecast start hidden, and on the weather faces all eight weather values are shown. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
 
 | Folder | Digit size | Digit weight | Heart rate and steps |
 |---|---|---|---|
@@ -222,7 +229,7 @@ Keep the key secret. Git ignores both files, and the commit checks reject privat
 
 To pick faces from a list, run `make watch-select` instead. Move with the up and down arrow keys, press Space to check a face and Enter to build and copy the checked ones. With nothing checked, Enter copies the face at the cursor. Press `a` to check or clear all, and `q` to quit without copying.
 
-To build every face and copy them all over one connection, run `make watch-all`. If the watch runs out of room, the command names the faces that did not fit and still copies the ones that do.
+To build every face and copy them all over one connection, run `make watch-all`. The sixteen faces take about 70 MB. If the watch runs out of room, the command names the faces that did not fit and still copies the ones that do.
 
 `make watch` copies one face. The watch can take about half a minute to reconnect after a copy, so wait before you run another copy.
 
@@ -268,10 +275,14 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
 | `palettes.py` | The ten extra colors, used by every face |
 
-`make digits` does not redraw the pictures in this README. Three of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the table of digit shapes, and the picture of the watch colors. Run these after you change a face.
+`make digits` does not redraw the pictures in this README. Four of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the settings screens, the table of digit shapes, and the picture of the watch colors. Run these after you change a face or the settings screens.
 
 ```bash
 python3 tools/make_variations.py
+```
+
+```bash
+python3 tools/make_settings.py
 ```
 
 ```bash

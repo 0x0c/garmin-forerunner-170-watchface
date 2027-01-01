@@ -33,7 +33,8 @@ SIDES = ("heart", "steps")
 
 # 見せる文字盤。段ごとに、(フォルダー, 時刻, 配色, 大きさ, 太さ, 出す値, 形, 傾き)。
 # 配色の None は、その文字盤の元の色。
-# 形と傾きは省ける。省くと、標準の形と、その文字盤の元の傾きになる
+# 形と傾きは省ける。省くと、標準の形と、その文字盤の元の傾きになる。
+# フォルダーだけなら、docs/images/faces にあるシミュレーターの画面を使う
 ROWS = [
     [
         ("afterglow", "18:42", None, "Large", "Regular", SIDES),
@@ -41,16 +42,19 @@ ROWS = [
         ("contour", "07:36", "Forest", "Large", "Bold", ()),
         ("day", "05:52", None, "Medium", "Bold hour", ALL),
         ("luminous", "23:19", "Aurora", "Large", "Bold", (), "Inline"),
+        ("okta",),
     ],
     [
         ("stride", "20:26", None, "Large", "Bold", ("date",)),
         ("summit", "17:45", None, "Large", "Bold", ()),
+        ("squall",),
         ("isoline", "13:07", "TealGreen", "Large", "Bold", ("date",)),
         ("solstice", "14:30", None, "Large", "Bold", SIDES),
         ("ridgeline", "09:24", "Ocean", "Medium", "Bold hour", ()),
         ("pulse", "11:48", None, "Large", "Bold hour", ("date",)),
     ],
     [
+        ("celsius",),
         ("tracklane", "06:58", "RedPink", "Large", "Regular", (), "Chamfer"),
         ("heartbeat", "12:40", "Black", "Medium", "Bold", ALL, "Shadow"),
         ("day", "16:03", "Ocean", "Large", "Bold", (), "Halftone", "Upright"),
@@ -727,10 +731,23 @@ class Day:
         return canvas.image
 
 
+class Screenshot:
+    """撮ってある画面。今の天気を見せる文字盤は、ここでは描けないので、これを使う。"""
+
+    def __init__(self, folder):
+        self.image = picture(ROOT / f"docs/images/faces/{folder}.png")
+
+    def draw(self):
+        shown = Image.new("RGBA", self.image.size, rgb(BLACK) + (255,))
+        shown.alpha_composite(self.image)
+        return shown.resize((SCREEN, SCREEN), Image.LANCZOS)
+
+
 FACES = {
     "day": Day, "heartbeat": Heartbeat, "afterglow": Afterglow, "luminous": Luminous,
     "contour": Contour, "tracklane": Face, "ridgeline": Ridgeline, "horizon": Horizon,
     "summit": Summit, "solstice": Solstice, "pulse": Pulse, "isoline": Isoline, "stride": Stride,
+    "squall": Screenshot, "okta": Screenshot, "celsius": Screenshot,
 }
 
 
