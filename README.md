@@ -70,7 +70,7 @@ A setting that only shows or hides something opens on the opposite of its curren
 |---|---|---|
 | Digit shape | Standard, Chamfer, Pixel, Inline, Shadow, Halftone, Nagare | All, with the limits below |
 | Digit slant | Slanted, Upright | All except `ridgeline`, `solstice`, `pulse` and `stride` |
-| Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink | All |
+| Digit color | Standard, Ocean, Aurora, Forest, Flame, Sakura, Mono, Black, Whitestone, Teal Green, Red Pink, Sunrise | All |
 | Digit size | Small, Medium, Large | All |
 | Digit weight | Light, Regular, Bold, Bold hour with light minute | All |
 | Heart rate | Left, Right, Above, Below, Hidden | All, with the [limits below](#position) |
@@ -131,17 +131,19 @@ This applies to the other thirteen faces. The forecast is for today: the high, t
 
 Standard is each face's own color. On `squall`, `okta` and `celsius` it is called Temperature, because it follows today's high and low. The others are the same on every face. These examples also show heart rate, steps, the date and the battery. The weekday is in Japanese when the watch is set to Japanese, and in English otherwise.
 
-![Six faces, each in one of the six extra colors](docs/images/colors.png)
+![Six faces, each in a different extra color](docs/images/colors.png)
 
-The last four match the watch itself. The top and bottom of the gradient take their hues from the body and the band of each color that Garmin sells, made much more vivid. For Black, the black screen stands for the body, and the digits follow the yellow of the band. Teal Green and Red Pink are only sold as the Forerunner 170 Music.
+Black, Whitestone, Teal Green and Red Pink match the watch itself. The top and bottom of the gradient take their hues from the body and the band of each color that Garmin sells, made much more vivid. For Black, the black screen stands for the body, and the digits follow the yellow of the band. Teal Green and Red Pink are only sold as the Forerunner 170 Music.
 
 ![The four watch colors, each with the matching digits on four faces](docs/images/watch-colors.png)
+
+Sunrise is the color of Daybreak's digits around sunrise, as in the picture under [Shape and slant](#shape-and-slant). With Sunrise selected, any face shows it all day.
 
 On `day`, `horizon` and `summit`, only Standard changes with the time of day. The other colors stay the same all day.
 
 ### Defaults
 
-Digit shape and color start as Standard. The digits start slanted on `day`, `afterglow`, `tracklane`, `ridgeline` and `stride`, and upright on the others. Every value starts in its own place: heart rate on the left, steps on the right, the date above, and the battery and the forecast below. Where a face has no such place, the value uses another one. The the battery and weather forecast start hidden, and on the weather faces all eight weather values are shown. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
+Digit shape and color start as Standard. The digits start slanted on `day`, `afterglow`, `tracklane`, `ridgeline` and `stride`, and upright on the others. Every value starts in its own place: heart rate on the left, steps on the right, the date above, and the battery and the forecast below. Where a face has no such place, the value uses another one. The battery and weather forecast start hidden, and on the weather faces all eight weather values are shown. The date starts hidden too, except on `pulse`, `isoline` and `stride`. The rest depends on the face.
 
 | Folder | Digit size | Digit weight | Heart rate and steps |
 |---|---|---|---|
@@ -274,7 +276,7 @@ Scripts in `tools/` draw the digits, backgrounds and icons. To change a shape or
 | `make_faces.py` | Images for the other fifteen faces |
 | `make_data_icons.py` | Icons for heart rate, steps, weekday, battery and weather |
 | `digit_shapes.py` | Chamfer, Pixel, Inline, Shadow and Halftone digits, used by `make_digits.py` |
-| `palettes.py` | The ten extra colors, used by every face |
+| `palettes.py` | The eleven extra colors, used by every face |
 
 `make digits` does not redraw the pictures in this README. Four of them have their own scripts: the picture at the top, whose list of screens is in `tools/make_variations.py`, the settings screens, the table of digit shapes, and the picture of the watch colors. They use fonts that come with macOS. Run these after you change a face or the settings screens.
 

@@ -847,6 +847,8 @@
     <bitmap id="ColorTealGreenSmall1" filename="ColorTealGreenSmall1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkSmall0" filename="ColorRedPinkSmall0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkSmall1" filename="ColorRedPinkSmall1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseSmall0" filename="ColorSunriseSmall0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseSmall1" filename="ColorSunriseSmall1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium0" filename="ColorMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium1" filename="ColorMedium1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorMedium2" filename="ColorMedium2.png" packingFormat="default" dithering="none"/>
@@ -875,6 +877,8 @@
     <bitmap id="ColorTealGreenMedium1" filename="ColorTealGreenMedium1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkMedium0" filename="ColorRedPinkMedium0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkMedium1" filename="ColorRedPinkMedium1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseMedium0" filename="ColorSunriseMedium0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseMedium1" filename="ColorSunriseMedium1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge0" filename="ColorLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge1" filename="ColorLarge1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorLarge2" filename="ColorLarge2.png" packingFormat="default" dithering="none"/>
@@ -903,6 +907,8 @@
     <bitmap id="ColorTealGreenLarge1" filename="ColorTealGreenLarge1.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkLarge0" filename="ColorRedPinkLarge0.png" packingFormat="default" dithering="none"/>
     <bitmap id="ColorRedPinkLarge1" filename="ColorRedPinkLarge1.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseLarge0" filename="ColorSunriseLarge0.png" packingFormat="default" dithering="none"/>
+    <bitmap id="ColorSunriseLarge1" filename="ColorSunriseLarge1.png" packingFormat="default" dithering="none"/>
     <bitmap id="GroundSmall0" filename="GroundSmall0.png" packingFormat="png"/>
     <bitmap id="GroundSmall1" filename="GroundSmall1.png" packingFormat="png"/>
     <bitmap id="GroundMedium0" filename="GroundMedium0.png" packingFormat="png"/>

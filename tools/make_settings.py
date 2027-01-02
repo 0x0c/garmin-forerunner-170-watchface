@@ -20,7 +20,7 @@ FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
 # 左から、配色、形、日付の場所を選んでいるところ。(文字盤, 選択肢の数, 今の選択肢, 名前)
 SCREENS = [
-    (("afterglow", "10:08", "RedPink", "Large", "Regular", SIDES), 11, 10, "Red Pink"),
+    (("afterglow", "10:08", "RedPink", "Large", "Regular", SIDES), 12, 10, "Red Pink"),
     (("day", "10:08", None, "Medium", "Bold hour", SIDES, "Chamfer"), 7, 1, "Chamfer"),
     (("afterglow", "10:08", None, "Large", "Regular", (*SIDES, "date")), 5, 2, None),
 ]

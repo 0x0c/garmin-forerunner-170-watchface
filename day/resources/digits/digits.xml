@@ -833,6 +833,7 @@
     <bitmap id="SkyWhitestoneSmall" filename="SkyWhitestoneSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyTealGreenSmall" filename="SkyTealGreenSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyRedPinkSmall" filename="SkyRedPinkSmall.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkySunriseSmall" filename="SkySunriseSmall.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDawnMedium" filename="SkyDawnMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDayMedium" filename="SkyDayMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDuskMedium" filename="SkyDuskMedium.png" packingFormat="default" dithering="none"/>
@@ -847,6 +848,7 @@
     <bitmap id="SkyWhitestoneMedium" filename="SkyWhitestoneMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyTealGreenMedium" filename="SkyTealGreenMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyRedPinkMedium" filename="SkyRedPinkMedium.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkySunriseMedium" filename="SkySunriseMedium.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDawnLarge" filename="SkyDawnLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDayLarge" filename="SkyDayLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyDuskLarge" filename="SkyDuskLarge.png" packingFormat="default" dithering="none"/>
@@ -861,6 +863,7 @@
     <bitmap id="SkyWhitestoneLarge" filename="SkyWhitestoneLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyTealGreenLarge" filename="SkyTealGreenLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="SkyRedPinkLarge" filename="SkyRedPinkLarge.png" packingFormat="default" dithering="none"/>
+    <bitmap id="SkySunriseLarge" filename="SkySunriseLarge.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft0" filename="RingDayLeft0.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft1" filename="RingDayLeft1.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingDayLeft2" filename="RingDayLeft2.png" packingFormat="default" dithering="none"/>

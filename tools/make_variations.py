@@ -155,7 +155,7 @@ class Digits:
 
     @lru_cache(maxsize=None)
     def names(self, function):
-        return re.findall(r"Rez\.Drawables\.(\w+)", self.body(function))
+        return re.findall(r"\ball\.(\w+)", self.body(function))
 
     @lru_cache(maxsize=None)
     def rows(self, function):
@@ -549,7 +549,7 @@ class Isoline(Face):
         return (near,) if solid else (near, far)
 
     def back(self):
-        names = re.findall(r"Rez\.Strings\.(\w+)", self.digits.body("isolines"))
+        names = self.digits.names("isolines")
         colors = self.digits.LINE_COLORS[self.palette]
         packed = {text.get("id"): text.text for text in ElementTree.parse(self.digits.folder / "digits/data.xml").iter("string")}
         lines = []

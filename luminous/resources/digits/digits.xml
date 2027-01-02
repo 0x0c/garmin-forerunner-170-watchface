@@ -1039,6 +1039,26 @@
     <bitmap id="GlowRedPink4x1" filename="GlowRedPink4x1.png" packingFormat="png"/>
     <bitmap id="GlowRedPink4x2" filename="GlowRedPink4x2.png" packingFormat="png"/>
     <bitmap id="GlowRedPink4x3" filename="GlowRedPink4x3.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise0x0" filename="GlowSunrise0x0.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise0x1" filename="GlowSunrise0x1.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise0x2" filename="GlowSunrise0x2.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise0x3" filename="GlowSunrise0x3.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise1x0" filename="GlowSunrise1x0.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise1x1" filename="GlowSunrise1x1.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise1x2" filename="GlowSunrise1x2.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise1x3" filename="GlowSunrise1x3.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise2x0" filename="GlowSunrise2x0.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise2x1" filename="GlowSunrise2x1.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise2x2" filename="GlowSunrise2x2.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise2x3" filename="GlowSunrise2x3.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise3x0" filename="GlowSunrise3x0.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise3x1" filename="GlowSunrise3x1.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise3x2" filename="GlowSunrise3x2.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise3x3" filename="GlowSunrise3x3.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise4x0" filename="GlowSunrise4x0.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise4x1" filename="GlowSunrise4x1.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise4x2" filename="GlowSunrise4x2.png" packingFormat="png"/>
+    <bitmap id="GlowSunrise4x3" filename="GlowSunrise4x3.png" packingFormat="png"/>
     <bitmap id="RingLeft0" filename="RingLeft0.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingRight0" filename="RingRight0.png" packingFormat="default" dithering="none"/>
     <bitmap id="RingLeft32" filename="RingLeft32.png" packingFormat="default" dithering="none"/>

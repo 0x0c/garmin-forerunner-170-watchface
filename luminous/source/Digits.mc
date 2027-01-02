@@ -430,9 +430,15 @@ module Digits {
             case 20:
                 return ([all.GlowRedPink0x0, all.GlowRedPink0x1, all.GlowRedPink0x2, all.GlowRedPink0x3, all.GlowRedPink1x0,
                         all.GlowRedPink1x1, all.GlowRedPink1x2, all.GlowRedPink1x3, all.GlowRedPink2x0, all.GlowRedPink2x1] as Array<ResourceId>)[i % 10];
-            default:
+            case 21:
                 return ([all.GlowRedPink2x2, all.GlowRedPink2x3, all.GlowRedPink3x0, all.GlowRedPink3x1, all.GlowRedPink3x2,
                         all.GlowRedPink3x3, all.GlowRedPink4x0, all.GlowRedPink4x1, all.GlowRedPink4x2, all.GlowRedPink4x3] as Array<ResourceId>)[i % 10];
+            case 22:
+                return ([all.GlowSunrise0x0, all.GlowSunrise0x1, all.GlowSunrise0x2, all.GlowSunrise0x3, all.GlowSunrise1x0,
+                        all.GlowSunrise1x1, all.GlowSunrise1x2, all.GlowSunrise1x3, all.GlowSunrise2x0, all.GlowSunrise2x1] as Array<ResourceId>)[i % 10];
+            default:
+                return ([all.GlowSunrise2x2, all.GlowSunrise2x3, all.GlowSunrise3x0, all.GlowSunrise3x1, all.GlowSunrise3x2,
+                        all.GlowSunrise3x3, all.GlowSunrise4x0, all.GlowSunrise4x1, all.GlowSunrise4x2, all.GlowSunrise4x3] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -461,7 +467,7 @@ module Digits {
     }
 
     // 選べる配色ごとの、分を示す弧の色
-    const PALETTE_LIGHTS = [0xA8F5E6, 0x8DFF9A, 0xF0F27A, 0xFFE04A, 0xFFE0E6, 0xFFFFFF, 0xFBFF45, 0xFFFFFF, 0xEAFF4D, 0xFFC21F] as Array<Number>;
+    const PALETTE_LIGHTS = [0xA8F5E6, 0x8DFF9A, 0xF0F27A, 0xFFE04A, 0xFFE0E6, 0xFFFFFF, 0xFBFF45, 0xFFFFFF, 0xEAFF4D, 0xFFC21F, 0xFFC65C] as Array<Number>;
 
     // 分を示す弧の左上。分の順
     const BEAM_AT = [
@@ -553,5 +559,5 @@ module Digits {
     }
 
     // 選べる配色ごとの、アイコンの色
-    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE0F500, 0x6CC8FF, 0x22DFAE, 0xFF5A72] as Array<Number>;
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE0F500, 0x6CC8FF, 0x22DFAE, 0xFF5A72, 0xFF6F7D] as Array<Number>;
 }

@@ -45,10 +45,11 @@ module DigitSettings {
         FLAME,
         SAKURA,
         MONO,
-        BLACK, // ここから下は、Forerunner 170の本体の色
+        BLACK, // ここから RED_PINK までは、Forerunner 170の本体の色
         WHITESTONE,
         TEAL_GREEN,
-        RED_PINK
+        RED_PINK,
+        SUNRISE // デイブレイクの日の出の空。番号で保存しているので、足すときは最後にする
     }
 
     const SHAPE_KEY = "digitShape";
@@ -82,7 +83,7 @@ module DigitSettings {
     }
 
     function palette() as Number {
-        return hasPalettes ? load(PALETTE_KEY, RED_PINK, ORIGINAL) : ORIGINAL;
+        return hasPalettes ? load(PALETTE_KEY, SUNRISE, ORIGINAL) : ORIGINAL;
     }
 
     function size() as Number {
@@ -115,7 +116,8 @@ module DigitSettings {
         return [originalLabel, Rez.Strings.PaletteOcean, Rez.Strings.PaletteAurora,
                 Rez.Strings.PaletteForest, Rez.Strings.PaletteFlame, Rez.Strings.PaletteSakura,
                 Rez.Strings.PaletteMono, Rez.Strings.PaletteBlack, Rez.Strings.PaletteWhitestone,
-                Rez.Strings.PaletteTealGreen, Rez.Strings.PaletteRedPink];
+                Rez.Strings.PaletteTealGreen, Rez.Strings.PaletteRedPink,
+                Rez.Strings.PaletteSunrise];
     }
 
     function sizeLabels() as Array<ResourceId> {

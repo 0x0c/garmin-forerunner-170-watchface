@@ -352,7 +352,7 @@ module Digits {
     const DATA_DISTANCES = [113, 133, 149, 104, 124, 140, 122, 138, 155] as Array<Number>;
 
     // 1つの大きさの、色の帯の数
-    const COLORS = 14;
+    const COLORS = 15;
 
     // そのうち、元の色の数。残りは選べる配色で、1つにつき PALETTE_VARIANTS 枚
     const OWN_COLORS = 4;
@@ -381,16 +381,16 @@ module Digits {
                 return ([all.ColorSmall0, all.ColorSmall1, all.ColorSmall2, all.ColorSmall3, all.ColorOceanSmall0,
                         all.ColorAuroraSmall0, all.ColorForestSmall0, all.ColorFlameSmall0, all.ColorSakuraSmall0, all.ColorMonoSmall0] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([all.ColorBlackSmall0, all.ColorWhitestoneSmall0, all.ColorTealGreenSmall0, all.ColorRedPinkSmall0, all.ColorMedium0,
-                        all.ColorMedium1, all.ColorMedium2, all.ColorMedium3, all.ColorOceanMedium0, all.ColorAuroraMedium0] as Array<ResourceId>)[i % 10];
+                return ([all.ColorBlackSmall0, all.ColorWhitestoneSmall0, all.ColorTealGreenSmall0, all.ColorRedPinkSmall0, all.ColorSunriseSmall0,
+                        all.ColorMedium0, all.ColorMedium1, all.ColorMedium2, all.ColorMedium3, all.ColorOceanMedium0] as Array<ResourceId>)[i % 10];
             case 2:
-                return ([all.ColorForestMedium0, all.ColorFlameMedium0, all.ColorSakuraMedium0, all.ColorMonoMedium0, all.ColorBlackMedium0,
-                        all.ColorWhitestoneMedium0, all.ColorTealGreenMedium0, all.ColorRedPinkMedium0, all.ColorLarge0, all.ColorLarge1] as Array<ResourceId>)[i % 10];
+                return ([all.ColorAuroraMedium0, all.ColorForestMedium0, all.ColorFlameMedium0, all.ColorSakuraMedium0, all.ColorMonoMedium0,
+                        all.ColorBlackMedium0, all.ColorWhitestoneMedium0, all.ColorTealGreenMedium0, all.ColorRedPinkMedium0, all.ColorSunriseMedium0] as Array<ResourceId>)[i % 10];
             case 3:
-                return ([all.ColorLarge2, all.ColorLarge3, all.ColorOceanLarge0, all.ColorAuroraLarge0, all.ColorForestLarge0,
-                        all.ColorFlameLarge0, all.ColorSakuraLarge0, all.ColorMonoLarge0, all.ColorBlackLarge0, all.ColorWhitestoneLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.ColorLarge0, all.ColorLarge1, all.ColorLarge2, all.ColorLarge3, all.ColorOceanLarge0,
+                        all.ColorAuroraLarge0, all.ColorForestLarge0, all.ColorFlameLarge0, all.ColorSakuraLarge0, all.ColorMonoLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([all.ColorTealGreenLarge0, all.ColorRedPinkLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.ColorBlackLarge0, all.ColorWhitestoneLarge0, all.ColorTealGreenLarge0, all.ColorRedPinkLarge0, all.ColorSunriseLarge0] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -412,8 +412,8 @@ module Digits {
     }
 
     // 山並みの色。空の順、続けて配色の順
-    const HILL_COLORS = [0x5B4BE0, 0x2F7DF6, 0x7A3FD0, 0x3A4FD8, 0x2F5BEA, 0x7A4BE8, 0x0F9D6B, 0xE02F2F, 0xC04BD8, 0x7D8694, 0x8AC400, 0x1E9BFF, 0x00B8C4, 0xFF2F6E] as Array<Number>;
+    const HILL_COLORS = [0x5B4BE0, 0x2F7DF6, 0x7A3FD0, 0x3A4FD8, 0x2F5BEA, 0x7A4BE8, 0x0F9D6B, 0xE02F2F, 0xC04BD8, 0x7D8694, 0x8AC400, 0x1E9BFF, 0x00B8C4, 0xFF2F6E, 0x5B4BE0] as Array<Number>;
 
     // 選べる配色ごとの、アイコンの色
-    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE0F500, 0x6CC8FF, 0x22DFAE, 0xFF5A72] as Array<Number>;
+    const PALETTE_COLORS = [0x4CC6F0, 0x4FD6B8, 0x6FD865, 0xFF8A33, 0xFF8FBC, 0xC3C9D2, 0xE0F500, 0x6CC8FF, 0x22DFAE, 0xFF5A72, 0xFF6F7D] as Array<Number>;
 }
