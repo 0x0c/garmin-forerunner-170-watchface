@@ -37,14 +37,22 @@ module Face {
             }
         }
 
-        // 時刻も動かないので、ほかの絵と一緒に描いておく
         protected function paintDigits() as Void {
-            var dc = backDc();
-            drawPlain(dc, 0, 0, null);
-            drawColon(dc, 0, 0, WHITE);
+        }
+
+        // 時刻の数字は透けた画像なので、前の分のものを消してから描く。ナガレの字は気温と
+        // 高さが重なり、時刻だけを消せないので、全部を描き直す
+        protected function isBackSame() as Boolean {
+            return _shape != DigitSettings.NAGARE && WeatherFaceView.isBackSame();
         }
 
         protected function drawDigits(dc as Dc) as Void {
+            if (_shape != DigitSettings.NAGARE) {
+                dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+                dc.fillRectangle(0, 70, 2 * CENTER, 98);
+            }
+            drawPlain(dc, 0, 0, null);
+            drawColon(dc, 0, 0, WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {

@@ -112,6 +112,7 @@ module Digits {
     // 0から9の数字を並べた画像。起動を遅くしないよう、一覧を全部は作らず、使う組だけを返す
     function images(shape as Number, slant as Number, size as Number, weight as Weight,
                     kind as Kind) as Array<ResourceId> {
+        var all = Rez.Drawables; // 毎回 Rez から書くより、一覧のコードがずっと短くなる
         switch ((((shape * 2 + slant) * 3 + size) * 3 + weight) * 2 + kind) {
 """
 
@@ -450,9 +451,9 @@ def main():
         for i, (job, digits) in enumerate(lists):
             f.write(f"            case {i}: // {' '.join(job)}\n                return [\n")
             for k in range(0, len(digits), 2):
-                f.write("                    " + ", ".join(f"Rez.Drawables.{d}" for d in digits[k:k + 2]))
+                f.write("                    " + ", ".join(f"all.{d}" for d in digits[k:k + 2]))
                 f.write(",\n" if k + 2 < len(digits) else "\n")
-            f.write("                ];\n")
+            f.write("                ] as Array<ResourceId>;\n")
         f.write("        }\n        return [];\n    }\n\n"
                 "    // 時のグラデーション。大きさごとに、Sun.mc の Sky の順、続けて配色の順\n    const SKIES = [\n")
         for skies in sky_lists:

@@ -45,7 +45,7 @@ module Face {
         // 地平線の黒い帯と、その下の白
         protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
             ColorFaceView.drawColor(dc, dx, dy);
-            drawOver(dc, Digits.ground(_size * 2 + (isHourBold() ? 0 : 1)), Digits.GROUND_AT[_size], dx, dy,
+            drawOnColor(dc, Digits.ground(_size * 2 + (isHourBold() ? 0 : 1)), Digits.GROUND_AT[_size], dx, dy,
                      Graphics.COLOR_WHITE);
         }
 
@@ -63,11 +63,14 @@ module Face {
             _data.draw(dc, items[1], pairX, line + 31, color, Graphics.COLOR_WHITE);
         }
 
-        protected function drawFront(dc as Dc) as Void {
+        protected function drawOver(dc as Dc) as Void {
             for (var i = 0; i < 2; i++) {
                 var at = Digits.EDGE_AT[_size * 2 + i];
                 dc.drawBitmap2(at[0], at[1] + _level, _edges[i], {:tintColor => pick(Digits.PALETTE_LINES, LINE_COLORS[_sky])});
             }
+        }
+
+        protected function drawFront(dc as Dc) as Void {
             drawData(dc, _level + 65, _level + 58, accent(Sun.SKY_COLORS[_sky]));
         }
     }

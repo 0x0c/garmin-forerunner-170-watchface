@@ -356,11 +356,15 @@ class Output:
                          f"{cases}            default: return {json.dumps(rows[-1])}{kind};\n        }}\n    }}\n")
 
     def picker(self, function, names, note, kind="Drawables"):
-        """番号から画像を選ぶ関数。起動を遅くしないよう、一覧は全部を一度に作らない。"""
-        out = [f"    // {note}\n    function {function}(i as Number) as ResourceId {{\n        switch (i / 10) {{\n"]
+        """番号から画像を選ぶ関数。起動を遅くしないよう、一覧は全部を一度に作らない。
+
+        名前を毎回 Rez から書くと、画像1つにつき16バイトほどコードが増え、アプリのメモリーを使う。
+        """
+        out = [f"    // {note}\n    function {function}(i as Number) as ResourceId {{\n        var all = Rez.{kind};\n"
+               "        switch (i / 10) {\n"]
         for k in range(0, len(names), 10):
             row = ",\n                        ".join(
-                ", ".join(f"Rez.{kind}.{n}" for n in names[j:j + 5]) for j in range(k, min(k + 10, len(names)), 5))
+                ", ".join(f"all.{n}" for n in names[j:j + 5]) for j in range(k, min(k + 10, len(names)), 5))
             head = f"            case {k // 10}:\n" if k + 10 < len(names) else "            default:\n"
             out.append(f"{head}                return ([{row}] as Array<ResourceId>)[i % 10];\n")
         out.append("        }\n    }\n")

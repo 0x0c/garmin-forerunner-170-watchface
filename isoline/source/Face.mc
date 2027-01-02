@@ -15,8 +15,9 @@ module Face {
 
         private var _now as Isolines = new Isolines(); // 今の分の線
         private var _next as Isolines = new Isolines(); // 次の分の線。分が変わる前に描いておく
-        private var _hour as Number = 0;
-        private var _minuteOfHour as Number = 0;
+        private var _nextHour as Number = 0; // 次の分の時刻
+        private var _nextMinute as Number = 0;
+        private var _nextKey as Array<Number> = [];
 
         function initialize() {
             FaceView.initialize();
@@ -24,10 +25,11 @@ module Face {
         }
 
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
-            _hour = hour;
-            _minuteOfHour = minute;
+            _nextMinute = (minute + 1) % 60;
+            _nextHour = _nextMinute == 0 ? (hour + 1) % 24 : hour;
+            _nextKey = keyOf(_nextHour, _nextMinute);
             var wanted = keyOf(hour, minute);
-            if (!wanted.equals(_now.key())) {
+            if (!isSame(wanted, _now.key())) {
                 var other = _now;
                 _now = _next;
                 _next = other;
@@ -35,7 +37,7 @@ module Face {
                 if (!_next.isDone()) {
                     _next.cancel();
                 }
-                if (!wanted.equals(_now.key())) {
+                if (!isSame(wanted, _now.key())) {
                     start(_now, hour, minute);
                 }
             }
@@ -66,17 +68,18 @@ module Face {
                 _now.step();
                 return true;
             }
-            var minute = (_minuteOfHour + 1) % 60;
-            var hour = minute == 0 ? (_hour + 1) % 24 : _hour;
-            if (!keyOf(hour, minute).equals(_next.key())) {
-                start(_next, hour, minute);
-            }
             if (_next.isDone()) {
-                return false;
+                if (isSame(_nextKey, _next.key())) {
+                    return false;
+                }
+                start(_next, _nextHour, _nextMinute);
             }
             _next.step();
             return true;
         }
+
+        // 線の絵を2枚持つので、画面の絵は持たない。3枚では画像用のメモリーの余裕がなくなり、
+        // 足りなくなると、catch でも受けられないエラーで止まる
 
         protected function drawBack(dc as Dc) as Void {
             if (_now.isDone()) {

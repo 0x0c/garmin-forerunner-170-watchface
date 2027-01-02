@@ -22,141 +22,142 @@ module Digits {
 
     // ((((形 * 傾きの数 + 傾き) * 3 + 大きさ) * 3 + 太さ) * 7 + 板なら 数字 / 2、輪郭なら 5 + 数字 / 5。ナガレは傾き0だけ
     function digit(i as Number) as ResourceId {
+        var all = Rez.Drawables;
         switch (i / 10) {
             case 0:
-                return ([Rez.Drawables.PlateStandardUprightLightSmall0, Rez.Drawables.PlateStandardUprightLightSmall2, Rez.Drawables.PlateStandardUprightLightSmall4, Rez.Drawables.PlateStandardUprightLightSmall6, Rez.Drawables.PlateStandardUprightLightSmall8,
-                        Rez.Drawables.LineStandardUprightLightSmall0, Rez.Drawables.LineStandardUprightLightSmall5, Rez.Drawables.PlateStandardUprightRegularSmall0, Rez.Drawables.PlateStandardUprightRegularSmall2, Rez.Drawables.PlateStandardUprightRegularSmall4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateStandardUprightLightSmall0, all.PlateStandardUprightLightSmall2, all.PlateStandardUprightLightSmall4, all.PlateStandardUprightLightSmall6, all.PlateStandardUprightLightSmall8,
+                        all.LineStandardUprightLightSmall0, all.LineStandardUprightLightSmall5, all.PlateStandardUprightRegularSmall0, all.PlateStandardUprightRegularSmall2, all.PlateStandardUprightRegularSmall4] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.Drawables.PlateStandardUprightRegularSmall6, Rez.Drawables.PlateStandardUprightRegularSmall8, Rez.Drawables.LineStandardUprightRegularSmall0, Rez.Drawables.LineStandardUprightRegularSmall5, Rez.Drawables.PlateStandardUprightBoldSmall0,
-                        Rez.Drawables.PlateStandardUprightBoldSmall2, Rez.Drawables.PlateStandardUprightBoldSmall4, Rez.Drawables.PlateStandardUprightBoldSmall6, Rez.Drawables.PlateStandardUprightBoldSmall8, Rez.Drawables.LineStandardUprightBoldSmall0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateStandardUprightRegularSmall6, all.PlateStandardUprightRegularSmall8, all.LineStandardUprightRegularSmall0, all.LineStandardUprightRegularSmall5, all.PlateStandardUprightBoldSmall0,
+                        all.PlateStandardUprightBoldSmall2, all.PlateStandardUprightBoldSmall4, all.PlateStandardUprightBoldSmall6, all.PlateStandardUprightBoldSmall8, all.LineStandardUprightBoldSmall0] as Array<ResourceId>)[i % 10];
             case 2:
-                return ([Rez.Drawables.LineStandardUprightBoldSmall5, Rez.Drawables.PlateStandardUprightLightMedium0, Rez.Drawables.PlateStandardUprightLightMedium2, Rez.Drawables.PlateStandardUprightLightMedium4, Rez.Drawables.PlateStandardUprightLightMedium6,
-                        Rez.Drawables.PlateStandardUprightLightMedium8, Rez.Drawables.LineStandardUprightLightMedium0, Rez.Drawables.LineStandardUprightLightMedium5, Rez.Drawables.PlateStandardUprightRegularMedium0, Rez.Drawables.PlateStandardUprightRegularMedium2] as Array<ResourceId>)[i % 10];
+                return ([all.LineStandardUprightBoldSmall5, all.PlateStandardUprightLightMedium0, all.PlateStandardUprightLightMedium2, all.PlateStandardUprightLightMedium4, all.PlateStandardUprightLightMedium6,
+                        all.PlateStandardUprightLightMedium8, all.LineStandardUprightLightMedium0, all.LineStandardUprightLightMedium5, all.PlateStandardUprightRegularMedium0, all.PlateStandardUprightRegularMedium2] as Array<ResourceId>)[i % 10];
             case 3:
-                return ([Rez.Drawables.PlateStandardUprightRegularMedium4, Rez.Drawables.PlateStandardUprightRegularMedium6, Rez.Drawables.PlateStandardUprightRegularMedium8, Rez.Drawables.LineStandardUprightRegularMedium0, Rez.Drawables.LineStandardUprightRegularMedium5,
-                        Rez.Drawables.PlateStandardUprightBoldMedium0, Rez.Drawables.PlateStandardUprightBoldMedium2, Rez.Drawables.PlateStandardUprightBoldMedium4, Rez.Drawables.PlateStandardUprightBoldMedium6, Rez.Drawables.PlateStandardUprightBoldMedium8] as Array<ResourceId>)[i % 10];
+                return ([all.PlateStandardUprightRegularMedium4, all.PlateStandardUprightRegularMedium6, all.PlateStandardUprightRegularMedium8, all.LineStandardUprightRegularMedium0, all.LineStandardUprightRegularMedium5,
+                        all.PlateStandardUprightBoldMedium0, all.PlateStandardUprightBoldMedium2, all.PlateStandardUprightBoldMedium4, all.PlateStandardUprightBoldMedium6, all.PlateStandardUprightBoldMedium8] as Array<ResourceId>)[i % 10];
             case 4:
-                return ([Rez.Drawables.LineStandardUprightBoldMedium0, Rez.Drawables.LineStandardUprightBoldMedium5, Rez.Drawables.PlateStandardUprightLightLarge0, Rez.Drawables.PlateStandardUprightLightLarge2, Rez.Drawables.PlateStandardUprightLightLarge4,
-                        Rez.Drawables.PlateStandardUprightLightLarge6, Rez.Drawables.PlateStandardUprightLightLarge8, Rez.Drawables.LineStandardUprightLightLarge0, Rez.Drawables.LineStandardUprightLightLarge5, Rez.Drawables.PlateStandardUprightRegularLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.LineStandardUprightBoldMedium0, all.LineStandardUprightBoldMedium5, all.PlateStandardUprightLightLarge0, all.PlateStandardUprightLightLarge2, all.PlateStandardUprightLightLarge4,
+                        all.PlateStandardUprightLightLarge6, all.PlateStandardUprightLightLarge8, all.LineStandardUprightLightLarge0, all.LineStandardUprightLightLarge5, all.PlateStandardUprightRegularLarge0] as Array<ResourceId>)[i % 10];
             case 5:
-                return ([Rez.Drawables.PlateStandardUprightRegularLarge2, Rez.Drawables.PlateStandardUprightRegularLarge4, Rez.Drawables.PlateStandardUprightRegularLarge6, Rez.Drawables.PlateStandardUprightRegularLarge8, Rez.Drawables.LineStandardUprightRegularLarge0,
-                        Rez.Drawables.LineStandardUprightRegularLarge5, Rez.Drawables.PlateStandardUprightBoldLarge0, Rez.Drawables.PlateStandardUprightBoldLarge2, Rez.Drawables.PlateStandardUprightBoldLarge4, Rez.Drawables.PlateStandardUprightBoldLarge6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateStandardUprightRegularLarge2, all.PlateStandardUprightRegularLarge4, all.PlateStandardUprightRegularLarge6, all.PlateStandardUprightRegularLarge8, all.LineStandardUprightRegularLarge0,
+                        all.LineStandardUprightRegularLarge5, all.PlateStandardUprightBoldLarge0, all.PlateStandardUprightBoldLarge2, all.PlateStandardUprightBoldLarge4, all.PlateStandardUprightBoldLarge6] as Array<ResourceId>)[i % 10];
             case 6:
-                return ([Rez.Drawables.PlateStandardUprightBoldLarge8, Rez.Drawables.LineStandardUprightBoldLarge0, Rez.Drawables.LineStandardUprightBoldLarge5, Rez.Drawables.PlateChamferUprightLightSmall0, Rez.Drawables.PlateChamferUprightLightSmall2,
-                        Rez.Drawables.PlateChamferUprightLightSmall4, Rez.Drawables.PlateChamferUprightLightSmall6, Rez.Drawables.PlateChamferUprightLightSmall8, Rez.Drawables.LineChamferUprightLightSmall0, Rez.Drawables.LineChamferUprightLightSmall5] as Array<ResourceId>)[i % 10];
+                return ([all.PlateStandardUprightBoldLarge8, all.LineStandardUprightBoldLarge0, all.LineStandardUprightBoldLarge5, all.PlateChamferUprightLightSmall0, all.PlateChamferUprightLightSmall2,
+                        all.PlateChamferUprightLightSmall4, all.PlateChamferUprightLightSmall6, all.PlateChamferUprightLightSmall8, all.LineChamferUprightLightSmall0, all.LineChamferUprightLightSmall5] as Array<ResourceId>)[i % 10];
             case 7:
-                return ([Rez.Drawables.PlateChamferUprightRegularSmall0, Rez.Drawables.PlateChamferUprightRegularSmall2, Rez.Drawables.PlateChamferUprightRegularSmall4, Rez.Drawables.PlateChamferUprightRegularSmall6, Rez.Drawables.PlateChamferUprightRegularSmall8,
-                        Rez.Drawables.LineChamferUprightRegularSmall0, Rez.Drawables.LineChamferUprightRegularSmall5, Rez.Drawables.PlateChamferUprightBoldSmall0, Rez.Drawables.PlateChamferUprightBoldSmall2, Rez.Drawables.PlateChamferUprightBoldSmall4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateChamferUprightRegularSmall0, all.PlateChamferUprightRegularSmall2, all.PlateChamferUprightRegularSmall4, all.PlateChamferUprightRegularSmall6, all.PlateChamferUprightRegularSmall8,
+                        all.LineChamferUprightRegularSmall0, all.LineChamferUprightRegularSmall5, all.PlateChamferUprightBoldSmall0, all.PlateChamferUprightBoldSmall2, all.PlateChamferUprightBoldSmall4] as Array<ResourceId>)[i % 10];
             case 8:
-                return ([Rez.Drawables.PlateChamferUprightBoldSmall6, Rez.Drawables.PlateChamferUprightBoldSmall8, Rez.Drawables.LineChamferUprightBoldSmall0, Rez.Drawables.LineChamferUprightBoldSmall5, Rez.Drawables.PlateChamferUprightLightMedium0,
-                        Rez.Drawables.PlateChamferUprightLightMedium2, Rez.Drawables.PlateChamferUprightLightMedium4, Rez.Drawables.PlateChamferUprightLightMedium6, Rez.Drawables.PlateChamferUprightLightMedium8, Rez.Drawables.LineChamferUprightLightMedium0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateChamferUprightBoldSmall6, all.PlateChamferUprightBoldSmall8, all.LineChamferUprightBoldSmall0, all.LineChamferUprightBoldSmall5, all.PlateChamferUprightLightMedium0,
+                        all.PlateChamferUprightLightMedium2, all.PlateChamferUprightLightMedium4, all.PlateChamferUprightLightMedium6, all.PlateChamferUprightLightMedium8, all.LineChamferUprightLightMedium0] as Array<ResourceId>)[i % 10];
             case 9:
-                return ([Rez.Drawables.LineChamferUprightLightMedium5, Rez.Drawables.PlateChamferUprightRegularMedium0, Rez.Drawables.PlateChamferUprightRegularMedium2, Rez.Drawables.PlateChamferUprightRegularMedium4, Rez.Drawables.PlateChamferUprightRegularMedium6,
-                        Rez.Drawables.PlateChamferUprightRegularMedium8, Rez.Drawables.LineChamferUprightRegularMedium0, Rez.Drawables.LineChamferUprightRegularMedium5, Rez.Drawables.PlateChamferUprightBoldMedium0, Rez.Drawables.PlateChamferUprightBoldMedium2] as Array<ResourceId>)[i % 10];
+                return ([all.LineChamferUprightLightMedium5, all.PlateChamferUprightRegularMedium0, all.PlateChamferUprightRegularMedium2, all.PlateChamferUprightRegularMedium4, all.PlateChamferUprightRegularMedium6,
+                        all.PlateChamferUprightRegularMedium8, all.LineChamferUprightRegularMedium0, all.LineChamferUprightRegularMedium5, all.PlateChamferUprightBoldMedium0, all.PlateChamferUprightBoldMedium2] as Array<ResourceId>)[i % 10];
             case 10:
-                return ([Rez.Drawables.PlateChamferUprightBoldMedium4, Rez.Drawables.PlateChamferUprightBoldMedium6, Rez.Drawables.PlateChamferUprightBoldMedium8, Rez.Drawables.LineChamferUprightBoldMedium0, Rez.Drawables.LineChamferUprightBoldMedium5,
-                        Rez.Drawables.PlateChamferUprightLightLarge0, Rez.Drawables.PlateChamferUprightLightLarge2, Rez.Drawables.PlateChamferUprightLightLarge4, Rez.Drawables.PlateChamferUprightLightLarge6, Rez.Drawables.PlateChamferUprightLightLarge8] as Array<ResourceId>)[i % 10];
+                return ([all.PlateChamferUprightBoldMedium4, all.PlateChamferUprightBoldMedium6, all.PlateChamferUprightBoldMedium8, all.LineChamferUprightBoldMedium0, all.LineChamferUprightBoldMedium5,
+                        all.PlateChamferUprightLightLarge0, all.PlateChamferUprightLightLarge2, all.PlateChamferUprightLightLarge4, all.PlateChamferUprightLightLarge6, all.PlateChamferUprightLightLarge8] as Array<ResourceId>)[i % 10];
             case 11:
-                return ([Rez.Drawables.LineChamferUprightLightLarge0, Rez.Drawables.LineChamferUprightLightLarge5, Rez.Drawables.PlateChamferUprightRegularLarge0, Rez.Drawables.PlateChamferUprightRegularLarge2, Rez.Drawables.PlateChamferUprightRegularLarge4,
-                        Rez.Drawables.PlateChamferUprightRegularLarge6, Rez.Drawables.PlateChamferUprightRegularLarge8, Rez.Drawables.LineChamferUprightRegularLarge0, Rez.Drawables.LineChamferUprightRegularLarge5, Rez.Drawables.PlateChamferUprightBoldLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.LineChamferUprightLightLarge0, all.LineChamferUprightLightLarge5, all.PlateChamferUprightRegularLarge0, all.PlateChamferUprightRegularLarge2, all.PlateChamferUprightRegularLarge4,
+                        all.PlateChamferUprightRegularLarge6, all.PlateChamferUprightRegularLarge8, all.LineChamferUprightRegularLarge0, all.LineChamferUprightRegularLarge5, all.PlateChamferUprightBoldLarge0] as Array<ResourceId>)[i % 10];
             case 12:
-                return ([Rez.Drawables.PlateChamferUprightBoldLarge2, Rez.Drawables.PlateChamferUprightBoldLarge4, Rez.Drawables.PlateChamferUprightBoldLarge6, Rez.Drawables.PlateChamferUprightBoldLarge8, Rez.Drawables.LineChamferUprightBoldLarge0,
-                        Rez.Drawables.LineChamferUprightBoldLarge5, Rez.Drawables.PlatePixelUprightLightSmall0, Rez.Drawables.PlatePixelUprightLightSmall2, Rez.Drawables.PlatePixelUprightLightSmall4, Rez.Drawables.PlatePixelUprightLightSmall6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateChamferUprightBoldLarge2, all.PlateChamferUprightBoldLarge4, all.PlateChamferUprightBoldLarge6, all.PlateChamferUprightBoldLarge8, all.LineChamferUprightBoldLarge0,
+                        all.LineChamferUprightBoldLarge5, all.PlatePixelUprightLightSmall0, all.PlatePixelUprightLightSmall2, all.PlatePixelUprightLightSmall4, all.PlatePixelUprightLightSmall6] as Array<ResourceId>)[i % 10];
             case 13:
-                return ([Rez.Drawables.PlatePixelUprightLightSmall8, Rez.Drawables.LinePixelUprightLightSmall0, Rez.Drawables.LinePixelUprightLightSmall5, Rez.Drawables.PlatePixelUprightRegularSmall0, Rez.Drawables.PlatePixelUprightRegularSmall2,
-                        Rez.Drawables.PlatePixelUprightRegularSmall4, Rez.Drawables.PlatePixelUprightRegularSmall6, Rez.Drawables.PlatePixelUprightRegularSmall8, Rez.Drawables.LinePixelUprightRegularSmall0, Rez.Drawables.LinePixelUprightRegularSmall5] as Array<ResourceId>)[i % 10];
+                return ([all.PlatePixelUprightLightSmall8, all.LinePixelUprightLightSmall0, all.LinePixelUprightLightSmall5, all.PlatePixelUprightRegularSmall0, all.PlatePixelUprightRegularSmall2,
+                        all.PlatePixelUprightRegularSmall4, all.PlatePixelUprightRegularSmall6, all.PlatePixelUprightRegularSmall8, all.LinePixelUprightRegularSmall0, all.LinePixelUprightRegularSmall5] as Array<ResourceId>)[i % 10];
             case 14:
-                return ([Rez.Drawables.PlatePixelUprightBoldSmall0, Rez.Drawables.PlatePixelUprightBoldSmall2, Rez.Drawables.PlatePixelUprightBoldSmall4, Rez.Drawables.PlatePixelUprightBoldSmall6, Rez.Drawables.PlatePixelUprightBoldSmall8,
-                        Rez.Drawables.LinePixelUprightBoldSmall0, Rez.Drawables.LinePixelUprightBoldSmall5, Rez.Drawables.PlatePixelUprightLightMedium0, Rez.Drawables.PlatePixelUprightLightMedium2, Rez.Drawables.PlatePixelUprightLightMedium4] as Array<ResourceId>)[i % 10];
+                return ([all.PlatePixelUprightBoldSmall0, all.PlatePixelUprightBoldSmall2, all.PlatePixelUprightBoldSmall4, all.PlatePixelUprightBoldSmall6, all.PlatePixelUprightBoldSmall8,
+                        all.LinePixelUprightBoldSmall0, all.LinePixelUprightBoldSmall5, all.PlatePixelUprightLightMedium0, all.PlatePixelUprightLightMedium2, all.PlatePixelUprightLightMedium4] as Array<ResourceId>)[i % 10];
             case 15:
-                return ([Rez.Drawables.PlatePixelUprightLightMedium6, Rez.Drawables.PlatePixelUprightLightMedium8, Rez.Drawables.LinePixelUprightLightMedium0, Rez.Drawables.LinePixelUprightLightMedium5, Rez.Drawables.PlatePixelUprightRegularMedium0,
-                        Rez.Drawables.PlatePixelUprightRegularMedium2, Rez.Drawables.PlatePixelUprightRegularMedium4, Rez.Drawables.PlatePixelUprightRegularMedium6, Rez.Drawables.PlatePixelUprightRegularMedium8, Rez.Drawables.LinePixelUprightRegularMedium0] as Array<ResourceId>)[i % 10];
+                return ([all.PlatePixelUprightLightMedium6, all.PlatePixelUprightLightMedium8, all.LinePixelUprightLightMedium0, all.LinePixelUprightLightMedium5, all.PlatePixelUprightRegularMedium0,
+                        all.PlatePixelUprightRegularMedium2, all.PlatePixelUprightRegularMedium4, all.PlatePixelUprightRegularMedium6, all.PlatePixelUprightRegularMedium8, all.LinePixelUprightRegularMedium0] as Array<ResourceId>)[i % 10];
             case 16:
-                return ([Rez.Drawables.LinePixelUprightRegularMedium5, Rez.Drawables.PlatePixelUprightBoldMedium0, Rez.Drawables.PlatePixelUprightBoldMedium2, Rez.Drawables.PlatePixelUprightBoldMedium4, Rez.Drawables.PlatePixelUprightBoldMedium6,
-                        Rez.Drawables.PlatePixelUprightBoldMedium8, Rez.Drawables.LinePixelUprightBoldMedium0, Rez.Drawables.LinePixelUprightBoldMedium5, Rez.Drawables.PlatePixelUprightLightLarge0, Rez.Drawables.PlatePixelUprightLightLarge2] as Array<ResourceId>)[i % 10];
+                return ([all.LinePixelUprightRegularMedium5, all.PlatePixelUprightBoldMedium0, all.PlatePixelUprightBoldMedium2, all.PlatePixelUprightBoldMedium4, all.PlatePixelUprightBoldMedium6,
+                        all.PlatePixelUprightBoldMedium8, all.LinePixelUprightBoldMedium0, all.LinePixelUprightBoldMedium5, all.PlatePixelUprightLightLarge0, all.PlatePixelUprightLightLarge2] as Array<ResourceId>)[i % 10];
             case 17:
-                return ([Rez.Drawables.PlatePixelUprightLightLarge4, Rez.Drawables.PlatePixelUprightLightLarge6, Rez.Drawables.PlatePixelUprightLightLarge8, Rez.Drawables.LinePixelUprightLightLarge0, Rez.Drawables.LinePixelUprightLightLarge5,
-                        Rez.Drawables.PlatePixelUprightRegularLarge0, Rez.Drawables.PlatePixelUprightRegularLarge2, Rez.Drawables.PlatePixelUprightRegularLarge4, Rez.Drawables.PlatePixelUprightRegularLarge6, Rez.Drawables.PlatePixelUprightRegularLarge8] as Array<ResourceId>)[i % 10];
+                return ([all.PlatePixelUprightLightLarge4, all.PlatePixelUprightLightLarge6, all.PlatePixelUprightLightLarge8, all.LinePixelUprightLightLarge0, all.LinePixelUprightLightLarge5,
+                        all.PlatePixelUprightRegularLarge0, all.PlatePixelUprightRegularLarge2, all.PlatePixelUprightRegularLarge4, all.PlatePixelUprightRegularLarge6, all.PlatePixelUprightRegularLarge8] as Array<ResourceId>)[i % 10];
             case 18:
-                return ([Rez.Drawables.LinePixelUprightRegularLarge0, Rez.Drawables.LinePixelUprightRegularLarge5, Rez.Drawables.PlatePixelUprightBoldLarge0, Rez.Drawables.PlatePixelUprightBoldLarge2, Rez.Drawables.PlatePixelUprightBoldLarge4,
-                        Rez.Drawables.PlatePixelUprightBoldLarge6, Rez.Drawables.PlatePixelUprightBoldLarge8, Rez.Drawables.LinePixelUprightBoldLarge0, Rez.Drawables.LinePixelUprightBoldLarge5, Rez.Drawables.PlateInlineUprightLightSmall0] as Array<ResourceId>)[i % 10];
+                return ([all.LinePixelUprightRegularLarge0, all.LinePixelUprightRegularLarge5, all.PlatePixelUprightBoldLarge0, all.PlatePixelUprightBoldLarge2, all.PlatePixelUprightBoldLarge4,
+                        all.PlatePixelUprightBoldLarge6, all.PlatePixelUprightBoldLarge8, all.LinePixelUprightBoldLarge0, all.LinePixelUprightBoldLarge5, all.PlateInlineUprightLightSmall0] as Array<ResourceId>)[i % 10];
             case 19:
-                return ([Rez.Drawables.PlateInlineUprightLightSmall2, Rez.Drawables.PlateInlineUprightLightSmall4, Rez.Drawables.PlateInlineUprightLightSmall6, Rez.Drawables.PlateInlineUprightLightSmall8, Rez.Drawables.LineInlineUprightLightSmall0,
-                        Rez.Drawables.LineInlineUprightLightSmall5, Rez.Drawables.PlateInlineUprightRegularSmall0, Rez.Drawables.PlateInlineUprightRegularSmall2, Rez.Drawables.PlateInlineUprightRegularSmall4, Rez.Drawables.PlateInlineUprightRegularSmall6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateInlineUprightLightSmall2, all.PlateInlineUprightLightSmall4, all.PlateInlineUprightLightSmall6, all.PlateInlineUprightLightSmall8, all.LineInlineUprightLightSmall0,
+                        all.LineInlineUprightLightSmall5, all.PlateInlineUprightRegularSmall0, all.PlateInlineUprightRegularSmall2, all.PlateInlineUprightRegularSmall4, all.PlateInlineUprightRegularSmall6] as Array<ResourceId>)[i % 10];
             case 20:
-                return ([Rez.Drawables.PlateInlineUprightRegularSmall8, Rez.Drawables.LineInlineUprightRegularSmall0, Rez.Drawables.LineInlineUprightRegularSmall5, Rez.Drawables.PlateInlineUprightBoldSmall0, Rez.Drawables.PlateInlineUprightBoldSmall2,
-                        Rez.Drawables.PlateInlineUprightBoldSmall4, Rez.Drawables.PlateInlineUprightBoldSmall6, Rez.Drawables.PlateInlineUprightBoldSmall8, Rez.Drawables.LineInlineUprightBoldSmall0, Rez.Drawables.LineInlineUprightBoldSmall5] as Array<ResourceId>)[i % 10];
+                return ([all.PlateInlineUprightRegularSmall8, all.LineInlineUprightRegularSmall0, all.LineInlineUprightRegularSmall5, all.PlateInlineUprightBoldSmall0, all.PlateInlineUprightBoldSmall2,
+                        all.PlateInlineUprightBoldSmall4, all.PlateInlineUprightBoldSmall6, all.PlateInlineUprightBoldSmall8, all.LineInlineUprightBoldSmall0, all.LineInlineUprightBoldSmall5] as Array<ResourceId>)[i % 10];
             case 21:
-                return ([Rez.Drawables.PlateInlineUprightLightMedium0, Rez.Drawables.PlateInlineUprightLightMedium2, Rez.Drawables.PlateInlineUprightLightMedium4, Rez.Drawables.PlateInlineUprightLightMedium6, Rez.Drawables.PlateInlineUprightLightMedium8,
-                        Rez.Drawables.LineInlineUprightLightMedium0, Rez.Drawables.LineInlineUprightLightMedium5, Rez.Drawables.PlateInlineUprightRegularMedium0, Rez.Drawables.PlateInlineUprightRegularMedium2, Rez.Drawables.PlateInlineUprightRegularMedium4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateInlineUprightLightMedium0, all.PlateInlineUprightLightMedium2, all.PlateInlineUprightLightMedium4, all.PlateInlineUprightLightMedium6, all.PlateInlineUprightLightMedium8,
+                        all.LineInlineUprightLightMedium0, all.LineInlineUprightLightMedium5, all.PlateInlineUprightRegularMedium0, all.PlateInlineUprightRegularMedium2, all.PlateInlineUprightRegularMedium4] as Array<ResourceId>)[i % 10];
             case 22:
-                return ([Rez.Drawables.PlateInlineUprightRegularMedium6, Rez.Drawables.PlateInlineUprightRegularMedium8, Rez.Drawables.LineInlineUprightRegularMedium0, Rez.Drawables.LineInlineUprightRegularMedium5, Rez.Drawables.PlateInlineUprightBoldMedium0,
-                        Rez.Drawables.PlateInlineUprightBoldMedium2, Rez.Drawables.PlateInlineUprightBoldMedium4, Rez.Drawables.PlateInlineUprightBoldMedium6, Rez.Drawables.PlateInlineUprightBoldMedium8, Rez.Drawables.LineInlineUprightBoldMedium0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateInlineUprightRegularMedium6, all.PlateInlineUprightRegularMedium8, all.LineInlineUprightRegularMedium0, all.LineInlineUprightRegularMedium5, all.PlateInlineUprightBoldMedium0,
+                        all.PlateInlineUprightBoldMedium2, all.PlateInlineUprightBoldMedium4, all.PlateInlineUprightBoldMedium6, all.PlateInlineUprightBoldMedium8, all.LineInlineUprightBoldMedium0] as Array<ResourceId>)[i % 10];
             case 23:
-                return ([Rez.Drawables.LineInlineUprightBoldMedium5, Rez.Drawables.PlateInlineUprightLightLarge0, Rez.Drawables.PlateInlineUprightLightLarge2, Rez.Drawables.PlateInlineUprightLightLarge4, Rez.Drawables.PlateInlineUprightLightLarge6,
-                        Rez.Drawables.PlateInlineUprightLightLarge8, Rez.Drawables.LineInlineUprightLightLarge0, Rez.Drawables.LineInlineUprightLightLarge5, Rez.Drawables.PlateInlineUprightRegularLarge0, Rez.Drawables.PlateInlineUprightRegularLarge2] as Array<ResourceId>)[i % 10];
+                return ([all.LineInlineUprightBoldMedium5, all.PlateInlineUprightLightLarge0, all.PlateInlineUprightLightLarge2, all.PlateInlineUprightLightLarge4, all.PlateInlineUprightLightLarge6,
+                        all.PlateInlineUprightLightLarge8, all.LineInlineUprightLightLarge0, all.LineInlineUprightLightLarge5, all.PlateInlineUprightRegularLarge0, all.PlateInlineUprightRegularLarge2] as Array<ResourceId>)[i % 10];
             case 24:
-                return ([Rez.Drawables.PlateInlineUprightRegularLarge4, Rez.Drawables.PlateInlineUprightRegularLarge6, Rez.Drawables.PlateInlineUprightRegularLarge8, Rez.Drawables.LineInlineUprightRegularLarge0, Rez.Drawables.LineInlineUprightRegularLarge5,
-                        Rez.Drawables.PlateInlineUprightBoldLarge0, Rez.Drawables.PlateInlineUprightBoldLarge2, Rez.Drawables.PlateInlineUprightBoldLarge4, Rez.Drawables.PlateInlineUprightBoldLarge6, Rez.Drawables.PlateInlineUprightBoldLarge8] as Array<ResourceId>)[i % 10];
+                return ([all.PlateInlineUprightRegularLarge4, all.PlateInlineUprightRegularLarge6, all.PlateInlineUprightRegularLarge8, all.LineInlineUprightRegularLarge0, all.LineInlineUprightRegularLarge5,
+                        all.PlateInlineUprightBoldLarge0, all.PlateInlineUprightBoldLarge2, all.PlateInlineUprightBoldLarge4, all.PlateInlineUprightBoldLarge6, all.PlateInlineUprightBoldLarge8] as Array<ResourceId>)[i % 10];
             case 25:
-                return ([Rez.Drawables.LineInlineUprightBoldLarge0, Rez.Drawables.LineInlineUprightBoldLarge5, Rez.Drawables.PlateShadowUprightLightSmall0, Rez.Drawables.PlateShadowUprightLightSmall2, Rez.Drawables.PlateShadowUprightLightSmall4,
-                        Rez.Drawables.PlateShadowUprightLightSmall6, Rez.Drawables.PlateShadowUprightLightSmall8, Rez.Drawables.LineShadowUprightLightSmall0, Rez.Drawables.LineShadowUprightLightSmall5, Rez.Drawables.PlateShadowUprightRegularSmall0] as Array<ResourceId>)[i % 10];
+                return ([all.LineInlineUprightBoldLarge0, all.LineInlineUprightBoldLarge5, all.PlateShadowUprightLightSmall0, all.PlateShadowUprightLightSmall2, all.PlateShadowUprightLightSmall4,
+                        all.PlateShadowUprightLightSmall6, all.PlateShadowUprightLightSmall8, all.LineShadowUprightLightSmall0, all.LineShadowUprightLightSmall5, all.PlateShadowUprightRegularSmall0] as Array<ResourceId>)[i % 10];
             case 26:
-                return ([Rez.Drawables.PlateShadowUprightRegularSmall2, Rez.Drawables.PlateShadowUprightRegularSmall4, Rez.Drawables.PlateShadowUprightRegularSmall6, Rez.Drawables.PlateShadowUprightRegularSmall8, Rez.Drawables.LineShadowUprightRegularSmall0,
-                        Rez.Drawables.LineShadowUprightRegularSmall5, Rez.Drawables.PlateShadowUprightBoldSmall0, Rez.Drawables.PlateShadowUprightBoldSmall2, Rez.Drawables.PlateShadowUprightBoldSmall4, Rez.Drawables.PlateShadowUprightBoldSmall6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateShadowUprightRegularSmall2, all.PlateShadowUprightRegularSmall4, all.PlateShadowUprightRegularSmall6, all.PlateShadowUprightRegularSmall8, all.LineShadowUprightRegularSmall0,
+                        all.LineShadowUprightRegularSmall5, all.PlateShadowUprightBoldSmall0, all.PlateShadowUprightBoldSmall2, all.PlateShadowUprightBoldSmall4, all.PlateShadowUprightBoldSmall6] as Array<ResourceId>)[i % 10];
             case 27:
-                return ([Rez.Drawables.PlateShadowUprightBoldSmall8, Rez.Drawables.LineShadowUprightBoldSmall0, Rez.Drawables.LineShadowUprightBoldSmall5, Rez.Drawables.PlateShadowUprightLightMedium0, Rez.Drawables.PlateShadowUprightLightMedium2,
-                        Rez.Drawables.PlateShadowUprightLightMedium4, Rez.Drawables.PlateShadowUprightLightMedium6, Rez.Drawables.PlateShadowUprightLightMedium8, Rez.Drawables.LineShadowUprightLightMedium0, Rez.Drawables.LineShadowUprightLightMedium5] as Array<ResourceId>)[i % 10];
+                return ([all.PlateShadowUprightBoldSmall8, all.LineShadowUprightBoldSmall0, all.LineShadowUprightBoldSmall5, all.PlateShadowUprightLightMedium0, all.PlateShadowUprightLightMedium2,
+                        all.PlateShadowUprightLightMedium4, all.PlateShadowUprightLightMedium6, all.PlateShadowUprightLightMedium8, all.LineShadowUprightLightMedium0, all.LineShadowUprightLightMedium5] as Array<ResourceId>)[i % 10];
             case 28:
-                return ([Rez.Drawables.PlateShadowUprightRegularMedium0, Rez.Drawables.PlateShadowUprightRegularMedium2, Rez.Drawables.PlateShadowUprightRegularMedium4, Rez.Drawables.PlateShadowUprightRegularMedium6, Rez.Drawables.PlateShadowUprightRegularMedium8,
-                        Rez.Drawables.LineShadowUprightRegularMedium0, Rez.Drawables.LineShadowUprightRegularMedium5, Rez.Drawables.PlateShadowUprightBoldMedium0, Rez.Drawables.PlateShadowUprightBoldMedium2, Rez.Drawables.PlateShadowUprightBoldMedium4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateShadowUprightRegularMedium0, all.PlateShadowUprightRegularMedium2, all.PlateShadowUprightRegularMedium4, all.PlateShadowUprightRegularMedium6, all.PlateShadowUprightRegularMedium8,
+                        all.LineShadowUprightRegularMedium0, all.LineShadowUprightRegularMedium5, all.PlateShadowUprightBoldMedium0, all.PlateShadowUprightBoldMedium2, all.PlateShadowUprightBoldMedium4] as Array<ResourceId>)[i % 10];
             case 29:
-                return ([Rez.Drawables.PlateShadowUprightBoldMedium6, Rez.Drawables.PlateShadowUprightBoldMedium8, Rez.Drawables.LineShadowUprightBoldMedium0, Rez.Drawables.LineShadowUprightBoldMedium5, Rez.Drawables.PlateShadowUprightLightLarge0,
-                        Rez.Drawables.PlateShadowUprightLightLarge2, Rez.Drawables.PlateShadowUprightLightLarge4, Rez.Drawables.PlateShadowUprightLightLarge6, Rez.Drawables.PlateShadowUprightLightLarge8, Rez.Drawables.LineShadowUprightLightLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateShadowUprightBoldMedium6, all.PlateShadowUprightBoldMedium8, all.LineShadowUprightBoldMedium0, all.LineShadowUprightBoldMedium5, all.PlateShadowUprightLightLarge0,
+                        all.PlateShadowUprightLightLarge2, all.PlateShadowUprightLightLarge4, all.PlateShadowUprightLightLarge6, all.PlateShadowUprightLightLarge8, all.LineShadowUprightLightLarge0] as Array<ResourceId>)[i % 10];
             case 30:
-                return ([Rez.Drawables.LineShadowUprightLightLarge5, Rez.Drawables.PlateShadowUprightRegularLarge0, Rez.Drawables.PlateShadowUprightRegularLarge2, Rez.Drawables.PlateShadowUprightRegularLarge4, Rez.Drawables.PlateShadowUprightRegularLarge6,
-                        Rez.Drawables.PlateShadowUprightRegularLarge8, Rez.Drawables.LineShadowUprightRegularLarge0, Rez.Drawables.LineShadowUprightRegularLarge5, Rez.Drawables.PlateShadowUprightBoldLarge0, Rez.Drawables.PlateShadowUprightBoldLarge2] as Array<ResourceId>)[i % 10];
+                return ([all.LineShadowUprightLightLarge5, all.PlateShadowUprightRegularLarge0, all.PlateShadowUprightRegularLarge2, all.PlateShadowUprightRegularLarge4, all.PlateShadowUprightRegularLarge6,
+                        all.PlateShadowUprightRegularLarge8, all.LineShadowUprightRegularLarge0, all.LineShadowUprightRegularLarge5, all.PlateShadowUprightBoldLarge0, all.PlateShadowUprightBoldLarge2] as Array<ResourceId>)[i % 10];
             case 31:
-                return ([Rez.Drawables.PlateShadowUprightBoldLarge4, Rez.Drawables.PlateShadowUprightBoldLarge6, Rez.Drawables.PlateShadowUprightBoldLarge8, Rez.Drawables.LineShadowUprightBoldLarge0, Rez.Drawables.LineShadowUprightBoldLarge5,
-                        Rez.Drawables.PlateHalftoneUprightLightSmall0, Rez.Drawables.PlateHalftoneUprightLightSmall2, Rez.Drawables.PlateHalftoneUprightLightSmall4, Rez.Drawables.PlateHalftoneUprightLightSmall6, Rez.Drawables.PlateHalftoneUprightLightSmall8] as Array<ResourceId>)[i % 10];
+                return ([all.PlateShadowUprightBoldLarge4, all.PlateShadowUprightBoldLarge6, all.PlateShadowUprightBoldLarge8, all.LineShadowUprightBoldLarge0, all.LineShadowUprightBoldLarge5,
+                        all.PlateHalftoneUprightLightSmall0, all.PlateHalftoneUprightLightSmall2, all.PlateHalftoneUprightLightSmall4, all.PlateHalftoneUprightLightSmall6, all.PlateHalftoneUprightLightSmall8] as Array<ResourceId>)[i % 10];
             case 32:
-                return ([Rez.Drawables.LineHalftoneUprightLightSmall0, Rez.Drawables.LineHalftoneUprightLightSmall5, Rez.Drawables.PlateHalftoneUprightRegularSmall0, Rez.Drawables.PlateHalftoneUprightRegularSmall2, Rez.Drawables.PlateHalftoneUprightRegularSmall4,
-                        Rez.Drawables.PlateHalftoneUprightRegularSmall6, Rez.Drawables.PlateHalftoneUprightRegularSmall8, Rez.Drawables.LineHalftoneUprightRegularSmall0, Rez.Drawables.LineHalftoneUprightRegularSmall5, Rez.Drawables.PlateHalftoneUprightBoldSmall0] as Array<ResourceId>)[i % 10];
+                return ([all.LineHalftoneUprightLightSmall0, all.LineHalftoneUprightLightSmall5, all.PlateHalftoneUprightRegularSmall0, all.PlateHalftoneUprightRegularSmall2, all.PlateHalftoneUprightRegularSmall4,
+                        all.PlateHalftoneUprightRegularSmall6, all.PlateHalftoneUprightRegularSmall8, all.LineHalftoneUprightRegularSmall0, all.LineHalftoneUprightRegularSmall5, all.PlateHalftoneUprightBoldSmall0] as Array<ResourceId>)[i % 10];
             case 33:
-                return ([Rez.Drawables.PlateHalftoneUprightBoldSmall2, Rez.Drawables.PlateHalftoneUprightBoldSmall4, Rez.Drawables.PlateHalftoneUprightBoldSmall6, Rez.Drawables.PlateHalftoneUprightBoldSmall8, Rez.Drawables.LineHalftoneUprightBoldSmall0,
-                        Rez.Drawables.LineHalftoneUprightBoldSmall5, Rez.Drawables.PlateHalftoneUprightLightMedium0, Rez.Drawables.PlateHalftoneUprightLightMedium2, Rez.Drawables.PlateHalftoneUprightLightMedium4, Rez.Drawables.PlateHalftoneUprightLightMedium6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateHalftoneUprightBoldSmall2, all.PlateHalftoneUprightBoldSmall4, all.PlateHalftoneUprightBoldSmall6, all.PlateHalftoneUprightBoldSmall8, all.LineHalftoneUprightBoldSmall0,
+                        all.LineHalftoneUprightBoldSmall5, all.PlateHalftoneUprightLightMedium0, all.PlateHalftoneUprightLightMedium2, all.PlateHalftoneUprightLightMedium4, all.PlateHalftoneUprightLightMedium6] as Array<ResourceId>)[i % 10];
             case 34:
-                return ([Rez.Drawables.PlateHalftoneUprightLightMedium8, Rez.Drawables.LineHalftoneUprightLightMedium0, Rez.Drawables.LineHalftoneUprightLightMedium5, Rez.Drawables.PlateHalftoneUprightRegularMedium0, Rez.Drawables.PlateHalftoneUprightRegularMedium2,
-                        Rez.Drawables.PlateHalftoneUprightRegularMedium4, Rez.Drawables.PlateHalftoneUprightRegularMedium6, Rez.Drawables.PlateHalftoneUprightRegularMedium8, Rez.Drawables.LineHalftoneUprightRegularMedium0, Rez.Drawables.LineHalftoneUprightRegularMedium5] as Array<ResourceId>)[i % 10];
+                return ([all.PlateHalftoneUprightLightMedium8, all.LineHalftoneUprightLightMedium0, all.LineHalftoneUprightLightMedium5, all.PlateHalftoneUprightRegularMedium0, all.PlateHalftoneUprightRegularMedium2,
+                        all.PlateHalftoneUprightRegularMedium4, all.PlateHalftoneUprightRegularMedium6, all.PlateHalftoneUprightRegularMedium8, all.LineHalftoneUprightRegularMedium0, all.LineHalftoneUprightRegularMedium5] as Array<ResourceId>)[i % 10];
             case 35:
-                return ([Rez.Drawables.PlateHalftoneUprightBoldMedium0, Rez.Drawables.PlateHalftoneUprightBoldMedium2, Rez.Drawables.PlateHalftoneUprightBoldMedium4, Rez.Drawables.PlateHalftoneUprightBoldMedium6, Rez.Drawables.PlateHalftoneUprightBoldMedium8,
-                        Rez.Drawables.LineHalftoneUprightBoldMedium0, Rez.Drawables.LineHalftoneUprightBoldMedium5, Rez.Drawables.PlateHalftoneUprightLightLarge0, Rez.Drawables.PlateHalftoneUprightLightLarge2, Rez.Drawables.PlateHalftoneUprightLightLarge4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateHalftoneUprightBoldMedium0, all.PlateHalftoneUprightBoldMedium2, all.PlateHalftoneUprightBoldMedium4, all.PlateHalftoneUprightBoldMedium6, all.PlateHalftoneUprightBoldMedium8,
+                        all.LineHalftoneUprightBoldMedium0, all.LineHalftoneUprightBoldMedium5, all.PlateHalftoneUprightLightLarge0, all.PlateHalftoneUprightLightLarge2, all.PlateHalftoneUprightLightLarge4] as Array<ResourceId>)[i % 10];
             case 36:
-                return ([Rez.Drawables.PlateHalftoneUprightLightLarge6, Rez.Drawables.PlateHalftoneUprightLightLarge8, Rez.Drawables.LineHalftoneUprightLightLarge0, Rez.Drawables.LineHalftoneUprightLightLarge5, Rez.Drawables.PlateHalftoneUprightRegularLarge0,
-                        Rez.Drawables.PlateHalftoneUprightRegularLarge2, Rez.Drawables.PlateHalftoneUprightRegularLarge4, Rez.Drawables.PlateHalftoneUprightRegularLarge6, Rez.Drawables.PlateHalftoneUprightRegularLarge8, Rez.Drawables.LineHalftoneUprightRegularLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateHalftoneUprightLightLarge6, all.PlateHalftoneUprightLightLarge8, all.LineHalftoneUprightLightLarge0, all.LineHalftoneUprightLightLarge5, all.PlateHalftoneUprightRegularLarge0,
+                        all.PlateHalftoneUprightRegularLarge2, all.PlateHalftoneUprightRegularLarge4, all.PlateHalftoneUprightRegularLarge6, all.PlateHalftoneUprightRegularLarge8, all.LineHalftoneUprightRegularLarge0] as Array<ResourceId>)[i % 10];
             case 37:
-                return ([Rez.Drawables.LineHalftoneUprightRegularLarge5, Rez.Drawables.PlateHalftoneUprightBoldLarge0, Rez.Drawables.PlateHalftoneUprightBoldLarge2, Rez.Drawables.PlateHalftoneUprightBoldLarge4, Rez.Drawables.PlateHalftoneUprightBoldLarge6,
-                        Rez.Drawables.PlateHalftoneUprightBoldLarge8, Rez.Drawables.LineHalftoneUprightBoldLarge0, Rez.Drawables.LineHalftoneUprightBoldLarge5, Rez.Drawables.PlateNagareSlantedLightSmall0, Rez.Drawables.PlateNagareSlantedLightSmall2] as Array<ResourceId>)[i % 10];
+                return ([all.LineHalftoneUprightRegularLarge5, all.PlateHalftoneUprightBoldLarge0, all.PlateHalftoneUprightBoldLarge2, all.PlateHalftoneUprightBoldLarge4, all.PlateHalftoneUprightBoldLarge6,
+                        all.PlateHalftoneUprightBoldLarge8, all.LineHalftoneUprightBoldLarge0, all.LineHalftoneUprightBoldLarge5, all.PlateNagareSlantedLightSmall0, all.PlateNagareSlantedLightSmall2] as Array<ResourceId>)[i % 10];
             case 38:
-                return ([Rez.Drawables.PlateNagareSlantedLightSmall4, Rez.Drawables.PlateNagareSlantedLightSmall6, Rez.Drawables.PlateNagareSlantedLightSmall8, Rez.Drawables.LineNagareSlantedLightSmall0, Rez.Drawables.LineNagareSlantedLightSmall5,
-                        Rez.Drawables.PlateNagareSlantedRegularSmall0, Rez.Drawables.PlateNagareSlantedRegularSmall2, Rez.Drawables.PlateNagareSlantedRegularSmall4, Rez.Drawables.PlateNagareSlantedRegularSmall6, Rez.Drawables.PlateNagareSlantedRegularSmall8] as Array<ResourceId>)[i % 10];
+                return ([all.PlateNagareSlantedLightSmall4, all.PlateNagareSlantedLightSmall6, all.PlateNagareSlantedLightSmall8, all.LineNagareSlantedLightSmall0, all.LineNagareSlantedLightSmall5,
+                        all.PlateNagareSlantedRegularSmall0, all.PlateNagareSlantedRegularSmall2, all.PlateNagareSlantedRegularSmall4, all.PlateNagareSlantedRegularSmall6, all.PlateNagareSlantedRegularSmall8] as Array<ResourceId>)[i % 10];
             case 39:
-                return ([Rez.Drawables.LineNagareSlantedRegularSmall0, Rez.Drawables.LineNagareSlantedRegularSmall5, Rez.Drawables.PlateNagareSlantedBoldSmall0, Rez.Drawables.PlateNagareSlantedBoldSmall2, Rez.Drawables.PlateNagareSlantedBoldSmall4,
-                        Rez.Drawables.PlateNagareSlantedBoldSmall6, Rez.Drawables.PlateNagareSlantedBoldSmall8, Rez.Drawables.LineNagareSlantedBoldSmall0, Rez.Drawables.LineNagareSlantedBoldSmall5, Rez.Drawables.PlateNagareSlantedLightMedium0] as Array<ResourceId>)[i % 10];
+                return ([all.LineNagareSlantedRegularSmall0, all.LineNagareSlantedRegularSmall5, all.PlateNagareSlantedBoldSmall0, all.PlateNagareSlantedBoldSmall2, all.PlateNagareSlantedBoldSmall4,
+                        all.PlateNagareSlantedBoldSmall6, all.PlateNagareSlantedBoldSmall8, all.LineNagareSlantedBoldSmall0, all.LineNagareSlantedBoldSmall5, all.PlateNagareSlantedLightMedium0] as Array<ResourceId>)[i % 10];
             case 40:
-                return ([Rez.Drawables.PlateNagareSlantedLightMedium2, Rez.Drawables.PlateNagareSlantedLightMedium4, Rez.Drawables.PlateNagareSlantedLightMedium6, Rez.Drawables.PlateNagareSlantedLightMedium8, Rez.Drawables.LineNagareSlantedLightMedium0,
-                        Rez.Drawables.LineNagareSlantedLightMedium5, Rez.Drawables.PlateNagareSlantedRegularMedium0, Rez.Drawables.PlateNagareSlantedRegularMedium2, Rez.Drawables.PlateNagareSlantedRegularMedium4, Rez.Drawables.PlateNagareSlantedRegularMedium6] as Array<ResourceId>)[i % 10];
+                return ([all.PlateNagareSlantedLightMedium2, all.PlateNagareSlantedLightMedium4, all.PlateNagareSlantedLightMedium6, all.PlateNagareSlantedLightMedium8, all.LineNagareSlantedLightMedium0,
+                        all.LineNagareSlantedLightMedium5, all.PlateNagareSlantedRegularMedium0, all.PlateNagareSlantedRegularMedium2, all.PlateNagareSlantedRegularMedium4, all.PlateNagareSlantedRegularMedium6] as Array<ResourceId>)[i % 10];
             case 41:
-                return ([Rez.Drawables.PlateNagareSlantedRegularMedium8, Rez.Drawables.LineNagareSlantedRegularMedium0, Rez.Drawables.LineNagareSlantedRegularMedium5, Rez.Drawables.PlateNagareSlantedBoldMedium0, Rez.Drawables.PlateNagareSlantedBoldMedium2,
-                        Rez.Drawables.PlateNagareSlantedBoldMedium4, Rez.Drawables.PlateNagareSlantedBoldMedium6, Rez.Drawables.PlateNagareSlantedBoldMedium8, Rez.Drawables.LineNagareSlantedBoldMedium0, Rez.Drawables.LineNagareSlantedBoldMedium5] as Array<ResourceId>)[i % 10];
+                return ([all.PlateNagareSlantedRegularMedium8, all.LineNagareSlantedRegularMedium0, all.LineNagareSlantedRegularMedium5, all.PlateNagareSlantedBoldMedium0, all.PlateNagareSlantedBoldMedium2,
+                        all.PlateNagareSlantedBoldMedium4, all.PlateNagareSlantedBoldMedium6, all.PlateNagareSlantedBoldMedium8, all.LineNagareSlantedBoldMedium0, all.LineNagareSlantedBoldMedium5] as Array<ResourceId>)[i % 10];
             case 42:
-                return ([Rez.Drawables.PlateNagareSlantedLightLarge0, Rez.Drawables.PlateNagareSlantedLightLarge2, Rez.Drawables.PlateNagareSlantedLightLarge4, Rez.Drawables.PlateNagareSlantedLightLarge6, Rez.Drawables.PlateNagareSlantedLightLarge8,
-                        Rez.Drawables.LineNagareSlantedLightLarge0, Rez.Drawables.LineNagareSlantedLightLarge5, Rez.Drawables.PlateNagareSlantedRegularLarge0, Rez.Drawables.PlateNagareSlantedRegularLarge2, Rez.Drawables.PlateNagareSlantedRegularLarge4] as Array<ResourceId>)[i % 10];
+                return ([all.PlateNagareSlantedLightLarge0, all.PlateNagareSlantedLightLarge2, all.PlateNagareSlantedLightLarge4, all.PlateNagareSlantedLightLarge6, all.PlateNagareSlantedLightLarge8,
+                        all.LineNagareSlantedLightLarge0, all.LineNagareSlantedLightLarge5, all.PlateNagareSlantedRegularLarge0, all.PlateNagareSlantedRegularLarge2, all.PlateNagareSlantedRegularLarge4] as Array<ResourceId>)[i % 10];
             case 43:
-                return ([Rez.Drawables.PlateNagareSlantedRegularLarge6, Rez.Drawables.PlateNagareSlantedRegularLarge8, Rez.Drawables.LineNagareSlantedRegularLarge0, Rez.Drawables.LineNagareSlantedRegularLarge5, Rez.Drawables.PlateNagareSlantedBoldLarge0,
-                        Rez.Drawables.PlateNagareSlantedBoldLarge2, Rez.Drawables.PlateNagareSlantedBoldLarge4, Rez.Drawables.PlateNagareSlantedBoldLarge6, Rez.Drawables.PlateNagareSlantedBoldLarge8, Rez.Drawables.LineNagareSlantedBoldLarge0] as Array<ResourceId>)[i % 10];
+                return ([all.PlateNagareSlantedRegularLarge6, all.PlateNagareSlantedRegularLarge8, all.LineNagareSlantedRegularLarge0, all.LineNagareSlantedRegularLarge5, all.PlateNagareSlantedBoldLarge0,
+                        all.PlateNagareSlantedBoldLarge2, all.PlateNagareSlantedBoldLarge4, all.PlateNagareSlantedBoldLarge6, all.PlateNagareSlantedBoldLarge8, all.LineNagareSlantedBoldLarge0] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.LineNagareSlantedBoldLarge5] as Array<ResourceId>)[i % 10];
+                return ([all.LineNagareSlantedBoldLarge5] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -239,10 +240,11 @@ module Digits {
 
     // 外周の絵。RING_AT の順
     function ring(i as Number) as ResourceId {
+        var all = Rez.Drawables;
         switch (i / 10) {
             default:
-                return ([Rez.Drawables.RingLeft0, Rez.Drawables.RingRight0, Rez.Drawables.RingLeft32, Rez.Drawables.RingRight32, Rez.Drawables.RingLeft91,
-                        Rez.Drawables.RingRight91, Rez.Drawables.RingLeft299, Rez.Drawables.RingRight299, Rez.Drawables.RingLeft358, Rez.Drawables.RingRight358] as Array<ResourceId>)[i % 10];
+                return ([all.RingLeft0, all.RingRight0, all.RingLeft32, all.RingRight32, all.RingLeft91,
+                        all.RingRight91, all.RingLeft299, all.RingRight299, all.RingLeft358, all.RingRight358] as Array<ResourceId>)[i % 10];
         }
     }
 
@@ -251,97 +253,98 @@ module Digits {
 
     // 波の絵。分 * 5 + 重ねる順。最後は今の分の目盛り
     function wave(i as Number) as ResourceId {
+        var all = Rez.Drawables;
         switch (i / 10) {
             case 0:
-                return ([Rez.Drawables.Wave0x0, Rez.Drawables.Wave0x1, Rez.Drawables.Wave0x2, Rez.Drawables.Wave0x3, Rez.Drawables.Wave0x4,
-                        Rez.Drawables.Wave1x0, Rez.Drawables.Wave1x1, Rez.Drawables.Wave1x2, Rez.Drawables.Wave1x3, Rez.Drawables.Wave1x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave0x0, all.Wave0x1, all.Wave0x2, all.Wave0x3, all.Wave0x4,
+                        all.Wave1x0, all.Wave1x1, all.Wave1x2, all.Wave1x3, all.Wave1x4] as Array<ResourceId>)[i % 10];
             case 1:
-                return ([Rez.Drawables.Wave2x0, Rez.Drawables.Wave2x1, Rez.Drawables.Wave2x2, Rez.Drawables.Wave2x3, Rez.Drawables.Wave2x4,
-                        Rez.Drawables.Wave3x0, Rez.Drawables.Wave3x1, Rez.Drawables.Wave3x2, Rez.Drawables.Wave3x3, Rez.Drawables.Wave3x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave2x0, all.Wave2x1, all.Wave2x2, all.Wave2x3, all.Wave2x4,
+                        all.Wave3x0, all.Wave3x1, all.Wave3x2, all.Wave3x3, all.Wave3x4] as Array<ResourceId>)[i % 10];
             case 2:
-                return ([Rez.Drawables.Wave4x0, Rez.Drawables.Wave4x1, Rez.Drawables.Wave4x2, Rez.Drawables.Wave4x3, Rez.Drawables.Wave4x4,
-                        Rez.Drawables.Wave5x0, Rez.Drawables.Wave5x1, Rez.Drawables.Wave5x2, Rez.Drawables.Wave5x3, Rez.Drawables.Wave5x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave4x0, all.Wave4x1, all.Wave4x2, all.Wave4x3, all.Wave4x4,
+                        all.Wave5x0, all.Wave5x1, all.Wave5x2, all.Wave5x3, all.Wave5x4] as Array<ResourceId>)[i % 10];
             case 3:
-                return ([Rez.Drawables.Wave6x0, Rez.Drawables.Wave6x1, Rez.Drawables.Wave6x2, Rez.Drawables.Wave6x3, Rez.Drawables.Wave6x4,
-                        Rez.Drawables.Wave7x0, Rez.Drawables.Wave7x1, Rez.Drawables.Wave7x2, Rez.Drawables.Wave7x3, Rez.Drawables.Wave7x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave6x0, all.Wave6x1, all.Wave6x2, all.Wave6x3, all.Wave6x4,
+                        all.Wave7x0, all.Wave7x1, all.Wave7x2, all.Wave7x3, all.Wave7x4] as Array<ResourceId>)[i % 10];
             case 4:
-                return ([Rez.Drawables.Wave8x0, Rez.Drawables.Wave8x1, Rez.Drawables.Wave8x2, Rez.Drawables.Wave8x3, Rez.Drawables.Wave8x4,
-                        Rez.Drawables.Wave9x0, Rez.Drawables.Wave9x1, Rez.Drawables.Wave9x2, Rez.Drawables.Wave9x3, Rez.Drawables.Wave9x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave8x0, all.Wave8x1, all.Wave8x2, all.Wave8x3, all.Wave8x4,
+                        all.Wave9x0, all.Wave9x1, all.Wave9x2, all.Wave9x3, all.Wave9x4] as Array<ResourceId>)[i % 10];
             case 5:
-                return ([Rez.Drawables.Wave10x0, Rez.Drawables.Wave10x1, Rez.Drawables.Wave10x2, Rez.Drawables.Wave10x3, Rez.Drawables.Wave10x4,
-                        Rez.Drawables.Wave11x0, Rez.Drawables.Wave11x1, Rez.Drawables.Wave11x2, Rez.Drawables.Wave11x3, Rez.Drawables.Wave11x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave10x0, all.Wave10x1, all.Wave10x2, all.Wave10x3, all.Wave10x4,
+                        all.Wave11x0, all.Wave11x1, all.Wave11x2, all.Wave11x3, all.Wave11x4] as Array<ResourceId>)[i % 10];
             case 6:
-                return ([Rez.Drawables.Wave12x0, Rez.Drawables.Wave12x1, Rez.Drawables.Wave12x2, Rez.Drawables.Wave12x3, Rez.Drawables.Wave12x4,
-                        Rez.Drawables.Wave13x0, Rez.Drawables.Wave13x1, Rez.Drawables.Wave13x2, Rez.Drawables.Wave13x3, Rez.Drawables.Wave13x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave12x0, all.Wave12x1, all.Wave12x2, all.Wave12x3, all.Wave12x4,
+                        all.Wave13x0, all.Wave13x1, all.Wave13x2, all.Wave13x3, all.Wave13x4] as Array<ResourceId>)[i % 10];
             case 7:
-                return ([Rez.Drawables.Wave14x0, Rez.Drawables.Wave14x1, Rez.Drawables.Wave14x2, Rez.Drawables.Wave14x3, Rez.Drawables.Wave14x4,
-                        Rez.Drawables.Wave15x0, Rez.Drawables.Wave15x1, Rez.Drawables.Wave15x2, Rez.Drawables.Wave15x3, Rez.Drawables.Wave15x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave14x0, all.Wave14x1, all.Wave14x2, all.Wave14x3, all.Wave14x4,
+                        all.Wave15x0, all.Wave15x1, all.Wave15x2, all.Wave15x3, all.Wave15x4] as Array<ResourceId>)[i % 10];
             case 8:
-                return ([Rez.Drawables.Wave16x0, Rez.Drawables.Wave16x1, Rez.Drawables.Wave16x2, Rez.Drawables.Wave16x3, Rez.Drawables.Wave16x4,
-                        Rez.Drawables.Wave17x0, Rez.Drawables.Wave17x1, Rez.Drawables.Wave17x2, Rez.Drawables.Wave17x3, Rez.Drawables.Wave17x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave16x0, all.Wave16x1, all.Wave16x2, all.Wave16x3, all.Wave16x4,
+                        all.Wave17x0, all.Wave17x1, all.Wave17x2, all.Wave17x3, all.Wave17x4] as Array<ResourceId>)[i % 10];
             case 9:
-                return ([Rez.Drawables.Wave18x0, Rez.Drawables.Wave18x1, Rez.Drawables.Wave18x2, Rez.Drawables.Wave18x3, Rez.Drawables.Wave18x4,
-                        Rez.Drawables.Wave19x0, Rez.Drawables.Wave19x1, Rez.Drawables.Wave19x2, Rez.Drawables.Wave19x3, Rez.Drawables.Wave19x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave18x0, all.Wave18x1, all.Wave18x2, all.Wave18x3, all.Wave18x4,
+                        all.Wave19x0, all.Wave19x1, all.Wave19x2, all.Wave19x3, all.Wave19x4] as Array<ResourceId>)[i % 10];
             case 10:
-                return ([Rez.Drawables.Wave20x0, Rez.Drawables.Wave20x1, Rez.Drawables.Wave20x2, Rez.Drawables.Wave20x3, Rez.Drawables.Wave20x4,
-                        Rez.Drawables.Wave21x0, Rez.Drawables.Wave21x1, Rez.Drawables.Wave21x2, Rez.Drawables.Wave21x3, Rez.Drawables.Wave21x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave20x0, all.Wave20x1, all.Wave20x2, all.Wave20x3, all.Wave20x4,
+                        all.Wave21x0, all.Wave21x1, all.Wave21x2, all.Wave21x3, all.Wave21x4] as Array<ResourceId>)[i % 10];
             case 11:
-                return ([Rez.Drawables.Wave22x0, Rez.Drawables.Wave22x1, Rez.Drawables.Wave22x2, Rez.Drawables.Wave22x3, Rez.Drawables.Wave22x4,
-                        Rez.Drawables.Wave23x0, Rez.Drawables.Wave23x1, Rez.Drawables.Wave23x2, Rez.Drawables.Wave23x3, Rez.Drawables.Wave23x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave22x0, all.Wave22x1, all.Wave22x2, all.Wave22x3, all.Wave22x4,
+                        all.Wave23x0, all.Wave23x1, all.Wave23x2, all.Wave23x3, all.Wave23x4] as Array<ResourceId>)[i % 10];
             case 12:
-                return ([Rez.Drawables.Wave24x0, Rez.Drawables.Wave24x1, Rez.Drawables.Wave24x2, Rez.Drawables.Wave24x3, Rez.Drawables.Wave24x4,
-                        Rez.Drawables.Wave25x0, Rez.Drawables.Wave25x1, Rez.Drawables.Wave25x2, Rez.Drawables.Wave25x3, Rez.Drawables.Wave25x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave24x0, all.Wave24x1, all.Wave24x2, all.Wave24x3, all.Wave24x4,
+                        all.Wave25x0, all.Wave25x1, all.Wave25x2, all.Wave25x3, all.Wave25x4] as Array<ResourceId>)[i % 10];
             case 13:
-                return ([Rez.Drawables.Wave26x0, Rez.Drawables.Wave26x1, Rez.Drawables.Wave26x2, Rez.Drawables.Wave26x3, Rez.Drawables.Wave26x4,
-                        Rez.Drawables.Wave27x0, Rez.Drawables.Wave27x1, Rez.Drawables.Wave27x2, Rez.Drawables.Wave27x3, Rez.Drawables.Wave27x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave26x0, all.Wave26x1, all.Wave26x2, all.Wave26x3, all.Wave26x4,
+                        all.Wave27x0, all.Wave27x1, all.Wave27x2, all.Wave27x3, all.Wave27x4] as Array<ResourceId>)[i % 10];
             case 14:
-                return ([Rez.Drawables.Wave28x0, Rez.Drawables.Wave28x1, Rez.Drawables.Wave28x2, Rez.Drawables.Wave28x3, Rez.Drawables.Wave28x4,
-                        Rez.Drawables.Wave29x0, Rez.Drawables.Wave29x1, Rez.Drawables.Wave29x2, Rez.Drawables.Wave29x3, Rez.Drawables.Wave29x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave28x0, all.Wave28x1, all.Wave28x2, all.Wave28x3, all.Wave28x4,
+                        all.Wave29x0, all.Wave29x1, all.Wave29x2, all.Wave29x3, all.Wave29x4] as Array<ResourceId>)[i % 10];
             case 15:
-                return ([Rez.Drawables.Wave30x0, Rez.Drawables.Wave30x1, Rez.Drawables.Wave30x2, Rez.Drawables.Wave30x3, Rez.Drawables.Wave30x4,
-                        Rez.Drawables.Wave31x0, Rez.Drawables.Wave31x1, Rez.Drawables.Wave31x2, Rez.Drawables.Wave31x3, Rez.Drawables.Wave31x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave30x0, all.Wave30x1, all.Wave30x2, all.Wave30x3, all.Wave30x4,
+                        all.Wave31x0, all.Wave31x1, all.Wave31x2, all.Wave31x3, all.Wave31x4] as Array<ResourceId>)[i % 10];
             case 16:
-                return ([Rez.Drawables.Wave32x0, Rez.Drawables.Wave32x1, Rez.Drawables.Wave32x2, Rez.Drawables.Wave32x3, Rez.Drawables.Wave32x4,
-                        Rez.Drawables.Wave33x0, Rez.Drawables.Wave33x1, Rez.Drawables.Wave33x2, Rez.Drawables.Wave33x3, Rez.Drawables.Wave33x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave32x0, all.Wave32x1, all.Wave32x2, all.Wave32x3, all.Wave32x4,
+                        all.Wave33x0, all.Wave33x1, all.Wave33x2, all.Wave33x3, all.Wave33x4] as Array<ResourceId>)[i % 10];
             case 17:
-                return ([Rez.Drawables.Wave34x0, Rez.Drawables.Wave34x1, Rez.Drawables.Wave34x2, Rez.Drawables.Wave34x3, Rez.Drawables.Wave34x4,
-                        Rez.Drawables.Wave35x0, Rez.Drawables.Wave35x1, Rez.Drawables.Wave35x2, Rez.Drawables.Wave35x3, Rez.Drawables.Wave35x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave34x0, all.Wave34x1, all.Wave34x2, all.Wave34x3, all.Wave34x4,
+                        all.Wave35x0, all.Wave35x1, all.Wave35x2, all.Wave35x3, all.Wave35x4] as Array<ResourceId>)[i % 10];
             case 18:
-                return ([Rez.Drawables.Wave36x0, Rez.Drawables.Wave36x1, Rez.Drawables.Wave36x2, Rez.Drawables.Wave36x3, Rez.Drawables.Wave36x4,
-                        Rez.Drawables.Wave37x0, Rez.Drawables.Wave37x1, Rez.Drawables.Wave37x2, Rez.Drawables.Wave37x3, Rez.Drawables.Wave37x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave36x0, all.Wave36x1, all.Wave36x2, all.Wave36x3, all.Wave36x4,
+                        all.Wave37x0, all.Wave37x1, all.Wave37x2, all.Wave37x3, all.Wave37x4] as Array<ResourceId>)[i % 10];
             case 19:
-                return ([Rez.Drawables.Wave38x0, Rez.Drawables.Wave38x1, Rez.Drawables.Wave38x2, Rez.Drawables.Wave38x3, Rez.Drawables.Wave38x4,
-                        Rez.Drawables.Wave39x0, Rez.Drawables.Wave39x1, Rez.Drawables.Wave39x2, Rez.Drawables.Wave39x3, Rez.Drawables.Wave39x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave38x0, all.Wave38x1, all.Wave38x2, all.Wave38x3, all.Wave38x4,
+                        all.Wave39x0, all.Wave39x1, all.Wave39x2, all.Wave39x3, all.Wave39x4] as Array<ResourceId>)[i % 10];
             case 20:
-                return ([Rez.Drawables.Wave40x0, Rez.Drawables.Wave40x1, Rez.Drawables.Wave40x2, Rez.Drawables.Wave40x3, Rez.Drawables.Wave40x4,
-                        Rez.Drawables.Wave41x0, Rez.Drawables.Wave41x1, Rez.Drawables.Wave41x2, Rez.Drawables.Wave41x3, Rez.Drawables.Wave41x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave40x0, all.Wave40x1, all.Wave40x2, all.Wave40x3, all.Wave40x4,
+                        all.Wave41x0, all.Wave41x1, all.Wave41x2, all.Wave41x3, all.Wave41x4] as Array<ResourceId>)[i % 10];
             case 21:
-                return ([Rez.Drawables.Wave42x0, Rez.Drawables.Wave42x1, Rez.Drawables.Wave42x2, Rez.Drawables.Wave42x3, Rez.Drawables.Wave42x4,
-                        Rez.Drawables.Wave43x0, Rez.Drawables.Wave43x1, Rez.Drawables.Wave43x2, Rez.Drawables.Wave43x3, Rez.Drawables.Wave43x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave42x0, all.Wave42x1, all.Wave42x2, all.Wave42x3, all.Wave42x4,
+                        all.Wave43x0, all.Wave43x1, all.Wave43x2, all.Wave43x3, all.Wave43x4] as Array<ResourceId>)[i % 10];
             case 22:
-                return ([Rez.Drawables.Wave44x0, Rez.Drawables.Wave44x1, Rez.Drawables.Wave44x2, Rez.Drawables.Wave44x3, Rez.Drawables.Wave44x4,
-                        Rez.Drawables.Wave45x0, Rez.Drawables.Wave45x1, Rez.Drawables.Wave45x2, Rez.Drawables.Wave45x3, Rez.Drawables.Wave45x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave44x0, all.Wave44x1, all.Wave44x2, all.Wave44x3, all.Wave44x4,
+                        all.Wave45x0, all.Wave45x1, all.Wave45x2, all.Wave45x3, all.Wave45x4] as Array<ResourceId>)[i % 10];
             case 23:
-                return ([Rez.Drawables.Wave46x0, Rez.Drawables.Wave46x1, Rez.Drawables.Wave46x2, Rez.Drawables.Wave46x3, Rez.Drawables.Wave46x4,
-                        Rez.Drawables.Wave47x0, Rez.Drawables.Wave47x1, Rez.Drawables.Wave47x2, Rez.Drawables.Wave47x3, Rez.Drawables.Wave47x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave46x0, all.Wave46x1, all.Wave46x2, all.Wave46x3, all.Wave46x4,
+                        all.Wave47x0, all.Wave47x1, all.Wave47x2, all.Wave47x3, all.Wave47x4] as Array<ResourceId>)[i % 10];
             case 24:
-                return ([Rez.Drawables.Wave48x0, Rez.Drawables.Wave48x1, Rez.Drawables.Wave48x2, Rez.Drawables.Wave48x3, Rez.Drawables.Wave48x4,
-                        Rez.Drawables.Wave49x0, Rez.Drawables.Wave49x1, Rez.Drawables.Wave49x2, Rez.Drawables.Wave49x3, Rez.Drawables.Wave49x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave48x0, all.Wave48x1, all.Wave48x2, all.Wave48x3, all.Wave48x4,
+                        all.Wave49x0, all.Wave49x1, all.Wave49x2, all.Wave49x3, all.Wave49x4] as Array<ResourceId>)[i % 10];
             case 25:
-                return ([Rez.Drawables.Wave50x0, Rez.Drawables.Wave50x1, Rez.Drawables.Wave50x2, Rez.Drawables.Wave50x3, Rez.Drawables.Wave50x4,
-                        Rez.Drawables.Wave51x0, Rez.Drawables.Wave51x1, Rez.Drawables.Wave51x2, Rez.Drawables.Wave51x3, Rez.Drawables.Wave51x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave50x0, all.Wave50x1, all.Wave50x2, all.Wave50x3, all.Wave50x4,
+                        all.Wave51x0, all.Wave51x1, all.Wave51x2, all.Wave51x3, all.Wave51x4] as Array<ResourceId>)[i % 10];
             case 26:
-                return ([Rez.Drawables.Wave52x0, Rez.Drawables.Wave52x1, Rez.Drawables.Wave52x2, Rez.Drawables.Wave52x3, Rez.Drawables.Wave52x4,
-                        Rez.Drawables.Wave53x0, Rez.Drawables.Wave53x1, Rez.Drawables.Wave53x2, Rez.Drawables.Wave53x3, Rez.Drawables.Wave53x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave52x0, all.Wave52x1, all.Wave52x2, all.Wave52x3, all.Wave52x4,
+                        all.Wave53x0, all.Wave53x1, all.Wave53x2, all.Wave53x3, all.Wave53x4] as Array<ResourceId>)[i % 10];
             case 27:
-                return ([Rez.Drawables.Wave54x0, Rez.Drawables.Wave54x1, Rez.Drawables.Wave54x2, Rez.Drawables.Wave54x3, Rez.Drawables.Wave54x4,
-                        Rez.Drawables.Wave55x0, Rez.Drawables.Wave55x1, Rez.Drawables.Wave55x2, Rez.Drawables.Wave55x3, Rez.Drawables.Wave55x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave54x0, all.Wave54x1, all.Wave54x2, all.Wave54x3, all.Wave54x4,
+                        all.Wave55x0, all.Wave55x1, all.Wave55x2, all.Wave55x3, all.Wave55x4] as Array<ResourceId>)[i % 10];
             case 28:
-                return ([Rez.Drawables.Wave56x0, Rez.Drawables.Wave56x1, Rez.Drawables.Wave56x2, Rez.Drawables.Wave56x3, Rez.Drawables.Wave56x4,
-                        Rez.Drawables.Wave57x0, Rez.Drawables.Wave57x1, Rez.Drawables.Wave57x2, Rez.Drawables.Wave57x3, Rez.Drawables.Wave57x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave56x0, all.Wave56x1, all.Wave56x2, all.Wave56x3, all.Wave56x4,
+                        all.Wave57x0, all.Wave57x1, all.Wave57x2, all.Wave57x3, all.Wave57x4] as Array<ResourceId>)[i % 10];
             default:
-                return ([Rez.Drawables.Wave58x0, Rez.Drawables.Wave58x1, Rez.Drawables.Wave58x2, Rez.Drawables.Wave58x3, Rez.Drawables.Wave58x4,
-                        Rez.Drawables.Wave59x0, Rez.Drawables.Wave59x1, Rez.Drawables.Wave59x2, Rez.Drawables.Wave59x3, Rez.Drawables.Wave59x4] as Array<ResourceId>)[i % 10];
+                return ([all.Wave58x0, all.Wave58x1, all.Wave58x2, all.Wave58x3, all.Wave58x4,
+                        all.Wave59x0, all.Wave59x1, all.Wave59x2, all.Wave59x3, all.Wave59x4] as Array<ResourceId>)[i % 10];
         }
     }
 

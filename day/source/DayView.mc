@@ -4,11 +4,10 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// 画面の復帰と、ほかの画面からの戻りを待たせないように、onUpdateでは画像を置くだけにする。
+// 画面の流れは FrameView にある。
 // 時計は線の端を整数の座標に丸めるので、斜めの線が要る目盛りも画像で持つ。
-class DayView extends WatchUi.WatchFace {
+class DayView extends FrameView {
 
-    private const CENTER = 195;
     // 傾けるときに、右へ1画素進むごとに上がる量。tan(12度)
     private const SLANT_SKEW = 0.21256;
     // 傾いた分の数字を描くときの、縦の帯の数。帯の中での傾きが、時と分のすき間に収まる
@@ -46,12 +45,8 @@ class DayView extends WatchUi.WatchFace {
     private var _palette as Number = DigitSettings.ORIGINAL;
     private var _size as Number = DigitSettings.MEDIUM;
     private var _weight as Number = DigitSettings.BOLD_LIGHT;
-    private var _asleep as Boolean = false;
-    private var _isRetrying as Boolean = false;
-    private var _data as FaceData = new FaceData();
 
     // 今の分の表示に使うもの。分が変わったときに作る
-    private var _minute as Number = -1; // 0時からの分
     private var _hourPair as Array<[BitmapType, Number]> = [];
     private var _minutePair as Array<[BitmapType, Number]> = [];
     private var _skyImage as BitmapType?;
@@ -66,93 +61,38 @@ class DayView extends WatchUi.WatchFace {
     private var _sunHour as Number = -1; // 日の出入りを最後に調べた時
 
     function initialize() {
-        WatchFace.initialize();
+        FrameView.initialize();
     }
 
-    // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
-    function onShow() as Void {
-        _data.reload();
-        var shape = DigitSettings.shape();
-        var skew = DigitSettings.slant() == DigitSettings.SLANTED ? SLANT_SKEW : 0.0;
-        var palette = DigitSettings.palette();
-        var size = DigitSettings.size();
-        var weight = DigitSettings.weight();
-        if (shape != _shape || skew != _skew || palette != _palette ||
-            size != _size || weight != _weight) {
-            _shape = shape;
-            _skew = skew;
-            _palette = palette;
-            _size = size;
-            _weight = weight;
-            _minute = -1;
-            _sky = -1;
-            _skyImage = null;
-            _hourPair = [];
-        }
+    protected function loadSettings() as Void {
+        _shape = DigitSettings.shape();
+        _skew = DigitSettings.slant() == DigitSettings.SLANTED ? SLANT_SKEW : 0.0;
+        _palette = DigitSettings.palette();
+        _size = DigitSettings.size();
+        _weight = DigitSettings.weight();
+        _sky = -1;
+        _skyImage = null;
+        invalidate();
     }
 
-    function onEnterSleep() as Void {
-        _asleep = true;
-        WatchUi.requestUpdate();
+    protected function releaseImages() as Void {
+        FrameView.releaseImages();
+        _hourPair = [];
+        _minutePair = [];
+        _skyImage = null;
+        _sky = -1;
     }
 
-    function onExitSleep() as Void {
-        _asleep = false;
-        WatchUi.requestUpdate();
-    }
-
-    function onUpdate(dc as Dc) as Void {
-        try {
-            drawScreen(dc, System.getClockTime());
-            _isRetrying = false;
-        } catch (e) {
-            if (!(e instanceof Graphics.OutOfGraphicsMemoryException)) {
-                throw e;
-            }
-            // 画像用のメモリーに空きがない。持っている画像を手放して、1度だけやり直す
-            dc.clearClip();
-            _hourPair = [];
-            _minutePair = [];
-            _skyImage = null;
-            _sky = -1;
-            _minute = -1;
-            if (!_isRetrying) {
-                _isRetrying = true;
-                WatchUi.requestUpdate();
-            }
-        }
-    }
-
-    private function drawScreen(dc as Dc, clock as ClockTime) as Void {
-        Timing.begin();
-        if (_asleep) {
-            drawAsleep(dc, clock);
-        }
-        // 眠っている間も用意しておき、復帰したらすぐ出せるようにする
-        prepare(clock);
-        if (!_asleep) {
-            drawAwake(dc);
-            Timing.end(dc);
-        }
-    }
-
-    private function prepare(clock as ClockTime) as Void {
-        var minute = clock.hour * 60 + clock.min;
-        if (minute == _minute) {
-            return;
-        }
-        _data.onMinute();
-        var newHour = _minute < 0 || minute / 60 != _minute / 60;
-        _minute = minute;
-        if (clock.hour != _sunHour) {
-            _sunHour = clock.hour;
+    protected function prepare(hour as Number, minute as Number, newHour as Boolean) as Void {
+        if (hour != _sunHour) {
+            _sunHour = hour;
             var sun = Sun.times();
             if (sun[0] != _sun[0] || sun[1] != _sun[1]) {
                 _sun = sun;
                 loadRing();
             }
         }
-        var now = minute / 60.0;
+        var now = (hour * 60 + minute) / 60.0;
         // 標準の配色は時間帯で変わる。ほかは一日中同じ
         var sky = _palette == DigitSettings.ORIGINAL ? Sun.sky(now, _sun[0], _sun[1])
                                                      : Sun.SKY_COLORS.size() + _palette - 1;
@@ -160,25 +100,27 @@ class DayView extends WatchUi.WatchFace {
         _sky = sky;
         if (isBrush()) {
             if (newHour || newSky) {
-                paintBrushHour(shownHour(clock.hour));
+                paintBrushHour(shownHour(hour));
             }
         } else {
             if (newSky) {
                 _skyImage = WatchUi.loadResource(Digits.SKIES[_size][sky]) as BitmapType;
             }
             if (newHour) {
-                _hourPair = loadPair(HOUR, false, shownHour(clock.hour));
+                _hourPair = loadPair(HOUR, false, shownHour(hour));
             }
         }
-        _minutePair = loadPair(MINUTE, false, clock.min);
+        _minutePair = loadPair(MINUTE, false, minute);
         var angle = angleOf(now);
         _dotX = Math.round(CENTER + Math.sin(angle) * 183).toNumber();
         _dotY = Math.round(CENTER - Math.cos(angle) * 183).toNumber();
     }
 
-    private function drawAwake(dc as Dc) as Void {
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.clear();
+    protected function frameUse() as FrameUse {
+        return FROM_SECOND;
+    }
+
+    protected function paint(dc as Dc) as Void {
         drawRing(dc, 0, 0);
 
         if (isBrush()) {
@@ -193,6 +135,9 @@ class DayView extends WatchUi.WatchFace {
         dc.setAntiAlias(true);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_dotX, _dotY, 7);
+    }
+
+    protected function drawFront(dc as Dc) as Void {
         var color = _palette == DigitSettings.ORIGINAL ? Sun.SKY_COLORS[_sky]
                                                        : Digits.PALETTE_COLORS[_palette - 1];
         var white = Graphics.COLOR_WHITE;
@@ -214,7 +159,7 @@ class DayView extends WatchUi.WatchFace {
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
-    private function drawAsleep(dc as Dc, clock as ClockTime) as Void {
+    protected function drawAsleep(dc as Dc, clock as ClockTime) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
         var angle = clock.min * 2.4; // 毎分およそ138度。続けて近い場所に来ない
@@ -278,26 +223,28 @@ class DayView extends WatchUi.WatchFace {
         return ((hour - 12) * Math.PI / 12).toFloat();
     }
 
-    private function shownHour(hour as Number) as Number {
-        if (System.getDeviceSettings().is24Hour) {
-            return hour;
-        }
-        return hour % 12 == 0 ? 12 : hour % 12;
-    }
-
     // 2桁の数字の、画像とその中での左端のずれ。rowはHOURかMINUTE、lineは常時表示の輪郭
     private function loadPair(row as Number, line as Boolean, value as Number) as Array<[BitmapType, Number]> {
         var kind = line ? Digits.LINE : Digits.PLATE;
         var slant = _skew > 0 ? DigitSettings.SLANTED : DigitSettings.UPRIGHT;
-        var images = Digits.images(_shape, slant, _size, WEIGHTS[_weight][row], kind);
+        var weight = WEIGHTS[_weight][row];
+        var images = Digits.images(_shape, slant, _size, weight, kind);
         var count = Digits.PER_IMAGE[kind];
-        return [loadDigit(images, count, value / 10), loadDigit(images, count, value % 10)];
+        var slot = (line ? 4 : 0) + row * 2;
+        var first = (weight * 2 + (line ? 1 : 0)) * 10;
+        return [loadDigit(images, slot, first, count, value / 10), loadDigit(images, slot + 1, first, count, value % 10)];
     }
 
-    private function loadDigit(images as Array<ResourceId>, count as Number,
+    // 形や大きさの設定が変わると持っている画像は手放されるので、番号は太さと種類だけで決める
+    private function loadDigit(images as Array<ResourceId>, slot as Number, first as Number, count as Number,
                                digit as Number) as [BitmapType, Number] {
-        return [WatchUi.loadResource(images[digit / count]) as BitmapType,
-                digit % count * cellWidth()];
+        var key = first + digit / count;
+        var image = keptImage(slot, key);
+        if (image == null) {
+            image = WatchUi.loadResource(images[digit / count]) as BitmapType;
+            keepImage(slot, key, image);
+        }
+        return [image, digit % count * cellWidth()];
     }
 
     // ナガレは、隣の字の枠と重なるので板を使えない。白い字を帯ごとの色で置く。

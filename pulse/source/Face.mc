@@ -31,6 +31,10 @@ module Face {
             _ring = new Ring();
         }
 
+        protected function frameUse() as FrameUse {
+            return FROM_SECOND;
+        }
+
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
             var angle = Math.toRadians(minute * 6);
             _dx = Math.round(-SHIFT * Math.sin(angle)).toNumber();

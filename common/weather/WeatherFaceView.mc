@@ -4,8 +4,8 @@ import Toybox.Math;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// 今の天気を見せる文字盤の土台。数字のほかの動かない絵(値、アイコン、目盛り)は、分が変わったときに
-// _back へまとめて描いておき、onUpdateではそれを置くだけにする。
+// 今の天気を見せる文字盤の土台。天気の値、アイコン、目盛りも分が変わるまで動かないので、paintBack で
+// 数字と同じ絵に描いておく。
 // 心拍数と電池は、隠した値の場所があればそこに出す。残りの項目は、drawRows の行に並べる
 class WeatherFaceView extends FaceView {
     protected const WHITE = Graphics.COLOR_WHITE;
@@ -18,6 +18,8 @@ class WeatherFaceView extends FaceView {
     private const ASLEEP_TEXT = 0xB5BABF;
     private const GAP = 5; // 横に並べるときの、アイコンと値の間
     private const ITEM_GAP = 12; // 横に並べるときの、項目の間
+    private const STRIP_WIDTH = 32;
+    private const STRIP_HEIGHT = 256; // 時の数字の高さと、上下の余白が入る高さ
 
     protected var _now as Now = new Now();
     protected var _asleepY as Number = 336; // 常時表示で、天気と気温を置く高さ
@@ -25,12 +27,13 @@ class WeatherFaceView extends FaceView {
     private var _uvFont as FontType;
     private var _asleepFont as FontType;
     private var _dataFont as FontType;
-    private var _back as BufferedBitmap?;
-    private var _shownKey as Number = -1; // 出す項目の組み合わせ
     private var _shownValues as Array<Boolean> = [];
     protected var _free as Array<[Number, Number]> = []; // 隠した値の場所
     private var _shownTime as [Number, Number] = [0, 0]; // 数字にする時と分
     private var _rows as Array<Array<Number>> = [];
+    private var _backKey as Number = -1; // 絵に描いてある天気の版
+    private var _strip as BufferedBitmap?; // 数字のグラデーションの帯
+    private var _stripKey as Array<Number> = []; // 帯の高さと色
 
     function initialize(valueSize as Number) {
         _valueFont = font(valueSize);
@@ -53,22 +56,18 @@ class WeatherFaceView extends FaceView {
         return Sample.clock(System.getClockTime());
     }
 
-    function onShow() as Void {
-        FaceView.onShow();
-        var key = 0;
+    protected function loadSettings() as Void {
+        FaceView.loadSettings();
+        _backKey = -1;
         _shownValues = [];
         for (var i = 0; i < NowSettings.COUNT; i++) {
-            var shown = NowSettings.isShown(i);
-            _shownValues.add(shown);
-            key = key * 2 + (shown ? 1 : 0);
+            _shownValues.add(NowSettings.isShown(i));
         }
-        for (var i = 0; i < DataSettings.COUNT; i++) {
-            key = key * 2 + (_data.isShown(i) ? 1 : 0);
-        }
-        if (key != _shownKey) {
-            _shownKey = key;
-            invalidate();
-        }
+    }
+
+    // 数字の画像は5つずつ並んでいて大きい。画像用のメモリーが足りなくならないよう、読んで描いたら手放す
+    protected function keepsImages() as Boolean {
+        return false;
     }
 
     function onUpdate(dc as Dc) as Void {
@@ -80,6 +79,7 @@ class WeatherFaceView extends FaceView {
     // 設定を読み直して、次の更新で描き直す。試し用のビルドだけが使う
     (:sample)
     function restart(asleep as Boolean) as Void {
+        Trial.touch();
         onShow();
         invalidate();
         _asleep = asleep;
@@ -87,14 +87,20 @@ class WeatherFaceView extends FaceView {
 
     protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
         _now.refresh(hour, minute);
-        if (_back == null) {
-            _back = Graphics.createBufferedBitmap({:width => 2 * CENTER, :height => 2 * CENTER}).get()
-                as BufferedBitmap;
-        }
+    }
+
+    protected function frameUse() as FrameUse {
+        return ALWAYS;
+    }
+
+    // 天気と設定が前のままなら、値やアイコンは描き直さない
+    protected function isBackSame() as Boolean {
+        return _backKey == _now.version;
+    }
+
+    protected function drawBack(dc as Dc) as Void {
+        _backKey = _now.version;
         _free = [];
-        var dc = (_back as BufferedBitmap).getDc();
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
         dc.setAntiAlias(true);
         paintBack(dc);
     }
@@ -108,14 +114,6 @@ class WeatherFaceView extends FaceView {
     protected function drawPlain(dc as Dc, dx as Number, dy as Number, tint as Number?) as Void {
         drawPair(dc, HOUR, loadPair(HOUR, false, _shownTime[0]), dx, dy, tint);
         drawPair(dc, MINUTE, loadPair(MINUTE, false, _shownTime[1]), dx, dy, tint);
-    }
-
-    protected function drawBack(dc as Dc) as Void {
-        dc.drawBitmap(0, 0, _back as BufferedBitmap);
-    }
-
-    protected function backDc() as Dc {
-        return (_back as BufferedBitmap).getDc();
     }
 
     protected function isShown(value as Number) as Boolean {
@@ -133,11 +131,29 @@ class WeatherFaceView extends FaceView {
     // topからbottomまでを、横の線を並べて塗る。その外は、端の色を margin だけ延ばす
     protected function fillGradient(dc as Dc, x as Number, width as Number, top as Number, bottom as Number,
                                     margin as Number) as Void {
+        // 色は天気か設定が変わるまで同じなので、縦の帯を1本だけ描いておき、横に並べる
+        var height = bottom - top + 2 * margin;
         var colors = gradientColors();
-        for (var y = top - margin; y < bottom + margin; y++) {
-            dc.setColor(Sun.mix(colors, (y - top + 0.5) / (bottom - top)), Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(x, y, width, 1);
+        var key = [height, margin] as Array<Number>;
+        key.addAll(colors);
+        if (_strip == null) {
+            _strip = Graphics.createBufferedBitmap({:width => STRIP_WIDTH, :height => STRIP_HEIGHT}).get()
+                as BufferedBitmap;
         }
+        var strip = _strip as BufferedBitmap;
+        if (!isSame(key, _stripKey)) {
+            _stripKey = key;
+            var stripDc = strip.getDc();
+            for (var y = 0; y < height; y++) {
+                stripDc.setColor(Sun.mix(colors, (y - margin + 0.5) / (bottom - top)), Graphics.COLOR_TRANSPARENT);
+                stripDc.fillRectangle(0, y, STRIP_WIDTH, 1);
+            }
+        }
+        dc.setClip(x, top - margin, width, height);
+        for (var left = x; left < x + width; left += STRIP_WIDTH) {
+            dc.drawBitmap(left, top - margin, strip);
+        }
+        dc.clearClip();
     }
 
     protected function tempColor(celsius as Float?) as Number {

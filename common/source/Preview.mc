@@ -12,14 +12,42 @@ import Toybox.WatchUi;
 module Trial {
     var _key as String? = null;
     var _value as Number or Boolean = 0;
+    var _changes as Number = 0; // 途中の値が変わった回数
+
+    const REVISION_KEY = "settingsRevision";
 
     function set(key as String, value as Number or Boolean) as Void {
         _key = key;
         _value = value;
+        touch();
     }
 
     function clear() as Void {
-        _key = null;
+        if (_key != null) {
+            _key = null;
+            touch();
+        }
+    }
+
+    // 設定を読み直させる
+    function touch() as Void {
+        _changes++;
+    }
+
+    // 決めた値を保存する
+    function save(key as String, value as Number or Boolean) as Void {
+        Application.Storage.setValue(key, value);
+        Application.Storage.setValue(REVISION_KEY, saved() + 1);
+    }
+
+    function saved() as Number {
+        var count = Application.Storage.getValue(REVISION_KEY);
+        return count instanceof Number ? count : 0;
+    }
+
+    // 設定の版。前と同じなら、どの設定も変わっていない。設定を全部読むのは遅いので、これだけを確かめる
+    function revision() as Number {
+        return saved() * 4096 + _changes;
     }
 
     // 保存した値。試している項目なら、その途中の値
@@ -30,10 +58,10 @@ module Trial {
 
 module Preview {
     // 画面に出ている文字盤。画像用のメモリーに2つ分は入らないので、あれば使い回す
-    var _face as WatchFace? = null;
+    var _face as FrameView? = null;
 
     // 文字盤を作ったら、ここを通してから返す
-    function keep(face as WatchFace) as WatchFace {
+    function keep(face as FrameView) as FrameView {
         _face = face;
         return face;
     }
@@ -48,11 +76,11 @@ module Preview {
     }
 
     // 設定だけが起動されたときは、文字盤がまだないので作る
-    function face() as WatchFace {
+    function face() as FrameView {
         if (_face == null) {
             Application.getApp().getInitialView();
         }
-        return _face as WatchFace;
+        return _face as FrameView;
     }
 }
 
@@ -102,8 +130,7 @@ class PreviewView extends WatchUi.View {
     private const DOT_STEP = 6.3; // 点の間隔(度)
 
     private var _choices as Choices;
-    private var _face as WatchFace;
-    private var _picture as BufferedBitmap?; // 縮める前の文字盤
+    private var _face as FrameView;
 
     function initialize(choices as Choices) {
         View.initialize();
@@ -119,7 +146,7 @@ class PreviewView extends WatchUi.View {
     // 戻るときのほか、通知などで隠れるときも通る。文字盤には、いつも保存した値を見せる
     function onHide() as Void {
         Trial.clear();
-        _picture = null;
+        _face.releasePicture();
     }
 
     // 今の選択肢で文字盤を描き直す
@@ -143,19 +170,15 @@ class PreviewView extends WatchUi.View {
     }
 
     function onUpdate(dc as Dc) as Void {
-        if (_picture == null) {
-            _picture = Graphics.createBufferedBitmap({:width => 2 * CENTER, :height => 2 * CENTER}).get()
-                as BufferedBitmap;
-        }
-        var picture = _picture as BufferedBitmap;
-        _face.onUpdate(picture.getDc());
-
+        var picture = _face.picture();
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        var shrink = new Graphics.AffineTransform();
-        shrink.scale(SCALE, SCALE);
-        dc.drawBitmap2(CENTER * (1 - SCALE), CENTER * (1 - SCALE), picture,
-                       {:transform => shrink, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+        if (picture != null) {
+            var shrink = new Graphics.AffineTransform();
+            shrink.scale(SCALE, SCALE);
+            dc.drawBitmap2(CENTER * (1 - SCALE), CENTER * (1 - SCALE), picture,
+                           {:transform => shrink, :filterMode => Graphics.FILTER_MODE_BILINEAR});
+        }
         // 丸い画面の外になる四隅を隠す
         dc.setAntiAlias(true);
         var edge = CENTER * SCALE;
@@ -322,7 +345,7 @@ class PreviewDelegate extends WatchUi.BehaviorDelegate {
     }
 
     private function choose() as Boolean {
-        Application.Storage.setValue(_choices.key, _choices.value());
+        Trial.save(_choices.key, _choices.value());
         _item.setSubLabel(_choices.labels[_choices.index]);
         return onBack();
     }

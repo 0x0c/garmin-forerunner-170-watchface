@@ -23,6 +23,10 @@ module Face {
             ColorFaceView.initialize();
         }
 
+        protected function frameUse() as FrameUse {
+            return FROM_SECOND;
+        }
+
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
             if (_loaded != _palette) {
                 _loaded = _palette;
@@ -55,7 +59,7 @@ module Face {
         // 切れ目は黒い絵
         protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
             ColorFaceView.drawColor(dc, dx, dy);
-            drawOver(dc, Digits.cuts(_size), Digits.CUTS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
+            drawOnColor(dc, Digits.cuts(_size), Digits.CUTS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {

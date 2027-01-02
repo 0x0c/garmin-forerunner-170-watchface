@@ -10,6 +10,7 @@ class Now {
     private const INTERVAL = 15 * 60; // 読み直す間隔(秒)
     private const OLDEST = 3 * 3600; // これより古い観測は使わない(秒)
 
+    var version as Number = 0; // 見せる内容が変わったかもしれないとき、1つ増える
     var exists as Boolean = false;
     var icon as Number = WeatherSource.NO_ICON;
     var isNight as Boolean = false;
@@ -28,6 +29,7 @@ class Now {
     private var _readAt as Number? = null;
     private var _observedAt as Number = 0;
     private var _day as Number = 0;
+    private var _units as Array<Number> = [-1, -1]; // 前に見た、時計の気温と距離の単位
     private var _hour as Number = -1;
     private var _sun as [Float, Float] = [Sun.DEFAULT_RISE, Sun.DEFAULT_SET];
 
@@ -38,8 +40,15 @@ class Now {
             _sun = Sun.times();
         }
         var time = hour + minute / 60.0;
+        var wasNight = isNight;
         isNight = time < _sun[0] || time >= _sun[1];
+        var settings = System.getDeviceSettings();
+        if (isNight != wasNight || settings.temperatureUnits != _units[0] || settings.distanceUnits != _units[1]) {
+            _units = [settings.temperatureUnits, settings.distanceUnits];
+            version++;
+        }
         if (Sample.fill(self)) {
+            version++;
             return;
         }
         var now = Time.now();
@@ -52,6 +61,7 @@ class Now {
         }
         _readAt = now.value();
         _day = today.day;
+        version++;
         read(now.value(), today);
     }
 

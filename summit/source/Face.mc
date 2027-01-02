@@ -35,8 +35,8 @@ module Face {
             ColorFaceView.drawColor(dc, dx, dy);
             var color = Digits.HILL_COLORS[_palette == DigitSettings.ORIGINAL ? _sky
                                                                               : Sun.SKY_COLORS.size() + _palette - 1];
-            drawOver(dc, Digits.hills(_size * 2), Digits.HILLS_AT[_size], dx, dy, color);
-            drawOver(dc, Digits.hills(_size * 2 + 1), Digits.HILLS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
+            drawOnColor(dc, Digits.hills(_size * 2), Digits.HILLS_AT[_size], dx, dy, color);
+            drawOnColor(dc, Digits.hills(_size * 2 + 1), Digits.HILLS_AT[_size], dx, dy, Graphics.COLOR_WHITE);
         }
 
         protected function drawFront(dc as Dc) as Void {

@@ -72,8 +72,12 @@ module Face {
         protected function paintDigits() as Void {
             var left = _block[0];
             var top = _block[1];
-            var canvas = newBlock();
+            if (_digits == null) {
+                _digits = newBlock();
+            }
+            var canvas = _digits as BufferedBitmap;
             var dc = canvas.getDc();
+            dc.setAntiAlias(false);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
             dc.clear();
             drawPlain(dc, -left, -top, null);
@@ -90,7 +94,6 @@ module Face {
             dc.setFill(texture);
             dc.fillPolygon([[0, 0], [right, 0], [right, lineY(left + right) - top],
                             [0, lineY(left) - top]]);
-            _digits = canvas;
         }
 
         protected function drawBack(dc as Dc) as Void {
@@ -99,10 +102,13 @@ module Face {
             dc.fillPolygon([[0, 0], [2 * CENTER, 0], [2 * CENTER, _rightY], [0, _leftY]]);
         }
 
-        protected function drawFront(dc as Dc) as Void {
+        protected function drawOver(dc as Dc) as Void {
             dc.setAntiAlias(true);
             dc.setColor(_isDay ? Graphics.COLOR_BLACK : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(_dotX, _dotY, 8);
+        }
+
+        protected function drawFront(dc as Dc) as Void {
             // 数字が画面の上下まで届くので、全部を左右に置く
             drawSide(dc, DataSettings.LEFT, LEFT_X);
             drawSide(dc, DataSettings.RIGHT, RIGHT_X);

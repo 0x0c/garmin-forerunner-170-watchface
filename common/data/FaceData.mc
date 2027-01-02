@@ -55,6 +55,11 @@ class FaceData {
                 }
             }
         }
+        expire();
+    }
+
+    // 次に描くとき、値を調べ直す
+    function expire() as Void {
         _time = null;
     }
 

@@ -29,6 +29,10 @@ module Face {
             _ring = new Ring();
         }
 
+        protected function frameUse() as FrameUse {
+            return FROM_SECOND;
+        }
+
         // 数字は波から少し離し、横の項目は波の反対側に置く
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
             var side = minute > 0 && minute < 30 ? -1 : 1;

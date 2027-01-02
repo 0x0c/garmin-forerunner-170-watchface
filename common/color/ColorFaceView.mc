@@ -39,7 +39,7 @@ class ColorFaceView extends FaceView {
     }
 
     // 色に重ねる絵を置く。atは画面での左上
-    protected function drawOver(dc as Dc, image as ResourceId, at as Array<Number>, dx as Number,
+    protected function drawOnColor(dc as Dc, image as ResourceId, at as Array<Number>, dx as Number,
                                 dy as Number, tint as Number) as Void {
         dc.drawBitmap2(at[0] + dx, at[1] + dy, WatchUi.loadResource(image) as BitmapType,
                        {:tintColor => tint});

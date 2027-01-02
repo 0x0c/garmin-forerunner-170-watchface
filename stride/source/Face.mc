@@ -28,6 +28,7 @@ module Face {
         private const SIDE_X = 330; // 分の右に出す値の位置
         private const SIDE_Y = 254;
         private const INTERVAL = 900; // 値を調べ直す間隔(ミリ秒)
+        private const LATEST = 120000; // 復帰の1枚めにそのまま使う、前の値の古さの上限(ミリ秒)
 
         private var _values as Array<Float?> = [];
         private var _body as Number?;
@@ -47,6 +48,10 @@ module Face {
             }
         }
 
+        protected function frameUse() as FrameUse {
+            return FROM_SECOND;
+        }
+
         protected function rowShift(row as Number) as Number {
             var kind = _shape == DigitSettings.STANDARD ? 0 : _shape == DigitSettings.NAGARE ? 2 : 1;
             return Digits.ROW_SHIFTS[kind * 3 + _size][row];
@@ -62,19 +67,23 @@ module Face {
             }
         }
 
-        // 画面の切り替え中は続けて描かれることがあるので、毎回は調べない
-        private function refresh() as Void {
+        // 筋は、値が変わったときだけ描き直す。復帰を待たせないよう、最初の1枚では、新しければ前の値のままにする
+        protected function check() as Void {
             var now = System.getTimer();
             var last = _time;
-            if (last == null || now - last >= INTERVAL || now < last) {
-                _time = now;
-                _body = Streaks.bodyBattery();
-                _values = Streaks.read(_body);
+            if (last != null && now >= last && now - last < (_isWaking ? LATEST : INTERVAL)) {
+                return;
+            }
+            _time = now;
+            _body = Streaks.bodyBattery();
+            var values = Streaks.read(_body);
+            if (!isSame(values, _values)) {
+                _values = values;
+                repaint();
             }
         }
 
         protected function drawBack(dc as Dc) as Void {
-            refresh();
             var scale = Digits.SCALES[_size];
             var color = accent(COLOR);
             dc.setAntiAlias(true);

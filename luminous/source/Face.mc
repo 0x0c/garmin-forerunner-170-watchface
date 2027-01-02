@@ -30,6 +30,10 @@ module Face {
             _ring = new Ring();
         }
 
+        protected function frameUse() as FrameUse {
+            return FROM_SECOND;
+        }
+
         protected function onMinute(hour as Number, minute as Number, newHour as Boolean) as Void {
             _beam = WatchUi.loadResource(Digits.beam(minute)) as BitmapType;
             _beamAt = Digits.BEAM_AT[minute];

@@ -20,1177 +20,1178 @@ module Digits {
     // 0から9の数字を並べた画像。起動を遅くしないよう、一覧を全部は作らず、使う組だけを返す
     function images(shape as Number, slant as Number, size as Number, weight as Weight,
                     kind as Kind) as Array<ResourceId> {
+        var all = Rez.Drawables; // 毎回 Rez から書くより、一覧のコードがずっと短くなる
         switch ((((shape * 2 + slant) * 3 + size) * 3 + weight) * 2 + kind) {
             case 0: // Standard Slanted Small Light Plate
                 return [
-                    Rez.Drawables.StandardSlantedSmallLightPlate0, Rez.Drawables.StandardSlantedSmallLightPlate2,
-                    Rez.Drawables.StandardSlantedSmallLightPlate4, Rez.Drawables.StandardSlantedSmallLightPlate6,
-                    Rez.Drawables.StandardSlantedSmallLightPlate8
-                ];
+                    all.StandardSlantedSmallLightPlate0, all.StandardSlantedSmallLightPlate2,
+                    all.StandardSlantedSmallLightPlate4, all.StandardSlantedSmallLightPlate6,
+                    all.StandardSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 1: // Standard Slanted Small Light Line
                 return [
-                    Rez.Drawables.StandardSlantedSmallLightLine0, Rez.Drawables.StandardSlantedSmallLightLine5
-                ];
+                    all.StandardSlantedSmallLightLine0, all.StandardSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 2: // Standard Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.StandardSlantedSmallRegularPlate0, Rez.Drawables.StandardSlantedSmallRegularPlate2,
-                    Rez.Drawables.StandardSlantedSmallRegularPlate4, Rez.Drawables.StandardSlantedSmallRegularPlate6,
-                    Rez.Drawables.StandardSlantedSmallRegularPlate8
-                ];
+                    all.StandardSlantedSmallRegularPlate0, all.StandardSlantedSmallRegularPlate2,
+                    all.StandardSlantedSmallRegularPlate4, all.StandardSlantedSmallRegularPlate6,
+                    all.StandardSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 3: // Standard Slanted Small Regular Line
                 return [
-                    Rez.Drawables.StandardSlantedSmallRegularLine0, Rez.Drawables.StandardSlantedSmallRegularLine5
-                ];
+                    all.StandardSlantedSmallRegularLine0, all.StandardSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 4: // Standard Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.StandardSlantedSmallBoldPlate0, Rez.Drawables.StandardSlantedSmallBoldPlate2,
-                    Rez.Drawables.StandardSlantedSmallBoldPlate4, Rez.Drawables.StandardSlantedSmallBoldPlate6,
-                    Rez.Drawables.StandardSlantedSmallBoldPlate8
-                ];
+                    all.StandardSlantedSmallBoldPlate0, all.StandardSlantedSmallBoldPlate2,
+                    all.StandardSlantedSmallBoldPlate4, all.StandardSlantedSmallBoldPlate6,
+                    all.StandardSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 5: // Standard Slanted Small Bold Line
                 return [
-                    Rez.Drawables.StandardSlantedSmallBoldLine0, Rez.Drawables.StandardSlantedSmallBoldLine5
-                ];
+                    all.StandardSlantedSmallBoldLine0, all.StandardSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 6: // Standard Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.StandardSlantedMediumLightPlate0, Rez.Drawables.StandardSlantedMediumLightPlate2,
-                    Rez.Drawables.StandardSlantedMediumLightPlate4, Rez.Drawables.StandardSlantedMediumLightPlate6,
-                    Rez.Drawables.StandardSlantedMediumLightPlate8
-                ];
+                    all.StandardSlantedMediumLightPlate0, all.StandardSlantedMediumLightPlate2,
+                    all.StandardSlantedMediumLightPlate4, all.StandardSlantedMediumLightPlate6,
+                    all.StandardSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 7: // Standard Slanted Medium Light Line
                 return [
-                    Rez.Drawables.StandardSlantedMediumLightLine0, Rez.Drawables.StandardSlantedMediumLightLine5
-                ];
+                    all.StandardSlantedMediumLightLine0, all.StandardSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 8: // Standard Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.StandardSlantedMediumRegularPlate0, Rez.Drawables.StandardSlantedMediumRegularPlate2,
-                    Rez.Drawables.StandardSlantedMediumRegularPlate4, Rez.Drawables.StandardSlantedMediumRegularPlate6,
-                    Rez.Drawables.StandardSlantedMediumRegularPlate8
-                ];
+                    all.StandardSlantedMediumRegularPlate0, all.StandardSlantedMediumRegularPlate2,
+                    all.StandardSlantedMediumRegularPlate4, all.StandardSlantedMediumRegularPlate6,
+                    all.StandardSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 9: // Standard Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.StandardSlantedMediumRegularLine0, Rez.Drawables.StandardSlantedMediumRegularLine5
-                ];
+                    all.StandardSlantedMediumRegularLine0, all.StandardSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 10: // Standard Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.StandardSlantedMediumBoldPlate0, Rez.Drawables.StandardSlantedMediumBoldPlate2,
-                    Rez.Drawables.StandardSlantedMediumBoldPlate4, Rez.Drawables.StandardSlantedMediumBoldPlate6,
-                    Rez.Drawables.StandardSlantedMediumBoldPlate8
-                ];
+                    all.StandardSlantedMediumBoldPlate0, all.StandardSlantedMediumBoldPlate2,
+                    all.StandardSlantedMediumBoldPlate4, all.StandardSlantedMediumBoldPlate6,
+                    all.StandardSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 11: // Standard Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.StandardSlantedMediumBoldLine0, Rez.Drawables.StandardSlantedMediumBoldLine5
-                ];
+                    all.StandardSlantedMediumBoldLine0, all.StandardSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 12: // Standard Slanted Large Light Plate
                 return [
-                    Rez.Drawables.StandardSlantedLargeLightPlate0, Rez.Drawables.StandardSlantedLargeLightPlate2,
-                    Rez.Drawables.StandardSlantedLargeLightPlate4, Rez.Drawables.StandardSlantedLargeLightPlate6,
-                    Rez.Drawables.StandardSlantedLargeLightPlate8
-                ];
+                    all.StandardSlantedLargeLightPlate0, all.StandardSlantedLargeLightPlate2,
+                    all.StandardSlantedLargeLightPlate4, all.StandardSlantedLargeLightPlate6,
+                    all.StandardSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 13: // Standard Slanted Large Light Line
                 return [
-                    Rez.Drawables.StandardSlantedLargeLightLine0, Rez.Drawables.StandardSlantedLargeLightLine5
-                ];
+                    all.StandardSlantedLargeLightLine0, all.StandardSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 14: // Standard Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.StandardSlantedLargeRegularPlate0, Rez.Drawables.StandardSlantedLargeRegularPlate2,
-                    Rez.Drawables.StandardSlantedLargeRegularPlate4, Rez.Drawables.StandardSlantedLargeRegularPlate6,
-                    Rez.Drawables.StandardSlantedLargeRegularPlate8
-                ];
+                    all.StandardSlantedLargeRegularPlate0, all.StandardSlantedLargeRegularPlate2,
+                    all.StandardSlantedLargeRegularPlate4, all.StandardSlantedLargeRegularPlate6,
+                    all.StandardSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 15: // Standard Slanted Large Regular Line
                 return [
-                    Rez.Drawables.StandardSlantedLargeRegularLine0, Rez.Drawables.StandardSlantedLargeRegularLine5
-                ];
+                    all.StandardSlantedLargeRegularLine0, all.StandardSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 16: // Standard Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.StandardSlantedLargeBoldPlate0, Rez.Drawables.StandardSlantedLargeBoldPlate2,
-                    Rez.Drawables.StandardSlantedLargeBoldPlate4, Rez.Drawables.StandardSlantedLargeBoldPlate6,
-                    Rez.Drawables.StandardSlantedLargeBoldPlate8
-                ];
+                    all.StandardSlantedLargeBoldPlate0, all.StandardSlantedLargeBoldPlate2,
+                    all.StandardSlantedLargeBoldPlate4, all.StandardSlantedLargeBoldPlate6,
+                    all.StandardSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 17: // Standard Slanted Large Bold Line
                 return [
-                    Rez.Drawables.StandardSlantedLargeBoldLine0, Rez.Drawables.StandardSlantedLargeBoldLine5
-                ];
+                    all.StandardSlantedLargeBoldLine0, all.StandardSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 18: // Standard Upright Small Light Plate
                 return [
-                    Rez.Drawables.StandardUprightSmallLightPlate0, Rez.Drawables.StandardUprightSmallLightPlate2,
-                    Rez.Drawables.StandardUprightSmallLightPlate4, Rez.Drawables.StandardUprightSmallLightPlate6,
-                    Rez.Drawables.StandardUprightSmallLightPlate8
-                ];
+                    all.StandardUprightSmallLightPlate0, all.StandardUprightSmallLightPlate2,
+                    all.StandardUprightSmallLightPlate4, all.StandardUprightSmallLightPlate6,
+                    all.StandardUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 19: // Standard Upright Small Light Line
                 return [
-                    Rez.Drawables.StandardUprightSmallLightLine0, Rez.Drawables.StandardUprightSmallLightLine5
-                ];
+                    all.StandardUprightSmallLightLine0, all.StandardUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 20: // Standard Upright Small Regular Plate
                 return [
-                    Rez.Drawables.StandardUprightSmallRegularPlate0, Rez.Drawables.StandardUprightSmallRegularPlate2,
-                    Rez.Drawables.StandardUprightSmallRegularPlate4, Rez.Drawables.StandardUprightSmallRegularPlate6,
-                    Rez.Drawables.StandardUprightSmallRegularPlate8
-                ];
+                    all.StandardUprightSmallRegularPlate0, all.StandardUprightSmallRegularPlate2,
+                    all.StandardUprightSmallRegularPlate4, all.StandardUprightSmallRegularPlate6,
+                    all.StandardUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 21: // Standard Upright Small Regular Line
                 return [
-                    Rez.Drawables.StandardUprightSmallRegularLine0, Rez.Drawables.StandardUprightSmallRegularLine5
-                ];
+                    all.StandardUprightSmallRegularLine0, all.StandardUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 22: // Standard Upright Small Bold Plate
                 return [
-                    Rez.Drawables.StandardUprightSmallBoldPlate0, Rez.Drawables.StandardUprightSmallBoldPlate2,
-                    Rez.Drawables.StandardUprightSmallBoldPlate4, Rez.Drawables.StandardUprightSmallBoldPlate6,
-                    Rez.Drawables.StandardUprightSmallBoldPlate8
-                ];
+                    all.StandardUprightSmallBoldPlate0, all.StandardUprightSmallBoldPlate2,
+                    all.StandardUprightSmallBoldPlate4, all.StandardUprightSmallBoldPlate6,
+                    all.StandardUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 23: // Standard Upright Small Bold Line
                 return [
-                    Rez.Drawables.StandardUprightSmallBoldLine0, Rez.Drawables.StandardUprightSmallBoldLine5
-                ];
+                    all.StandardUprightSmallBoldLine0, all.StandardUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 24: // Standard Upright Medium Light Plate
                 return [
-                    Rez.Drawables.StandardUprightMediumLightPlate0, Rez.Drawables.StandardUprightMediumLightPlate2,
-                    Rez.Drawables.StandardUprightMediumLightPlate4, Rez.Drawables.StandardUprightMediumLightPlate6,
-                    Rez.Drawables.StandardUprightMediumLightPlate8
-                ];
+                    all.StandardUprightMediumLightPlate0, all.StandardUprightMediumLightPlate2,
+                    all.StandardUprightMediumLightPlate4, all.StandardUprightMediumLightPlate6,
+                    all.StandardUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 25: // Standard Upright Medium Light Line
                 return [
-                    Rez.Drawables.StandardUprightMediumLightLine0, Rez.Drawables.StandardUprightMediumLightLine5
-                ];
+                    all.StandardUprightMediumLightLine0, all.StandardUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 26: // Standard Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.StandardUprightMediumRegularPlate0, Rez.Drawables.StandardUprightMediumRegularPlate2,
-                    Rez.Drawables.StandardUprightMediumRegularPlate4, Rez.Drawables.StandardUprightMediumRegularPlate6,
-                    Rez.Drawables.StandardUprightMediumRegularPlate8
-                ];
+                    all.StandardUprightMediumRegularPlate0, all.StandardUprightMediumRegularPlate2,
+                    all.StandardUprightMediumRegularPlate4, all.StandardUprightMediumRegularPlate6,
+                    all.StandardUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 27: // Standard Upright Medium Regular Line
                 return [
-                    Rez.Drawables.StandardUprightMediumRegularLine0, Rez.Drawables.StandardUprightMediumRegularLine5
-                ];
+                    all.StandardUprightMediumRegularLine0, all.StandardUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 28: // Standard Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.StandardUprightMediumBoldPlate0, Rez.Drawables.StandardUprightMediumBoldPlate2,
-                    Rez.Drawables.StandardUprightMediumBoldPlate4, Rez.Drawables.StandardUprightMediumBoldPlate6,
-                    Rez.Drawables.StandardUprightMediumBoldPlate8
-                ];
+                    all.StandardUprightMediumBoldPlate0, all.StandardUprightMediumBoldPlate2,
+                    all.StandardUprightMediumBoldPlate4, all.StandardUprightMediumBoldPlate6,
+                    all.StandardUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 29: // Standard Upright Medium Bold Line
                 return [
-                    Rez.Drawables.StandardUprightMediumBoldLine0, Rez.Drawables.StandardUprightMediumBoldLine5
-                ];
+                    all.StandardUprightMediumBoldLine0, all.StandardUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 30: // Standard Upright Large Light Plate
                 return [
-                    Rez.Drawables.StandardUprightLargeLightPlate0, Rez.Drawables.StandardUprightLargeLightPlate2,
-                    Rez.Drawables.StandardUprightLargeLightPlate4, Rez.Drawables.StandardUprightLargeLightPlate6,
-                    Rez.Drawables.StandardUprightLargeLightPlate8
-                ];
+                    all.StandardUprightLargeLightPlate0, all.StandardUprightLargeLightPlate2,
+                    all.StandardUprightLargeLightPlate4, all.StandardUprightLargeLightPlate6,
+                    all.StandardUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 31: // Standard Upright Large Light Line
                 return [
-                    Rez.Drawables.StandardUprightLargeLightLine0, Rez.Drawables.StandardUprightLargeLightLine5
-                ];
+                    all.StandardUprightLargeLightLine0, all.StandardUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 32: // Standard Upright Large Regular Plate
                 return [
-                    Rez.Drawables.StandardUprightLargeRegularPlate0, Rez.Drawables.StandardUprightLargeRegularPlate2,
-                    Rez.Drawables.StandardUprightLargeRegularPlate4, Rez.Drawables.StandardUprightLargeRegularPlate6,
-                    Rez.Drawables.StandardUprightLargeRegularPlate8
-                ];
+                    all.StandardUprightLargeRegularPlate0, all.StandardUprightLargeRegularPlate2,
+                    all.StandardUprightLargeRegularPlate4, all.StandardUprightLargeRegularPlate6,
+                    all.StandardUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 33: // Standard Upright Large Regular Line
                 return [
-                    Rez.Drawables.StandardUprightLargeRegularLine0, Rez.Drawables.StandardUprightLargeRegularLine5
-                ];
+                    all.StandardUprightLargeRegularLine0, all.StandardUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 34: // Standard Upright Large Bold Plate
                 return [
-                    Rez.Drawables.StandardUprightLargeBoldPlate0, Rez.Drawables.StandardUprightLargeBoldPlate2,
-                    Rez.Drawables.StandardUprightLargeBoldPlate4, Rez.Drawables.StandardUprightLargeBoldPlate6,
-                    Rez.Drawables.StandardUprightLargeBoldPlate8
-                ];
+                    all.StandardUprightLargeBoldPlate0, all.StandardUprightLargeBoldPlate2,
+                    all.StandardUprightLargeBoldPlate4, all.StandardUprightLargeBoldPlate6,
+                    all.StandardUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 35: // Standard Upright Large Bold Line
                 return [
-                    Rez.Drawables.StandardUprightLargeBoldLine0, Rez.Drawables.StandardUprightLargeBoldLine5
-                ];
+                    all.StandardUprightLargeBoldLine0, all.StandardUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 36: // Chamfer Slanted Small Light Plate
                 return [
-                    Rez.Drawables.ChamferSlantedSmallLightPlate0, Rez.Drawables.ChamferSlantedSmallLightPlate2,
-                    Rez.Drawables.ChamferSlantedSmallLightPlate4, Rez.Drawables.ChamferSlantedSmallLightPlate6,
-                    Rez.Drawables.ChamferSlantedSmallLightPlate8
-                ];
+                    all.ChamferSlantedSmallLightPlate0, all.ChamferSlantedSmallLightPlate2,
+                    all.ChamferSlantedSmallLightPlate4, all.ChamferSlantedSmallLightPlate6,
+                    all.ChamferSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 37: // Chamfer Slanted Small Light Line
                 return [
-                    Rez.Drawables.ChamferSlantedSmallLightLine0, Rez.Drawables.ChamferSlantedSmallLightLine5
-                ];
+                    all.ChamferSlantedSmallLightLine0, all.ChamferSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 38: // Chamfer Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.ChamferSlantedSmallRegularPlate0, Rez.Drawables.ChamferSlantedSmallRegularPlate2,
-                    Rez.Drawables.ChamferSlantedSmallRegularPlate4, Rez.Drawables.ChamferSlantedSmallRegularPlate6,
-                    Rez.Drawables.ChamferSlantedSmallRegularPlate8
-                ];
+                    all.ChamferSlantedSmallRegularPlate0, all.ChamferSlantedSmallRegularPlate2,
+                    all.ChamferSlantedSmallRegularPlate4, all.ChamferSlantedSmallRegularPlate6,
+                    all.ChamferSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 39: // Chamfer Slanted Small Regular Line
                 return [
-                    Rez.Drawables.ChamferSlantedSmallRegularLine0, Rez.Drawables.ChamferSlantedSmallRegularLine5
-                ];
+                    all.ChamferSlantedSmallRegularLine0, all.ChamferSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 40: // Chamfer Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.ChamferSlantedSmallBoldPlate0, Rez.Drawables.ChamferSlantedSmallBoldPlate2,
-                    Rez.Drawables.ChamferSlantedSmallBoldPlate4, Rez.Drawables.ChamferSlantedSmallBoldPlate6,
-                    Rez.Drawables.ChamferSlantedSmallBoldPlate8
-                ];
+                    all.ChamferSlantedSmallBoldPlate0, all.ChamferSlantedSmallBoldPlate2,
+                    all.ChamferSlantedSmallBoldPlate4, all.ChamferSlantedSmallBoldPlate6,
+                    all.ChamferSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 41: // Chamfer Slanted Small Bold Line
                 return [
-                    Rez.Drawables.ChamferSlantedSmallBoldLine0, Rez.Drawables.ChamferSlantedSmallBoldLine5
-                ];
+                    all.ChamferSlantedSmallBoldLine0, all.ChamferSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 42: // Chamfer Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.ChamferSlantedMediumLightPlate0, Rez.Drawables.ChamferSlantedMediumLightPlate2,
-                    Rez.Drawables.ChamferSlantedMediumLightPlate4, Rez.Drawables.ChamferSlantedMediumLightPlate6,
-                    Rez.Drawables.ChamferSlantedMediumLightPlate8
-                ];
+                    all.ChamferSlantedMediumLightPlate0, all.ChamferSlantedMediumLightPlate2,
+                    all.ChamferSlantedMediumLightPlate4, all.ChamferSlantedMediumLightPlate6,
+                    all.ChamferSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 43: // Chamfer Slanted Medium Light Line
                 return [
-                    Rez.Drawables.ChamferSlantedMediumLightLine0, Rez.Drawables.ChamferSlantedMediumLightLine5
-                ];
+                    all.ChamferSlantedMediumLightLine0, all.ChamferSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 44: // Chamfer Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.ChamferSlantedMediumRegularPlate0, Rez.Drawables.ChamferSlantedMediumRegularPlate2,
-                    Rez.Drawables.ChamferSlantedMediumRegularPlate4, Rez.Drawables.ChamferSlantedMediumRegularPlate6,
-                    Rez.Drawables.ChamferSlantedMediumRegularPlate8
-                ];
+                    all.ChamferSlantedMediumRegularPlate0, all.ChamferSlantedMediumRegularPlate2,
+                    all.ChamferSlantedMediumRegularPlate4, all.ChamferSlantedMediumRegularPlate6,
+                    all.ChamferSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 45: // Chamfer Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.ChamferSlantedMediumRegularLine0, Rez.Drawables.ChamferSlantedMediumRegularLine5
-                ];
+                    all.ChamferSlantedMediumRegularLine0, all.ChamferSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 46: // Chamfer Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.ChamferSlantedMediumBoldPlate0, Rez.Drawables.ChamferSlantedMediumBoldPlate2,
-                    Rez.Drawables.ChamferSlantedMediumBoldPlate4, Rez.Drawables.ChamferSlantedMediumBoldPlate6,
-                    Rez.Drawables.ChamferSlantedMediumBoldPlate8
-                ];
+                    all.ChamferSlantedMediumBoldPlate0, all.ChamferSlantedMediumBoldPlate2,
+                    all.ChamferSlantedMediumBoldPlate4, all.ChamferSlantedMediumBoldPlate6,
+                    all.ChamferSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 47: // Chamfer Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.ChamferSlantedMediumBoldLine0, Rez.Drawables.ChamferSlantedMediumBoldLine5
-                ];
+                    all.ChamferSlantedMediumBoldLine0, all.ChamferSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 48: // Chamfer Slanted Large Light Plate
                 return [
-                    Rez.Drawables.ChamferSlantedLargeLightPlate0, Rez.Drawables.ChamferSlantedLargeLightPlate2,
-                    Rez.Drawables.ChamferSlantedLargeLightPlate4, Rez.Drawables.ChamferSlantedLargeLightPlate6,
-                    Rez.Drawables.ChamferSlantedLargeLightPlate8
-                ];
+                    all.ChamferSlantedLargeLightPlate0, all.ChamferSlantedLargeLightPlate2,
+                    all.ChamferSlantedLargeLightPlate4, all.ChamferSlantedLargeLightPlate6,
+                    all.ChamferSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 49: // Chamfer Slanted Large Light Line
                 return [
-                    Rez.Drawables.ChamferSlantedLargeLightLine0, Rez.Drawables.ChamferSlantedLargeLightLine5
-                ];
+                    all.ChamferSlantedLargeLightLine0, all.ChamferSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 50: // Chamfer Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.ChamferSlantedLargeRegularPlate0, Rez.Drawables.ChamferSlantedLargeRegularPlate2,
-                    Rez.Drawables.ChamferSlantedLargeRegularPlate4, Rez.Drawables.ChamferSlantedLargeRegularPlate6,
-                    Rez.Drawables.ChamferSlantedLargeRegularPlate8
-                ];
+                    all.ChamferSlantedLargeRegularPlate0, all.ChamferSlantedLargeRegularPlate2,
+                    all.ChamferSlantedLargeRegularPlate4, all.ChamferSlantedLargeRegularPlate6,
+                    all.ChamferSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 51: // Chamfer Slanted Large Regular Line
                 return [
-                    Rez.Drawables.ChamferSlantedLargeRegularLine0, Rez.Drawables.ChamferSlantedLargeRegularLine5
-                ];
+                    all.ChamferSlantedLargeRegularLine0, all.ChamferSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 52: // Chamfer Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.ChamferSlantedLargeBoldPlate0, Rez.Drawables.ChamferSlantedLargeBoldPlate2,
-                    Rez.Drawables.ChamferSlantedLargeBoldPlate4, Rez.Drawables.ChamferSlantedLargeBoldPlate6,
-                    Rez.Drawables.ChamferSlantedLargeBoldPlate8
-                ];
+                    all.ChamferSlantedLargeBoldPlate0, all.ChamferSlantedLargeBoldPlate2,
+                    all.ChamferSlantedLargeBoldPlate4, all.ChamferSlantedLargeBoldPlate6,
+                    all.ChamferSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 53: // Chamfer Slanted Large Bold Line
                 return [
-                    Rez.Drawables.ChamferSlantedLargeBoldLine0, Rez.Drawables.ChamferSlantedLargeBoldLine5
-                ];
+                    all.ChamferSlantedLargeBoldLine0, all.ChamferSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 54: // Chamfer Upright Small Light Plate
                 return [
-                    Rez.Drawables.ChamferUprightSmallLightPlate0, Rez.Drawables.ChamferUprightSmallLightPlate2,
-                    Rez.Drawables.ChamferUprightSmallLightPlate4, Rez.Drawables.ChamferUprightSmallLightPlate6,
-                    Rez.Drawables.ChamferUprightSmallLightPlate8
-                ];
+                    all.ChamferUprightSmallLightPlate0, all.ChamferUprightSmallLightPlate2,
+                    all.ChamferUprightSmallLightPlate4, all.ChamferUprightSmallLightPlate6,
+                    all.ChamferUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 55: // Chamfer Upright Small Light Line
                 return [
-                    Rez.Drawables.ChamferUprightSmallLightLine0, Rez.Drawables.ChamferUprightSmallLightLine5
-                ];
+                    all.ChamferUprightSmallLightLine0, all.ChamferUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 56: // Chamfer Upright Small Regular Plate
                 return [
-                    Rez.Drawables.ChamferUprightSmallRegularPlate0, Rez.Drawables.ChamferUprightSmallRegularPlate2,
-                    Rez.Drawables.ChamferUprightSmallRegularPlate4, Rez.Drawables.ChamferUprightSmallRegularPlate6,
-                    Rez.Drawables.ChamferUprightSmallRegularPlate8
-                ];
+                    all.ChamferUprightSmallRegularPlate0, all.ChamferUprightSmallRegularPlate2,
+                    all.ChamferUprightSmallRegularPlate4, all.ChamferUprightSmallRegularPlate6,
+                    all.ChamferUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 57: // Chamfer Upright Small Regular Line
                 return [
-                    Rez.Drawables.ChamferUprightSmallRegularLine0, Rez.Drawables.ChamferUprightSmallRegularLine5
-                ];
+                    all.ChamferUprightSmallRegularLine0, all.ChamferUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 58: // Chamfer Upright Small Bold Plate
                 return [
-                    Rez.Drawables.ChamferUprightSmallBoldPlate0, Rez.Drawables.ChamferUprightSmallBoldPlate2,
-                    Rez.Drawables.ChamferUprightSmallBoldPlate4, Rez.Drawables.ChamferUprightSmallBoldPlate6,
-                    Rez.Drawables.ChamferUprightSmallBoldPlate8
-                ];
+                    all.ChamferUprightSmallBoldPlate0, all.ChamferUprightSmallBoldPlate2,
+                    all.ChamferUprightSmallBoldPlate4, all.ChamferUprightSmallBoldPlate6,
+                    all.ChamferUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 59: // Chamfer Upright Small Bold Line
                 return [
-                    Rez.Drawables.ChamferUprightSmallBoldLine0, Rez.Drawables.ChamferUprightSmallBoldLine5
-                ];
+                    all.ChamferUprightSmallBoldLine0, all.ChamferUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 60: // Chamfer Upright Medium Light Plate
                 return [
-                    Rez.Drawables.ChamferUprightMediumLightPlate0, Rez.Drawables.ChamferUprightMediumLightPlate2,
-                    Rez.Drawables.ChamferUprightMediumLightPlate4, Rez.Drawables.ChamferUprightMediumLightPlate6,
-                    Rez.Drawables.ChamferUprightMediumLightPlate8
-                ];
+                    all.ChamferUprightMediumLightPlate0, all.ChamferUprightMediumLightPlate2,
+                    all.ChamferUprightMediumLightPlate4, all.ChamferUprightMediumLightPlate6,
+                    all.ChamferUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 61: // Chamfer Upright Medium Light Line
                 return [
-                    Rez.Drawables.ChamferUprightMediumLightLine0, Rez.Drawables.ChamferUprightMediumLightLine5
-                ];
+                    all.ChamferUprightMediumLightLine0, all.ChamferUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 62: // Chamfer Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.ChamferUprightMediumRegularPlate0, Rez.Drawables.ChamferUprightMediumRegularPlate2,
-                    Rez.Drawables.ChamferUprightMediumRegularPlate4, Rez.Drawables.ChamferUprightMediumRegularPlate6,
-                    Rez.Drawables.ChamferUprightMediumRegularPlate8
-                ];
+                    all.ChamferUprightMediumRegularPlate0, all.ChamferUprightMediumRegularPlate2,
+                    all.ChamferUprightMediumRegularPlate4, all.ChamferUprightMediumRegularPlate6,
+                    all.ChamferUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 63: // Chamfer Upright Medium Regular Line
                 return [
-                    Rez.Drawables.ChamferUprightMediumRegularLine0, Rez.Drawables.ChamferUprightMediumRegularLine5
-                ];
+                    all.ChamferUprightMediumRegularLine0, all.ChamferUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 64: // Chamfer Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.ChamferUprightMediumBoldPlate0, Rez.Drawables.ChamferUprightMediumBoldPlate2,
-                    Rez.Drawables.ChamferUprightMediumBoldPlate4, Rez.Drawables.ChamferUprightMediumBoldPlate6,
-                    Rez.Drawables.ChamferUprightMediumBoldPlate8
-                ];
+                    all.ChamferUprightMediumBoldPlate0, all.ChamferUprightMediumBoldPlate2,
+                    all.ChamferUprightMediumBoldPlate4, all.ChamferUprightMediumBoldPlate6,
+                    all.ChamferUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 65: // Chamfer Upright Medium Bold Line
                 return [
-                    Rez.Drawables.ChamferUprightMediumBoldLine0, Rez.Drawables.ChamferUprightMediumBoldLine5
-                ];
+                    all.ChamferUprightMediumBoldLine0, all.ChamferUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 66: // Chamfer Upright Large Light Plate
                 return [
-                    Rez.Drawables.ChamferUprightLargeLightPlate0, Rez.Drawables.ChamferUprightLargeLightPlate2,
-                    Rez.Drawables.ChamferUprightLargeLightPlate4, Rez.Drawables.ChamferUprightLargeLightPlate6,
-                    Rez.Drawables.ChamferUprightLargeLightPlate8
-                ];
+                    all.ChamferUprightLargeLightPlate0, all.ChamferUprightLargeLightPlate2,
+                    all.ChamferUprightLargeLightPlate4, all.ChamferUprightLargeLightPlate6,
+                    all.ChamferUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 67: // Chamfer Upright Large Light Line
                 return [
-                    Rez.Drawables.ChamferUprightLargeLightLine0, Rez.Drawables.ChamferUprightLargeLightLine5
-                ];
+                    all.ChamferUprightLargeLightLine0, all.ChamferUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 68: // Chamfer Upright Large Regular Plate
                 return [
-                    Rez.Drawables.ChamferUprightLargeRegularPlate0, Rez.Drawables.ChamferUprightLargeRegularPlate2,
-                    Rez.Drawables.ChamferUprightLargeRegularPlate4, Rez.Drawables.ChamferUprightLargeRegularPlate6,
-                    Rez.Drawables.ChamferUprightLargeRegularPlate8
-                ];
+                    all.ChamferUprightLargeRegularPlate0, all.ChamferUprightLargeRegularPlate2,
+                    all.ChamferUprightLargeRegularPlate4, all.ChamferUprightLargeRegularPlate6,
+                    all.ChamferUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 69: // Chamfer Upright Large Regular Line
                 return [
-                    Rez.Drawables.ChamferUprightLargeRegularLine0, Rez.Drawables.ChamferUprightLargeRegularLine5
-                ];
+                    all.ChamferUprightLargeRegularLine0, all.ChamferUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 70: // Chamfer Upright Large Bold Plate
                 return [
-                    Rez.Drawables.ChamferUprightLargeBoldPlate0, Rez.Drawables.ChamferUprightLargeBoldPlate2,
-                    Rez.Drawables.ChamferUprightLargeBoldPlate4, Rez.Drawables.ChamferUprightLargeBoldPlate6,
-                    Rez.Drawables.ChamferUprightLargeBoldPlate8
-                ];
+                    all.ChamferUprightLargeBoldPlate0, all.ChamferUprightLargeBoldPlate2,
+                    all.ChamferUprightLargeBoldPlate4, all.ChamferUprightLargeBoldPlate6,
+                    all.ChamferUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 71: // Chamfer Upright Large Bold Line
                 return [
-                    Rez.Drawables.ChamferUprightLargeBoldLine0, Rez.Drawables.ChamferUprightLargeBoldLine5
-                ];
+                    all.ChamferUprightLargeBoldLine0, all.ChamferUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 72: // Pixel Slanted Small Light Plate
                 return [
-                    Rez.Drawables.PixelSlantedSmallLightPlate0, Rez.Drawables.PixelSlantedSmallLightPlate2,
-                    Rez.Drawables.PixelSlantedSmallLightPlate4, Rez.Drawables.PixelSlantedSmallLightPlate6,
-                    Rez.Drawables.PixelSlantedSmallLightPlate8
-                ];
+                    all.PixelSlantedSmallLightPlate0, all.PixelSlantedSmallLightPlate2,
+                    all.PixelSlantedSmallLightPlate4, all.PixelSlantedSmallLightPlate6,
+                    all.PixelSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 73: // Pixel Slanted Small Light Line
                 return [
-                    Rez.Drawables.PixelSlantedSmallLightLine0, Rez.Drawables.PixelSlantedSmallLightLine5
-                ];
+                    all.PixelSlantedSmallLightLine0, all.PixelSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 74: // Pixel Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.PixelSlantedSmallRegularPlate0, Rez.Drawables.PixelSlantedSmallRegularPlate2,
-                    Rez.Drawables.PixelSlantedSmallRegularPlate4, Rez.Drawables.PixelSlantedSmallRegularPlate6,
-                    Rez.Drawables.PixelSlantedSmallRegularPlate8
-                ];
+                    all.PixelSlantedSmallRegularPlate0, all.PixelSlantedSmallRegularPlate2,
+                    all.PixelSlantedSmallRegularPlate4, all.PixelSlantedSmallRegularPlate6,
+                    all.PixelSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 75: // Pixel Slanted Small Regular Line
                 return [
-                    Rez.Drawables.PixelSlantedSmallRegularLine0, Rez.Drawables.PixelSlantedSmallRegularLine5
-                ];
+                    all.PixelSlantedSmallRegularLine0, all.PixelSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 76: // Pixel Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.PixelSlantedSmallBoldPlate0, Rez.Drawables.PixelSlantedSmallBoldPlate2,
-                    Rez.Drawables.PixelSlantedSmallBoldPlate4, Rez.Drawables.PixelSlantedSmallBoldPlate6,
-                    Rez.Drawables.PixelSlantedSmallBoldPlate8
-                ];
+                    all.PixelSlantedSmallBoldPlate0, all.PixelSlantedSmallBoldPlate2,
+                    all.PixelSlantedSmallBoldPlate4, all.PixelSlantedSmallBoldPlate6,
+                    all.PixelSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 77: // Pixel Slanted Small Bold Line
                 return [
-                    Rez.Drawables.PixelSlantedSmallBoldLine0, Rez.Drawables.PixelSlantedSmallBoldLine5
-                ];
+                    all.PixelSlantedSmallBoldLine0, all.PixelSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 78: // Pixel Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.PixelSlantedMediumLightPlate0, Rez.Drawables.PixelSlantedMediumLightPlate2,
-                    Rez.Drawables.PixelSlantedMediumLightPlate4, Rez.Drawables.PixelSlantedMediumLightPlate6,
-                    Rez.Drawables.PixelSlantedMediumLightPlate8
-                ];
+                    all.PixelSlantedMediumLightPlate0, all.PixelSlantedMediumLightPlate2,
+                    all.PixelSlantedMediumLightPlate4, all.PixelSlantedMediumLightPlate6,
+                    all.PixelSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 79: // Pixel Slanted Medium Light Line
                 return [
-                    Rez.Drawables.PixelSlantedMediumLightLine0, Rez.Drawables.PixelSlantedMediumLightLine5
-                ];
+                    all.PixelSlantedMediumLightLine0, all.PixelSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 80: // Pixel Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.PixelSlantedMediumRegularPlate0, Rez.Drawables.PixelSlantedMediumRegularPlate2,
-                    Rez.Drawables.PixelSlantedMediumRegularPlate4, Rez.Drawables.PixelSlantedMediumRegularPlate6,
-                    Rez.Drawables.PixelSlantedMediumRegularPlate8
-                ];
+                    all.PixelSlantedMediumRegularPlate0, all.PixelSlantedMediumRegularPlate2,
+                    all.PixelSlantedMediumRegularPlate4, all.PixelSlantedMediumRegularPlate6,
+                    all.PixelSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 81: // Pixel Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.PixelSlantedMediumRegularLine0, Rez.Drawables.PixelSlantedMediumRegularLine5
-                ];
+                    all.PixelSlantedMediumRegularLine0, all.PixelSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 82: // Pixel Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.PixelSlantedMediumBoldPlate0, Rez.Drawables.PixelSlantedMediumBoldPlate2,
-                    Rez.Drawables.PixelSlantedMediumBoldPlate4, Rez.Drawables.PixelSlantedMediumBoldPlate6,
-                    Rez.Drawables.PixelSlantedMediumBoldPlate8
-                ];
+                    all.PixelSlantedMediumBoldPlate0, all.PixelSlantedMediumBoldPlate2,
+                    all.PixelSlantedMediumBoldPlate4, all.PixelSlantedMediumBoldPlate6,
+                    all.PixelSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 83: // Pixel Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.PixelSlantedMediumBoldLine0, Rez.Drawables.PixelSlantedMediumBoldLine5
-                ];
+                    all.PixelSlantedMediumBoldLine0, all.PixelSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 84: // Pixel Slanted Large Light Plate
                 return [
-                    Rez.Drawables.PixelSlantedLargeLightPlate0, Rez.Drawables.PixelSlantedLargeLightPlate2,
-                    Rez.Drawables.PixelSlantedLargeLightPlate4, Rez.Drawables.PixelSlantedLargeLightPlate6,
-                    Rez.Drawables.PixelSlantedLargeLightPlate8
-                ];
+                    all.PixelSlantedLargeLightPlate0, all.PixelSlantedLargeLightPlate2,
+                    all.PixelSlantedLargeLightPlate4, all.PixelSlantedLargeLightPlate6,
+                    all.PixelSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 85: // Pixel Slanted Large Light Line
                 return [
-                    Rez.Drawables.PixelSlantedLargeLightLine0, Rez.Drawables.PixelSlantedLargeLightLine5
-                ];
+                    all.PixelSlantedLargeLightLine0, all.PixelSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 86: // Pixel Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.PixelSlantedLargeRegularPlate0, Rez.Drawables.PixelSlantedLargeRegularPlate2,
-                    Rez.Drawables.PixelSlantedLargeRegularPlate4, Rez.Drawables.PixelSlantedLargeRegularPlate6,
-                    Rez.Drawables.PixelSlantedLargeRegularPlate8
-                ];
+                    all.PixelSlantedLargeRegularPlate0, all.PixelSlantedLargeRegularPlate2,
+                    all.PixelSlantedLargeRegularPlate4, all.PixelSlantedLargeRegularPlate6,
+                    all.PixelSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 87: // Pixel Slanted Large Regular Line
                 return [
-                    Rez.Drawables.PixelSlantedLargeRegularLine0, Rez.Drawables.PixelSlantedLargeRegularLine5
-                ];
+                    all.PixelSlantedLargeRegularLine0, all.PixelSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 88: // Pixel Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.PixelSlantedLargeBoldPlate0, Rez.Drawables.PixelSlantedLargeBoldPlate2,
-                    Rez.Drawables.PixelSlantedLargeBoldPlate4, Rez.Drawables.PixelSlantedLargeBoldPlate6,
-                    Rez.Drawables.PixelSlantedLargeBoldPlate8
-                ];
+                    all.PixelSlantedLargeBoldPlate0, all.PixelSlantedLargeBoldPlate2,
+                    all.PixelSlantedLargeBoldPlate4, all.PixelSlantedLargeBoldPlate6,
+                    all.PixelSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 89: // Pixel Slanted Large Bold Line
                 return [
-                    Rez.Drawables.PixelSlantedLargeBoldLine0, Rez.Drawables.PixelSlantedLargeBoldLine5
-                ];
+                    all.PixelSlantedLargeBoldLine0, all.PixelSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 90: // Pixel Upright Small Light Plate
                 return [
-                    Rez.Drawables.PixelUprightSmallLightPlate0, Rez.Drawables.PixelUprightSmallLightPlate2,
-                    Rez.Drawables.PixelUprightSmallLightPlate4, Rez.Drawables.PixelUprightSmallLightPlate6,
-                    Rez.Drawables.PixelUprightSmallLightPlate8
-                ];
+                    all.PixelUprightSmallLightPlate0, all.PixelUprightSmallLightPlate2,
+                    all.PixelUprightSmallLightPlate4, all.PixelUprightSmallLightPlate6,
+                    all.PixelUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 91: // Pixel Upright Small Light Line
                 return [
-                    Rez.Drawables.PixelUprightSmallLightLine0, Rez.Drawables.PixelUprightSmallLightLine5
-                ];
+                    all.PixelUprightSmallLightLine0, all.PixelUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 92: // Pixel Upright Small Regular Plate
                 return [
-                    Rez.Drawables.PixelUprightSmallRegularPlate0, Rez.Drawables.PixelUprightSmallRegularPlate2,
-                    Rez.Drawables.PixelUprightSmallRegularPlate4, Rez.Drawables.PixelUprightSmallRegularPlate6,
-                    Rez.Drawables.PixelUprightSmallRegularPlate8
-                ];
+                    all.PixelUprightSmallRegularPlate0, all.PixelUprightSmallRegularPlate2,
+                    all.PixelUprightSmallRegularPlate4, all.PixelUprightSmallRegularPlate6,
+                    all.PixelUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 93: // Pixel Upright Small Regular Line
                 return [
-                    Rez.Drawables.PixelUprightSmallRegularLine0, Rez.Drawables.PixelUprightSmallRegularLine5
-                ];
+                    all.PixelUprightSmallRegularLine0, all.PixelUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 94: // Pixel Upright Small Bold Plate
                 return [
-                    Rez.Drawables.PixelUprightSmallBoldPlate0, Rez.Drawables.PixelUprightSmallBoldPlate2,
-                    Rez.Drawables.PixelUprightSmallBoldPlate4, Rez.Drawables.PixelUprightSmallBoldPlate6,
-                    Rez.Drawables.PixelUprightSmallBoldPlate8
-                ];
+                    all.PixelUprightSmallBoldPlate0, all.PixelUprightSmallBoldPlate2,
+                    all.PixelUprightSmallBoldPlate4, all.PixelUprightSmallBoldPlate6,
+                    all.PixelUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 95: // Pixel Upright Small Bold Line
                 return [
-                    Rez.Drawables.PixelUprightSmallBoldLine0, Rez.Drawables.PixelUprightSmallBoldLine5
-                ];
+                    all.PixelUprightSmallBoldLine0, all.PixelUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 96: // Pixel Upright Medium Light Plate
                 return [
-                    Rez.Drawables.PixelUprightMediumLightPlate0, Rez.Drawables.PixelUprightMediumLightPlate2,
-                    Rez.Drawables.PixelUprightMediumLightPlate4, Rez.Drawables.PixelUprightMediumLightPlate6,
-                    Rez.Drawables.PixelUprightMediumLightPlate8
-                ];
+                    all.PixelUprightMediumLightPlate0, all.PixelUprightMediumLightPlate2,
+                    all.PixelUprightMediumLightPlate4, all.PixelUprightMediumLightPlate6,
+                    all.PixelUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 97: // Pixel Upright Medium Light Line
                 return [
-                    Rez.Drawables.PixelUprightMediumLightLine0, Rez.Drawables.PixelUprightMediumLightLine5
-                ];
+                    all.PixelUprightMediumLightLine0, all.PixelUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 98: // Pixel Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.PixelUprightMediumRegularPlate0, Rez.Drawables.PixelUprightMediumRegularPlate2,
-                    Rez.Drawables.PixelUprightMediumRegularPlate4, Rez.Drawables.PixelUprightMediumRegularPlate6,
-                    Rez.Drawables.PixelUprightMediumRegularPlate8
-                ];
+                    all.PixelUprightMediumRegularPlate0, all.PixelUprightMediumRegularPlate2,
+                    all.PixelUprightMediumRegularPlate4, all.PixelUprightMediumRegularPlate6,
+                    all.PixelUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 99: // Pixel Upright Medium Regular Line
                 return [
-                    Rez.Drawables.PixelUprightMediumRegularLine0, Rez.Drawables.PixelUprightMediumRegularLine5
-                ];
+                    all.PixelUprightMediumRegularLine0, all.PixelUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 100: // Pixel Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.PixelUprightMediumBoldPlate0, Rez.Drawables.PixelUprightMediumBoldPlate2,
-                    Rez.Drawables.PixelUprightMediumBoldPlate4, Rez.Drawables.PixelUprightMediumBoldPlate6,
-                    Rez.Drawables.PixelUprightMediumBoldPlate8
-                ];
+                    all.PixelUprightMediumBoldPlate0, all.PixelUprightMediumBoldPlate2,
+                    all.PixelUprightMediumBoldPlate4, all.PixelUprightMediumBoldPlate6,
+                    all.PixelUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 101: // Pixel Upright Medium Bold Line
                 return [
-                    Rez.Drawables.PixelUprightMediumBoldLine0, Rez.Drawables.PixelUprightMediumBoldLine5
-                ];
+                    all.PixelUprightMediumBoldLine0, all.PixelUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 102: // Pixel Upright Large Light Plate
                 return [
-                    Rez.Drawables.PixelUprightLargeLightPlate0, Rez.Drawables.PixelUprightLargeLightPlate2,
-                    Rez.Drawables.PixelUprightLargeLightPlate4, Rez.Drawables.PixelUprightLargeLightPlate6,
-                    Rez.Drawables.PixelUprightLargeLightPlate8
-                ];
+                    all.PixelUprightLargeLightPlate0, all.PixelUprightLargeLightPlate2,
+                    all.PixelUprightLargeLightPlate4, all.PixelUprightLargeLightPlate6,
+                    all.PixelUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 103: // Pixel Upright Large Light Line
                 return [
-                    Rez.Drawables.PixelUprightLargeLightLine0, Rez.Drawables.PixelUprightLargeLightLine5
-                ];
+                    all.PixelUprightLargeLightLine0, all.PixelUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 104: // Pixel Upright Large Regular Plate
                 return [
-                    Rez.Drawables.PixelUprightLargeRegularPlate0, Rez.Drawables.PixelUprightLargeRegularPlate2,
-                    Rez.Drawables.PixelUprightLargeRegularPlate4, Rez.Drawables.PixelUprightLargeRegularPlate6,
-                    Rez.Drawables.PixelUprightLargeRegularPlate8
-                ];
+                    all.PixelUprightLargeRegularPlate0, all.PixelUprightLargeRegularPlate2,
+                    all.PixelUprightLargeRegularPlate4, all.PixelUprightLargeRegularPlate6,
+                    all.PixelUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 105: // Pixel Upright Large Regular Line
                 return [
-                    Rez.Drawables.PixelUprightLargeRegularLine0, Rez.Drawables.PixelUprightLargeRegularLine5
-                ];
+                    all.PixelUprightLargeRegularLine0, all.PixelUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 106: // Pixel Upright Large Bold Plate
                 return [
-                    Rez.Drawables.PixelUprightLargeBoldPlate0, Rez.Drawables.PixelUprightLargeBoldPlate2,
-                    Rez.Drawables.PixelUprightLargeBoldPlate4, Rez.Drawables.PixelUprightLargeBoldPlate6,
-                    Rez.Drawables.PixelUprightLargeBoldPlate8
-                ];
+                    all.PixelUprightLargeBoldPlate0, all.PixelUprightLargeBoldPlate2,
+                    all.PixelUprightLargeBoldPlate4, all.PixelUprightLargeBoldPlate6,
+                    all.PixelUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 107: // Pixel Upright Large Bold Line
                 return [
-                    Rez.Drawables.PixelUprightLargeBoldLine0, Rez.Drawables.PixelUprightLargeBoldLine5
-                ];
+                    all.PixelUprightLargeBoldLine0, all.PixelUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 108: // Inline Slanted Small Light Plate
                 return [
-                    Rez.Drawables.InlineSlantedSmallLightPlate0, Rez.Drawables.InlineSlantedSmallLightPlate2,
-                    Rez.Drawables.InlineSlantedSmallLightPlate4, Rez.Drawables.InlineSlantedSmallLightPlate6,
-                    Rez.Drawables.InlineSlantedSmallLightPlate8
-                ];
+                    all.InlineSlantedSmallLightPlate0, all.InlineSlantedSmallLightPlate2,
+                    all.InlineSlantedSmallLightPlate4, all.InlineSlantedSmallLightPlate6,
+                    all.InlineSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 109: // Inline Slanted Small Light Line
                 return [
-                    Rez.Drawables.InlineSlantedSmallLightLine0, Rez.Drawables.InlineSlantedSmallLightLine5
-                ];
+                    all.InlineSlantedSmallLightLine0, all.InlineSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 110: // Inline Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.InlineSlantedSmallRegularPlate0, Rez.Drawables.InlineSlantedSmallRegularPlate2,
-                    Rez.Drawables.InlineSlantedSmallRegularPlate4, Rez.Drawables.InlineSlantedSmallRegularPlate6,
-                    Rez.Drawables.InlineSlantedSmallRegularPlate8
-                ];
+                    all.InlineSlantedSmallRegularPlate0, all.InlineSlantedSmallRegularPlate2,
+                    all.InlineSlantedSmallRegularPlate4, all.InlineSlantedSmallRegularPlate6,
+                    all.InlineSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 111: // Inline Slanted Small Regular Line
                 return [
-                    Rez.Drawables.InlineSlantedSmallRegularLine0, Rez.Drawables.InlineSlantedSmallRegularLine5
-                ];
+                    all.InlineSlantedSmallRegularLine0, all.InlineSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 112: // Inline Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.InlineSlantedSmallBoldPlate0, Rez.Drawables.InlineSlantedSmallBoldPlate2,
-                    Rez.Drawables.InlineSlantedSmallBoldPlate4, Rez.Drawables.InlineSlantedSmallBoldPlate6,
-                    Rez.Drawables.InlineSlantedSmallBoldPlate8
-                ];
+                    all.InlineSlantedSmallBoldPlate0, all.InlineSlantedSmallBoldPlate2,
+                    all.InlineSlantedSmallBoldPlate4, all.InlineSlantedSmallBoldPlate6,
+                    all.InlineSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 113: // Inline Slanted Small Bold Line
                 return [
-                    Rez.Drawables.InlineSlantedSmallBoldLine0, Rez.Drawables.InlineSlantedSmallBoldLine5
-                ];
+                    all.InlineSlantedSmallBoldLine0, all.InlineSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 114: // Inline Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.InlineSlantedMediumLightPlate0, Rez.Drawables.InlineSlantedMediumLightPlate2,
-                    Rez.Drawables.InlineSlantedMediumLightPlate4, Rez.Drawables.InlineSlantedMediumLightPlate6,
-                    Rez.Drawables.InlineSlantedMediumLightPlate8
-                ];
+                    all.InlineSlantedMediumLightPlate0, all.InlineSlantedMediumLightPlate2,
+                    all.InlineSlantedMediumLightPlate4, all.InlineSlantedMediumLightPlate6,
+                    all.InlineSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 115: // Inline Slanted Medium Light Line
                 return [
-                    Rez.Drawables.InlineSlantedMediumLightLine0, Rez.Drawables.InlineSlantedMediumLightLine5
-                ];
+                    all.InlineSlantedMediumLightLine0, all.InlineSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 116: // Inline Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.InlineSlantedMediumRegularPlate0, Rez.Drawables.InlineSlantedMediumRegularPlate2,
-                    Rez.Drawables.InlineSlantedMediumRegularPlate4, Rez.Drawables.InlineSlantedMediumRegularPlate6,
-                    Rez.Drawables.InlineSlantedMediumRegularPlate8
-                ];
+                    all.InlineSlantedMediumRegularPlate0, all.InlineSlantedMediumRegularPlate2,
+                    all.InlineSlantedMediumRegularPlate4, all.InlineSlantedMediumRegularPlate6,
+                    all.InlineSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 117: // Inline Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.InlineSlantedMediumRegularLine0, Rez.Drawables.InlineSlantedMediumRegularLine5
-                ];
+                    all.InlineSlantedMediumRegularLine0, all.InlineSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 118: // Inline Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.InlineSlantedMediumBoldPlate0, Rez.Drawables.InlineSlantedMediumBoldPlate2,
-                    Rez.Drawables.InlineSlantedMediumBoldPlate4, Rez.Drawables.InlineSlantedMediumBoldPlate6,
-                    Rez.Drawables.InlineSlantedMediumBoldPlate8
-                ];
+                    all.InlineSlantedMediumBoldPlate0, all.InlineSlantedMediumBoldPlate2,
+                    all.InlineSlantedMediumBoldPlate4, all.InlineSlantedMediumBoldPlate6,
+                    all.InlineSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 119: // Inline Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.InlineSlantedMediumBoldLine0, Rez.Drawables.InlineSlantedMediumBoldLine5
-                ];
+                    all.InlineSlantedMediumBoldLine0, all.InlineSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 120: // Inline Slanted Large Light Plate
                 return [
-                    Rez.Drawables.InlineSlantedLargeLightPlate0, Rez.Drawables.InlineSlantedLargeLightPlate2,
-                    Rez.Drawables.InlineSlantedLargeLightPlate4, Rez.Drawables.InlineSlantedLargeLightPlate6,
-                    Rez.Drawables.InlineSlantedLargeLightPlate8
-                ];
+                    all.InlineSlantedLargeLightPlate0, all.InlineSlantedLargeLightPlate2,
+                    all.InlineSlantedLargeLightPlate4, all.InlineSlantedLargeLightPlate6,
+                    all.InlineSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 121: // Inline Slanted Large Light Line
                 return [
-                    Rez.Drawables.InlineSlantedLargeLightLine0, Rez.Drawables.InlineSlantedLargeLightLine5
-                ];
+                    all.InlineSlantedLargeLightLine0, all.InlineSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 122: // Inline Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.InlineSlantedLargeRegularPlate0, Rez.Drawables.InlineSlantedLargeRegularPlate2,
-                    Rez.Drawables.InlineSlantedLargeRegularPlate4, Rez.Drawables.InlineSlantedLargeRegularPlate6,
-                    Rez.Drawables.InlineSlantedLargeRegularPlate8
-                ];
+                    all.InlineSlantedLargeRegularPlate0, all.InlineSlantedLargeRegularPlate2,
+                    all.InlineSlantedLargeRegularPlate4, all.InlineSlantedLargeRegularPlate6,
+                    all.InlineSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 123: // Inline Slanted Large Regular Line
                 return [
-                    Rez.Drawables.InlineSlantedLargeRegularLine0, Rez.Drawables.InlineSlantedLargeRegularLine5
-                ];
+                    all.InlineSlantedLargeRegularLine0, all.InlineSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 124: // Inline Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.InlineSlantedLargeBoldPlate0, Rez.Drawables.InlineSlantedLargeBoldPlate2,
-                    Rez.Drawables.InlineSlantedLargeBoldPlate4, Rez.Drawables.InlineSlantedLargeBoldPlate6,
-                    Rez.Drawables.InlineSlantedLargeBoldPlate8
-                ];
+                    all.InlineSlantedLargeBoldPlate0, all.InlineSlantedLargeBoldPlate2,
+                    all.InlineSlantedLargeBoldPlate4, all.InlineSlantedLargeBoldPlate6,
+                    all.InlineSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 125: // Inline Slanted Large Bold Line
                 return [
-                    Rez.Drawables.InlineSlantedLargeBoldLine0, Rez.Drawables.InlineSlantedLargeBoldLine5
-                ];
+                    all.InlineSlantedLargeBoldLine0, all.InlineSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 126: // Inline Upright Small Light Plate
                 return [
-                    Rez.Drawables.InlineUprightSmallLightPlate0, Rez.Drawables.InlineUprightSmallLightPlate2,
-                    Rez.Drawables.InlineUprightSmallLightPlate4, Rez.Drawables.InlineUprightSmallLightPlate6,
-                    Rez.Drawables.InlineUprightSmallLightPlate8
-                ];
+                    all.InlineUprightSmallLightPlate0, all.InlineUprightSmallLightPlate2,
+                    all.InlineUprightSmallLightPlate4, all.InlineUprightSmallLightPlate6,
+                    all.InlineUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 127: // Inline Upright Small Light Line
                 return [
-                    Rez.Drawables.InlineUprightSmallLightLine0, Rez.Drawables.InlineUprightSmallLightLine5
-                ];
+                    all.InlineUprightSmallLightLine0, all.InlineUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 128: // Inline Upright Small Regular Plate
                 return [
-                    Rez.Drawables.InlineUprightSmallRegularPlate0, Rez.Drawables.InlineUprightSmallRegularPlate2,
-                    Rez.Drawables.InlineUprightSmallRegularPlate4, Rez.Drawables.InlineUprightSmallRegularPlate6,
-                    Rez.Drawables.InlineUprightSmallRegularPlate8
-                ];
+                    all.InlineUprightSmallRegularPlate0, all.InlineUprightSmallRegularPlate2,
+                    all.InlineUprightSmallRegularPlate4, all.InlineUprightSmallRegularPlate6,
+                    all.InlineUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 129: // Inline Upright Small Regular Line
                 return [
-                    Rez.Drawables.InlineUprightSmallRegularLine0, Rez.Drawables.InlineUprightSmallRegularLine5
-                ];
+                    all.InlineUprightSmallRegularLine0, all.InlineUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 130: // Inline Upright Small Bold Plate
                 return [
-                    Rez.Drawables.InlineUprightSmallBoldPlate0, Rez.Drawables.InlineUprightSmallBoldPlate2,
-                    Rez.Drawables.InlineUprightSmallBoldPlate4, Rez.Drawables.InlineUprightSmallBoldPlate6,
-                    Rez.Drawables.InlineUprightSmallBoldPlate8
-                ];
+                    all.InlineUprightSmallBoldPlate0, all.InlineUprightSmallBoldPlate2,
+                    all.InlineUprightSmallBoldPlate4, all.InlineUprightSmallBoldPlate6,
+                    all.InlineUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 131: // Inline Upright Small Bold Line
                 return [
-                    Rez.Drawables.InlineUprightSmallBoldLine0, Rez.Drawables.InlineUprightSmallBoldLine5
-                ];
+                    all.InlineUprightSmallBoldLine0, all.InlineUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 132: // Inline Upright Medium Light Plate
                 return [
-                    Rez.Drawables.InlineUprightMediumLightPlate0, Rez.Drawables.InlineUprightMediumLightPlate2,
-                    Rez.Drawables.InlineUprightMediumLightPlate4, Rez.Drawables.InlineUprightMediumLightPlate6,
-                    Rez.Drawables.InlineUprightMediumLightPlate8
-                ];
+                    all.InlineUprightMediumLightPlate0, all.InlineUprightMediumLightPlate2,
+                    all.InlineUprightMediumLightPlate4, all.InlineUprightMediumLightPlate6,
+                    all.InlineUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 133: // Inline Upright Medium Light Line
                 return [
-                    Rez.Drawables.InlineUprightMediumLightLine0, Rez.Drawables.InlineUprightMediumLightLine5
-                ];
+                    all.InlineUprightMediumLightLine0, all.InlineUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 134: // Inline Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.InlineUprightMediumRegularPlate0, Rez.Drawables.InlineUprightMediumRegularPlate2,
-                    Rez.Drawables.InlineUprightMediumRegularPlate4, Rez.Drawables.InlineUprightMediumRegularPlate6,
-                    Rez.Drawables.InlineUprightMediumRegularPlate8
-                ];
+                    all.InlineUprightMediumRegularPlate0, all.InlineUprightMediumRegularPlate2,
+                    all.InlineUprightMediumRegularPlate4, all.InlineUprightMediumRegularPlate6,
+                    all.InlineUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 135: // Inline Upright Medium Regular Line
                 return [
-                    Rez.Drawables.InlineUprightMediumRegularLine0, Rez.Drawables.InlineUprightMediumRegularLine5
-                ];
+                    all.InlineUprightMediumRegularLine0, all.InlineUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 136: // Inline Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.InlineUprightMediumBoldPlate0, Rez.Drawables.InlineUprightMediumBoldPlate2,
-                    Rez.Drawables.InlineUprightMediumBoldPlate4, Rez.Drawables.InlineUprightMediumBoldPlate6,
-                    Rez.Drawables.InlineUprightMediumBoldPlate8
-                ];
+                    all.InlineUprightMediumBoldPlate0, all.InlineUprightMediumBoldPlate2,
+                    all.InlineUprightMediumBoldPlate4, all.InlineUprightMediumBoldPlate6,
+                    all.InlineUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 137: // Inline Upright Medium Bold Line
                 return [
-                    Rez.Drawables.InlineUprightMediumBoldLine0, Rez.Drawables.InlineUprightMediumBoldLine5
-                ];
+                    all.InlineUprightMediumBoldLine0, all.InlineUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 138: // Inline Upright Large Light Plate
                 return [
-                    Rez.Drawables.InlineUprightLargeLightPlate0, Rez.Drawables.InlineUprightLargeLightPlate2,
-                    Rez.Drawables.InlineUprightLargeLightPlate4, Rez.Drawables.InlineUprightLargeLightPlate6,
-                    Rez.Drawables.InlineUprightLargeLightPlate8
-                ];
+                    all.InlineUprightLargeLightPlate0, all.InlineUprightLargeLightPlate2,
+                    all.InlineUprightLargeLightPlate4, all.InlineUprightLargeLightPlate6,
+                    all.InlineUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 139: // Inline Upright Large Light Line
                 return [
-                    Rez.Drawables.InlineUprightLargeLightLine0, Rez.Drawables.InlineUprightLargeLightLine5
-                ];
+                    all.InlineUprightLargeLightLine0, all.InlineUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 140: // Inline Upright Large Regular Plate
                 return [
-                    Rez.Drawables.InlineUprightLargeRegularPlate0, Rez.Drawables.InlineUprightLargeRegularPlate2,
-                    Rez.Drawables.InlineUprightLargeRegularPlate4, Rez.Drawables.InlineUprightLargeRegularPlate6,
-                    Rez.Drawables.InlineUprightLargeRegularPlate8
-                ];
+                    all.InlineUprightLargeRegularPlate0, all.InlineUprightLargeRegularPlate2,
+                    all.InlineUprightLargeRegularPlate4, all.InlineUprightLargeRegularPlate6,
+                    all.InlineUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 141: // Inline Upright Large Regular Line
                 return [
-                    Rez.Drawables.InlineUprightLargeRegularLine0, Rez.Drawables.InlineUprightLargeRegularLine5
-                ];
+                    all.InlineUprightLargeRegularLine0, all.InlineUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 142: // Inline Upright Large Bold Plate
                 return [
-                    Rez.Drawables.InlineUprightLargeBoldPlate0, Rez.Drawables.InlineUprightLargeBoldPlate2,
-                    Rez.Drawables.InlineUprightLargeBoldPlate4, Rez.Drawables.InlineUprightLargeBoldPlate6,
-                    Rez.Drawables.InlineUprightLargeBoldPlate8
-                ];
+                    all.InlineUprightLargeBoldPlate0, all.InlineUprightLargeBoldPlate2,
+                    all.InlineUprightLargeBoldPlate4, all.InlineUprightLargeBoldPlate6,
+                    all.InlineUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 143: // Inline Upright Large Bold Line
                 return [
-                    Rez.Drawables.InlineUprightLargeBoldLine0, Rez.Drawables.InlineUprightLargeBoldLine5
-                ];
+                    all.InlineUprightLargeBoldLine0, all.InlineUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 144: // Shadow Slanted Small Light Plate
                 return [
-                    Rez.Drawables.ShadowSlantedSmallLightPlate0, Rez.Drawables.ShadowSlantedSmallLightPlate2,
-                    Rez.Drawables.ShadowSlantedSmallLightPlate4, Rez.Drawables.ShadowSlantedSmallLightPlate6,
-                    Rez.Drawables.ShadowSlantedSmallLightPlate8
-                ];
+                    all.ShadowSlantedSmallLightPlate0, all.ShadowSlantedSmallLightPlate2,
+                    all.ShadowSlantedSmallLightPlate4, all.ShadowSlantedSmallLightPlate6,
+                    all.ShadowSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 145: // Shadow Slanted Small Light Line
                 return [
-                    Rez.Drawables.ShadowSlantedSmallLightLine0, Rez.Drawables.ShadowSlantedSmallLightLine5
-                ];
+                    all.ShadowSlantedSmallLightLine0, all.ShadowSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 146: // Shadow Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.ShadowSlantedSmallRegularPlate0, Rez.Drawables.ShadowSlantedSmallRegularPlate2,
-                    Rez.Drawables.ShadowSlantedSmallRegularPlate4, Rez.Drawables.ShadowSlantedSmallRegularPlate6,
-                    Rez.Drawables.ShadowSlantedSmallRegularPlate8
-                ];
+                    all.ShadowSlantedSmallRegularPlate0, all.ShadowSlantedSmallRegularPlate2,
+                    all.ShadowSlantedSmallRegularPlate4, all.ShadowSlantedSmallRegularPlate6,
+                    all.ShadowSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 147: // Shadow Slanted Small Regular Line
                 return [
-                    Rez.Drawables.ShadowSlantedSmallRegularLine0, Rez.Drawables.ShadowSlantedSmallRegularLine5
-                ];
+                    all.ShadowSlantedSmallRegularLine0, all.ShadowSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 148: // Shadow Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.ShadowSlantedSmallBoldPlate0, Rez.Drawables.ShadowSlantedSmallBoldPlate2,
-                    Rez.Drawables.ShadowSlantedSmallBoldPlate4, Rez.Drawables.ShadowSlantedSmallBoldPlate6,
-                    Rez.Drawables.ShadowSlantedSmallBoldPlate8
-                ];
+                    all.ShadowSlantedSmallBoldPlate0, all.ShadowSlantedSmallBoldPlate2,
+                    all.ShadowSlantedSmallBoldPlate4, all.ShadowSlantedSmallBoldPlate6,
+                    all.ShadowSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 149: // Shadow Slanted Small Bold Line
                 return [
-                    Rez.Drawables.ShadowSlantedSmallBoldLine0, Rez.Drawables.ShadowSlantedSmallBoldLine5
-                ];
+                    all.ShadowSlantedSmallBoldLine0, all.ShadowSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 150: // Shadow Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.ShadowSlantedMediumLightPlate0, Rez.Drawables.ShadowSlantedMediumLightPlate2,
-                    Rez.Drawables.ShadowSlantedMediumLightPlate4, Rez.Drawables.ShadowSlantedMediumLightPlate6,
-                    Rez.Drawables.ShadowSlantedMediumLightPlate8
-                ];
+                    all.ShadowSlantedMediumLightPlate0, all.ShadowSlantedMediumLightPlate2,
+                    all.ShadowSlantedMediumLightPlate4, all.ShadowSlantedMediumLightPlate6,
+                    all.ShadowSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 151: // Shadow Slanted Medium Light Line
                 return [
-                    Rez.Drawables.ShadowSlantedMediumLightLine0, Rez.Drawables.ShadowSlantedMediumLightLine5
-                ];
+                    all.ShadowSlantedMediumLightLine0, all.ShadowSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 152: // Shadow Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.ShadowSlantedMediumRegularPlate0, Rez.Drawables.ShadowSlantedMediumRegularPlate2,
-                    Rez.Drawables.ShadowSlantedMediumRegularPlate4, Rez.Drawables.ShadowSlantedMediumRegularPlate6,
-                    Rez.Drawables.ShadowSlantedMediumRegularPlate8
-                ];
+                    all.ShadowSlantedMediumRegularPlate0, all.ShadowSlantedMediumRegularPlate2,
+                    all.ShadowSlantedMediumRegularPlate4, all.ShadowSlantedMediumRegularPlate6,
+                    all.ShadowSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 153: // Shadow Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.ShadowSlantedMediumRegularLine0, Rez.Drawables.ShadowSlantedMediumRegularLine5
-                ];
+                    all.ShadowSlantedMediumRegularLine0, all.ShadowSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 154: // Shadow Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.ShadowSlantedMediumBoldPlate0, Rez.Drawables.ShadowSlantedMediumBoldPlate2,
-                    Rez.Drawables.ShadowSlantedMediumBoldPlate4, Rez.Drawables.ShadowSlantedMediumBoldPlate6,
-                    Rez.Drawables.ShadowSlantedMediumBoldPlate8
-                ];
+                    all.ShadowSlantedMediumBoldPlate0, all.ShadowSlantedMediumBoldPlate2,
+                    all.ShadowSlantedMediumBoldPlate4, all.ShadowSlantedMediumBoldPlate6,
+                    all.ShadowSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 155: // Shadow Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.ShadowSlantedMediumBoldLine0, Rez.Drawables.ShadowSlantedMediumBoldLine5
-                ];
+                    all.ShadowSlantedMediumBoldLine0, all.ShadowSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 156: // Shadow Slanted Large Light Plate
                 return [
-                    Rez.Drawables.ShadowSlantedLargeLightPlate0, Rez.Drawables.ShadowSlantedLargeLightPlate2,
-                    Rez.Drawables.ShadowSlantedLargeLightPlate4, Rez.Drawables.ShadowSlantedLargeLightPlate6,
-                    Rez.Drawables.ShadowSlantedLargeLightPlate8
-                ];
+                    all.ShadowSlantedLargeLightPlate0, all.ShadowSlantedLargeLightPlate2,
+                    all.ShadowSlantedLargeLightPlate4, all.ShadowSlantedLargeLightPlate6,
+                    all.ShadowSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 157: // Shadow Slanted Large Light Line
                 return [
-                    Rez.Drawables.ShadowSlantedLargeLightLine0, Rez.Drawables.ShadowSlantedLargeLightLine5
-                ];
+                    all.ShadowSlantedLargeLightLine0, all.ShadowSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 158: // Shadow Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.ShadowSlantedLargeRegularPlate0, Rez.Drawables.ShadowSlantedLargeRegularPlate2,
-                    Rez.Drawables.ShadowSlantedLargeRegularPlate4, Rez.Drawables.ShadowSlantedLargeRegularPlate6,
-                    Rez.Drawables.ShadowSlantedLargeRegularPlate8
-                ];
+                    all.ShadowSlantedLargeRegularPlate0, all.ShadowSlantedLargeRegularPlate2,
+                    all.ShadowSlantedLargeRegularPlate4, all.ShadowSlantedLargeRegularPlate6,
+                    all.ShadowSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 159: // Shadow Slanted Large Regular Line
                 return [
-                    Rez.Drawables.ShadowSlantedLargeRegularLine0, Rez.Drawables.ShadowSlantedLargeRegularLine5
-                ];
+                    all.ShadowSlantedLargeRegularLine0, all.ShadowSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 160: // Shadow Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.ShadowSlantedLargeBoldPlate0, Rez.Drawables.ShadowSlantedLargeBoldPlate2,
-                    Rez.Drawables.ShadowSlantedLargeBoldPlate4, Rez.Drawables.ShadowSlantedLargeBoldPlate6,
-                    Rez.Drawables.ShadowSlantedLargeBoldPlate8
-                ];
+                    all.ShadowSlantedLargeBoldPlate0, all.ShadowSlantedLargeBoldPlate2,
+                    all.ShadowSlantedLargeBoldPlate4, all.ShadowSlantedLargeBoldPlate6,
+                    all.ShadowSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 161: // Shadow Slanted Large Bold Line
                 return [
-                    Rez.Drawables.ShadowSlantedLargeBoldLine0, Rez.Drawables.ShadowSlantedLargeBoldLine5
-                ];
+                    all.ShadowSlantedLargeBoldLine0, all.ShadowSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 162: // Shadow Upright Small Light Plate
                 return [
-                    Rez.Drawables.ShadowUprightSmallLightPlate0, Rez.Drawables.ShadowUprightSmallLightPlate2,
-                    Rez.Drawables.ShadowUprightSmallLightPlate4, Rez.Drawables.ShadowUprightSmallLightPlate6,
-                    Rez.Drawables.ShadowUprightSmallLightPlate8
-                ];
+                    all.ShadowUprightSmallLightPlate0, all.ShadowUprightSmallLightPlate2,
+                    all.ShadowUprightSmallLightPlate4, all.ShadowUprightSmallLightPlate6,
+                    all.ShadowUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 163: // Shadow Upright Small Light Line
                 return [
-                    Rez.Drawables.ShadowUprightSmallLightLine0, Rez.Drawables.ShadowUprightSmallLightLine5
-                ];
+                    all.ShadowUprightSmallLightLine0, all.ShadowUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 164: // Shadow Upright Small Regular Plate
                 return [
-                    Rez.Drawables.ShadowUprightSmallRegularPlate0, Rez.Drawables.ShadowUprightSmallRegularPlate2,
-                    Rez.Drawables.ShadowUprightSmallRegularPlate4, Rez.Drawables.ShadowUprightSmallRegularPlate6,
-                    Rez.Drawables.ShadowUprightSmallRegularPlate8
-                ];
+                    all.ShadowUprightSmallRegularPlate0, all.ShadowUprightSmallRegularPlate2,
+                    all.ShadowUprightSmallRegularPlate4, all.ShadowUprightSmallRegularPlate6,
+                    all.ShadowUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 165: // Shadow Upright Small Regular Line
                 return [
-                    Rez.Drawables.ShadowUprightSmallRegularLine0, Rez.Drawables.ShadowUprightSmallRegularLine5
-                ];
+                    all.ShadowUprightSmallRegularLine0, all.ShadowUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 166: // Shadow Upright Small Bold Plate
                 return [
-                    Rez.Drawables.ShadowUprightSmallBoldPlate0, Rez.Drawables.ShadowUprightSmallBoldPlate2,
-                    Rez.Drawables.ShadowUprightSmallBoldPlate4, Rez.Drawables.ShadowUprightSmallBoldPlate6,
-                    Rez.Drawables.ShadowUprightSmallBoldPlate8
-                ];
+                    all.ShadowUprightSmallBoldPlate0, all.ShadowUprightSmallBoldPlate2,
+                    all.ShadowUprightSmallBoldPlate4, all.ShadowUprightSmallBoldPlate6,
+                    all.ShadowUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 167: // Shadow Upright Small Bold Line
                 return [
-                    Rez.Drawables.ShadowUprightSmallBoldLine0, Rez.Drawables.ShadowUprightSmallBoldLine5
-                ];
+                    all.ShadowUprightSmallBoldLine0, all.ShadowUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 168: // Shadow Upright Medium Light Plate
                 return [
-                    Rez.Drawables.ShadowUprightMediumLightPlate0, Rez.Drawables.ShadowUprightMediumLightPlate2,
-                    Rez.Drawables.ShadowUprightMediumLightPlate4, Rez.Drawables.ShadowUprightMediumLightPlate6,
-                    Rez.Drawables.ShadowUprightMediumLightPlate8
-                ];
+                    all.ShadowUprightMediumLightPlate0, all.ShadowUprightMediumLightPlate2,
+                    all.ShadowUprightMediumLightPlate4, all.ShadowUprightMediumLightPlate6,
+                    all.ShadowUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 169: // Shadow Upright Medium Light Line
                 return [
-                    Rez.Drawables.ShadowUprightMediumLightLine0, Rez.Drawables.ShadowUprightMediumLightLine5
-                ];
+                    all.ShadowUprightMediumLightLine0, all.ShadowUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 170: // Shadow Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.ShadowUprightMediumRegularPlate0, Rez.Drawables.ShadowUprightMediumRegularPlate2,
-                    Rez.Drawables.ShadowUprightMediumRegularPlate4, Rez.Drawables.ShadowUprightMediumRegularPlate6,
-                    Rez.Drawables.ShadowUprightMediumRegularPlate8
-                ];
+                    all.ShadowUprightMediumRegularPlate0, all.ShadowUprightMediumRegularPlate2,
+                    all.ShadowUprightMediumRegularPlate4, all.ShadowUprightMediumRegularPlate6,
+                    all.ShadowUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 171: // Shadow Upright Medium Regular Line
                 return [
-                    Rez.Drawables.ShadowUprightMediumRegularLine0, Rez.Drawables.ShadowUprightMediumRegularLine5
-                ];
+                    all.ShadowUprightMediumRegularLine0, all.ShadowUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 172: // Shadow Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.ShadowUprightMediumBoldPlate0, Rez.Drawables.ShadowUprightMediumBoldPlate2,
-                    Rez.Drawables.ShadowUprightMediumBoldPlate4, Rez.Drawables.ShadowUprightMediumBoldPlate6,
-                    Rez.Drawables.ShadowUprightMediumBoldPlate8
-                ];
+                    all.ShadowUprightMediumBoldPlate0, all.ShadowUprightMediumBoldPlate2,
+                    all.ShadowUprightMediumBoldPlate4, all.ShadowUprightMediumBoldPlate6,
+                    all.ShadowUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 173: // Shadow Upright Medium Bold Line
                 return [
-                    Rez.Drawables.ShadowUprightMediumBoldLine0, Rez.Drawables.ShadowUprightMediumBoldLine5
-                ];
+                    all.ShadowUprightMediumBoldLine0, all.ShadowUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 174: // Shadow Upright Large Light Plate
                 return [
-                    Rez.Drawables.ShadowUprightLargeLightPlate0, Rez.Drawables.ShadowUprightLargeLightPlate2,
-                    Rez.Drawables.ShadowUprightLargeLightPlate4, Rez.Drawables.ShadowUprightLargeLightPlate6,
-                    Rez.Drawables.ShadowUprightLargeLightPlate8
-                ];
+                    all.ShadowUprightLargeLightPlate0, all.ShadowUprightLargeLightPlate2,
+                    all.ShadowUprightLargeLightPlate4, all.ShadowUprightLargeLightPlate6,
+                    all.ShadowUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 175: // Shadow Upright Large Light Line
                 return [
-                    Rez.Drawables.ShadowUprightLargeLightLine0, Rez.Drawables.ShadowUprightLargeLightLine5
-                ];
+                    all.ShadowUprightLargeLightLine0, all.ShadowUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 176: // Shadow Upright Large Regular Plate
                 return [
-                    Rez.Drawables.ShadowUprightLargeRegularPlate0, Rez.Drawables.ShadowUprightLargeRegularPlate2,
-                    Rez.Drawables.ShadowUprightLargeRegularPlate4, Rez.Drawables.ShadowUprightLargeRegularPlate6,
-                    Rez.Drawables.ShadowUprightLargeRegularPlate8
-                ];
+                    all.ShadowUprightLargeRegularPlate0, all.ShadowUprightLargeRegularPlate2,
+                    all.ShadowUprightLargeRegularPlate4, all.ShadowUprightLargeRegularPlate6,
+                    all.ShadowUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 177: // Shadow Upright Large Regular Line
                 return [
-                    Rez.Drawables.ShadowUprightLargeRegularLine0, Rez.Drawables.ShadowUprightLargeRegularLine5
-                ];
+                    all.ShadowUprightLargeRegularLine0, all.ShadowUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 178: // Shadow Upright Large Bold Plate
                 return [
-                    Rez.Drawables.ShadowUprightLargeBoldPlate0, Rez.Drawables.ShadowUprightLargeBoldPlate2,
-                    Rez.Drawables.ShadowUprightLargeBoldPlate4, Rez.Drawables.ShadowUprightLargeBoldPlate6,
-                    Rez.Drawables.ShadowUprightLargeBoldPlate8
-                ];
+                    all.ShadowUprightLargeBoldPlate0, all.ShadowUprightLargeBoldPlate2,
+                    all.ShadowUprightLargeBoldPlate4, all.ShadowUprightLargeBoldPlate6,
+                    all.ShadowUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 179: // Shadow Upright Large Bold Line
                 return [
-                    Rez.Drawables.ShadowUprightLargeBoldLine0, Rez.Drawables.ShadowUprightLargeBoldLine5
-                ];
+                    all.ShadowUprightLargeBoldLine0, all.ShadowUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 180: // Halftone Slanted Small Light Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallLightPlate0, Rez.Drawables.HalftoneSlantedSmallLightPlate2,
-                    Rez.Drawables.HalftoneSlantedSmallLightPlate4, Rez.Drawables.HalftoneSlantedSmallLightPlate6,
-                    Rez.Drawables.HalftoneSlantedSmallLightPlate8
-                ];
+                    all.HalftoneSlantedSmallLightPlate0, all.HalftoneSlantedSmallLightPlate2,
+                    all.HalftoneSlantedSmallLightPlate4, all.HalftoneSlantedSmallLightPlate6,
+                    all.HalftoneSlantedSmallLightPlate8
+                ] as Array<ResourceId>;
             case 181: // Halftone Slanted Small Light Line
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallLightLine0, Rez.Drawables.HalftoneSlantedSmallLightLine5
-                ];
+                    all.HalftoneSlantedSmallLightLine0, all.HalftoneSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 182: // Halftone Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallRegularPlate0, Rez.Drawables.HalftoneSlantedSmallRegularPlate2,
-                    Rez.Drawables.HalftoneSlantedSmallRegularPlate4, Rez.Drawables.HalftoneSlantedSmallRegularPlate6,
-                    Rez.Drawables.HalftoneSlantedSmallRegularPlate8
-                ];
+                    all.HalftoneSlantedSmallRegularPlate0, all.HalftoneSlantedSmallRegularPlate2,
+                    all.HalftoneSlantedSmallRegularPlate4, all.HalftoneSlantedSmallRegularPlate6,
+                    all.HalftoneSlantedSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 183: // Halftone Slanted Small Regular Line
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallRegularLine0, Rez.Drawables.HalftoneSlantedSmallRegularLine5
-                ];
+                    all.HalftoneSlantedSmallRegularLine0, all.HalftoneSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 184: // Halftone Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallBoldPlate0, Rez.Drawables.HalftoneSlantedSmallBoldPlate2,
-                    Rez.Drawables.HalftoneSlantedSmallBoldPlate4, Rez.Drawables.HalftoneSlantedSmallBoldPlate6,
-                    Rez.Drawables.HalftoneSlantedSmallBoldPlate8
-                ];
+                    all.HalftoneSlantedSmallBoldPlate0, all.HalftoneSlantedSmallBoldPlate2,
+                    all.HalftoneSlantedSmallBoldPlate4, all.HalftoneSlantedSmallBoldPlate6,
+                    all.HalftoneSlantedSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 185: // Halftone Slanted Small Bold Line
                 return [
-                    Rez.Drawables.HalftoneSlantedSmallBoldLine0, Rez.Drawables.HalftoneSlantedSmallBoldLine5
-                ];
+                    all.HalftoneSlantedSmallBoldLine0, all.HalftoneSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 186: // Halftone Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumLightPlate0, Rez.Drawables.HalftoneSlantedMediumLightPlate2,
-                    Rez.Drawables.HalftoneSlantedMediumLightPlate4, Rez.Drawables.HalftoneSlantedMediumLightPlate6,
-                    Rez.Drawables.HalftoneSlantedMediumLightPlate8
-                ];
+                    all.HalftoneSlantedMediumLightPlate0, all.HalftoneSlantedMediumLightPlate2,
+                    all.HalftoneSlantedMediumLightPlate4, all.HalftoneSlantedMediumLightPlate6,
+                    all.HalftoneSlantedMediumLightPlate8
+                ] as Array<ResourceId>;
             case 187: // Halftone Slanted Medium Light Line
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumLightLine0, Rez.Drawables.HalftoneSlantedMediumLightLine5
-                ];
+                    all.HalftoneSlantedMediumLightLine0, all.HalftoneSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 188: // Halftone Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumRegularPlate0, Rez.Drawables.HalftoneSlantedMediumRegularPlate2,
-                    Rez.Drawables.HalftoneSlantedMediumRegularPlate4, Rez.Drawables.HalftoneSlantedMediumRegularPlate6,
-                    Rez.Drawables.HalftoneSlantedMediumRegularPlate8
-                ];
+                    all.HalftoneSlantedMediumRegularPlate0, all.HalftoneSlantedMediumRegularPlate2,
+                    all.HalftoneSlantedMediumRegularPlate4, all.HalftoneSlantedMediumRegularPlate6,
+                    all.HalftoneSlantedMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 189: // Halftone Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumRegularLine0, Rez.Drawables.HalftoneSlantedMediumRegularLine5
-                ];
+                    all.HalftoneSlantedMediumRegularLine0, all.HalftoneSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 190: // Halftone Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumBoldPlate0, Rez.Drawables.HalftoneSlantedMediumBoldPlate2,
-                    Rez.Drawables.HalftoneSlantedMediumBoldPlate4, Rez.Drawables.HalftoneSlantedMediumBoldPlate6,
-                    Rez.Drawables.HalftoneSlantedMediumBoldPlate8
-                ];
+                    all.HalftoneSlantedMediumBoldPlate0, all.HalftoneSlantedMediumBoldPlate2,
+                    all.HalftoneSlantedMediumBoldPlate4, all.HalftoneSlantedMediumBoldPlate6,
+                    all.HalftoneSlantedMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 191: // Halftone Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.HalftoneSlantedMediumBoldLine0, Rez.Drawables.HalftoneSlantedMediumBoldLine5
-                ];
+                    all.HalftoneSlantedMediumBoldLine0, all.HalftoneSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 192: // Halftone Slanted Large Light Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeLightPlate0, Rez.Drawables.HalftoneSlantedLargeLightPlate2,
-                    Rez.Drawables.HalftoneSlantedLargeLightPlate4, Rez.Drawables.HalftoneSlantedLargeLightPlate6,
-                    Rez.Drawables.HalftoneSlantedLargeLightPlate8
-                ];
+                    all.HalftoneSlantedLargeLightPlate0, all.HalftoneSlantedLargeLightPlate2,
+                    all.HalftoneSlantedLargeLightPlate4, all.HalftoneSlantedLargeLightPlate6,
+                    all.HalftoneSlantedLargeLightPlate8
+                ] as Array<ResourceId>;
             case 193: // Halftone Slanted Large Light Line
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeLightLine0, Rez.Drawables.HalftoneSlantedLargeLightLine5
-                ];
+                    all.HalftoneSlantedLargeLightLine0, all.HalftoneSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 194: // Halftone Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeRegularPlate0, Rez.Drawables.HalftoneSlantedLargeRegularPlate2,
-                    Rez.Drawables.HalftoneSlantedLargeRegularPlate4, Rez.Drawables.HalftoneSlantedLargeRegularPlate6,
-                    Rez.Drawables.HalftoneSlantedLargeRegularPlate8
-                ];
+                    all.HalftoneSlantedLargeRegularPlate0, all.HalftoneSlantedLargeRegularPlate2,
+                    all.HalftoneSlantedLargeRegularPlate4, all.HalftoneSlantedLargeRegularPlate6,
+                    all.HalftoneSlantedLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 195: // Halftone Slanted Large Regular Line
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeRegularLine0, Rez.Drawables.HalftoneSlantedLargeRegularLine5
-                ];
+                    all.HalftoneSlantedLargeRegularLine0, all.HalftoneSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 196: // Halftone Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeBoldPlate0, Rez.Drawables.HalftoneSlantedLargeBoldPlate2,
-                    Rez.Drawables.HalftoneSlantedLargeBoldPlate4, Rez.Drawables.HalftoneSlantedLargeBoldPlate6,
-                    Rez.Drawables.HalftoneSlantedLargeBoldPlate8
-                ];
+                    all.HalftoneSlantedLargeBoldPlate0, all.HalftoneSlantedLargeBoldPlate2,
+                    all.HalftoneSlantedLargeBoldPlate4, all.HalftoneSlantedLargeBoldPlate6,
+                    all.HalftoneSlantedLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 197: // Halftone Slanted Large Bold Line
                 return [
-                    Rez.Drawables.HalftoneSlantedLargeBoldLine0, Rez.Drawables.HalftoneSlantedLargeBoldLine5
-                ];
+                    all.HalftoneSlantedLargeBoldLine0, all.HalftoneSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
             case 198: // Halftone Upright Small Light Plate
                 return [
-                    Rez.Drawables.HalftoneUprightSmallLightPlate0, Rez.Drawables.HalftoneUprightSmallLightPlate2,
-                    Rez.Drawables.HalftoneUprightSmallLightPlate4, Rez.Drawables.HalftoneUprightSmallLightPlate6,
-                    Rez.Drawables.HalftoneUprightSmallLightPlate8
-                ];
+                    all.HalftoneUprightSmallLightPlate0, all.HalftoneUprightSmallLightPlate2,
+                    all.HalftoneUprightSmallLightPlate4, all.HalftoneUprightSmallLightPlate6,
+                    all.HalftoneUprightSmallLightPlate8
+                ] as Array<ResourceId>;
             case 199: // Halftone Upright Small Light Line
                 return [
-                    Rez.Drawables.HalftoneUprightSmallLightLine0, Rez.Drawables.HalftoneUprightSmallLightLine5
-                ];
+                    all.HalftoneUprightSmallLightLine0, all.HalftoneUprightSmallLightLine5
+                ] as Array<ResourceId>;
             case 200: // Halftone Upright Small Regular Plate
                 return [
-                    Rez.Drawables.HalftoneUprightSmallRegularPlate0, Rez.Drawables.HalftoneUprightSmallRegularPlate2,
-                    Rez.Drawables.HalftoneUprightSmallRegularPlate4, Rez.Drawables.HalftoneUprightSmallRegularPlate6,
-                    Rez.Drawables.HalftoneUprightSmallRegularPlate8
-                ];
+                    all.HalftoneUprightSmallRegularPlate0, all.HalftoneUprightSmallRegularPlate2,
+                    all.HalftoneUprightSmallRegularPlate4, all.HalftoneUprightSmallRegularPlate6,
+                    all.HalftoneUprightSmallRegularPlate8
+                ] as Array<ResourceId>;
             case 201: // Halftone Upright Small Regular Line
                 return [
-                    Rez.Drawables.HalftoneUprightSmallRegularLine0, Rez.Drawables.HalftoneUprightSmallRegularLine5
-                ];
+                    all.HalftoneUprightSmallRegularLine0, all.HalftoneUprightSmallRegularLine5
+                ] as Array<ResourceId>;
             case 202: // Halftone Upright Small Bold Plate
                 return [
-                    Rez.Drawables.HalftoneUprightSmallBoldPlate0, Rez.Drawables.HalftoneUprightSmallBoldPlate2,
-                    Rez.Drawables.HalftoneUprightSmallBoldPlate4, Rez.Drawables.HalftoneUprightSmallBoldPlate6,
-                    Rez.Drawables.HalftoneUprightSmallBoldPlate8
-                ];
+                    all.HalftoneUprightSmallBoldPlate0, all.HalftoneUprightSmallBoldPlate2,
+                    all.HalftoneUprightSmallBoldPlate4, all.HalftoneUprightSmallBoldPlate6,
+                    all.HalftoneUprightSmallBoldPlate8
+                ] as Array<ResourceId>;
             case 203: // Halftone Upright Small Bold Line
                 return [
-                    Rez.Drawables.HalftoneUprightSmallBoldLine0, Rez.Drawables.HalftoneUprightSmallBoldLine5
-                ];
+                    all.HalftoneUprightSmallBoldLine0, all.HalftoneUprightSmallBoldLine5
+                ] as Array<ResourceId>;
             case 204: // Halftone Upright Medium Light Plate
                 return [
-                    Rez.Drawables.HalftoneUprightMediumLightPlate0, Rez.Drawables.HalftoneUprightMediumLightPlate2,
-                    Rez.Drawables.HalftoneUprightMediumLightPlate4, Rez.Drawables.HalftoneUprightMediumLightPlate6,
-                    Rez.Drawables.HalftoneUprightMediumLightPlate8
-                ];
+                    all.HalftoneUprightMediumLightPlate0, all.HalftoneUprightMediumLightPlate2,
+                    all.HalftoneUprightMediumLightPlate4, all.HalftoneUprightMediumLightPlate6,
+                    all.HalftoneUprightMediumLightPlate8
+                ] as Array<ResourceId>;
             case 205: // Halftone Upright Medium Light Line
                 return [
-                    Rez.Drawables.HalftoneUprightMediumLightLine0, Rez.Drawables.HalftoneUprightMediumLightLine5
-                ];
+                    all.HalftoneUprightMediumLightLine0, all.HalftoneUprightMediumLightLine5
+                ] as Array<ResourceId>;
             case 206: // Halftone Upright Medium Regular Plate
                 return [
-                    Rez.Drawables.HalftoneUprightMediumRegularPlate0, Rez.Drawables.HalftoneUprightMediumRegularPlate2,
-                    Rez.Drawables.HalftoneUprightMediumRegularPlate4, Rez.Drawables.HalftoneUprightMediumRegularPlate6,
-                    Rez.Drawables.HalftoneUprightMediumRegularPlate8
-                ];
+                    all.HalftoneUprightMediumRegularPlate0, all.HalftoneUprightMediumRegularPlate2,
+                    all.HalftoneUprightMediumRegularPlate4, all.HalftoneUprightMediumRegularPlate6,
+                    all.HalftoneUprightMediumRegularPlate8
+                ] as Array<ResourceId>;
             case 207: // Halftone Upright Medium Regular Line
                 return [
-                    Rez.Drawables.HalftoneUprightMediumRegularLine0, Rez.Drawables.HalftoneUprightMediumRegularLine5
-                ];
+                    all.HalftoneUprightMediumRegularLine0, all.HalftoneUprightMediumRegularLine5
+                ] as Array<ResourceId>;
             case 208: // Halftone Upright Medium Bold Plate
                 return [
-                    Rez.Drawables.HalftoneUprightMediumBoldPlate0, Rez.Drawables.HalftoneUprightMediumBoldPlate2,
-                    Rez.Drawables.HalftoneUprightMediumBoldPlate4, Rez.Drawables.HalftoneUprightMediumBoldPlate6,
-                    Rez.Drawables.HalftoneUprightMediumBoldPlate8
-                ];
+                    all.HalftoneUprightMediumBoldPlate0, all.HalftoneUprightMediumBoldPlate2,
+                    all.HalftoneUprightMediumBoldPlate4, all.HalftoneUprightMediumBoldPlate6,
+                    all.HalftoneUprightMediumBoldPlate8
+                ] as Array<ResourceId>;
             case 209: // Halftone Upright Medium Bold Line
                 return [
-                    Rez.Drawables.HalftoneUprightMediumBoldLine0, Rez.Drawables.HalftoneUprightMediumBoldLine5
-                ];
+                    all.HalftoneUprightMediumBoldLine0, all.HalftoneUprightMediumBoldLine5
+                ] as Array<ResourceId>;
             case 210: // Halftone Upright Large Light Plate
                 return [
-                    Rez.Drawables.HalftoneUprightLargeLightPlate0, Rez.Drawables.HalftoneUprightLargeLightPlate2,
-                    Rez.Drawables.HalftoneUprightLargeLightPlate4, Rez.Drawables.HalftoneUprightLargeLightPlate6,
-                    Rez.Drawables.HalftoneUprightLargeLightPlate8
-                ];
+                    all.HalftoneUprightLargeLightPlate0, all.HalftoneUprightLargeLightPlate2,
+                    all.HalftoneUprightLargeLightPlate4, all.HalftoneUprightLargeLightPlate6,
+                    all.HalftoneUprightLargeLightPlate8
+                ] as Array<ResourceId>;
             case 211: // Halftone Upright Large Light Line
                 return [
-                    Rez.Drawables.HalftoneUprightLargeLightLine0, Rez.Drawables.HalftoneUprightLargeLightLine5
-                ];
+                    all.HalftoneUprightLargeLightLine0, all.HalftoneUprightLargeLightLine5
+                ] as Array<ResourceId>;
             case 212: // Halftone Upright Large Regular Plate
                 return [
-                    Rez.Drawables.HalftoneUprightLargeRegularPlate0, Rez.Drawables.HalftoneUprightLargeRegularPlate2,
-                    Rez.Drawables.HalftoneUprightLargeRegularPlate4, Rez.Drawables.HalftoneUprightLargeRegularPlate6,
-                    Rez.Drawables.HalftoneUprightLargeRegularPlate8
-                ];
+                    all.HalftoneUprightLargeRegularPlate0, all.HalftoneUprightLargeRegularPlate2,
+                    all.HalftoneUprightLargeRegularPlate4, all.HalftoneUprightLargeRegularPlate6,
+                    all.HalftoneUprightLargeRegularPlate8
+                ] as Array<ResourceId>;
             case 213: // Halftone Upright Large Regular Line
                 return [
-                    Rez.Drawables.HalftoneUprightLargeRegularLine0, Rez.Drawables.HalftoneUprightLargeRegularLine5
-                ];
+                    all.HalftoneUprightLargeRegularLine0, all.HalftoneUprightLargeRegularLine5
+                ] as Array<ResourceId>;
             case 214: // Halftone Upright Large Bold Plate
                 return [
-                    Rez.Drawables.HalftoneUprightLargeBoldPlate0, Rez.Drawables.HalftoneUprightLargeBoldPlate2,
-                    Rez.Drawables.HalftoneUprightLargeBoldPlate4, Rez.Drawables.HalftoneUprightLargeBoldPlate6,
-                    Rez.Drawables.HalftoneUprightLargeBoldPlate8
-                ];
+                    all.HalftoneUprightLargeBoldPlate0, all.HalftoneUprightLargeBoldPlate2,
+                    all.HalftoneUprightLargeBoldPlate4, all.HalftoneUprightLargeBoldPlate6,
+                    all.HalftoneUprightLargeBoldPlate8
+                ] as Array<ResourceId>;
             case 215: // Halftone Upright Large Bold Line
                 return [
-                    Rez.Drawables.HalftoneUprightLargeBoldLine0, Rez.Drawables.HalftoneUprightLargeBoldLine5
-                ];
+                    all.HalftoneUprightLargeBoldLine0, all.HalftoneUprightLargeBoldLine5
+                ] as Array<ResourceId>;
             case 216: // Nagare Slanted Small Light Plate
                 return [
-                    Rez.Drawables.NagareSlantedSmallLightInk0, Rez.Drawables.NagareSlantedSmallLightInk2,
-                    Rez.Drawables.NagareSlantedSmallLightInk4, Rez.Drawables.NagareSlantedSmallLightInk6,
-                    Rez.Drawables.NagareSlantedSmallLightInk8
-                ];
+                    all.NagareSlantedSmallLightInk0, all.NagareSlantedSmallLightInk2,
+                    all.NagareSlantedSmallLightInk4, all.NagareSlantedSmallLightInk6,
+                    all.NagareSlantedSmallLightInk8
+                ] as Array<ResourceId>;
             case 217: // Nagare Slanted Small Light Line
                 return [
-                    Rez.Drawables.NagareSlantedSmallLightLine0, Rez.Drawables.NagareSlantedSmallLightLine5
-                ];
+                    all.NagareSlantedSmallLightLine0, all.NagareSlantedSmallLightLine5
+                ] as Array<ResourceId>;
             case 218: // Nagare Slanted Small Regular Plate
                 return [
-                    Rez.Drawables.NagareSlantedSmallRegularInk0, Rez.Drawables.NagareSlantedSmallRegularInk2,
-                    Rez.Drawables.NagareSlantedSmallRegularInk4, Rez.Drawables.NagareSlantedSmallRegularInk6,
-                    Rez.Drawables.NagareSlantedSmallRegularInk8
-                ];
+                    all.NagareSlantedSmallRegularInk0, all.NagareSlantedSmallRegularInk2,
+                    all.NagareSlantedSmallRegularInk4, all.NagareSlantedSmallRegularInk6,
+                    all.NagareSlantedSmallRegularInk8
+                ] as Array<ResourceId>;
             case 219: // Nagare Slanted Small Regular Line
                 return [
-                    Rez.Drawables.NagareSlantedSmallRegularLine0, Rez.Drawables.NagareSlantedSmallRegularLine5
-                ];
+                    all.NagareSlantedSmallRegularLine0, all.NagareSlantedSmallRegularLine5
+                ] as Array<ResourceId>;
             case 220: // Nagare Slanted Small Bold Plate
                 return [
-                    Rez.Drawables.NagareSlantedSmallBoldInk0, Rez.Drawables.NagareSlantedSmallBoldInk2,
-                    Rez.Drawables.NagareSlantedSmallBoldInk4, Rez.Drawables.NagareSlantedSmallBoldInk6,
-                    Rez.Drawables.NagareSlantedSmallBoldInk8
-                ];
+                    all.NagareSlantedSmallBoldInk0, all.NagareSlantedSmallBoldInk2,
+                    all.NagareSlantedSmallBoldInk4, all.NagareSlantedSmallBoldInk6,
+                    all.NagareSlantedSmallBoldInk8
+                ] as Array<ResourceId>;
             case 221: // Nagare Slanted Small Bold Line
                 return [
-                    Rez.Drawables.NagareSlantedSmallBoldLine0, Rez.Drawables.NagareSlantedSmallBoldLine5
-                ];
+                    all.NagareSlantedSmallBoldLine0, all.NagareSlantedSmallBoldLine5
+                ] as Array<ResourceId>;
             case 222: // Nagare Slanted Medium Light Plate
                 return [
-                    Rez.Drawables.NagareSlantedMediumLightInk0, Rez.Drawables.NagareSlantedMediumLightInk2,
-                    Rez.Drawables.NagareSlantedMediumLightInk4, Rez.Drawables.NagareSlantedMediumLightInk6,
-                    Rez.Drawables.NagareSlantedMediumLightInk8
-                ];
+                    all.NagareSlantedMediumLightInk0, all.NagareSlantedMediumLightInk2,
+                    all.NagareSlantedMediumLightInk4, all.NagareSlantedMediumLightInk6,
+                    all.NagareSlantedMediumLightInk8
+                ] as Array<ResourceId>;
             case 223: // Nagare Slanted Medium Light Line
                 return [
-                    Rez.Drawables.NagareSlantedMediumLightLine0, Rez.Drawables.NagareSlantedMediumLightLine5
-                ];
+                    all.NagareSlantedMediumLightLine0, all.NagareSlantedMediumLightLine5
+                ] as Array<ResourceId>;
             case 224: // Nagare Slanted Medium Regular Plate
                 return [
-                    Rez.Drawables.NagareSlantedMediumRegularInk0, Rez.Drawables.NagareSlantedMediumRegularInk2,
-                    Rez.Drawables.NagareSlantedMediumRegularInk4, Rez.Drawables.NagareSlantedMediumRegularInk6,
-                    Rez.Drawables.NagareSlantedMediumRegularInk8
-                ];
+                    all.NagareSlantedMediumRegularInk0, all.NagareSlantedMediumRegularInk2,
+                    all.NagareSlantedMediumRegularInk4, all.NagareSlantedMediumRegularInk6,
+                    all.NagareSlantedMediumRegularInk8
+                ] as Array<ResourceId>;
             case 225: // Nagare Slanted Medium Regular Line
                 return [
-                    Rez.Drawables.NagareSlantedMediumRegularLine0, Rez.Drawables.NagareSlantedMediumRegularLine5
-                ];
+                    all.NagareSlantedMediumRegularLine0, all.NagareSlantedMediumRegularLine5
+                ] as Array<ResourceId>;
             case 226: // Nagare Slanted Medium Bold Plate
                 return [
-                    Rez.Drawables.NagareSlantedMediumBoldInk0, Rez.Drawables.NagareSlantedMediumBoldInk2,
-                    Rez.Drawables.NagareSlantedMediumBoldInk4, Rez.Drawables.NagareSlantedMediumBoldInk6,
-                    Rez.Drawables.NagareSlantedMediumBoldInk8
-                ];
+                    all.NagareSlantedMediumBoldInk0, all.NagareSlantedMediumBoldInk2,
+                    all.NagareSlantedMediumBoldInk4, all.NagareSlantedMediumBoldInk6,
+                    all.NagareSlantedMediumBoldInk8
+                ] as Array<ResourceId>;
             case 227: // Nagare Slanted Medium Bold Line
                 return [
-                    Rez.Drawables.NagareSlantedMediumBoldLine0, Rez.Drawables.NagareSlantedMediumBoldLine5
-                ];
+                    all.NagareSlantedMediumBoldLine0, all.NagareSlantedMediumBoldLine5
+                ] as Array<ResourceId>;
             case 228: // Nagare Slanted Large Light Plate
                 return [
-                    Rez.Drawables.NagareSlantedLargeLightInk0, Rez.Drawables.NagareSlantedLargeLightInk2,
-                    Rez.Drawables.NagareSlantedLargeLightInk4, Rez.Drawables.NagareSlantedLargeLightInk6,
-                    Rez.Drawables.NagareSlantedLargeLightInk8
-                ];
+                    all.NagareSlantedLargeLightInk0, all.NagareSlantedLargeLightInk2,
+                    all.NagareSlantedLargeLightInk4, all.NagareSlantedLargeLightInk6,
+                    all.NagareSlantedLargeLightInk8
+                ] as Array<ResourceId>;
             case 229: // Nagare Slanted Large Light Line
                 return [
-                    Rez.Drawables.NagareSlantedLargeLightLine0, Rez.Drawables.NagareSlantedLargeLightLine5
-                ];
+                    all.NagareSlantedLargeLightLine0, all.NagareSlantedLargeLightLine5
+                ] as Array<ResourceId>;
             case 230: // Nagare Slanted Large Regular Plate
                 return [
-                    Rez.Drawables.NagareSlantedLargeRegularInk0, Rez.Drawables.NagareSlantedLargeRegularInk2,
-                    Rez.Drawables.NagareSlantedLargeRegularInk4, Rez.Drawables.NagareSlantedLargeRegularInk6,
-                    Rez.Drawables.NagareSlantedLargeRegularInk8
-                ];
+                    all.NagareSlantedLargeRegularInk0, all.NagareSlantedLargeRegularInk2,
+                    all.NagareSlantedLargeRegularInk4, all.NagareSlantedLargeRegularInk6,
+                    all.NagareSlantedLargeRegularInk8
+                ] as Array<ResourceId>;
             case 231: // Nagare Slanted Large Regular Line
                 return [
-                    Rez.Drawables.NagareSlantedLargeRegularLine0, Rez.Drawables.NagareSlantedLargeRegularLine5
-                ];
+                    all.NagareSlantedLargeRegularLine0, all.NagareSlantedLargeRegularLine5
+                ] as Array<ResourceId>;
             case 232: // Nagare Slanted Large Bold Plate
                 return [
-                    Rez.Drawables.NagareSlantedLargeBoldInk0, Rez.Drawables.NagareSlantedLargeBoldInk2,
-                    Rez.Drawables.NagareSlantedLargeBoldInk4, Rez.Drawables.NagareSlantedLargeBoldInk6,
-                    Rez.Drawables.NagareSlantedLargeBoldInk8
-                ];
+                    all.NagareSlantedLargeBoldInk0, all.NagareSlantedLargeBoldInk2,
+                    all.NagareSlantedLargeBoldInk4, all.NagareSlantedLargeBoldInk6,
+                    all.NagareSlantedLargeBoldInk8
+                ] as Array<ResourceId>;
             case 233: // Nagare Slanted Large Bold Line
                 return [
-                    Rez.Drawables.NagareSlantedLargeBoldLine0, Rez.Drawables.NagareSlantedLargeBoldLine5
-                ];
+                    all.NagareSlantedLargeBoldLine0, all.NagareSlantedLargeBoldLine5
+                ] as Array<ResourceId>;
         }
         return [];
     }

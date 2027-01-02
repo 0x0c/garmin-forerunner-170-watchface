@@ -41,11 +41,14 @@ module Face {
         }
 
         // 数字の黒い板が線の一部を隠すので、線は数字の後に描く
-        protected function drawFront(dc as Dc) as Void {
+        protected function drawOver(dc as Dc) as Void {
             var tint = {:tintColor => accent(LINE_COLOR)};
             for (var i = 0; i < _echoes.size(); i++) {
                 dc.drawBitmap2(_places[i][0], _places[i][1], _echoes[i], tint);
             }
+        }
+
+        protected function drawFront(dc as Dc) as Void {
             drawData(dc, CENTER, CENTER, accent(ICON_COLOR));
         }
     }

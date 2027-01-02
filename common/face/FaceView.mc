@@ -6,14 +6,12 @@ import Toybox.WatchUi;
 
 // 時と分を2段に並べる文字盤の土台。違うところは、各文字盤の Face.View が上書きする。
 //
-// 画面の復帰と、ほかの画面からの戻りを待たせないように、onUpdateでは画像を置くだけにする。
-// 重い用意は、分が変わったときに onMinute と paintDigits で済ませる。眠っている間もそうする。
+// 画面の流れは FrameView にある。分が変わると、onMinute と paintDigits で用意し、drawBack、
+// drawDigits、drawOver の順に1枚の絵へ描く。onUpdateのたびに描くのは drawFront だけ。
 //
 // 数字は、分が変わるたびに _digits へ1枚の絵として作っておく。色と白を置き、数字の形に穴の
 // 開いた黒い板を4枚重ねる。板の画像と置き場所は tools/make_faces.py が書き出す
-class FaceView extends WatchUi.WatchFace {
-
-    protected const CENTER = 195;
+class FaceView extends FrameView {
 
     protected const HOUR = 0;
     protected const MINUTE = 1;
@@ -30,10 +28,7 @@ class FaceView extends WatchUi.WatchFace {
     protected var _palette as Number = DigitSettings.ORIGINAL;
     protected var _dx as Number = 0; // 数字全体を画面の中央からずらす量
     protected var _dy as Number = 0;
-    protected var _asleep as Boolean = false;
 
-    private var _isRetrying as Boolean = false;
-    private var _minute as Number = -1; // 用意が済んでいる時刻。0時からの分
     // 2桁の数字の、画像とその中での左端のずれ
     protected var _hourPair as Array<[BitmapType, Number]> = [];
     protected var _minutePair as Array<[BitmapType, Number]> = [];
@@ -44,10 +39,8 @@ class FaceView extends WatchUi.WatchFace {
     protected var _block as Array<Number> = [0, 0, 0, 0]; // 4つの数字を覆う範囲の、左上と大きさ
     protected var _digits as BufferedBitmap?; // その範囲の、今の分の絵
 
-    protected var _data as FaceData = new FaceData(); // 心拍数、歩数、日付、電池
-
     function initialize() {
-        WatchFace.initialize();
+        FrameView.initialize();
     }
 
     // ---- 文字盤ごとに上書きするもの ----
@@ -60,19 +53,16 @@ class FaceView extends WatchUi.WatchFace {
     protected function drawColor(dc as Dc, dx as Number, dy as Number) as Void {
     }
 
+    // 数字の下になる、分が変わるまで動かない絵
     protected function drawBack(dc as Dc) as Void {
     }
 
-    protected function drawFront(dc as Dc) as Void {
+    // 数字の上になる、分が変わるまで動かない絵
+    protected function drawOver(dc as Dc) as Void {
     }
 
     // 常時表示で、数字の輪郭に足すもの。焼き付きを防ぐため、(dx, dy) だけずらして描く
     protected function drawAsleepMore(dc as Dc, dx as Number, dy as Number) as Void {
-    }
-
-    // 今の時刻。試し用のビルドだけが差し替える
-    protected function clockTime() as ClockTime {
-        return System.getClockTime();
     }
 
     // 段ごとの、数字の画像。段によって数字の大きさが違う文字盤だけが上書きする
@@ -80,99 +70,47 @@ class FaceView extends WatchUi.WatchFace {
         return Digits.digit(index);
     }
 
+    // 読んだ数字の画像を、次の分のために持っておくか
+    protected function keepsImages() as Boolean {
+        return true;
+    }
+
     // 段ごとの、1文字の幅と高さ、続けて4つの数字の左上
     protected function cellsOf(row as Number) as Array<Number> {
         return _cells;
     }
 
-    // 分が変わるのを待たずに、次の更新で用意し直す
-    protected function invalidate() as Void {
-        _minute = -1;
-    }
-
     // ---- 画面の流れ ----
 
-    // 設定の画面から戻ったときも、ここを通る。設定が同じなら画像はそのまま使う
-    function onShow() as Void {
-        var shape = DigitSettings.shape();
-        var slant = DigitSettings.slant();
-        var size = DigitSettings.size();
-        var weight = DigitSettings.weight();
-        var palette = DigitSettings.palette();
-        if (shape != _shape || slant != _slant || size != _size || weight != _weight ||
-            palette != _palette) {
-            _shape = shape;
-            _slant = slant;
-            _size = size;
-            _weight = weight;
-            _palette = palette;
-            _layout = (shape == DigitSettings.NAGARE ? slants() : Digits.HAS_SLANTS ? slant : 0) * 3 + size;
-            _cells = Digits.cells(_layout);
-            _blits = Digits.blits(_layout);
-            _block = Digits.block(_layout);
-            _minute = -1;
-        }
-        _data.reload();
+    protected function loadSettings() as Void {
+        _shape = DigitSettings.shape();
+        _slant = DigitSettings.slant();
+        _size = DigitSettings.size();
+        _weight = DigitSettings.weight();
+        _palette = DigitSettings.palette();
+        _layout = (_shape == DigitSettings.NAGARE ? slants() : Digits.HAS_SLANTS ? _slant : 0) * 3 + _size;
+        _cells = Digits.cells(_layout);
+        _blits = Digits.blits(_layout);
+        _block = Digits.block(_layout);
+        invalidate();
     }
 
-    function onEnterSleep() as Void {
-        _asleep = true;
-        WatchUi.requestUpdate();
-    }
-
-    function onExitSleep() as Void {
-        _asleep = false;
-        WatchUi.requestUpdate();
-    }
-
-    function onUpdate(dc as Dc) as Void {
-        try {
-            drawScreen(dc, clockTime());
-            _isRetrying = false;
-        } catch (e) {
-            if (!(e instanceof Graphics.OutOfGraphicsMemoryException)) {
-                throw e;
-            }
-            // 画像用のメモリーに空きがない。持っている画像を手放して、1度だけやり直す
-            dc.clearClip();
-            _hourPair = [];
-            _minutePair = [];
-            _minute = -1;
-            if (!_isRetrying) {
-                _isRetrying = true;
-                WatchUi.requestUpdate();
-            }
-        }
-    }
-
-    private function drawScreen(dc as Dc, clock as ClockTime) as Void {
-        Timing.begin();
-        if (_asleep) {
-            drawAsleep(dc, clock);
-        }
-        // 眠っている間も用意しておき、復帰したらすぐ出せるようにする
-        prepare(clock);
-        if (!_asleep) {
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-            dc.clear();
-            drawBack(dc);
-            drawDigits(dc);
-            drawFront(dc);
-            Timing.end(dc);
-        }
-    }
-
-    private function prepare(clock as ClockTime) as Void {
-        var minute = clock.hour * 60 + clock.min;
-        if (minute == _minute) {
-            return;
-        }
-        _data.onMinute();
-        var newHour = _minute < 0 || minute / 60 != _minute / 60;
-        _minute = minute;
-        loadDigits(shownHour(clock.hour), clock.min, newHour);
-        onMinute(clock.hour, clock.min, newHour);
+    protected function prepare(hour as Number, minute as Number, newHour as Boolean) as Void {
+        loadDigits(shownHour(hour), minute, newHour);
+        onMinute(hour, minute, newHour);
         paintDigits();
+    }
+
+    protected function paint(dc as Dc) as Void {
+        drawBack(dc);
+        drawDigits(dc);
+        drawOver(dc);
+    }
+
+    protected function releaseImages() as Void {
+        FrameView.releaseImages();
+        _hourPair = [];
+        _minutePair = [];
     }
 
     // 今の分の数字の画像を読む
@@ -245,7 +183,7 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     // 常時表示。焼き付きを防ぐため、灰色の輪郭だけを毎分少しずらして描く
-    private function drawAsleep(dc as Dc, clock as ClockTime) as Void {
+    protected function drawAsleep(dc as Dc, clock as ClockTime) as Void {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
         dc.clear();
         var angle = clock.min * 2.4; // 毎分およそ138度。続けて近い場所に来ない
@@ -257,13 +195,6 @@ class FaceView extends WatchUi.WatchFace {
     }
 
     // ---- 数字 ----
-
-    protected function shownHour(hour as Number) as Number {
-        if (System.getDeviceSettings().is24Hour) {
-            return hour;
-        }
-        return hour % 12 == 0 ? 12 : hour % 12;
-    }
 
     // 配色を選んでいればその色、選んでいなければ元の色
     protected function accent(original as Number) as Number {
@@ -300,14 +231,22 @@ class FaceView extends WatchUi.WatchFace {
         var slant = Digits.HAS_SLANTS && _shape != DigitSettings.NAGARE ? _slant : 0;
         var first = (((_shape * slants() + slant) * 3 + _size) * 3 + weightOf(row))
             * (10 / Digits.PLATES + 10 / Digits.LINES);
-        return [loadDigit(row, first, line, value / 10), loadDigit(row, first, line, value % 10)];
+        var slot = (line ? 4 : 0) + row * 2;
+        return [loadDigit(row, slot, first, line, value / 10), loadDigit(row, slot + 1, first, line, value % 10)];
     }
 
-    private function loadDigit(row as Number, first as Number, line as Boolean,
+    private function loadDigit(row as Number, slot as Number, first as Number, line as Boolean,
                                digit as Number) as [BitmapType, Number] {
         var count = line ? Digits.LINES : Digits.PLATES;
         var index = first + (line ? 10 / Digits.PLATES : 0) + digit / count;
-        return [WatchUi.loadResource(imageOf(row, index)) as BitmapType, digit % count * cellsOf(row)[0]];
+        var image = keepsImages() ? keptImage(slot, index) : null;
+        if (image == null) {
+            image = WatchUi.loadResource(imageOf(row, index)) as BitmapType;
+            if (keepsImages()) {
+                keepImage(slot, index, image);
+            }
+        }
+        return [image, digit % count * cellsOf(row)[0]];
     }
 
     // 1つの画像に数字が並んでいるので、1文字分だけを見せる
