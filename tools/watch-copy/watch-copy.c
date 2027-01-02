@@ -7,10 +7,16 @@
  *
  * The USB connection can drop in the middle. Then it connects again and copies
  * the apps that are not on the watch yet. It gives up at the TRIES-th try; a try
- * that copies something counts as the first again, so a long list can go on. */
+ * that copies something counts as the first again, so a long list can go on.
+ *
+ * In a terminal, a spinner turns while it connects, copies and waits. Elsewhere,
+ * such as in a log file, each step is a plain line. */
 #include <ctype.h>
 #include <fcntl.h>
 #include <libmtp.h>
+#include <pthread.h>
+#include <stdarg.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -24,6 +30,68 @@
 #endif
 
 enum state { PENDING, WRITING, DONE, REFUSED }; /* WRITING: a try got as far as changing the watch */
+
+/* ---- Spinner ---- */
+
+static int terminal = -1; /* our own copy of stdout, since open_watch turns stdout away; -1 if it is no terminal */
+static pthread_t spinner;
+static int spinning;
+static atomic_int turning, percent; /* percent: -1 if unknown */
+static char doing[256];
+
+static void *turn(void *unused) {
+    static const char *marks[] = {"⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"};
+    for (int i = 0; turning; i = (i + 1) % 10) {
+        char share[16] = "";
+        int now = percent;
+        if (now >= 0) snprintf(share, sizeof share, " %d%%", now);
+        /* Without line wrapping, a narrow window cuts the line instead of scrolling. */
+        dprintf(terminal, "\r\033[?7l\033[36m%s\033[0m%s %s\033[K\033[?7h", marks[i], share, doing);
+        usleep(80000);
+    }
+    dprintf(terminal, "\r\033[K");
+    return unused;
+}
+
+static void stop_spin(void) {
+    if (!spinning) return;
+    turning = 0;
+    pthread_join(spinner, NULL);
+    spinning = 0;
+}
+
+/* Turn beside this text until the next say() or spin(). */
+static void spin(const char *format, ...) {
+    stop_spin();
+    fflush(stdout);
+    if (terminal < 0) return;
+    va_list list;
+    va_start(list, format);
+    vsnprintf(doing, sizeof doing, format, list);
+    va_end(list);
+    percent = -1;
+    turning = 1;
+    spinning = !pthread_create(&spinner, NULL, turn, NULL);
+}
+
+/* Print a line that stays, in place of the spinner. */
+static void say(const char *format, ...) {
+    stop_spin();
+    va_list list;
+    va_start(list, format);
+    vprintf(format, list);
+    va_end(list);
+    putchar('\n');
+    fflush(stdout);
+}
+
+static int on_progress(uint64_t const sent, uint64_t const total, void const *const unused) {
+    (void)unused;
+    if (total) percent = (int)(sent * 100 / total);
+    return 0;
+}
+
+/* ---- Watch ---- */
 
 /* The id of a folder or file called `name` in `parent`, 0 if there is none. */
 static uint32_t find(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t parent,
@@ -115,12 +183,13 @@ static enum sent send(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps,
     f->filetype = LIBMTP_FILETYPE_UNKNOWN;
     f->parent_id = apps;
     f->storage_id = storage;
-    int failed = LIBMTP_Send_File_From_File(d, path, f, NULL, NULL);
+    int failed = LIBMTP_Send_File_From_File(d, path, f, on_progress, NULL);
     LIBMTP_destroy_file_t(f);
     if (failed) {
         int full = 0;
         for (LIBMTP_error_t *e = LIBMTP_Get_Errorstack(d); e; e = e->next)
             if (e->errornumber == LIBMTP_ERROR_STORAGE_FULL) full = 1;
+        stop_spin();
         if (!full) LIBMTP_Dump_Errorstack(d);
         LIBMTP_Clear_Errorstack(d);
         return full ? FULL : FAILED;
@@ -137,46 +206,47 @@ static enum state copy(LIBMTP_mtpdevice_t *d, uint32_t storage, uint32_t apps, c
     const char *slash = strrchr(app[0], '/');
     const char *name = slash ? slash + 1 : app[0];
     if (stat(app[0], &st) || !parse_id(app[1], id) || !has_id(fopen(app[0], "rb"), id)) {
-        printf("%s: 失敗。ビルドしたファイルを確かめられません。\n", app[2]);
+        say("%s: 失敗。ビルドしたファイルを確かめられません。", app[2]);
         return REFUSED;
     }
+    spin("%s: 時計にある版を確かめています。", app[2]);
     LIBMTP_Clear_Errorstack(d);
     uint32_t old = find(d, storage, apps, name, 0, NULL);
     if (!old && LIBMTP_Get_Errorstack(d)) {
-        printf("%s: 時計のフォルダーを読めませんでした。\n", app[2]);
+        say("%s: 時計のフォルダーを読めませんでした。", app[2]);
         return state;
     }
     /* After an interrupted try, the file there is our own unfinished one, which may lack the id. */
     int same = old && state != WRITING ? same_app(d, old, id) : 1;
     if (same < 0) {
-        printf("%s: 時計にある前の版を読めませんでした。\n", app[2]);
+        say("%s: 時計にある前の版を読めませんでした。", app[2]);
         return state;
     }
     if (!same) {
-        printf("%s: 失敗。時計に別のアプリの%sがあるので、書き込みませんでした。\n", app[2], name);
+        say("%s: 失敗。時計に別のアプリの%sがあるので、書き込みませんでした。", app[2], name);
         return REFUSED;
     }
     if (dry) {
-        printf("%s: 省略（試しの実行）。%lld バイトを%s。\n", app[2], (long long)st.st_size,
-               old ? "前の版と置き換えられます" : "転送できます");
+        say("%s: 省略（試しの実行）。%lld バイトを%s。", app[2], (long long)st.st_size,
+            old ? "前の版と置き換えられます" : "転送できます");
         return DONE;
     }
-    printf("%sを転送しています。ケーブルを抜かないでください。\n", app[2]);
-    fflush(stdout);
+    if (terminal < 0) say("%sを転送しています。ケーブルを抜かないでください。", app[2]);
+    spin("%sを転送しています。ケーブルを抜かないでください。", app[2]);
     if (old && LIBMTP_Delete_Object(d, old)) {
-        printf("%s: 時計にある前の版を置き換えられませんでした。\n", app[2]);
+        say("%s: 時計にある前の版を置き換えられませんでした。", app[2]);
         return WRITING;
     }
     enum sent sent = send(d, storage, apps, app[0], name, st.st_size);
     if (sent == FULL) {
-        printf("%s: 失敗。時計の空き容量が足りません。%s\n", app[2], old ? "前の版は消えました。" : "");
+        say("%s: 失敗。時計の空き容量が足りません。%s", app[2], old ? "前の版は消えました。" : "");
         return REFUSED;
     }
     if (sent == FAILED) {
-        printf("%s: 最後まで書き込めませんでした。\n", app[2]);
+        say("%s: 最後まで書き込めませんでした。", app[2]);
         return WRITING;
     }
-    printf("%s: 転送しました（%lld バイト）。%s\n", app[2], (long long)st.st_size, app[3]);
+    say("%s: 転送しました（%lld バイト）。%s", app[2], (long long)st.st_size, app[3]);
     return DONE;
 }
 
@@ -192,13 +262,14 @@ static uint32_t find_apps(LIBMTP_mtpdevice_t *d, uint32_t *storage) {
 static int try_copy(int count, char **apps, enum state *states, int dry) {
     int seen = 0, left = 0;
     uint32_t storage = 0, folder = 0;
+    spin("時計に接続しています。");
     LIBMTP_mtpdevice_t *d = open_watch(&seen);
     if (!seen)
-        puts("時計が見つかりません。USBケーブルでつなぎ、時計の画面が切り替わるまで待ってください。");
+        say("時計が見つかりません。USBケーブルでつなぎ、時計の画面が切り替わるまで待ってください。");
     else if (!d)
-        puts("時計に接続できません。");
+        say("時計に接続できません。");
     else if (!(folder = find_apps(d, &storage)))
-        puts("時計のGARMIN/Appsフォルダーを読めません。");
+        say("時計のGARMIN/Appsフォルダーを読めません。");
     int lost = !folder; /* after one app fails, the others would fail on the same connection */
     for (int i = 0; i < count; i++) {
         if (states[i] == DONE || states[i] == REFUSED) continue;
@@ -206,6 +277,7 @@ static int try_copy(int count, char **apps, enum state *states, int dry) {
         if (states[i] == PENDING || states[i] == WRITING) { lost = 1; left++; }
     }
     if (d) LIBMTP_Release_Device(d);
+    stop_spin();
     return left;
 }
 
@@ -230,6 +302,8 @@ int main(int argc, char **argv) {
     argc -= dry;
     argv += dry;
     if (argc % 4 != 1) { puts("使い方: watch-copy [--dry-run] {file.prg app-id name hint}..."); return 1; }
+    const char *term = getenv("TERM");
+    if (isatty(1) && term && strcmp(term, "dumb")) terminal = dup(1);
     LIBMTP_Init();
     if (argc == 1) return list_apps();
 
@@ -238,8 +312,8 @@ int main(int argc, char **argv) {
     if (!states) return 1;
     for (int try = 1; left && try <= TRIES; try++) {
         if (try > 1) {
-            printf("%d秒待ってから、やり直します（%d/%d回目）。\n", WAIT, try, TRIES);
-            fflush(stdout);
+            say("%d秒待ってから、やり直します（%d/%d回目）。", WAIT, try, TRIES);
+            spin("待っています。");
             sleep(WAIT);
         }
         int before = left;
